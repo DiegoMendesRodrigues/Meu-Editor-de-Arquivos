@@ -369,7 +369,38 @@ Depois de ligar, o mesmo menu oferece:
 
 Os mantenedores e administradores do repositório também podem, nos releases, usar **{{github.installers.title}}**: a aplicação dispara os workflows de instaladores do Windows e do Linux para a tag escolhida, acompanha as execuções e verifica os ficheiros de checksums. Os ficheiros do release só são substituídos se tudo correr bem; em caso de falha, os atuais mantêm-se.
 
-## 13. Conta e ficheiros na nuvem
+## 13. Transferência de Ficheiros (FTP, FTPS e SFTP)
+
+![Área Transferência de Ficheiros ligada a um servidor SFTP, com um ficheiro remoto aberto para editar](img/s33-transfer-panel.png)
+
+A aplicação envia e transfere ficheiros de servidores **SFTP** (SSH), **FTPS** (FTP com TLS, explícito ou implícito) e **FTP**. Os comandos estão em **{{menu.tools}} → {{menu.tools.transfer}}**; na primeira utilização, a área **{{sidebar.transfer}}** aparece na barra lateral (pode ser retirada pelo X e voltar por **{{menu.view}} → {{menu.view.sidebarAreas}}**). A aplicação só se liga quando o pede e não fica a consultar o servidor.
+
+### Ligações
+
+**{{menu.transfer.connections}}** lista as ligações registadas; **{{transfer.connections.new}}** abre o registo: nome, protocolo, servidor, porta, utilizador, autenticação (palavra-passe ou, no SFTP, chave privada com frase secreta opcional), pasta remota inicial, pasta local predefinida, tempo limite e transferências simultâneas. **{{transfer.form.test}}** verifica os dados sem fechar a janela.
+
+- A palavra-passe e a chave privada ficam no cofre de palavras-passe do sistema (com **{{transfer.form.remember}}**) ou só até fechar a aplicação; nunca vão para o ficheiro das ligações, para a nuvem nem para os registos. Sem palavra-passe guardada, a aplicação pergunta ao ligar.
+- **SFTP**: na primeira ligação, a aplicação mostra a impressão digital da chave do servidor e pergunta se confia nela. Se a chave mudar depois, a ligação é bloqueada; se a mudança for legítima, use **{{transfer.form.forgetIdentity}}** no registo.
+- **FTPS**: o certificado é validado normalmente. Se não for fidedigno (por exemplo, autoassinado), a aplicação mostra os dados do certificado e pode aceitar esse certificado específico; se mudar, a ligação é bloqueada.
+- **FTP** não tem cifragem: o utilizador, a palavra-passe e os ficheiros passam abertos pela rede. O registo avisa e, na primeira ligação de cada sessão, a aplicação pede confirmação. Prefira SFTP ou FTPS.
+
+**{{menu.transfer.connect}}** liga à ligação em uso (ou mostra a lista) e **{{menu.transfer.disconnect}}** termina. Uma ligação parada fecha sozinha após alguns minutos e reabre na operação seguinte.
+
+### Navegar, enviar e transferir
+
+Ligado, a área da barra lateral mostra a pasta remota: duplo clique entra numa pasta; o botão direito tem abrir para editar, transferir, mudar o nome e eliminar (eliminar pede confirmação). Os botões do título criam pastas e enviam ficheiros para a pasta mostrada.
+
+![Gestor de transferências com o computador à esquerda, o servidor à direita e a fila em baixo](img/s34-transfer-manager.png)
+
+**{{menu.transfer.manager}}** mostra lado a lado **{{transfer.manager.local}}** e **{{transfer.manager.remote}}**: selecione ficheiros ou pastas (Ctrl+clique para vários) e use **{{transfer.manager.send}}** ou **{{transfer.manager.receive}}**. Também há **{{menu.transfer.uploadCurrent}}**, **{{menu.transfer.uploadFiles}}** e **{{menu.transfer.downloadFiles}}** no menu, e **{{transfer.doc.uploadTo}}** / **{{transfer.doc.uploadToLast}}** no botão direito do separador.
+
+As transferências entram numa fila com progresso, velocidade e o botão para cancelar cada uma; cancelar uma não interrompe as outras nem a navegação. Se o destino já existir, a aplicação pergunta antes de substituir. As transferências para o computador são gravadas num ficheiro temporário e só recebem o nome final quando terminam. **{{menu.transfer.settings}}** define quantas transferências correm ao mesmo tempo, quantas concluídas ficam na lista e após quantos minutos a ligação parada fecha.
+
+### Editar ficheiros do servidor
+
+**{{transfer.remote.openEdit}}** (ou duplo clique num ficheiro) transfere uma cópia de trabalho e abre-a no editor; o rodapé mostra o servidor e o caminho remoto. **Guardar grava só no computador**: o rodapé marca **{{transfer.remoteEdit.unpublished}}** até usar **{{transfer.doc.publish}}** (no rodapé, no botão direito do separador ou do editor, ou em **{{menu.transfer.uploadCurrent}}**). Antes de publicar, a aplicação verifica se o ficheiro mudou no servidor desde que foi aberto; se mudou, escolhe entre **{{transfer.conflict.compare}}**, **{{transfer.conflict.download}}** ou **{{transfer.conflict.overwrite}}**. **{{transfer.doc.refresh}}** e **{{transfer.doc.compare}}** também estão no botão direito do separador.
+
+## 14. Conta e ficheiros na nuvem
 
 ![Primeiro acesso: endereço do servidor](img/s16a-account-server.png)
 
@@ -397,13 +428,13 @@ Com a conta ligada, o rodapé mostra, à esquerda do ícone da nuvem, quantos fi
 
 Se o mesmo documento for alterado em dois computadores antes de sincronizar, cada computador fica com o seu texto, e a versão do outro abre num separador novo, com "(conflito – outro computador)" no nome, para nada se perder.
 
-## 14. Idiomas
+## 15. Idiomas
 
 ![Bandeiras dos idiomas junto ao botão de pré-visualização](img/s08-flags.png)
 
 A aplicação está disponível em **alemão, espanhol, francês, inglês, português (Brasil) e português (Portugal)**. Abre no idioma do seu sistema; se não existir tradução, abre em inglês. Para mudar, clique na bandeira do idioma, à esquerda do botão de pré-visualização. A escolha tem efeito de imediato e fica guardada para a próxima vez. Este manual abre no idioma que estiver em uso.
 
-## 15. Preferências
+## 16. Preferências
 
 ![Menu Preferências](img/s28-menu-preferences.png)
 
@@ -440,7 +471,7 @@ Em **{{menu.preferences}} → {{menu.prefs.keymap}}** estão todos os comandos q
 
 O **×** remove o atalho e a seta circular repõe o atalho padrão. **{{keymap.resetAll}}** desfaz todas as alterações. Os menus, as dicas da barra de ferramentas e a janela de atalhos mostram sempre os atalhos em uso.
 
-## 16. Atalhos de teclado
+## 17. Atalhos de teclado
 
 ![Janela de atalhos de teclado](img/s14-shortcuts.png)
 
@@ -448,7 +479,7 @@ Para ver a lista dentro da aplicação, abra **{{menu.help}} → {{menu.help.sho
 
 {{shortcuts}}
 
-## 17. Perguntas frequentes
+## 18. Perguntas frequentes
 
 **Fechei a aplicação sem guardar. Perdi o meu texto?**
 Não. O texto por guardar é conservado automaticamente e regressa quando abrir a aplicação de novo.
@@ -468,7 +499,7 @@ Verifique o endereço do servidor e a ligação à internet. Se a mensagem disse
 **Como vejo a versão da aplicação?**
 Em **{{menu.help}} → {{menu.help.about}}**.
 
-## 18. Sobre e suporte
+## 19. Sobre e suporte
 
 ![Janela Sobre](img/s15-about.png)
 

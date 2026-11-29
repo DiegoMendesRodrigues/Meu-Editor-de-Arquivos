@@ -109,6 +109,13 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - Ferramentas → Utilizar GitHub: conexão por GitHub App com Device Flow (sem senha no aplicativo; o token fica no processo principal, protegido pelo cofre do sistema), repositórios, criar e publicar repositório, Pull Requests, Issues, Releases e GitHub Actions
 - Mantenedores podem regenerar os instaladores Windows e Linux de um release: o aplicativo dispara os workflows conhecidos, acompanha as execuções e confere os checksums; os arquivos do release só são substituídos se tudo der certo
 
+### Transferência de Arquivos (FTP, FTPS e SFTP)
+
+- Ferramentas → **Transferências (SFTP, FTPS ou FTP)**: conexões salvas com servidores SFTP (senha ou chave privada), FTPS (explícito ou implícito) e FTP, a área **Transferência de Arquivos** na barra lateral com a pasta remota e um gerenciador de transferências com o computador e o servidor lado a lado
+- Enviar e baixar arquivos e pastas por uma fila com progresso, velocidade e cancelar; confirmação antes de substituir; downloads vão para um arquivo temporário renomeado só no fim
+- Editar arquivos do servidor: a cópia de trabalho abre no editor, salvar fica no computador e **Publicar no servidor** é sempre explícito, depois de conferir se o arquivo remoto mudou (comparar, baixar a versão do servidor ou substituí-la)
+- Senhas e chaves ficam no cofre do sistema (ou só até fechar o aplicativo); a chave de um servidor SFTP precisa ser confiada e uma chave trocada bloqueia a conexão; os certificados FTPS são validados e um não confiável só pode ser aceito explicitamente; o FTP sem criptografia mostra aviso e pede confirmação
+
 ### Conta e sincronização na nuvem (opcional)
 
 - Cadastro, perfil, troca e recuperação de senha
@@ -130,6 +137,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - Interface isolada: `contextIsolation`, `sandbox`, sem `nodeIntegration` e com Content Security Policy restrita; o sistema só é acessado por uma pequena API de preload
 - Arquivos só são lidos ou gravados depois que o usuário os escolhe ou abre a pasta deles; todo IPC valida o remetente e a entrada (Zod)
 - O Cliente de API mantém toda a rede no processo principal e nunca devolve segredos à interface
+- A Transferência de Arquivos mantém toda a rede no processo principal; senhas e chaves nunca chegam à interface, ao arquivo das conexões nem aos logs, e só códigos de erro aparecem
 - O Git roda sem shell, com opções seguras fixas e tempo limite; o token do GitHub vai ao Git só por variáveis de ambiente temporárias, nunca por argumentos, URLs, logs ou `.git/config`
 - O servidor de contas usa scrypt, guarda tokens só como hash, SQL parametrizado, limites por IP e cabeçalhos de segurança
 

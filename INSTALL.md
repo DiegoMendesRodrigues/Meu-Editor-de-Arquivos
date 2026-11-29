@@ -117,6 +117,10 @@ In the app, **Tools → Use GitHub → Releases → Regenerate installers** (rep
 
 The GitHub integration uses a GitHub App with Device Flow enabled; the desktop app has no client secret. Create the app (GitHub → Settings → Developer settings → GitHub Apps), enable **Device Flow**, and give it the minimum permissions: Contents (read and write), Metadata (read), Pull requests, Issues and Actions (read and write), and Administration (write) only if repositories will be created from the app. Enter its **Client ID** in **Tools → Use GitHub → Integration settings** (saved in `github-settings.json` in the data folder), or set `DEFAULT_CLIENT_ID` in `src/main/providers/github/github-config.ts` for the official builds (it already holds the official app's Client ID, `Iv23liHb10YpTbcHM0LX`). A GitHub App token only works on repositories where the app is installed: each user installs the app (**Install App** on the app's page) on their account or organization and picks the repositories; to create repositories from the app, install it with **All repositories**. For tests, `MEA_TEST_GITHUB_URL` (only in development builds and only on loopback) points the app to a fake GitHub server.
 
+### File Transfer (FTP, FTPS and SFTP)
+
+The commands are in **Tools → Transfers (SFTP, FTPS or FTP)**. The module uses [basic-ftp](https://github.com/patrickjuchli/basic-ftp) 6.2.6 (FTP/FTPS, MIT) and [ssh2-sftp-client](https://github.com/theophilusx/ssh2-sftp-client) 12.1.1 over [ssh2](https://github.com/mscdex/ssh2) 1.17.0 (SFTP, Apache-2.0 and MIT), pinned to exact versions. ssh2's optional native modules are not built (it runs in pure JavaScript on Electron's Node), so nothing extra is needed to package it. Only passive mode is used for FTP/FTPS. The tests start local servers on 127.0.0.1 (`src/main/transfer/testing/`: FTP, explicit and implicit FTPS with test certificates, and SFTP); `MEA_TEST_TRANSFER_CA` (only in development builds) adds the test CA.
+
 #### Installing a Linux package
 
 ```bash
@@ -142,7 +146,7 @@ The application does not have a built-in server address. In **Account → Sign I
 - Windows: `%APPDATA%\Meu Editor de Arquivos`
 - Linux: `~/.config/Meu Editor de Arquivos`
 
-It holds the session, preferences, logs, the secrets vault of the API client, the AI settings, the Git settings (`git-settings.json`) and the GitHub connection (`github-settings.json`, and the token encrypted in `github-secrets.json`). Your documents are always saved where you choose. Everything works offline, including the spell checker and the local AI assistant (which needs [Ollama](https://ollama.com/), installable from the assistant panel).
+It holds the session, preferences, logs, the secrets vault of the API client, the AI settings, the Git settings (`git-settings.json`), the GitHub connection (`github-settings.json`, and the token encrypted in `github-secrets.json`) and the File Transfer data (`transfer-connections.json` without secrets, `transfer-settings.json`, passwords and keys encrypted in `transfer-secrets.json`, and working copies of remote files in `transfer-work/`). Your documents are always saved where you choose. Everything works offline, including the spell checker and the local AI assistant (which needs [Ollama](https://ollama.com/), installable from the assistant panel).
 
 ---
 

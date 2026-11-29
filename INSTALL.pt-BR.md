@@ -117,6 +117,10 @@ No aplicativo, **Ferramentas → Utilizar GitHub → Releases → Regenerar inst
 
 A integração com o GitHub usa um GitHub App com o Device Flow habilitado; o aplicativo desktop não tem client secret. Crie o app (GitHub → Settings → Developer settings → GitHub Apps), habilite o **Device Flow** e dê as permissões mínimas: Contents (leitura e escrita), Metadata (leitura), Pull requests, Issues e Actions (leitura e escrita), e Administration (escrita) só se o app for criar repositórios. Informe o **Client ID** em **Ferramentas → Utilizar GitHub → Configurações de integração** (gravado em `github-settings.json` na pasta de dados), ou defina `DEFAULT_CLIENT_ID` em `src/main/providers/github/github-config.ts` para as versões oficiais (já traz o Client ID do app oficial, `Iv23liHb10YpTbcHM0LX`). O token de um GitHub App só vale nos repositórios onde o app está instalado: cada usuário instala o app (**Install App** na página do app) na conta ou organização e escolhe os repositórios; para criar repositórios pelo aplicativo, instale com **All repositories**. Nos testes, `MEA_TEST_GITHUB_URL` (só fora do pacote e só em loopback) aponta o aplicativo para um servidor falso do GitHub.
 
+### Transferência de Arquivos (FTP, FTPS e SFTP)
+
+Os comandos ficam em **Ferramentas → Transferências (SFTP, FTPS ou FTP)**. O módulo usa o [basic-ftp](https://github.com/patrickjuchli/basic-ftp) 6.2.6 (FTP/FTPS, MIT) e o [ssh2-sftp-client](https://github.com/theophilusx/ssh2-sftp-client) 12.1.1 sobre o [ssh2](https://github.com/mscdex/ssh2) 1.17.0 (SFTP, Apache-2.0 e MIT), fixados em versões exatas. Os módulos nativos opcionais do ssh2 não são compilados (ele roda em JavaScript puro no Node do Electron), então nada mais é preciso para empacotar. No FTP/FTPS só o modo passivo é usado. Os testes sobem servidores locais em 127.0.0.1 (`src/main/transfer/testing/`: FTP, FTPS explícito e implícito com certificados de teste, e SFTP); `MEA_TEST_TRANSFER_CA` (só fora do pacote) acrescenta a CA de teste.
+
 #### Instalar um pacote Linux
 
 ```bash
@@ -142,7 +146,7 @@ O aplicativo não traz um endereço de servidor embutido. Em **Conta → Entrar 
 - Windows: `%APPDATA%\Meu Editor de Arquivos`
 - Linux: `~/.config/Meu Editor de Arquivos`
 
-Ali ficam a sessão, as preferências, os logs, o cofre de segredos do Cliente de API, as configurações da IA, as do Git (`git-settings.json`) e a conexão com o GitHub (`github-settings.json`, e o token cifrado em `github-secrets.json`). Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
+Ali ficam a sessão, as preferências, os logs, o cofre de segredos do Cliente de API, as configurações da IA, as do Git (`git-settings.json`), a conexão com o GitHub (`github-settings.json`, e o token cifrado em `github-secrets.json`) e os dados da Transferência de Arquivos (`transfer-connections.json` sem segredos, `transfer-settings.json`, senhas e chaves cifradas em `transfer-secrets.json` e as cópias de trabalho dos arquivos remotos em `transfer-work/`). Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
 
 ---
 

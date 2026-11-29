@@ -369,7 +369,38 @@ Une fois connecté, le même menu propose :
 
 Les mainteneurs et administrateurs du dépôt peuvent aussi, dans les releases, utiliser **{{github.installers.title}}** : l'application déclenche les workflows d'installateurs Windows et Linux pour le tag choisi, suit les exécutions et vérifie les fichiers de checksums. Les fichiers de la release ne sont remplacés que si tout réussit ; en cas d'échec, les fichiers actuels restent en place.
 
-## 13. Compte et fichiers dans le cloud
+## 13. Transfert de fichiers (FTP, FTPS et SFTP)
+
+![Zone Transfert de fichiers connectée à un serveur SFTP, avec un fichier distant ouvert en modification](img/s33-transfer-panel.png)
+
+L’application envoie et télécharge des fichiers sur des serveurs **SFTP** (SSH), **FTPS** (FTP sur TLS, explicite ou implicite) et **FTP**. Les commandes se trouvent dans **{{menu.tools}} → {{menu.tools.transfer}}** ; à la première utilisation, la zone **{{sidebar.transfer}}** apparaît dans la barre latérale (le X la retire et **{{menu.view}} → {{menu.view.sidebarAreas}}** la fait revenir). L’application ne se connecte que sur demande et n’interroge jamais le serveur en continu.
+
+### Connexions
+
+**{{menu.transfer.connections}}** liste les connexions enregistrées ; **{{transfer.connections.new}}** ouvre le formulaire : nom, protocole, hôte, port, nom d’utilisateur, authentification (mot de passe ou, en SFTP, clé privée avec phrase secrète facultative), dossier distant initial, dossier local par défaut, délai et transferts simultanés. **{{transfer.form.test}}** vérifie les informations sans fermer la fenêtre.
+
+- Le mot de passe et la clé privée sont conservés dans le coffre de mots de passe du système (avec **{{transfer.form.remember}}**) ou seulement jusqu’à la fermeture de l’application ; ils ne vont jamais dans le fichier des connexions, dans le cloud ni dans les journaux. Sans mot de passe enregistré, l’application le demande à la connexion.
+- **SFTP** : à la première connexion, l’application affiche l’empreinte de la clé du serveur et demande si vous lui faites confiance. Si la clé change ensuite, la connexion est bloquée ; si le changement est légitime, utilisez **{{transfer.form.forgetIdentity}}** dans le formulaire.
+- **FTPS** : le certificat est validé normalement. S’il n’est pas approuvé (par exemple auto-signé), l’application affiche ses informations et vous pouvez accepter ce certificat précis ; s’il change, la connexion est bloquée.
+- **FTP** n’est pas chiffré : l’identifiant, le mot de passe et les fichiers circulent en clair. Le formulaire vous prévient et, à la première connexion de chaque session, l’application demande confirmation. Préférez SFTP ou FTPS.
+
+**{{menu.transfer.connect}}** se connecte à la connexion en cours (ou affiche la liste) et **{{menu.transfer.disconnect}}** y met fin. Une connexion inactive se ferme d’elle-même après quelques minutes et se rouvre à l’opération suivante.
+
+### Parcourir, envoyer et télécharger
+
+Une fois connecté, la zone de la barre latérale affiche le dossier distant : un double-clic ouvre un dossier ; le clic droit propose ouvrir pour modifier, télécharger, renommer et supprimer (la suppression demande confirmation). Les boutons du titre créent des dossiers et envoient des fichiers dans le dossier affiché.
+
+![Gestionnaire de transferts avec l’ordinateur à gauche, le serveur à droite et la file en bas](img/s34-transfer-manager.png)
+
+**{{menu.transfer.manager}}** affiche côte à côte **{{transfer.manager.local}}** et **{{transfer.manager.remote}}** : sélectionnez des fichiers ou dossiers (Ctrl+clic pour plusieurs) et utilisez **{{transfer.manager.send}}** ou **{{transfer.manager.receive}}**. Le menu propose aussi **{{menu.transfer.uploadCurrent}}**, **{{menu.transfer.uploadFiles}}** et **{{menu.transfer.downloadFiles}}**, et le clic droit sur l’onglet **{{transfer.doc.uploadTo}}** / **{{transfer.doc.uploadToLast}}**.
+
+Les transferts passent par une file avec progression, vitesse et un bouton pour annuler chacun ; en annuler un n’arrête ni les autres ni la navigation. Si la destination existe déjà, l’application demande avant de la remplacer. Les téléchargements sont écrits dans un fichier temporaire et ne reçoivent leur nom définitif qu’à la fin. **{{menu.transfer.settings}}** règle le nombre de transferts simultanés, le nombre de transferts terminés conservés dans la liste et le délai avant la fermeture d’une connexion inactive.
+
+### Modifier des fichiers du serveur
+
+**{{transfer.remote.openEdit}}** (ou un double-clic sur un fichier) télécharge une copie de travail et l’ouvre dans l’éditeur ; la barre d’état indique le serveur et le chemin distant. **Enregistrer n’écrit que sur l’ordinateur** : la barre d’état affiche **{{transfer.remoteEdit.unpublished}}** jusqu’à ce que vous utilisiez **{{transfer.doc.publish}}** (dans la barre d’état, le clic droit de l’onglet ou de l’éditeur, ou **{{menu.transfer.uploadCurrent}}**). Avant de publier, l’application vérifie si le fichier a changé sur le serveur depuis son ouverture ; si c’est le cas, vous choisissez entre **{{transfer.conflict.compare}}**, **{{transfer.conflict.download}}** ou **{{transfer.conflict.overwrite}}**. **{{transfer.doc.refresh}}** et **{{transfer.doc.compare}}** se trouvent aussi dans le clic droit de l’onglet.
+
+## 14. Compte et fichiers dans le cloud
 
 ![Premier accès : adresse du serveur](img/s16a-account-server.png)
 
@@ -397,13 +428,13 @@ Lorsque vous êtes connecté, la barre d'état affiche, à gauche de l'icône du
 
 Si le même document est modifié sur deux ordinateurs avant la synchronisation, chaque ordinateur garde son texte, et la version de l'autre s'ouvre dans un nouvel onglet avec « (conflit – autre ordinateur) » dans le nom, pour que rien ne soit perdu.
 
-## 14. Langues
+## 15. Langues
 
 ![Drapeaux des langues à côté du bouton d'aperçu](img/s08-flags.png)
 
 L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour changer, cliquez sur le drapeau de la langue, à gauche du bouton d'aperçu. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
 
-## 15. Préférences
+## 16. Préférences
 
 ![Menu Préférences](img/s28-menu-preferences.png)
 
@@ -440,7 +471,7 @@ Dans **{{menu.preferences}} → {{menu.prefs.styles}}**, vous choisissez la coul
 
 Le **×** supprime le raccourci et la flèche circulaire rétablit celui par défaut. **{{keymap.resetAll}}** annule tous les changements. Les menus, les infobulles de la barre d'outils et la fenêtre des raccourcis affichent toujours les raccourcis en usage.
 
-## 16. Raccourcis clavier
+## 17. Raccourcis clavier
 
 ![Fenêtre des raccourcis clavier](img/s14-shortcuts.png)
 
@@ -448,7 +479,7 @@ Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.sh
 
 {{shortcuts}}
 
-## 17. Questions fréquentes
+## 18. Questions fréquentes
 
 **J'ai fermé l'application sans enregistrer. Ai-je perdu mon texte ?**
 Non. Le texte non enregistré est conservé automatiquement et revient quand vous rouvrez l'application.
@@ -468,7 +499,7 @@ Vérifiez l'adresse du serveur et la connexion internet. Si le message indique q
 **Comment voir la version de l'application ?**
 Dans **{{menu.help}} → {{menu.help.about}}**.
 
-## 18. À propos et assistance
+## 19. À propos et assistance
 
 ![Fenêtre À propos](img/s15-about.png)
 

@@ -369,7 +369,38 @@ Once connected, the same menu offers:
 
 Repository maintainers and administrators can also, in the releases, use **{{github.installers.title}}**: the app triggers the Windows and Linux installer workflows for the chosen tag, follows the runs and checks the checksum files. The release files are only replaced if everything succeeds; on failure, the current ones stay in place.
 
-## 13. Account and cloud files
+## 13. File Transfer (FTP, FTPS and SFTP)
+
+![File Transfer area connected to an SFTP server, with a remote file open for editing](img/s33-transfer-panel.png)
+
+The app uploads and downloads files on **SFTP** (SSH), **FTPS** (FTP over TLS, explicit or implicit) and **FTP** servers. The commands are in **{{menu.tools}} → {{menu.tools.transfer}}**; on first use, the **{{sidebar.transfer}}** area appears in the sidebar (remove it with the X and bring it back from **{{menu.view}} → {{menu.view.sidebarAreas}}**). The app only connects when you ask and never polls the server.
+
+### Connections
+
+**{{menu.transfer.connections}}** lists the saved connections; **{{transfer.connections.new}}** opens the form: name, protocol, host, port, user name, authentication (password or, for SFTP, a private key with an optional passphrase), initial remote folder, default local folder, timeout and simultaneous transfers. **{{transfer.form.test}}** checks the details without closing the window.
+
+- The password and private key are kept in the system's password store (with **{{transfer.form.remember}}**) or only until the app closes; they never go to the connections file, the cloud or the logs. Without a stored password, the app asks when connecting.
+- **SFTP**: on the first connection, the app shows the server key fingerprint and asks whether you trust it. If the key changes later, the connection is blocked; if the change is legitimate, use **{{transfer.form.forgetIdentity}}** in the form.
+- **FTPS**: the certificate is validated normally. If it is not trusted (for example, self-signed), the app shows the certificate details and you can accept that specific certificate; if it changes, the connection is blocked.
+- **FTP** has no encryption: the user name, password and files travel in the clear. The form warns you and, on the first connection of each session, the app asks for confirmation. Prefer SFTP or FTPS.
+
+**{{menu.transfer.connect}}** connects to the current connection (or shows the list) and **{{menu.transfer.disconnect}}** ends it. An idle connection closes by itself after a few minutes and reopens on the next operation.
+
+### Browse, upload and download
+
+Once connected, the sidebar area shows the remote folder: double-click opens a folder; the right-click menu has open for editing, download, rename and delete (delete asks for confirmation). The buttons in the title create folders and upload files to the folder shown.
+
+![Transfer manager with the computer on the left, the server on the right and the queue below](img/s34-transfer-manager.png)
+
+**{{menu.transfer.manager}}** shows **{{transfer.manager.local}}** and **{{transfer.manager.remote}}** side by side: select files or folders (Ctrl+click for several) and use **{{transfer.manager.send}}** or **{{transfer.manager.receive}}**. The menu also has **{{menu.transfer.uploadCurrent}}**, **{{menu.transfer.uploadFiles}}** and **{{menu.transfer.downloadFiles}}**, and the tab's right-click menu has **{{transfer.doc.uploadTo}}** / **{{transfer.doc.uploadToLast}}**.
+
+Transfers go to a queue with progress, speed and a button to cancel each one; cancelling one does not stop the others or browsing. If the destination already exists, the app asks before replacing it. Downloads are written to a temporary file and only get their final name when they finish. **{{menu.transfer.settings}}** sets how many transfers run at once, how many finished ones stay in the list and after how many minutes an idle connection closes.
+
+### Edit files on the server
+
+**{{transfer.remote.openEdit}}** (or double-clicking a file) downloads a working copy and opens it in the editor; the status bar shows the server and the remote path. **Saving writes only to your computer**: the status bar shows **{{transfer.remoteEdit.unpublished}}** until you use **{{transfer.doc.publish}}** (in the status bar, the tab or editor right-click menu, or **{{menu.transfer.uploadCurrent}}**). Before publishing, the app checks whether the file changed on the server since it was opened; if it did, you choose between **{{transfer.conflict.compare}}**, **{{transfer.conflict.download}}** or **{{transfer.conflict.overwrite}}**. **{{transfer.doc.refresh}}** and **{{transfer.doc.compare}}** are also in the tab's right-click menu.
+
+## 14. Account and cloud files
 
 ![First access: server address](img/s16a-account-server.png)
 
@@ -397,13 +428,13 @@ While you are signed in, the status bar shows, to the left of the cloud icon, ho
 
 If the same document is changed on two computers before they sync, each computer keeps its own text, and the other version opens in a new tab with "(conflict – other computer)" in its name, so nothing is lost.
 
-## 14. Languages
+## 15. Languages
 
 ![Language flags next to the preview button](img/s08-flags.png)
 
 The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, click the flag of the language, to the left of the preview button. The change is immediate and remembered for next time. This manual opens in the language currently in use.
 
-## 15. Preferences
+## 16. Preferences
 
 ![Preferences menu](img/s28-menu-preferences.png)
 
@@ -440,7 +471,7 @@ In **{{menu.preferences}} → {{menu.prefs.styles}}** you choose the editor's fo
 
 The **×** removes the shortcut and the circular arrow restores the default one. **{{keymap.resetAll}}** undoes every change. Menus, toolbar tips and the shortcuts window always show the shortcuts in use.
 
-## 16. Keyboard shortcuts
+## 17. Keyboard shortcuts
 
 ![Keyboard shortcuts window](img/s14-shortcuts.png)
 
@@ -448,7 +479,7 @@ To see the list inside the application, open **{{menu.help}} → {{menu.help.sho
 
 {{shortcuts}}
 
-## 17. Frequently asked questions
+## 18. Frequently asked questions
 
 **I closed the application without saving. Did I lose my text?**
 No. Unsaved text is kept automatically and comes back when you open the application again.
@@ -468,7 +499,7 @@ Check the server address and your internet connection. If the message says the s
 **How do I see the application version?**
 In **{{menu.help}} → {{menu.help.about}}**.
 
-## 18. About and support
+## 19. About and support
 
 ![About window](img/s15-about.png)
 

@@ -109,6 +109,13 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - Tools → Use GitHub: connects through a GitHub App with Device Flow (no password in the app; the token stays in the main process, protected by the system vault), repositories, create and publish a repository, Pull Requests, Issues, Releases and GitHub Actions
 - Maintainers can regenerate the Windows and Linux installers of a release: the app dispatches the known workflows, follows the runs and checks the checksums; the release files are replaced only when everything succeeds
 
+### File Transfer (FTP, FTPS and SFTP)
+
+- Tools → **Transfers (SFTP, FTPS or FTP)**: saved connections to SFTP (password or private key), FTPS (explicit or implicit) and FTP servers, a **File Transfer** sidebar area with the remote folder, and a transfer manager with the computer and the server side by side
+- Upload and download files and folders through a queue with progress, speed and cancel; confirmation before replacing; downloads go to a temporary file renamed only at the end
+- Edit server files: a working copy opens in the editor, saving stays on the computer and **Publish to server** is always explicit, after checking whether the remote file changed (compare, download the server version or replace it)
+- Passwords and keys stay in the system vault (or only until the app closes); SFTP server keys must be trusted and a changed key blocks the connection; FTPS certificates are validated and an untrusted one can only be accepted explicitly; plain FTP shows a warning and asks for confirmation
+
 ### Account and cloud sync (optional)
 
 - Sign-up, profile, password change and password recovery
@@ -130,6 +137,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - Isolated interface: `contextIsolation`, `sandbox`, no `nodeIntegration` and a strict Content Security Policy; the system is reached only through a small preload API
 - Files can only be read or written after the user picks them or opens their folder; every IPC call validates its sender and input (Zod)
 - The API client keeps all network traffic in the main process and never returns secrets to the interface
+- File Transfer keeps all network traffic in the main process; passwords and keys never reach the interface, the connections file or the logs, and only error codes are shown
 - Git runs without a shell, with fixed safe options and timeouts; the GitHub token goes to Git only through temporary environment variables, never in arguments, URLs, logs or `.git/config`
 - The account server uses scrypt, stores tokens only as hashes, uses parameterized SQL, per-IP rate limits and security headers
 
