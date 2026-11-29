@@ -31,7 +31,8 @@ describe('sandbox QuickJS: limites', () => {
     const out = await runScriptCore(base('var a = []; while (true) { a.push(new Array(10000).fill("x".repeat(100))) }', { memoryBytes: 8 * 1024 * 1024, cpuMs: 5000 }))
     expect(out.ok).toBe(false)
     expect(out.error).toBe('scriptMemory')
-  })
+    // Em máquinas lentas (runners do GitHub Actions) chegar ao limite de memória pode passar de 5 s.
+  }, 20_000)
 
   it('erro de execução vira scriptError com a linha no console', async () => {
     const out = await runScriptCore(base('console.log("antes")\n\nnaoExiste()'))
