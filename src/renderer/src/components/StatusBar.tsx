@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { useEffect, useMemo } from 'react'
-import { Cloud, HardDrive } from 'lucide-react'
+import { Cloud, GitBranch, HardDrive } from 'lucide-react'
 import { useAccount } from '@/store/account'
 import { formatStorage, useCloud, useStorageMode, usageLevel, type UsageLevel } from '@/store/cloud'
 import { isApiLanguage, languageLabel } from '@/editor/languages'
@@ -9,6 +9,8 @@ import { useT } from '@/i18n'
 import { useActiveDocument, useDocuments } from '@/store/documents'
 import { useLibrary } from '@/store/library'
 import { useNotice } from '@/store/notice'
+import { useVersionControl } from '@/store/versionControl'
+import { revealPanel } from '@/git/actions'
 
 const formatSize = (bytes: number): string =>
   bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
@@ -27,6 +29,7 @@ export function StatusBar() {
   // O tamanho só é recalculado quando o texto muda (não a cada movimento do cursor), importante em arquivos grandes.
   const content = doc?.content
   const mode = useStorageMode()
+  const repo = useVersionControl((s) => s.repo)
   const user = useAccount((s) => s.status.user)
   const size = useMemo(() => (content === undefined ? 0 : encoder.encode(content).length), [content])
   const storageBytes = useCloud((s) => s.storageBytes)
@@ -80,8 +83,27 @@ export function StatusBar() {
       ) : (
         <span>{t('status.ready')}</span>
       )}
+      {/* Branch atual e quantidade de alterações; o clique mostra a área Controle de versão. */}
+      {repo && (
+        <button
+          type="button"
+          data-testid="status-git"
+          onClick={revealPanel}
+          title={t('git.status.hint')}
+          className={`${doc ? '' : 'ml-auto '}flex items-center gap-1 rounded border-l border-zinc-400 px-1 pl-3 hover:bg-zinc-300`}
+        >
+          <GitBranch size={13} />
+          <span>{repo.branch ?? (repo.detachedAt ? t('git.detached', { hash: repo.detachedAt }) : '—')}</span>
+          {repo.changes.length > 0 && <span className="font-semibold text-amber-700">{t('git.status.changes', { n: repo.changes.length })}</span>}
+          {(repo.ahead > 0 || repo.behind > 0) && (
+            <span>
+              ↑{repo.ahead} ↓{repo.behind}
+            </span>
+          )}
+        </button>
+      )}
       {user && storageBytes !== null && (
-        <span className={`${doc ? '' : 'ml-auto '}flex items-center gap-3 border-l border-zinc-400 pl-3`} data-testid="cloud-usage">
+        <span className={`${doc || repo ? '' : 'ml-auto '}flex items-center gap-3 border-l border-zinc-400 pl-3`} data-testid="cloud-usage">
           <span
             data-testid="cloud-files"
             data-level={filesLevel}
@@ -110,7 +132,7 @@ export function StatusBar() {
         title={mode === 'cloud' ? t('storage.cloud') : t('storage.local')}
         aria-label={mode === 'cloud' ? t('storage.cloud') : t('storage.local')}
         data-storage={mode}
-        className={`${doc || (user && storageBytes !== null) ? '' : 'ml-auto '}flex items-center rounded px-1 hover:bg-zinc-300 disabled:hover:bg-transparent`}
+        className={`${doc || repo || (user && storageBytes !== null) ? '' : 'ml-auto '}flex items-center rounded px-1 hover:bg-zinc-300 disabled:hover:bg-transparent`}
       >
         {mode === 'cloud' ? <Cloud size={14} className="text-sky-600" /> : <HardDrive size={14} />}
       </button>

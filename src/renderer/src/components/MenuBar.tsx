@@ -16,6 +16,9 @@ import { LOCALES } from '@shared/i18n'
 import { HASH_ALGORITHMS } from '@shared/ipc'
 import { useWorkspace } from '@/store/workspace'
 import { useShortcutText } from '@/keymap/dispatch'
+import { useGitHub } from '@/store/github'
+import { GIT_COMMANDS } from '@/git/commands'
+import { GITHUB_COMMANDS } from '@/github/commands'
 
 interface Item {
   label: string
@@ -36,7 +39,8 @@ const SECTION_MENU_KEYS = {
   cloud: 'menu.view.showCloud',
   apiEnv: 'menu.view.showApiEnv',
   apiCollections: 'menu.view.showApiCollections',
-  apiHistory: 'menu.view.showApiHistory'
+  apiHistory: 'menu.view.showApiHistory',
+  git: 'menu.view.showGit'
 } as const satisfies Partial<Record<SidebarSectionId, string>>
 
 const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
@@ -104,6 +108,7 @@ export function MenuBar() {
   const withDoc = (fn: () => void): (() => void) | undefined => (doc ? fn : undefined)
   // Atalho atual de cada comando (Preferências → Mapeador de atalhos do teclado).
   const k = useShortcutText()
+  const githubAccount = useGitHub((s) => !!s.status?.account)
 
   const menus: { title: string; items: Entry[] }[] = [
     {
@@ -309,6 +314,15 @@ export function MenuBar() {
             { label: t('menu.tools.apiMonitor'), shortcut: k('tools.apiMonitor'), action: cmd.openApiMonitor },
             { label: t('menu.tools.apiHistory'), shortcut: k('tools.apiHistory'), action: cmd.showApiHistory }
           ]
+        },
+        'separator',
+        { label: t('menu.tools.git'), items: GIT_COMMANDS.map((c) => ({ label: t(c.label), shortcut: k(c.id), action: () => void c.run() })) },
+        {
+          label: t('menu.tools.github'),
+          items: GITHUB_COMMANDS.flatMap((c): Entry[] => [
+            ...(c.separatorBefore ? (['separator'] as const) : []),
+            { label: t(c.label), shortcut: k(c.id), action: c.id === 'github.disconnect' && !githubAccount ? undefined : () => void c.run() }
+          ])
         },
         'separator',
         { label: t('menu.tools.spellCheck'), shortcut: k('tools.spellCheck'), checked: spelling.enabled, action: spelling.toggle },

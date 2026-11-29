@@ -11,6 +11,8 @@ import { useView } from '@/store/view'
 import { useSpelling } from '@/store/spelling'
 import { HASH_ALGORITHMS } from '@shared/ipc'
 import type { MessageKey, Params } from '@shared/i18n'
+import { GIT_COMMANDS } from '@/git/commands'
+import { GITHUB_COMMANDS } from '@/github/commands'
 
 type Translate = (key: MessageKey, params?: Params) => string
 
@@ -153,6 +155,8 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.apiMock', group: 'menu.tools', label: plain('menu.tools.apiMock'), run: cmd.openApiMock },
   { id: 'tools.apiMonitor', group: 'menu.tools', label: plain('menu.tools.apiMonitor'), run: cmd.openApiMonitor },
   { id: 'tools.apiHistory', group: 'menu.tools', label: label('menu.tools.apiHistory'), run: cmd.showApiHistory },
+  ...GIT_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.git' as MessageKey, label: plain(c.label), run: c.run })),
+  ...GITHUB_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.github' as MessageKey, label: plain(c.label), run: c.run })),
   { id: 'tools.spellCheck', group: 'menu.tools', label: label('menu.tools.spellCheck'), keys: ['F7'], run: () => useSpelling.getState().toggle() },
   ...HASH_ALGORITHMS.map((algorithm) => ({
     id: `tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`,

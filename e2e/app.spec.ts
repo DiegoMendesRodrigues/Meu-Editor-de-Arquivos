@@ -407,10 +407,10 @@ test.describe('manual do usuário', () => {
 
       await expect(manual.locator('html')).toHaveAttribute('lang', locale)
       expect(await manual.title()).toContain(translate(locale, 'menu.help.manual').replace('...', ''))
-      await expect(manual.locator('main h2')).toHaveCount(16)
+      await expect(manual.locator('main h2')).toHaveCount(18)
       // todas as telas do manual carregam (e estão no idioma do manual: cada idioma tem a sua pasta de imagens)
       const images = await manual.evaluate(() => [...document.images].map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })))
-      expect(images.length).toBe(26)
+      expect(images.length).toBe(32)
       expect(images.filter((i) => !i.ok), `imagens quebradas em ${locale}`).toEqual([])
       // os rótulos do aplicativo citados no texto são os desta tela
       await expect(manual.locator('.ui').first()).toHaveText(translate(locale, 'menu.file'))

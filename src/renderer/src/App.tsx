@@ -38,6 +38,10 @@ import { useTerminals } from '@/store/terminals'
 import { ApiDialogs } from '@/api/ApiDialogs'
 import { AssistantPanel } from '@/ai/AssistantPanel'
 import { startAiBridge, useAi } from '@/ai/store'
+import { GitDialogs } from '@/git/GitDialogs'
+import { GitHubDialogs } from '@/github/GitHubDialogs'
+import { useGitHub } from '@/store/github'
+import { startVersionControl } from '@/git/actions'
 
 /** Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-). Os atalhos de teclado ficam em `keymap/`. */
 function useWheelZoom(): void {
@@ -128,6 +132,10 @@ export function App() {
   useEffect(() => window.api.onBeforeClose(() => void cmd.requestQuit()), [])
   // Os pedaços das respostas do assistente de IA chegam mesmo com o painel fechado.
   useEffect(() => startAiBridge(), [])
+  // Controle de versão: detecta o Git uma vez e acompanha a pasta aberta (sem consultas periódicas).
+  useEffect(() => startVersionControl(), [])
+  // Conexão com o GitHub: só lê o estado guardado no Main (sem rede).
+  useEffect(() => void useGitHub.getState().loadStatus(), [])
 
   const dialogs = (
     <>
@@ -148,6 +156,8 @@ export function App() {
       {dialog === 'styles' && <StylesDialog />}
       {dialog === 'keymap' && <KeymapDialog />}
       <ApiDialogs />
+      <GitDialogs />
+      <GitHubDialogs />
     </>
   )
 

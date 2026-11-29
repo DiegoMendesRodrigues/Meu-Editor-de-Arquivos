@@ -1,6 +1,8 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
+import type { GitApi } from './git'
+import type { GitHubApi } from './github'
 import type { Locale } from './i18n'
 import type { SearchMatch, SearchOptions } from './search'
 import type { AiChatInput, AiChatResult, AiChunk, AiInstallInfo, AiInstallProgress, AiOpResult, AiSetSettingsResult, AiSettings, AiStatus } from './ai'
@@ -443,6 +445,9 @@ export interface AppInfo {
 
 /** API exposta ao Renderer via contextBridge (window.api). */
 export interface EditorApi {
+  /** Controle de versão (Git do sistema, no Main). */
+  git: GitApi
+  github: GitHubApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

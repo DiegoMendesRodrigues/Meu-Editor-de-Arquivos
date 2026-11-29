@@ -40,14 +40,14 @@ describe('visibilidade de cada área da barra lateral', () => {
   const visibles = (ctx: { apiOn: boolean; cloudMode: boolean }, hidden: SidebarSectionId[] = []) => SIDEBAR_SECTIONS.filter((id) => isSectionVisible(id, ctx, hidden))
 
   it('sem a parte de API ligada, as áreas de API não estão visíveis', () => {
-    expect(visibles({ apiOn: false, cloudMode: false })).toEqual(['openDocs', 'explorer', 'recent'])
+    expect(visibles({ apiOn: false, cloudMode: false })).toEqual(['openDocs', 'explorer', 'git', 'recent'])
   })
 
   it('com a API ligada, as três áreas de API aparecem', () => {
-    expect(visibles({ apiOn: true, cloudMode: false })).toEqual(['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'explorer', 'recent'])
+    expect(visibles({ apiOn: true, cloudMode: false })).toEqual(['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'explorer', 'git', 'recent'])
   })
 
-  it('no modo nuvem entra a Nuvem e saem o explorador e os recentes', () => {
+  it('no modo nuvem entra a Nuvem e saem o explorador, o controle de versão e os recentes', () => {
     expect(visibles({ apiOn: false, cloudMode: true })).toEqual(['openDocs', 'cloud'])
   })
 

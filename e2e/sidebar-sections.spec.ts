@@ -22,20 +22,20 @@ test.describe('barra lateral: áreas recolhíveis e reordenáveis', () => {
   })
 
   test('arrastar o nome muda a ordem, e Alt+↑/↓ também; a ordem fica guardada', async ({ page }) => {
-    expect(await order(page)).toEqual(['openDocs', 'explorer', 'recent'])
+    expect(await order(page)).toEqual(['openDocs', 'explorer', 'git', 'recent'])
 
     // Arrasta "Recentes" para cima de "Documentos abertos".
     await header(page, 'Recentes').dragTo(page.locator('section[data-section="openDocs"]'), { targetPosition: { x: 20, y: 2 } })
-    expect(await order(page)).toEqual(['recent', 'openDocs', 'explorer'])
+    expect(await order(page)).toEqual(['recent', 'openDocs', 'explorer', 'git'])
 
     // Pelo teclado: "Recentes" desce uma posição.
     await header(page, 'Recentes').focus()
     await page.keyboard.press('Alt+ArrowDown')
-    expect(await order(page)).toEqual(['openDocs', 'recent', 'explorer'])
+    expect(await order(page)).toEqual(['openDocs', 'recent', 'explorer', 'git'])
 
     await page.reload()
     await expect(header(page, 'Recentes')).toBeVisible()
-    expect(await order(page)).toEqual(['openDocs', 'recent', 'explorer'])
+    expect(await order(page)).toEqual(['openDocs', 'recent', 'explorer', 'git'])
   })
 
   test('o X remove a área, o menu Exibir reflete, marcar de novo a traz de volta e o estado sobrevive ao recarregar', async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe('barra lateral: áreas recolhíveis e reordenáveis', () => {
       return page.getByRole('menuitem', { name: 'Exibir Documentos Abertos' })
     }
     await page.getByRole('button', { name: 'Remover a área Documentos abertos da barra lateral' }).click({ force: true })
-    expect(await order(page)).toEqual(['explorer', 'recent'])
+    expect(await order(page)).toEqual(['explorer', 'git', 'recent'])
 
     let item = await abrirItem()
     await expect(item.locator('svg')).toHaveCount(0)
@@ -53,11 +53,11 @@ test.describe('barra lateral: áreas recolhíveis e reordenáveis', () => {
 
     await page.reload()
     await expect(header(page, 'Recentes')).toBeVisible()
-    expect(await order(page)).toEqual(['explorer', 'recent'])
+    expect(await order(page)).toEqual(['explorer', 'git', 'recent'])
 
     item = await abrirItem()
     await item.click()
-    expect(await order(page)).toEqual(['openDocs', 'explorer', 'recent'])
+    expect(await order(page)).toEqual(['openDocs', 'explorer', 'git', 'recent'])
     item = await abrirItem()
     await expect(item.locator('svg')).toHaveCount(1)
   })
