@@ -105,7 +105,17 @@ Todos eles rodam `npm run build` antes.
 
 No Debian/Ubuntu, gerar o `.deb` exige `sudo apt install fakeroot dpkg` (e `rpm` é opcional). O `node-pty` precisa ser compilado antes para o Electron (`npx @electron/rebuild --force --only node-pty`), porque o `electron-builder.yml` desliga a recompilação automática.
 
-O fluxo do GitHub Actions `.github/workflows/release-linux.yml` faz tudo isso num Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, recompilação do `node-pty`, `electron-builder --linux --publish never`). Ele roda quando um release é publicado, ou manualmente em Actions → Run workflow, e anexa ao release o `.deb`, o AppImage e o `latest-linux.yml`.
+O fluxo do GitHub Actions `.github/workflows/release-linux.yml` faz tudo isso num Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, recompilação do `node-pty`, `electron-builder --linux --publish never`). Ele roda quando um release é publicado, ou manualmente em Actions → Run workflow, e anexa ao release o `.deb`, o AppImage, o `latest-linux.yml` e o `SHA256SUMS-linux.txt`.
+
+### Fluxos de release e regeneração dos instaladores
+
+O `.github/workflows/release-windows.yml` (Windows Server 2022: instalador NSIS, versão portátil, `latest.yml`, blockmaps e `SHA256SUMS-windows.txt`) e o `release-linux.yml` rodam quando um release é publicado ou por `workflow_dispatch` com duas entradas: `tag` (por exemplo `v1.2.0`) e `replace_assets` (`true`/`false`). Cada fluxo confere o formato da tag e se ela corresponde à versão do `package.json`, gera a partir da tag, confere se todos os arquivos esperados existem e não estão vazios, grava e confere os checksums SHA-256, guarda tudo como artefato da execução e só então, no último passo, envia os arquivos ao release (`gh release upload --clobber`). Se algum passo falhar, os arquivos que já estão no release são mantidos. Os fluxos só precisam de `contents: write`.
+
+No aplicativo, **Ferramentas → Utilizar GitHub → Releases → Regenerar instaladores** (mantenedores e administradores do repositório) dispara esses dois fluxos conhecidos para a tag escolhida, depois de uma confirmação nativa, acompanha as execuções e confere se o release tem o arquivo de checksums e todos os arquivos listados nele.
+
+### Integração com o GitHub (GitHub App)
+
+A integração com o GitHub usa um GitHub App com o Device Flow habilitado; o aplicativo desktop não tem client secret. Crie o app (GitHub → Settings → Developer settings → GitHub Apps), habilite o **Device Flow** e dê as permissões mínimas: Contents (leitura e escrita), Metadata (leitura), Pull requests, Issues e Actions (leitura e escrita), e Administration (escrita) só se o app for criar repositórios. Informe o **Client ID** em **Ferramentas → Utilizar GitHub → Configurações de integração** (gravado em `github-settings.json` na pasta de dados), ou defina `DEFAULT_CLIENT_ID` em `src/main/providers/github/github-config.ts` para as versões oficiais (já traz o Client ID do app oficial, `Iv23liHb10YpTbcHM0LX`). O token de um GitHub App só vale nos repositórios onde o app está instalado: cada usuário instala o app (**Install App** na página do app) na conta ou organização e escolhe os repositórios; para criar repositórios pelo aplicativo, instale com **All repositories**. Nos testes, `MEA_TEST_GITHUB_URL` (só fora do pacote e só em loopback) aponta o aplicativo para um servidor falso do GitHub.
 
 #### Instalar um pacote Linux
 
@@ -132,7 +142,7 @@ O aplicativo não traz um endereço de servidor embutido. Em **Conta → Entrar 
 - Windows: `%APPDATA%\Meu Editor de Arquivos`
 - Linux: `~/.config/Meu Editor de Arquivos`
 
-Ali ficam a sessão, as preferências, os logs, o cofre de segredos do Cliente de API e as configurações da IA. Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
+Ali ficam a sessão, as preferências, os logs, o cofre de segredos do Cliente de API, as configurações da IA, as do Git (`git-settings.json`) e a conexão com o GitHub (`github-settings.json`, e o token cifrado em `github-secrets.json`). Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
 
 ---
 

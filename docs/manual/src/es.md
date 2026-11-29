@@ -325,7 +325,43 @@ Los **snippets** son fragmentos de texto ya preparados. Abre **{{menu.tools}} �
 
 Las **macros** repiten una secuencia que hiciste. Pulsa **Ctrl+Shift+R** para empezar a grabar, escribe o edita lo que quieras y pulsa **Ctrl+Shift+R** otra vez para detener. Después, **Ctrl+Shift+M** ejecuta la última grabación. En **{{menu.tools.macros}}** eliges cuántas veces repetirla y puedes guardar la macro con un nombre. Se graba el texto escrito, el texto pegado, las teclas de flecha, Inicio, Fin, Retroceso, Supr, Tab, Intro y los comandos de los menús. No se graban los clics del ratón ni Ctrl+Z.
 
-## 12. Cuenta y archivos en la nube
+## 12. Control de versiones (Git y GitHub)
+
+![Área Control de versiones con un archivo modificado y el mensaje del commit](img/s28-git-panel.png)
+
+La aplicación trabaja con el Git instalado en el equipo. Abra la carpeta del proyecto (**{{menu.file}} → {{menu.file.openFolder}}**): si es un repositorio Git, el área **{{sidebar.git}}** de la barra lateral muestra el branch actual, los archivos modificados y el campo del mensaje del commit, y el pie muestra el branch y la cantidad de cambios (un clic en él muestra el área). Todo lo local funciona sin internet, y la aplicación no consulta el repositorio continuamente: el área se actualiza después de cada operación, al guardar un archivo del repositorio o con el botón **{{sidebar.refresh}}**.
+
+![Submenú Herramientas → Utilizar Git](img/s29-git-menu.png)
+
+### Git
+
+Los comandos están en **{{menu.tools}} → {{menu.tools.git}}**:
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** y **{{menu.git.open}}** inician un repositorio: en la carpeta abierta (o en una elegida), desde una dirección HTTPS o SSH, o en una carpeta que ya es un repositorio.
+- En el área **{{sidebar.git}}**, los archivos aparecen en **{{git.group.staged}}**, **{{git.group.changes}}** y **{{git.group.untracked}}**. Los botones de cada fila preparan (+), quitan de la preparación (−) o descartan los cambios; un clic en el nombre muestra las diferencias. Descartar siempre pide confirmación, porque no se puede deshacer.
+- Escriba el mensaje y haga clic en **{{git.action.commit}}** (o **Ctrl+Enter** en el campo). **{{git.amend}}** reemplaza el último commit.
+- **{{menu.git.branches}}** crea, cambia y elimina branches; **{{menu.git.history}}** muestra los commits y las diferencias de cada uno; **{{menu.git.compare}}** compara dos commits, branches o tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** y **{{menu.git.push}}** sincronizan con el remoto (también con los botones del título del área). Las operaciones largas se pueden cancelar.
+- **{{menu.git.stash}}** guarda cambios para después y **{{menu.git.tags}}** crea tags (con envío opcional al remoto).
+- En un conflicto de merge, el área lista los archivos: ábralos y resuelva los fragmentos marcados, o quédese con **{{git.conflicts.ours}}** o **{{git.conflicts.theirs}}**, márquelo como resuelto y haga el commit; **{{git.conflicts.abort}}** deshace el merge.
+- **{{menu.git.settings}}** define el nombre, el correo y otras opciones del repositorio o globales (la configuración global pide confirmación), y permite elegir otro ejecutable de Git.
+
+Si Git no está instalado, el área muestra **{{git.install.title}}**: en Windows, el comando de winget se escribe en el terminal de la aplicación (o se abre la página oficial de descarga); en Linux, el comando del gestor de paquetes de la distribución (apt, dnf, pacman o zypper). El comando no se ejecuta solo: revíselo, pulse Enter y, después, **{{git.install.recheck}}**.
+
+### GitHub
+
+En **{{menu.tools}} → {{menu.tools.github}}**, **{{menu.github.connect}}** vincula la aplicación a su cuenta mediante la GitHub App: la aplicación muestra un código, usted abre github.com/login/device, inicia sesión en la cuenta y escribe el código. La contraseña nunca pasa por la aplicación, y el acceso se guarda en el almacén de contraseñas del sistema (sin almacén, solo hasta cerrar la aplicación). **{{menu.github.disconnect}}** finaliza la conexión. El Client ID de la GitHub App está en **{{menu.github.settings}}**.
+
+Una vez conectado, el mismo menú ofrece:
+
+- **{{menu.github.repositories}}**: sus repositorios, para clonar o abrir en el navegador. **{{menu.github.createRepository}}** crea un repositorio y, si la carpeta abierta es un repositorio sin remoto, publica en él el branch actual.
+- **{{menu.github.pullRequests}}** e **{{menu.github.issues}}** del repositorio abierto: listar, crear, comentar, cerrar y reabrir.
+- **{{menu.github.releases}}**: los releases y los archivos de cada uno. Crear y eliminar releases exige permiso de escritura en el repositorio.
+- **{{menu.github.actions}}**: los workflows y las ejecuciones; un workflow manual se puede ejecutar (con confirmación).
+
+Los mantenedores y administradores del repositorio también pueden, en los releases, usar **{{github.installers.title}}**: la aplicación lanza los workflows de instaladores de Windows y de Linux para el tag elegido, sigue las ejecuciones y comprueba los archivos de checksums. Los archivos del release solo se reemplazan si todo sale bien; si falla, los actuales se mantienen.
+
+## 13. Cuenta y archivos en la nube
 
 ![Primer acceso: dirección del servidor](img/s16a-account-server.png)
 
@@ -353,13 +389,13 @@ Con la cuenta conectada, la barra de estado muestra, a la izquierda del icono de
 
 Si el mismo documento se modifica en dos equipos antes de sincronizar, cada equipo conserva su texto, y la versión del otro se abre en una pestaña nueva con "(conflicto – otro equipo)" en el nombre, para que nada se pierda.
 
-## 13. Idiomas
+## 14. Idiomas
 
 ![Banderas de los idiomas junto al botón de vista previa](img/s08-flags.png)
 
 La aplicación está disponible en **alemán, español, francés, inglés, portugués (Brasil) y portugués (Portugal)**. Se abre en el idioma de tu sistema; si no hay traducción, se abre en inglés. Para cambiar, haz clic en la bandera del idioma, a la izquierda del botón de vista previa. El cambio es inmediato y se guarda para la próxima vez. Este manual se abre en el idioma que estés usando.
 
-## 14. Preferencias
+## 15. Preferencias
 
 ![Menú Preferencias](img/s28-menu-preferences.png)
 
@@ -396,7 +432,7 @@ En **{{menu.preferences}} → {{menu.prefs.keymap}}** están todos los comandos 
 
 La **×** quita el atajo y la flecha circular vuelve al atajo predeterminado. **{{keymap.resetAll}}** deshace todos los cambios. Los menús, las sugerencias de la barra de herramientas y la ventana de atajos muestran siempre los atajos en uso.
 
-## 15. Atajos de teclado
+## 16. Atajos de teclado
 
 ![Ventana de atajos de teclado](img/s14-shortcuts.png)
 
@@ -404,7 +440,7 @@ Para ver la lista dentro de la aplicación, abre **{{menu.help}} → {{menu.help
 
 {{shortcuts}}
 
-## 16. Preguntas frecuentes
+## 17. Preguntas frecuentes
 
 **Cerré la aplicación sin guardar. ¿He perdido mi texto?**
 No. El texto sin guardar se conserva automáticamente y vuelve cuando abres la aplicación de nuevo.
@@ -424,7 +460,7 @@ Comprueba la dirección del servidor y la conexión a internet. Si el mensaje di
 **¿Cómo veo la versión de la aplicación?**
 En **{{menu.help}} → {{menu.help.about}}**.
 
-## 17. Acerca de y soporte
+## 18. Acerca de y soporte
 
 ![Ventana Acerca de](img/s15-about.png)
 

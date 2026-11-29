@@ -7,7 +7,7 @@
  *
  * Uso: npx tsx scripts/capture-manual.mts [idioma ...]     (sem argumentos, gera os seis idiomas)
  */
-import { type ChildProcess, spawn } from 'node:child_process'
+import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer as createHttpServer } from 'node:http'
 import { createServer } from 'node:net'
@@ -199,6 +199,16 @@ function startFakeOllama(answer: string): Promise<{ port: number; close(): void 
 
 const OUT = resolve('docs/manual')
 let API_PORT = 0
+/** Controle de versão: mensagem do primeiro commit, linha nova no arquivo de notas e a mensagem do próximo commit. */
+const GIT_DEMO: Record<Locale, { first: string; line: string; message: string }> = {
+  'pt-BR': { first: 'Primeira versão', line: 'Quinta: revisar o relatório\n', message: 'Inclui a revisão do relatório' },
+  'pt-PT': { first: 'Primeira versão', line: 'Quinta: rever o relatório\n', message: 'Inclui a revisão do relatório' },
+  en: { first: 'First version', line: 'Thursday: review the report\n', message: 'Add the report review' },
+  es: { first: 'Primera versión', line: 'Jueves: revisar el informe\n', message: 'Incluye la revisión del informe' },
+  fr: { first: 'Première version', line: 'Jeudi : relire le rapport\n', message: 'Ajoute la relecture du rapport' },
+  de: { first: 'Erste Version', line: 'Donnerstag: den Bericht prüfen\n', message: 'Berichtsprüfung ergänzen' }
+}
+
 const MENU = { file: 0, edit: 1, search: 2, view: 3, encoding: 4, language: 5, tools: 6, preferences: 7, help: 8 }
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
@@ -306,6 +316,14 @@ async function captureLocale(locale: Locale): Promise<void> {
   writeFileSync(join(folder, demo.json.name), JSON.stringify(demo.json.data, null, 2))
   writeFileSync(join(folder, demo.badJson.name), demo.badJson.text)
   writeFileSync(join(folder, demo.txt.name), demo.txt.text)
+  // A pasta de exemplo é um repositório Git com um commit (o controle de versão aparece na barra lateral).
+  const gitDemo = (...args: string[]): void => void execFileSync('git', ['-C', folder, ...args], { stdio: 'ignore' })
+  gitDemo('init', '-b', 'main')
+  gitDemo('config', 'user.name', demo.user.name)
+  gitDemo('config', 'user.email', demo.user.email)
+  gitDemo('config', 'core.autocrlf', 'false')
+  gitDemo('add', '-A')
+  gitDemo('commit', '-m', GIT_DEMO[locale].first)
   const userData = join(work, 'dados')
   const extras = EXTRAS[locale]
   const ollama = await startFakeOllama(extras.answer)
@@ -335,6 +353,30 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.getByRole('menu').waitFor()
     await shot(page, img('s02-new-menu'), { clip: { x: 0, y: 0, width: 520, height: 260 } })
     await page.keyboard.press('Escape')
+
+    // --- Controle de versão: um arquivo alterado, a mensagem do commit e o submenu Ferramentas → Utilizar Git
+    writeFileSync(join(folder, demo.txt.name), demo.txt.text + GIT_DEMO[locale].line)
+    const gitSection = page.locator('aside section[data-section="git"]')
+    await gitSection.hover()
+    await gitSection.getByRole('button', { name: t('sidebar.refresh') }).click()
+    await page.getByTestId('git-unstaged').waitFor()
+    await page.getByTestId('git-commit-message').fill(GIT_DEMO[locale].message)
+    await page.mouse.move(700, 400)
+    await shot(page, img('s28-git-panel'))
+    await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.git'), exact: true }).hover()
+    const gitMenu = page.getByRole('menu').nth(1)
+    await gitMenu.waitFor()
+    const gitBox = (await gitMenu.boundingBox())!
+    await shot(page, img('s29-git-menu'), { clip: { x: 0, y: 0, width: Math.min(gitBox.x + gitBox.width + 24, 1120), height: Math.min(gitBox.y + gitBox.height + 16, 720) } })
+    await page.keyboard.press('Escape')
+    await page.getByRole('menu').first().waitFor({ state: 'hidden' })
+    // Volta ao repositório limpo para as próximas telas.
+    writeFileSync(join(folder, demo.txt.name), demo.txt.text)
+    await page.getByTestId('git-commit-message').fill('')
+    await gitSection.hover()
+    await gitSection.getByRole('button', { name: t('sidebar.refresh') }).click()
+    await page.getByTestId('git-unstaged').waitFor({ state: 'detached' })
 
     // --- Markdown em modo de edição (barra de formatação)
     await page.getByRole('button', { name: t('toolbar.editText') }).first().click()

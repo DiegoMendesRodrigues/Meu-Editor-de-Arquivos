@@ -325,7 +325,43 @@ Les **snippets** sont des extraits de texte tout prêts. Ouvrez **{{menu.tools}}
 
 Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **Ctrl+Shift+R** pour commencer l'enregistrement, saisissez ou modifiez ce que vous voulez, puis appuyez de nouveau sur **Ctrl+Shift+R** pour l'arrêter. Ensuite, **Ctrl+Shift+M** exécute le dernier enregistrement. Dans **{{menu.tools.macros}}**, vous choisissez le nombre de répétitions et pouvez enregistrer la macro sous un nom. Sont enregistrés : le texte saisi, le texte collé, les touches fléchées, Début, Fin, Retour arrière, Suppr, Tab, Entrée et les commandes des menus. Les clics de souris et Ctrl+Z ne sont pas enregistrés.
 
-## 12. Compte et fichiers dans le cloud
+## 12. Contrôle de version (Git et GitHub)
+
+![Zone Contrôle de version avec un fichier modifié et le message du commit](img/s28-git-panel.png)
+
+L'application utilise le Git installé sur l'ordinateur. Ouvrez le dossier du projet (**{{menu.file}} → {{menu.file.openFolder}}**) : s'il s'agit d'un dépôt Git, la zone **{{sidebar.git}}** de la barre latérale affiche le branch actuel, les fichiers modifiés et le champ du message du commit, et le pied de page affiche le branch et le nombre de modifications (un clic dessus affiche la zone). Tout ce qui est local fonctionne sans internet, et l'application n'interroge pas le dépôt en permanence : la zone se met à jour après chaque opération, à l'enregistrement d'un fichier du dépôt ou avec le bouton **{{sidebar.refresh}}**.
+
+![Sous-menu Outils → Utiliser Git](img/s29-git-menu.png)
+
+### Git
+
+Les commandes se trouvent dans **{{menu.tools}} → {{menu.tools.git}}** :
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** et **{{menu.git.open}}** démarrent un dépôt : dans le dossier ouvert (ou dans un dossier choisi), à partir d'une adresse HTTPS ou SSH, ou dans un dossier qui est déjà un dépôt.
+- Dans la zone **{{sidebar.git}}**, les fichiers apparaissent sous **{{git.group.staged}}**, **{{git.group.changes}}** et **{{git.group.untracked}}**. Les boutons de chaque ligne préparent (+), retirent de la préparation (−) ou abandonnent les modifications ; un clic sur le nom affiche les différences. Abandonner demande toujours une confirmation, car c'est irréversible.
+- Écrivez le message et cliquez sur **{{git.action.commit}}** (ou **Ctrl+Enter** dans le champ). **{{git.amend}}** remplace le dernier commit.
+- **{{menu.git.branches}}** crée, change et supprime des branches ; **{{menu.git.history}}** affiche les commits et les différences de chacun ; **{{menu.git.compare}}** compare deux commits, branches ou tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** et **{{menu.git.push}}** synchronisent avec le dépôt distant (aussi avec les boutons du titre de la zone). Les opérations longues peuvent être annulées.
+- **{{menu.git.stash}}** met des modifications de côté pour plus tard et **{{menu.git.tags}}** crée des tags (avec envoi facultatif au dépôt distant).
+- En cas de conflit de merge, la zone liste les fichiers : ouvrez-les et résolvez les passages marqués, ou conservez **{{git.conflicts.ours}}** ou **{{git.conflicts.theirs}}**, marquez comme résolu et faites le commit ; **{{git.conflicts.abort}}** annule le merge.
+- **{{menu.git.settings}}** définit le nom, l'e-mail et d'autres options du dépôt ou globales (la configuration globale demande une confirmation), et permet de choisir un autre exécutable Git.
+
+Si Git n'est pas installé, la zone affiche **{{git.install.title}}** : sous Windows, la commande winget est saisie dans le terminal de l'application (ou la page officielle de téléchargement s'ouvre) ; sous Linux, la commande du gestionnaire de paquets de la distribution (apt, dnf, pacman ou zypper). La commande ne s'exécute pas toute seule : vérifiez-la, appuyez sur Enter, puis sur **{{git.install.recheck}}**.
+
+### GitHub
+
+Dans **{{menu.tools}} → {{menu.tools.github}}**, **{{menu.github.connect}}** relie l'application à votre compte via la GitHub App : l'application affiche un code, vous ouvrez github.com/login/device, vous vous connectez au compte et saisissez le code. Le mot de passe ne passe jamais par l'application, et l'accès est conservé dans le coffre de mots de passe du système (sans coffre, seulement jusqu'à la fermeture de l'application). **{{menu.github.disconnect}}** met fin à la connexion. Le Client ID de la GitHub App se trouve dans **{{menu.github.settings}}**.
+
+Une fois connecté, le même menu propose :
+
+- **{{menu.github.repositories}}** : vos dépôts, à cloner ou à ouvrir dans le navigateur. **{{menu.github.createRepository}}** crée un dépôt et, si le dossier ouvert est un dépôt sans dépôt distant, y publie le branch actuel.
+- **{{menu.github.pullRequests}}** et **{{menu.github.issues}}** du dépôt ouvert : lister, créer, commenter, fermer et rouvrir.
+- **{{menu.github.releases}}** : les releases et les fichiers de chacune. Créer et supprimer des releases exige une autorisation d'écriture sur le dépôt.
+- **{{menu.github.actions}}** : les workflows et leurs exécutions ; un workflow manuel peut être lancé (avec confirmation).
+
+Les mainteneurs et administrateurs du dépôt peuvent aussi, dans les releases, utiliser **{{github.installers.title}}** : l'application déclenche les workflows d'installateurs Windows et Linux pour le tag choisi, suit les exécutions et vérifie les fichiers de checksums. Les fichiers de la release ne sont remplacés que si tout réussit ; en cas d'échec, les fichiers actuels restent en place.
+
+## 13. Compte et fichiers dans le cloud
 
 ![Premier accès : adresse du serveur](img/s16a-account-server.png)
 
@@ -353,13 +389,13 @@ Lorsque vous êtes connecté, la barre d'état affiche, à gauche de l'icône du
 
 Si le même document est modifié sur deux ordinateurs avant la synchronisation, chaque ordinateur garde son texte, et la version de l'autre s'ouvre dans un nouvel onglet avec « (conflit – autre ordinateur) » dans le nom, pour que rien ne soit perdu.
 
-## 13. Langues
+## 14. Langues
 
 ![Drapeaux des langues à côté du bouton d'aperçu](img/s08-flags.png)
 
 L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour changer, cliquez sur le drapeau de la langue, à gauche du bouton d'aperçu. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
 
-## 14. Préférences
+## 15. Préférences
 
 ![Menu Préférences](img/s28-menu-preferences.png)
 
@@ -396,7 +432,7 @@ Dans **{{menu.preferences}} → {{menu.prefs.styles}}**, vous choisissez la coul
 
 Le **×** supprime le raccourci et la flèche circulaire rétablit celui par défaut. **{{keymap.resetAll}}** annule tous les changements. Les menus, les infobulles de la barre d'outils et la fenêtre des raccourcis affichent toujours les raccourcis en usage.
 
-## 15. Raccourcis clavier
+## 16. Raccourcis clavier
 
 ![Fenêtre des raccourcis clavier](img/s14-shortcuts.png)
 
@@ -404,7 +440,7 @@ Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.sh
 
 {{shortcuts}}
 
-## 16. Questions fréquentes
+## 17. Questions fréquentes
 
 **J'ai fermé l'application sans enregistrer. Ai-je perdu mon texte ?**
 Non. Le texte non enregistré est conservé automatiquement et revient quand vous rouvrez l'application.
@@ -424,7 +460,7 @@ Vérifiez l'adresse du serveur et la connexion internet. Si le message indique q
 **Comment voir la version de l'application ?**
 Dans **{{menu.help}} → {{menu.help.about}}**.
 
-## 17. À propos et assistance
+## 18. À propos et assistance
 
 ![Fenêtre À propos](img/s15-about.png)
 

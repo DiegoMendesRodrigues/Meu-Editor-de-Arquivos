@@ -325,7 +325,43 @@ The current encoding and line ending appear in the status bar.
 
 **Macros** repeat a sequence you performed. Press **Ctrl+Shift+R** to start recording, type or edit whatever you like, and press **Ctrl+Shift+R** again to stop. After that, **Ctrl+Shift+M** runs the last recording. In **{{menu.tools.macros}}** you choose how many times to repeat it and can save the macro with a name. What gets recorded: typed text, pasted text, the arrow keys, Home, End, Backspace, Delete, Tab, Enter and menu commands. Mouse clicks and Ctrl+Z are not recorded.
 
-## 12. Account and cloud files
+## 12. Source control (Git and GitHub)
+
+![Source control area with a changed file and the commit message](img/s28-git-panel.png)
+
+The app works with the Git installed on your computer. Open the project folder (**{{menu.file}} → {{menu.file.openFolder}}**): if it is a Git repository, the **{{sidebar.git}}** area of the sidebar shows the current branch, the changed files and the commit message field, and the footer shows the branch and the number of changes (a click on it shows the area). Everything local works without internet, and the app does not keep polling the repository: the area refreshes after each operation, when you save a file of the repository, or with the **{{sidebar.refresh}}** button.
+
+![Tools → Use Git submenu](img/s29-git-menu.png)
+
+### Git
+
+The commands are under **{{menu.tools}} → {{menu.tools.git}}**:
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** and **{{menu.git.open}}** start a repository: in the open folder (or one you choose), from an HTTPS or SSH address, or in a folder that is already a repository.
+- In the **{{sidebar.git}}** area, files appear under **{{git.group.staged}}**, **{{git.group.changes}}** and **{{git.group.untracked}}**. The buttons on each row stage (+), unstage (−) or discard the changes; a click on the name shows the differences. Discarding always asks for confirmation, because it cannot be undone.
+- Write the message and click **{{git.action.commit}}** (or **Ctrl+Enter** in the field). **{{git.amend}}** replaces the last commit.
+- **{{menu.git.branches}}** creates, switches and deletes branches; **{{menu.git.history}}** shows the commits and the differences of each one; **{{menu.git.compare}}** compares two commits, branches or tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** and **{{menu.git.push}}** synchronize with the remote (also through the buttons in the area title). Long operations can be canceled.
+- **{{menu.git.stash}}** sets changes aside for later and **{{menu.git.tags}}** creates tags (with optional push to the remote).
+- In a merge conflict, the area lists the files: open them and resolve the marked sections, or keep **{{git.conflicts.ours}}** or **{{git.conflicts.theirs}}**, mark as resolved and commit; **{{git.conflicts.abort}}** undoes the merge.
+- **{{menu.git.settings}}** sets name, e-mail and other options for the repository or globally (the global configuration asks for confirmation), and lets you pick another Git executable.
+
+If Git is not installed, the area shows **{{git.install.title}}**: on Windows, the winget command is typed into the app's terminal (or the official download page opens); on Linux, the command of the distribution's package manager (apt, dnf, pacman or zypper). The command is not run on its own: check it, press Enter and then **{{git.install.recheck}}**.
+
+### GitHub
+
+Under **{{menu.tools}} → {{menu.tools.github}}**, **{{menu.github.connect}}** links the app to your account through the GitHub App: the app shows a code, you open github.com/login/device, sign in and type the code. Your password never goes through the app, and the access is kept in the system's password vault (without a vault, only until you close the app). **{{menu.github.disconnect}}** ends the connection. The GitHub App's Client ID is under **{{menu.github.settings}}**.
+
+Once connected, the same menu offers:
+
+- **{{menu.github.repositories}}**: your repositories, to clone or open in the browser. **{{menu.github.createRepository}}** creates a repository and, if the open folder is a repository without a remote, publishes the current branch to it.
+- **{{menu.github.pullRequests}}** and **{{menu.github.issues}}** of the open repository: list, create, comment, close and reopen.
+- **{{menu.github.releases}}**: the releases and the files of each one. Creating and deleting releases requires write permission on the repository.
+- **{{menu.github.actions}}**: the workflows and their runs; a manual workflow can be run (with confirmation).
+
+Repository maintainers and administrators can also, in the releases, use **{{github.installers.title}}**: the app triggers the Windows and Linux installer workflows for the chosen tag, follows the runs and checks the checksum files. The release files are only replaced if everything succeeds; on failure, the current ones stay in place.
+
+## 13. Account and cloud files
 
 ![First access: server address](img/s16a-account-server.png)
 
@@ -353,13 +389,13 @@ While you are signed in, the status bar shows, to the left of the cloud icon, ho
 
 If the same document is changed on two computers before they sync, each computer keeps its own text, and the other version opens in a new tab with "(conflict – other computer)" in its name, so nothing is lost.
 
-## 13. Languages
+## 14. Languages
 
 ![Language flags next to the preview button](img/s08-flags.png)
 
 The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, click the flag of the language, to the left of the preview button. The change is immediate and remembered for next time. This manual opens in the language currently in use.
 
-## 14. Preferences
+## 15. Preferences
 
 ![Preferences menu](img/s28-menu-preferences.png)
 
@@ -396,7 +432,7 @@ In **{{menu.preferences}} → {{menu.prefs.styles}}** you choose the editor's fo
 
 The **×** removes the shortcut and the circular arrow restores the default one. **{{keymap.resetAll}}** undoes every change. Menus, toolbar tips and the shortcuts window always show the shortcuts in use.
 
-## 15. Keyboard shortcuts
+## 16. Keyboard shortcuts
 
 ![Keyboard shortcuts window](img/s14-shortcuts.png)
 
@@ -404,7 +440,7 @@ To see the list inside the application, open **{{menu.help}} → {{menu.help.sho
 
 {{shortcuts}}
 
-## 16. Frequently asked questions
+## 17. Frequently asked questions
 
 **I closed the application without saving. Did I lose my text?**
 No. Unsaved text is kept automatically and comes back when you open the application again.
@@ -424,7 +460,7 @@ Check the server address and your internet connection. If the message says the s
 **How do I see the application version?**
 In **{{menu.help}} → {{menu.help.about}}**.
 
-## 17. About and support
+## 18. About and support
 
 ![About window](img/s15-about.png)
 

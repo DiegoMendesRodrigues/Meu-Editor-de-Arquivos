@@ -325,7 +325,43 @@ Kodierung und Zeilenenden werden in der Statusleiste angezeigt.
 
 **Makros** wiederholen eine Abfolge, die Sie ausgeführt haben. Mit **Ctrl+Shift+R** starten Sie die Aufzeichnung, schreiben oder bearbeiten, was Sie möchten, und beenden sie mit **Ctrl+Shift+R**. Danach führt **Ctrl+Shift+M** die letzte Aufzeichnung aus. Unter **{{menu.tools.macros}}** legen Sie fest, wie oft sie wiederholt wird, und können das Makro unter einem Namen speichern. Aufgezeichnet werden eingegebener Text, eingefügter Text, die Pfeiltasten, Pos1, Ende, Rücktaste, Entf, Tab, die Eingabetaste und Menübefehle. Mausklicks und Ctrl+Z werden nicht aufgezeichnet.
 
-## 12. Konto und Cloud-Dateien
+## 12. Versionskontrolle (Git und GitHub)
+
+![Bereich Versionskontrolle mit einer geänderten Datei und der Commit-Nachricht](img/s28-git-panel.png)
+
+Die Anwendung arbeitet mit dem auf dem Computer installierten Git. Öffnen Sie den Projektordner (**{{menu.file}} → {{menu.file.openFolder}}**): Ist er ein Git-Repository, zeigt der Bereich **{{sidebar.git}}** der Seitenleiste den aktuellen branch, die geänderten Dateien und das Feld für die Commit-Nachricht, und die Fußzeile zeigt den branch und die Anzahl der Änderungen (ein Klick darauf zeigt den Bereich). Alles Lokale funktioniert ohne Internet, und die Anwendung fragt das Repository nicht ständig ab: Der Bereich wird nach jeder Operation, beim Speichern einer Datei des Repositorys oder mit der Schaltfläche **{{sidebar.refresh}}** aktualisiert.
+
+![Untermenü Werkzeuge → Git verwenden](img/s29-git-menu.png)
+
+### Git
+
+Die Befehle finden Sie unter **{{menu.tools}} → {{menu.tools.git}}**:
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** und **{{menu.git.open}}** starten ein Repository: im geöffneten Ordner (oder in einem gewählten), über eine HTTPS- oder SSH-Adresse oder in einem Ordner, der bereits ein Repository ist.
+- Im Bereich **{{sidebar.git}}** erscheinen die Dateien unter **{{git.group.staged}}**, **{{git.group.changes}}** und **{{git.group.untracked}}**. Die Schaltflächen jeder Zeile fügen zur Staging-Area hinzu (+), nehmen sie wieder heraus (−) oder verwerfen die Änderungen; ein Klick auf den Namen zeigt die Unterschiede. Verwerfen fragt immer nach einer Bestätigung, weil es sich nicht rückgängig machen lässt.
+- Schreiben Sie die Nachricht und klicken Sie auf **{{git.action.commit}}** (oder drücken Sie **Ctrl+Enter** im Feld). **{{git.amend}}** ersetzt den letzten Commit.
+- **{{menu.git.branches}}** erstellt, wechselt und löscht branches; **{{menu.git.history}}** zeigt die Commits und die Unterschiede jedes einzelnen; **{{menu.git.compare}}** vergleicht zwei Commits, branches oder tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** und **{{menu.git.push}}** synchronisieren mit dem Remote (auch über die Schaltflächen im Titel des Bereichs). Lange Operationen lassen sich abbrechen.
+- **{{menu.git.stash}}** legt Änderungen für später beiseite, und **{{menu.git.tags}}** erstellt tags (mit optionalem Senden an den Remote).
+- Bei einem merge-Konflikt listet der Bereich die Dateien auf: Öffnen Sie sie und lösen Sie die markierten Stellen, oder behalten Sie **{{git.conflicts.ours}}** oder **{{git.conflicts.theirs}}**, markieren Sie die Datei als gelöst und führen Sie den Commit aus; **{{git.conflicts.abort}}** macht den merge rückgängig.
+- **{{menu.git.settings}}** legt Name, E-Mail und weitere Optionen für das Repository oder global fest (die globale Konfiguration fragt nach einer Bestätigung) und erlaubt die Wahl einer anderen Git-Programmdatei.
+
+Ist Git nicht installiert, zeigt der Bereich **{{git.install.title}}**: Unter Windows wird der winget-Befehl in das Terminal der Anwendung eingegeben (oder die offizielle Download-Seite geöffnet); unter Linux der Befehl der Paketverwaltung der Distribution (apt, dnf, pacman oder zypper). Der Befehl wird nicht von selbst ausgeführt: Prüfen Sie ihn, drücken Sie Enter und anschließend **{{git.install.recheck}}**.
+
+### GitHub
+
+Unter **{{menu.tools}} → {{menu.tools.github}}** verbindet **{{menu.github.connect}}** die Anwendung über die GitHub App mit Ihrem Konto: Die Anwendung zeigt einen Code, Sie öffnen github.com/login/device, melden sich am Konto an und geben den Code ein. Das Passwort läuft nie durch die Anwendung, und der Zugriff wird im Passwort-Tresor des Systems gespeichert (ohne Tresor nur bis zum Schließen der Anwendung). **{{menu.github.disconnect}}** beendet die Verbindung. Die Client ID der GitHub App finden Sie unter **{{menu.github.settings}}**.
+
+Nach der Verbindung bietet dasselbe Menü:
+
+- **{{menu.github.repositories}}**: Ihre Repositorys zum Klonen oder zum Öffnen im Browser. **{{menu.github.createRepository}}** erstellt ein Repository und veröffentlicht darin den aktuellen branch, wenn der geöffnete Ordner ein Repository ohne Remote ist.
+- **{{menu.github.pullRequests}}** und **{{menu.github.issues}}** des geöffneten Repositorys: auflisten, erstellen, kommentieren, schließen und wieder öffnen.
+- **{{menu.github.releases}}**: die releases und die Dateien jedes einzelnen. Das Erstellen und Löschen von releases erfordert Schreibrechte für das Repository.
+- **{{menu.github.actions}}**: die workflows und ihre Ausführungen; ein manueller workflow kann ausgeführt werden (mit Bestätigung).
+
+Maintainer und Administratoren des Repositorys können in den releases außerdem **{{github.installers.title}}** nutzen: Die Anwendung startet die Installer-workflows für Windows und Linux für den gewählten tag, verfolgt die Ausführungen und prüft die Dateien mit den Prüfsummen. Die Dateien des release werden nur ersetzt, wenn alles gelingt; bei einem Fehler bleiben die aktuellen erhalten.
+
+## 13. Konto und Cloud-Dateien
 
 ![Erster Zugriff: Serveradresse](img/s16a-account-server.png)
 
@@ -353,13 +389,13 @@ Solange Sie angemeldet sind, zeigt die Statusleiste links neben dem Cloud-Symbol
 
 Wird dasselbe Dokument vor der Synchronisierung an zwei Computern geändert, behält jeder Computer seinen Text, und die andere Version öffnet sich in einem neuen Tab mit „(Konflikt – anderer Computer)“ im Namen, damit nichts verloren geht.
 
-## 13. Sprachen
+## 14. Sprachen
 
 ![Sprachflaggen neben der Schaltfläche für die Vorschau](img/s08-flags.png)
 
 Die Anwendung gibt es auf **Deutsch, Spanisch, Französisch, Englisch, Portugiesisch (Brasilien) und Portugiesisch (Portugal)**. Sie startet in der Sprache Ihres Systems; gibt es dafür keine Übersetzung, startet sie auf Englisch. Zum Wechseln klicken Sie auf die Flagge der gewünschten Sprache links neben der Schaltfläche für die Vorschau. Der Wechsel wirkt sofort und wird für das nächste Mal gespeichert. Dieses Handbuch öffnet sich in der gerade verwendeten Sprache.
 
-## 14. Einstellungen
+## 15. Einstellungen
 
 ![Menü Einstellungen](img/s28-menu-preferences.png)
 
@@ -396,7 +432,7 @@ Unter **{{menu.preferences}} → {{menu.prefs.styles}}** wählen Sie die Schrift
 
 Das **×** entfernt das Tastenkürzel, der Kreispfeil stellt das Standardkürzel wieder her. **{{keymap.resetAll}}** macht alle Änderungen rückgängig. Menüs, Hinweise der Symbolleiste und das Fenster der Tastenkürzel zeigen immer die aktuellen Tastenkürzel.
 
-## 15. Tastenkürzel
+## 16. Tastenkürzel
 
 ![Fenster „Tastenkürzel“](img/s14-shortcuts.png)
 
@@ -404,7 +440,7 @@ Die Liste sehen Sie auch in der Anwendung unter **{{menu.help}} → {{menu.help.
 
 {{shortcuts}}
 
-## 16. Häufige Fragen
+## 17. Häufige Fragen
 
 **Ich habe die Anwendung ohne Speichern geschlossen. Ist mein Text weg?**
 Nein. Nicht gespeicherter Text wird automatisch gesichert und kommt zurück, wenn Sie die Anwendung wieder öffnen.
@@ -424,7 +460,7 @@ Prüfen Sie die Serveradresse und Ihre Internetverbindung. Wenn die Meldung besa
 **Wie sehe ich die Version der Anwendung?**
 Unter **{{menu.help}} → {{menu.help.about}}**.
 
-## 17. Über das Programm und Support
+## 18. Über das Programm und Support
 
 ![Fenster „Über“](img/s15-about.png)
 
