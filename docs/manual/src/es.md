@@ -112,10 +112,18 @@ Al final del menú **{{menu.edit}}** hay tres submenús:
 
 ![Ventana para generar el SHA-256 de un texto](img/s21-hash.png)
 
-Al final del menú **{{menu.tools}}**, cada algoritmo tiene dos opciones:
+En **{{menu.tools}} → {{menu.tools.hashSubmenu}}**, cada algoritmo tiene dos opciones:
 
 - **{{menu.tools.hashGenerate}}:** abre una ventana; escribe o pega el texto y el resultado aparece al instante, justo debajo. **{{hash.copy}}** lleva el resultado al portapapeles.
 - **{{menu.tools.hashSelection}}:** calcula el resultado a partir del texto seleccionado en el documento y lo deja en el portapapeles, listo para pegar. Aparece un aviso en la barra de estado.
+
+### Comparar archivos
+
+![Dos versiones de un archivo de configuración comparadas lado a lado](img/s32-compare.png)
+
+En **{{menu.tools}} → {{menu.tools.compare}}**, elige qué va en cada lado: **{{compare.original}}** a la izquierda y **{{compare.modified}}** a la derecha. Cada lado puede ser un documento abierto (con el texto actual, aunque no esté guardado) o un archivo del equipo, elegido en **{{compare.openFile}}**; si eliges dos archivos a la vez, cada uno va a un lado. El archivo elegido no abre una pestaña.
+
+Las líneas eliminadas aparecen en rojo y las añadidas en verde, con las partes cambiadas resaltadas dentro de la línea. Arriba, la aplicación muestra cuántas diferencias encontró (o que los archivos son iguales); las flechas **{{compare.previous}}** y **{{compare.next}}** llevan de una diferencia a otra. **{{compare.swap}}** cambia los lados, **{{compare.inline}}** lo muestra todo en un solo panel e **{{compare.ignoreWhitespace}}** deja de contar la sangría y los espacios al final de las líneas. La comparación es solo de lectura: para cambiar algo, edita el documento.
 
 ### Terminal
 
@@ -323,7 +331,7 @@ Los **snippets** son fragmentos de texto ya preparados. Abre **{{menu.tools}} �
 
 ![Ventana de macros](img/s13-macros.png)
 
-Las **macros** repiten una secuencia que hiciste. Pulsa **Ctrl+Shift+R** para empezar a grabar, escribe o edita lo que quieras y pulsa **Ctrl+Shift+R** otra vez para detener. Después, **Ctrl+Shift+M** ejecuta la última grabación. En **{{menu.tools.macros}}** eliges cuántas veces repetirla y puedes guardar la macro con un nombre. Se graba el texto escrito, el texto pegado, las teclas de flecha, Inicio, Fin, Retroceso, Supr, Tab, Intro y los comandos de los menús. No se graban los clics del ratón ni Ctrl+Z.
+Las **macros** repiten una secuencia que hiciste. Pulsa **Ctrl+Shift+R** para empezar a grabar, escribe o edita lo que quieras y pulsa **Ctrl+Shift+R** otra vez para detener. Después, **Ctrl+Shift+M** ejecuta la última grabación. En **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** eliges cuántas veces repetirla y puedes guardar la macro con un nombre. Se graba el texto escrito, el texto pegado, las teclas de flecha, Inicio, Fin, Retroceso, Supr, Tab, Intro y los comandos de los menús. No se graban los clics del ratón ni Ctrl+Z.
 
 ## 12. Control de versiones (Git y GitHub)
 

@@ -295,9 +295,14 @@ export function MenuBar() {
         { label: t('menu.tools.commandPalette'), shortcut: k('tools.commandPalette'), action: cmd.commandPalette },
         'separator',
         { label: t('menu.tools.snippets'), shortcut: k('tools.snippets'), action: cmd.openSnippets },
-        { label: recording ? t('menu.tools.macroStop') : t('menu.tools.macroRecord'), shortcut: k('tools.macroRecord'), action: cmd.toggleMacroRecording },
-        { label: t('menu.tools.macroRunLast'), shortcut: k('tools.macroRunLast'), action: hasRecording && !recording ? cmd.playLastMacro : undefined },
-        { label: t('menu.tools.macros'), shortcut: k('tools.macros'), action: cmd.openMacros },
+        {
+          label: t('menu.tools.macroSubmenu'),
+          items: [
+            { label: recording ? t('menu.tools.macroStop') : t('menu.tools.macroRecord'), shortcut: k('tools.macroRecord'), action: cmd.toggleMacroRecording },
+            { label: t('menu.tools.macroRunLast'), shortcut: k('tools.macroRunLast'), action: hasRecording && !recording ? cmd.playLastMacro : undefined },
+            { label: t('menu.tools.macros'), shortcut: k('tools.macros'), action: cmd.openMacros }
+          ]
+        },
         { label: t('menu.tools.openTerminal'), shortcut: k('tools.terminal'), action: cmd.openTerminal },
         { label: t('menu.tools.ai'), shortcut: k('tools.ai'), action: cmd.toggleAssistant },
         'separator',
@@ -334,15 +339,18 @@ export function MenuBar() {
           ]
         },
         'separator',
-        { label: t('menu.tools.compare') },
+        { label: t('menu.tools.compare'), shortcut: k('tools.compare'), action: cmd.openCompare },
         'separator',
-        ...HASH_ALGORITHMS.map((algorithm) => ({
-          label: algorithm,
-          items: [
-            { label: t('menu.tools.hashGenerate'), shortcut: k(`tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`), action: () => cmd.openHash(algorithm) },
-            { label: t('menu.tools.hashSelection'), action: withDoc(() => void cmd.hashSelection(algorithm)) }
-          ]
-        }))
+        {
+          label: t('menu.tools.hashSubmenu'),
+          items: HASH_ALGORITHMS.map((algorithm) => ({
+            label: algorithm,
+            items: [
+              { label: t('menu.tools.hashGenerate'), shortcut: k(`tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`), action: () => cmd.openHash(algorithm) },
+              { label: t('menu.tools.hashSelection'), action: withDoc(() => void cmd.hashSelection(algorithm)) }
+            ]
+          }))
+        }
       ]
     },
     {
