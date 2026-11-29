@@ -45,6 +45,9 @@ export const fontFamilySchema = z.string().trim().min(1).max(120).regex(/^[\p{L}
 /** Atalho normalizado, como "Ctrl+Shift+K" ou "F2". */
 export const keyComboSchema = z.string().min(1).max(64).regex(/^(Ctrl\+)?(Alt\+)?(Shift\+)?([^+\s]{1,24}|Num\+)$/)
 
+export const TOP_BAR_STYLES = ['ribbon', 'simple'] as const
+export type TopBarStyle = (typeof TOP_BAR_STYLES)[number]
+
 export const prefsSchema = z.object({
   statusBarHidden: z.boolean().default(false),
   iconColor: z.enum(ICON_COLOR_IDS as [IconColor, ...IconColor[]]).default('default'),
@@ -62,7 +65,17 @@ export const prefsSchema = z.object({
   keybindings: z
     .record(z.string().regex(/^[a-zA-Z0-9.]{1,64}$/), z.array(keyComboSchema).max(4))
     .refine((r) => Object.keys(r).length <= 500)
+    .default({}),
+  /** Barra superior: faixa de opções (padrão) ou barra simples de ícones. */
+  topBarStyle: z.enum(TOP_BAR_STYLES).default('ribbon').catch('ribbon'),
+  /** Faixa de opções recolhida (só a linha de abas; Ctrl+F1 ou duplo clique na aba). */
+  ribbonCollapsed: z.boolean().default(false).catch(false),
+  /** Barra simples personalizada: tipo de documento → ids das ações ('|' = separador). Só o que difere do padrão. */
+  simpleBarCustom: z
+    .record(z.string().regex(/^[a-z]{1,16}$/), z.array(z.string().regex(/^[a-zA-Z0-9.|]{1,64}$/)).max(80))
+    .refine((r) => Object.keys(r).length <= 32)
     .default({})
+    .catch({})
 })
 
 export type Prefs = z.infer<typeof prefsSchema>

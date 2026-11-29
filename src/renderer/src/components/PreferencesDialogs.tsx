@@ -94,6 +94,17 @@ export function PreferencesDialog() {
           </label>
         </Section>
 
+        <Section title={t('bar.style')}>
+          <div role="radiogroup" aria-label={t('bar.style')} className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {(['ribbon', 'simple'] as const).map((style) => (
+              <label key={style} className="flex items-center gap-1.5">
+                <input type="radio" name="top-bar-style" checked={prefs.topBarStyle === style} onChange={() => void update({ topBarStyle: style })} />
+                {t(style === 'ribbon' ? 'menu.view.topBarRibbon' : 'menu.view.topBarSimple')}
+              </label>
+            ))}
+          </div>
+        </Section>
+
         <Section title={t('prefs.iconColor')}>
           <div role="radiogroup" aria-label={t('prefs.iconColor')} className="flex flex-wrap gap-x-4 gap-y-1.5">
             {ICON_COLOR_IDS.map((id) => (

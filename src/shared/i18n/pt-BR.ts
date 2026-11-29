@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsPtBR } from './tools/pt-BR'
+import { barPtBR } from './bar/pt-BR'
 /** Português do Brasil: idioma de referência. As chaves daqui definem o que os demais idiomas precisam ter. */
 export const ptBR = {
   "dlg.openFiles": "Abrir arquivos",
@@ -2114,7 +2115,8 @@ export const ptBR = {
   "transfer.err.protocolFailure": "O servidor respondeu de forma inesperada.",
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as configurações de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
-  ...toolsPtBR
+  ...toolsPtBR,
+  ...barPtBR
 }
 
 export type Messages = typeof ptBR

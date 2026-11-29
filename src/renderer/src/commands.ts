@@ -17,6 +17,7 @@ import { useSearch } from '@/store/search'
 import { useProblems } from '@/store/problems'
 import { useView } from '@/store/view'
 import { usePrefs } from '@/store/prefs'
+import type { TopBarStyle } from '@shared/prefs'
 import { pushToCloud, requestCloudSave } from '@/cloud'
 import { storageMode } from '@/store/cloud'
 import { useDialogs } from '@/store/dialogs'
@@ -359,6 +360,20 @@ export function toggleStatusBar(): void {
   const prefs = usePrefs.getState()
   void prefs.update({ statusBarHidden: !prefs.prefs.statusBarHidden })
 }
+
+/** Estilo da barra superior (Exibir → Barra superior). */
+export function setTopBarStyle(style: TopBarStyle): void {
+  void usePrefs.getState().update({ topBarStyle: style })
+}
+
+/** Recolhe ou expande a faixa de opções (Ctrl+F1). Na barra simples, passa para a faixa expandida. */
+export function toggleRibbonCollapsed(): void {
+  const { prefs, update } = usePrefs.getState()
+  if (prefs.topBarStyle !== 'ribbon') void update({ topBarStyle: 'ribbon', ribbonCollapsed: false })
+  else void update({ ribbonCollapsed: !prefs.ribbonCollapsed })
+}
+
+export const openCustomizeBar = (): void => useDialogs.getState().show('customizeBar')
 
 export const openHash = (algorithm: HashAlgorithm): void => useDialogs.getState().showHash(algorithm)
 

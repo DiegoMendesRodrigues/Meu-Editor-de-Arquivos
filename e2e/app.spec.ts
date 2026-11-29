@@ -420,7 +420,7 @@ test.describe('manual do usuário', () => {
       await expect(manual.locator('main h2')).toHaveCount(19)
       // todas as telas do manual carregam (e estão no idioma do manual: cada idioma tem a sua pasta de imagens)
       const images = await manual.evaluate(() => [...document.images].map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })))
-      expect(images.length).toBe(39)
+      expect(images.length).toBe(43)
       expect(images.filter((i) => !i.ok), `imagens quebradas em ${locale}`).toEqual([])
       // os rótulos do aplicativo citados no texto são os desta tela
       await expect(manual.locator('.ui').first()).toHaveText(translate(locale, 'menu.file'))
@@ -1178,22 +1178,24 @@ test.describe('menu Preferências', () => {
     expect(items.map((text, i) => text.startsWith(labels[i]!))).toEqual(labels.map(() => true))
     await page.keyboard.press('Escape')
 
-    const names = await page.locator('.mea-toolbar-icon').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''))
-    const start = names.findIndex((n) => n.startsWith('Salvar ('))
-    expect(names.slice(start, start + 12)).toEqual([
-      'Salvar (Ctrl+S)',
-      'Salvar todos (Ctrl+Shift+S)',
-      'Fechar (Ctrl+W)',
-      'Fechar todos',
-      'Imprimir (Ctrl+P)',
-      'Recortar (Ctrl+X)',
-      'Copiar (Ctrl+C)',
-      'Colar (Ctrl+V)',
-      'Aumentar fonte (Ctrl++)',
-      'Diminuir fonte (Ctrl+-)',
-      'Tamanho padrão da fonte (Ctrl+0)',
-      'Desfazer (Ctrl+Z)'
-    ])
+    // Faixa de opções (padrão), aba Início: os botões de arquivo, área de transferência, fonte e desfazer.
+    const names = await page.getByTestId('ribbon-panel').locator('.mea-toolbar-icon').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''))
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'Salvar (Ctrl+S)',
+        'Salvar todos (Ctrl+Shift+S)',
+        'Fechar (Ctrl+W)',
+        'Fechar todos',
+        'Imprimir (Ctrl+P)',
+        'Recortar (Ctrl+X)',
+        'Copiar (Ctrl+C)',
+        'Colar (Ctrl+V)',
+        'Aumentar fonte (Ctrl++)',
+        'Diminuir fonte (Ctrl+-)',
+        'Tamanho padrão da fonte (Ctrl+0)',
+        'Desfazer (Ctrl+Z)'
+      ])
+    )
   })
 
   test('Preferências: oculta a barra de status, guarda o número de recentes e o autocompletar', async ({ page }) => {

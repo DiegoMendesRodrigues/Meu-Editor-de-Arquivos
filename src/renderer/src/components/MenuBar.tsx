@@ -25,7 +25,7 @@ import { useTransfer } from '@/store/transfer'
 import { runToolCommand, TOOL_COMMAND_BY_ID } from '@/docTools/commands'
 import { useDocTools } from '@/docTools/store'
 
-interface Item {
+export interface Item {
   label: string
   shortcut?: string
   /** Texto auxiliar à direita, mais claro (ex.: a pasta de um arquivo recente). */
@@ -36,11 +36,11 @@ interface Item {
   checked?: boolean
 }
 /** Item que abre um submenu. */
-interface SubMenu {
+export interface SubMenu {
   label: string
   items: Entry[]
 }
-type Entry = Item | SubMenu | 'separator'
+export type Entry = Item | SubMenu | 'separator'
 
 /** Texto do item de cada área no menu Exibir → Áreas da barra lateral. */
 const SECTION_MENU_KEYS = {
@@ -60,7 +60,7 @@ const parentDir = (path: string): string => path.split(/[\\/]/).slice(0, -1).joi
 export const sortedLocales = (): (typeof LOCALES)[number][] => [...LOCALES].sort((a, b) => a.name.localeCompare(b.name))
 
 /** Arquivo → Arquivos recentes: um item por arquivo; sem recentes, um item desabilitado. */
-function recentMenu(recentFiles: string[], t: ReturnType<typeof useT>): Entry[] {
+export function recentMenu(recentFiles: string[], t: ReturnType<typeof useT>): Entry[] {
   if (recentFiles.length === 0) return [{ label: t('sidebar.noRecent') }]
   return [
     ...recentFiles.map((path) => ({ label: fileName(path), detail: parentDir(path), title: path, action: () => void cmd.openPath(path) })),
@@ -69,11 +69,11 @@ function recentMenu(recentFiles: string[], t: ReturnType<typeof useT>): Entry[] 
   ]
 }
 
-const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
-const itemClass =
+export const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
+export const itemClass =
   'flex cursor-default items-center gap-2 px-3 py-1.5 outline-none data-[disabled]:text-zinc-400 data-[highlighted]:bg-accent data-[highlighted]:text-white'
 
-function Entries({ items }: { items: Entry[] }) {
+export function Entries({ items }: { items: Entry[] }) {
   return (
     <>
       {items.map((item, i) =>
@@ -125,6 +125,8 @@ export function MenuBar() {
   const t = useT()
   const view = useView()
   const statusBarHidden = usePrefs((s) => s.prefs.statusBarHidden)
+  const topBarStyle = usePrefs((s) => s.prefs.topBarStyle)
+  const ribbonCollapsed = usePrefs((s) => s.prefs.ribbonCollapsed)
   const spelling = useSpelling()
   const sectionVisible = useSectionVisible()
   const canShowSection = useCanShowSection()
@@ -332,6 +334,16 @@ export function MenuBar() {
         { label: t('menu.view.togglePreview'), shortcut: k('view.togglePreview'), action: cmd.togglePreview },
         'separator',
         { label: t('menu.view.toolbar'), shortcut: k('view.toolbar'), checked: view.toolbarVisible, action: () => view.toggle('toolbarVisible') },
+        {
+          label: t('menu.view.topBar'),
+          items: [
+            { label: t('menu.view.topBarRibbon'), shortcut: k('view.topBarRibbon'), checked: topBarStyle === 'ribbon', action: () => cmd.setTopBarStyle('ribbon') },
+            { label: t('menu.view.topBarSimple'), shortcut: k('view.topBarSimple'), checked: topBarStyle === 'simple', action: () => cmd.setTopBarStyle('simple') },
+            'separator',
+            { label: t('menu.view.ribbonCollapse'), shortcut: k('view.ribbonCollapse'), checked: topBarStyle === 'ribbon' && ribbonCollapsed, action: cmd.toggleRibbonCollapsed },
+            { label: t('menu.view.customizeBar'), shortcut: k('view.customizeBar'), action: cmd.openCustomizeBar }
+          ]
+        },
         { label: t('menu.view.sidebar'), shortcut: k('view.sidebar'), checked: view.sidebarVisible, action: () => view.toggle('sidebarVisible') },
         {
           label: t('menu.view.sidebarAreas'),

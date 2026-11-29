@@ -21,12 +21,32 @@ What you will find in it:
 ![Main screen with a folder open and a Markdown document](img/s01-main.png)
 
 1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} and {{menu.help}}.
-2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. The **{{toolbar.compare}}** button opens the file comparison; in a CSV file, **{{toolbar.csvValidate}}** and **{{toolbar.csvQuery}}** appear, and **{{toolbar.problems}}** appears when code analysis leaves results. You can hide the toolbar in **{{menu.view}} → {{menu.view.toolbar}}**. On the right is the button that switches between preview and editing.
+2. **Top bar**: right below the menus, with the app's commands. By default it is the **{{menu.view.topBarRibbon}}**, with tabs; the other option is the **{{menu.view.topBarSimple}}** bar, which shows the icons that suit the type of the open document (see the section below). The bar can be hidden in **{{menu.view}} → {{menu.view.toolbar}}**. On the right is the button that switches between viewing and editing.
 3. **Sidebar** (on the left): at the top, a list chooses the app area shown — **{{sidebar.area.files}}** (open documents, the explorer for the open folder and, with an account, the cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** and **{{sidebar.area.transfer}}** — and the arrow next to it hides the sidebar. With the sidebar hidden, the arrow on the left edge shows it again; **Ctrl+Shift+B** does the same.
 4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file. **Ctrl+Tab** moves to the next tab and **Ctrl+Shift+Tab** goes back to the previous one.
 5. **Editing area**: where you read and write.
 6. **Bottom panel**: shows the results of searching in files. It opens by itself when you use the search.
 7. **Status bar** (at the bottom): cursor line and column, file size, encoding, line ending type and the document's language.
+
+### Top bar: ribbon or simple bar
+
+![Ribbon on the {{ribbon.tab.home}} tab, with the formatting group of a Markdown document](img/s39-ribbon.png)
+
+The **{{menu.view.topBarRibbon}}** brings together nearly every feature of the app in tabs: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** and **{{ribbon.tab.integrations}}**. Each tab has groups with their name underneath; the large buttons are the most used ones, and buttons with an arrow open a list. Hover over a button to see its full name and shortcut.
+
+Some tabs only appear when they apply to the active document and are highlighted in blue: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** and **{{ribbon.tab.remote}}** (a file opened from a Transfers server).
+
+![{{ribbon.tab.csv}} contextual tab of the ribbon](img/s40-ribbon-csv.png)
+
+In narrow windows the ribbon shrinks step by step: small buttons lose their text, then large buttons become small and, finally, the groups on the right turn into a button with the list of commands. To save space, double-click a tab, press **Ctrl+F1** or use the arrow in the right corner: the ribbon is collapsed to just the tabs, and clicking a tab opens the panel over the editor. Your choice is remembered.
+
+In **{{menu.view}} → {{menu.view.topBar}}** (or in **{{menu.preferences}} → {{prefs.title}}**) you can switch to the **{{menu.view.topBarSimple}}** bar: icons only, on one line. It always starts with new, open, save, save all, undo, redo, find and replace, followed by the icons for the type of the open document: formatting for Markdown, JSON tools, CSV tools, code tools, XML, HTML and so on. Whatever doesn't fit in the window goes to the **⋯** button ({{bar.more}}).
+
+![Simple bar with the icons of a Markdown document](img/s41-simple-bar.png)
+
+In **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}** you choose the icons for each document type: pick the type, add or remove icons with the arrows, change the order and add separators. **{{customizeBar.restore}}** goes back to that type's original list.
+
+![{{customizeBar.title}} window](img/s42-customize-bar.png)
 
 ## 3. Creating and opening files
 

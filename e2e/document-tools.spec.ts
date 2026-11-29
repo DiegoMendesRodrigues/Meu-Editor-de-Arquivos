@@ -187,8 +187,10 @@ test.describe('Exibir e barra de ferramentas', () => {
     await expect.poll(minimapWidth).toBe(0)
   })
 
-  test('a barra de ferramentas mostra Comparar sempre, CSV só em arquivo CSV e Problemas só com resultados', async ({ app, page, workspace }) => {
-    const toolbarButton = (label: string) => page.locator(`.mea-toolbar-icon[aria-label="${label}"]`)
+  test('a barra simples mostra Comparar sempre, CSV só em arquivo CSV e Problemas só com resultados', async ({ app, page, workspace }) => {
+    const toolbarButton = (label: string) => page.getByTestId('simple-bar').locator(`.mea-toolbar-icon[aria-label="${label}"]`)
+    await menu(page, 'Exibir', 'Barra superior', /^Simples/)
+    await expect(page.getByTestId('simple-bar')).toBeVisible()
     await openWith(app, page, workspace.file('dados-invalidos.txt'), '{"a": 1,}', '"a"')
     await expect(toolbarButton('Validar CSV (Ctrl+Alt+V)')).toHaveCount(0)
     await expect(toolbarButton('Exibir problemas')).toHaveCount(0)

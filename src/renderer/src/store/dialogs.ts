@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import type { HashAlgorithm } from '@shared/ipc'
 import type { CompareSource } from '@/components/CompareDialog'
 
-export type DialogName = 'snippets' | 'macros' | 'account' | 'cloudOpen' | 'cloudSave' | 'shortcuts' | 'about' | 'update' | 'hash' | 'preferences' | 'styles' | 'keymap' | 'compare'
+export type DialogName = 'snippets' | 'macros' | 'account' | 'cloudOpen' | 'cloudSave' | 'shortcuts' | 'about' | 'update' | 'hash' | 'preferences' | 'styles' | 'keymap' | 'compare' | 'customizeBar'
 
 interface DialogsState {
   open: DialogName | null

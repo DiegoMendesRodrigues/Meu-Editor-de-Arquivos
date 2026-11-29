@@ -21,12 +21,32 @@ O que vai encontrar:
 ![Ecrã principal com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
 1. **Barra de menus** (no topo): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, guardar, guardar todos, fechar, fechar todos, imprimir, cortar, copiar, colar, aumentar, diminuir e repor o tamanho do tipo de letra, anular, refazer, procurar e substituir. Os botões de formatação aparecem quando o documento é Markdown. O botão **{{toolbar.compare}}** abre a comparação de ficheiros; num ficheiro CSV aparecem **{{toolbar.csvValidate}}** e **{{toolbar.csvQuery}}**, e **{{toolbar.problems}}** aparece quando a análise de código deixa resultados. A barra pode ser escondida em **{{menu.view}} → {{menu.view.toolbar}}**. No lado direito fica o botão que alterna entre pré-visualizar e editar.
+2. **Barra superior**: logo abaixo dos menus, com os comandos da aplicação. Por predefinição é o **{{menu.view.topBarRibbon}}**, com separadores; a outra opção é a barra **{{menu.view.topBarSimple}}**, que mostra os ícones adequados ao tipo de documento aberto (veja a secção abaixo). A barra pode ser ocultada em **{{menu.view}} → {{menu.view.toolbar}}**. Do lado direito fica o botão que alterna entre visualizar e editar.
 3. **Barra lateral** (à esquerda): no topo, uma lista escolhe a área da aplicação mostrada — **{{sidebar.area.files}}** (documentos abertos, explorador da pasta aberta e, com a conta, a nuvem), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e **{{sidebar.area.transfer}}** — e a seta ao lado oculta a barra. Com a barra oculta, a seta na margem esquerda volta a mostrá-la; **Ctrl+Shift+B** faz o mesmo.
 4. **Separadores**: cada documento tem o seu. Um ponto (●) junto ao nome indica que há alterações ainda não gravadas no ficheiro. **Ctrl+Tab** passa para o separador seguinte e **Ctrl+Shift+Tab** volta ao anterior.
 5. **Área de edição**: onde lê e escreve.
 6. **Painel inferior**: mostra os resultados da pesquisa em ficheiros. Abre-se sozinho quando usa a pesquisa.
 7. **Barra de estado** (em baixo): linha e coluna do cursor, tamanho do ficheiro, codificação, tipo de fim de linha e linguagem do documento.
+
+### Barra superior: friso ou barra simples
+
+![Friso no separador {{ribbon.tab.home}}, com o grupo de formatação de um documento Markdown](img/s39-ribbon.png)
+
+O **{{menu.view.topBarRibbon}}** reúne praticamente todas as funções da aplicação em separadores: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** e **{{ribbon.tab.integrations}}**. Cada separador tem grupos com o nome por baixo; os botões grandes são os mais usados e os botões com seta abrem uma lista. Passe o rato sobre um botão para ver o nome completo e o atalho.
+
+Alguns separadores só aparecem quando servem para o documento ativo e ficam destacados a azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** e **{{ribbon.tab.remote}}** (ficheiro aberto a partir de um servidor das Transferências).
+
+![Separador contextual {{ribbon.tab.csv}} do friso](img/s40-ribbon-csv.png)
+
+Em janelas estreitas o friso encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita passam a um botão com a lista dos comandos. Para ganhar espaço, faça duplo clique num separador, use **Ctrl+F1** ou a seta no canto direito: o friso fica fechado, só com os separadores, e clicar num separador abre o painel por cima do editor. A escolha fica guardada.
+
+Em **{{menu.view}} → {{menu.view.topBar}}** (ou em **{{menu.preferences}} → {{prefs.title}}**) pode mudar para a barra **{{menu.view.topBarSimple}}**: apenas ícones, numa linha. Começa sempre com novo, abrir, guardar, guardar todos, anular, refazer, procurar e substituir e depois mostra os ícones do tipo de documento aberto: formatação no Markdown, ferramentas de JSON, de CSV, de código, de XML, de HTML e assim por diante. O que não couber na largura da janela passa para o botão **⋯** ({{bar.more}}).
+
+![Barra simples com os ícones de um documento Markdown](img/s41-simple-bar.png)
+
+Em **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}** escolhe os ícones de cada tipo de documento: escolha o tipo, inclua ou retire ícones com as setas, mude a ordem e inclua separadores. **{{customizeBar.restore}}** volta à lista original desse tipo.
+
+![Janela {{customizeBar.title}}](img/s42-customize-bar.png)
 
 ## 3. Criar e abrir ficheiros
 

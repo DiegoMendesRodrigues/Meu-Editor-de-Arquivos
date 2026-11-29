@@ -45,7 +45,7 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 - Múltiplos cursores, seleção por coluna (retangular, também com Shift+Ctrl) e edição em várias linhas
 - Abas para vários documentos abertos, com indicador de alterações
 - Ir para a linha, quebra de linha, tamanho da fonte e recuo ajustáveis, tela inteira (F11); Exibir mostra ou esconde a barra de ferramentas, a barra de status e o minimapa
-- Barra de ferramentas contextual: Comparar arquivos, além de Validar/Consultar CSV em arquivos CSV e Exibir problemas quando a análise de código deixa resultados
+- Duas barras superiores (Exibir → Barra superior): a **Faixa de opções** (padrão), com abas que reúnem praticamente todas as funções (Início, Inserir, Editar, Pesquisar, Exibir, Dados, Código, Integrações) e abas contextuais para Markdown, JSON, CSV, requisições de API, visualização hexadecimal e arquivos remotos; ela encolhe em janelas estreitas e é recolhida com Ctrl+F1. Ou a barra **Simples**: só ícones, escolhidos para o tipo de documento aberto, com o menu ⋯ para o que não couber e personalização por tipo (Exibir → Barra superior → Personalizar barra simples...)
 - Exibição de caracteres invisíveis (espaços, tabulações e finais de linha)
 - Coluna dos números de linha com cores nos modos claro e escuro
 - Snippets e macros (gravar, repetir e salvar), paleta de comandos e atalhos de teclado

@@ -45,7 +45,7 @@ Building the Windows installer or portable version yourself is described in [INS
 - Multiple cursors, column (rectangular) selection (also with Shift+Ctrl) and multi-line editing
 - Tabs for many open documents, with change indicators
 - Go to line, word wrap, adjustable font size and indentation, full screen (F11); View shows or hides the toolbar, the status bar and the minimap
-- Context-aware toolbar: Compare files, plus Validate/Query CSV in CSV files and Show problems when code analysis leaves results
+- Two top bars (View → Top bar): the **Ribbon** (default), with tabs that hold nearly every feature (Home, Insert, Edit, Search, View, Data, Code, Integrations) plus contextual tabs for Markdown, JSON, CSV, API requests, hexadecimal view and remote files; it shrinks to fit narrow windows and collapses with Ctrl+F1. Or the **Simple** bar: icons only, chosen for the type of the open document, with a ⋯ menu for what doesn't fit and per-type customization (View → Top bar → Customize simple bar...)
 - Show invisible characters (spaces, tabs and line endings)
 - Line-number column with colors for both the light and dark modes
 - Snippets and macros (record, replay and save), command palette and keyboard shortcuts

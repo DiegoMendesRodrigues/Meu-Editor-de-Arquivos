@@ -286,6 +286,18 @@ async function openMenu(page: Page, index: number): Promise<Locator> {
 }
 
 /** Captura de um menu aberto: a barra de menus e a lista, num recorte só. */
+/** Recorte do alto da janela até o fim da barra superior (faixa de opções ou barra simples). */
+async function topBarClip(page: Page): Promise<{ clip: { x: number; y: number; width: number; height: number } }> {
+  const box = (await page.getByTestId('ribbon').or(page.getByTestId('simple-bar')).first().boundingBox())!
+  return { clip: { x: 0, y: 0, width: 1120, height: Math.ceil(box.y + box.height + 40) } }
+}
+
+/** Recorte do começo da área de edição (abaixo da barra superior e das abas). */
+async function editorClip(page: Page, height: number): Promise<{ clip: { x: number; y: number; width: number; height: number } }> {
+  const box = (await page.locator('.monaco-editor').first().boundingBox())!
+  return { clip: { x: Math.max(0, box.x - 20), y: Math.max(0, box.y - 36), width: Math.min(820, 1120 - box.x + 20), height } }
+}
+
 async function shotMenu(page: Page, file: string, index: number): Promise<void> {
   const menu = await openMenu(page, index)
   const box = (await menu.boundingBox())!
@@ -389,10 +401,14 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.waitForSelector('.ProseMirror')
     await shot(page, img('s01-main'))
 
+    // --- Faixa de opções (padrão) na aba Início, com o grupo de formatação do Markdown
+    await shot(page, img('s39-ribbon'), await topBarClip(page))
+
     // --- Botão Novo e a seta
     await page.getByRole('button', { name: t('toolbar.newTypeChoose') }).click()
     await page.getByRole('menu').waitFor()
-    await shot(page, img('s02-new-menu'), { clip: { x: 0, y: 0, width: 520, height: 260 } })
+    const newMenuBox = (await page.getByRole('menu').first().boundingBox())!
+    await shot(page, img('s02-new-menu'), { clip: { x: 0, y: 0, width: Math.min(newMenuBox.x + newMenuBox.width + 24, 1120), height: Math.min(newMenuBox.y + 200, 720) } })
     await page.keyboard.press('Escape')
 
     // --- Controle de versão: um arquivo alterado, a mensagem do commit e o submenu Ferramentas → Utilizar Git
@@ -469,7 +485,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.locator('nav button').nth(MENU.view).click()
     await page.getByRole('menuitem', { name: t('menu.view.invisibles') }).click()
     await sleep(400)
-    await shot(page, img('s11-invisibles'), { clip: { x: 300, y: 85, width: 820, height: 200 } })
+    await shot(page, img('s11-invisibles'), await editorClip(page, 200))
     await page.locator('nav button').nth(MENU.view).click()
     await page.getByRole('menuitem', { name: t('menu.view.invisibles') }).click()
 
@@ -483,7 +499,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.keyboard.press('Control+.')
     await page.locator('.action-widget').first().waitFor()
     await sleep(300)
-    await shot(page, img('s11a-spelling'), { clip: { x: 300, y: 85, width: 820, height: 300 } })
+    await shot(page, img('s11a-spelling'), await editorClip(page, 300))
     await page.keyboard.press('Escape')
 
     // --- Snippets
@@ -583,6 +599,33 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.locator('nav button').nth(MENU.tools).click()
     await page.getByRole('menuitem', { name: t('menu.tools.codeAnalysis'), exact: true }).hover()
     await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.lint.clear') }).click()
+    await sleep(150)
+
+    // --- Barra superior: aba contextual CSV da faixa, barra simples num Markdown e a janela Personalizar barra
+    await page.getByTestId('ribbon').getByRole('radio', { name: t('ribbon.tab.csv'), exact: true }).click()
+    await sleep(300)
+    await shot(page, img('s40-ribbon-csv'), await topBarClip(page))
+    await page.getByTestId('ribbon').getByRole('radio', { name: t('ribbon.tab.home'), exact: true }).click()
+    await stubOpen(app, [join(folder, demo.md.name)])
+    await page.keyboard.press('Control+O')
+    await page.waitForSelector('.ProseMirror')
+    await page.locator('nav button').nth(MENU.view).click()
+    await page.getByRole('menuitem', { name: t('menu.view.topBar'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.view.topBarSimple'), exact: true }).click()
+    await page.getByTestId('simple-bar').waitFor()
+    await sleep(300)
+    await shot(page, img('s41-simple-bar'), await topBarClip(page))
+    await page.locator('nav button').nth(MENU.view).click()
+    await page.getByRole('menuitem', { name: t('menu.view.topBar'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.view.customizeBar') }).click()
+    await page.getByRole('dialog').waitFor()
+    await sleep(200)
+    await shotDialog(page, img('s42-customize-bar'))
+    await page.keyboard.press('Escape')
+    await page.locator('nav button').nth(MENU.view).click()
+    await page.getByRole('menuitem', { name: t('menu.view.topBar'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.view.topBarRibbon'), exact: true }).click()
+    await page.getByTestId('ribbon').waitFor()
     await sleep(150)
 
     // --- Transferência de Arquivos: servidor SFTP local de teste (127.0.0.1), área da barra lateral com um

@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsEs } from './tools/es'
+import { barEs } from './bar/es'
 import type { Messages } from './pt-BR'
 
 export const es: Messages = {
@@ -2115,5 +2116,6 @@ export const es: Messages = {
   "transfer.err.protocolFailure": "El servidor respondió de forma inesperada.",
   "transfer.err.storageUnavailable": "No se pudo leer ni escribir la configuración de transferencia.",
   "transfer.err.failed": "La operación no se completó.",
-  ...toolsEs
+  ...toolsEs,
+  ...barEs
 }

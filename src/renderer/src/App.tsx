@@ -3,7 +3,8 @@ import { useEffect } from 'react'
 import { ChevronRight, Minimize2 } from 'lucide-react'
 import { Group, Panel, Separator } from 'react-resizable-panels'
 import { MenuBar } from '@/components/MenuBar'
-import { Toolbar } from '@/components/Toolbar'
+import { TopBar } from '@/commandBar/TopBar'
+import { CustomizeBarDialog } from '@/commandBar/CustomizeBarDialog'
 import { Sidebar } from '@/components/Sidebar'
 import { TabBar } from '@/components/TabBar'
 import { EditorPane } from '@/components/EditorPane'
@@ -165,6 +166,7 @@ export function App() {
       {dialog === 'preferences' && <PreferencesDialog />}
       {dialog === 'styles' && <StylesDialog />}
       {dialog === 'keymap' && <KeymapDialog />}
+      {dialog === 'customizeBar' && <CustomizeBarDialog />}
       <ApiDialogs />
       <GitDialogs />
       <GitHubDialogs />
@@ -177,7 +179,7 @@ export function App() {
   return (
     <div className="relative flex h-full flex-col" {...(fullScreen ? { 'data-fullscreen': '' } : {})}>
       {!fullScreen && <MenuBar />}
-      {!fullScreen && toolbarVisible && <Toolbar />}
+      {!fullScreen && toolbarVisible && <TopBar />}
       <div className="flex min-h-0 flex-1">
       {/* Barra lateral oculta: uma faixa estreita com o botão de reexibir (o mesmo comando de Ctrl+Shift+B). */}
       {!sidebarVisible && !fullScreen && (

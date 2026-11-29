@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsPtPT } from './tools/pt-PT'
+import { barPtPT } from './bar/pt-PT'
 import type { Messages } from './pt-BR'
 
 export const ptPT: Messages = {
@@ -2115,5 +2116,6 @@ export const ptPT: Messages = {
   "transfer.err.protocolFailure": "O servidor respondeu de forma inesperada.",
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as definições de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
-  ...toolsPtPT
+  ...toolsPtPT,
+  ...barPtPT
 }

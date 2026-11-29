@@ -21,12 +21,32 @@ Lo que encontrarás en él:
 ![Pantalla principal con una carpeta abierta y un documento Markdown](img/s01-main.png)
 
 1. **Barra de menús** (arriba): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} y {{menu.help}}.
-2. **Barra de herramientas**: accesos directos a los comandos más usados: nuevo, abrir, guardar, guardar todo, cerrar, cerrar todo, imprimir, cortar, copiar, pegar, aumentar, reducir y restablecer el tamaño de la fuente, deshacer, rehacer, buscar y reemplazar. Los botones de formato aparecen cuando el documento es Markdown. El botón **{{toolbar.compare}}** abre la comparación de archivos; en un archivo CSV aparecen **{{toolbar.csvValidate}}** y **{{toolbar.csvQuery}}**, y **{{toolbar.problems}}** aparece cuando el análisis de código deja resultados. La barra se puede ocultar en **{{menu.view}} → {{menu.view.toolbar}}**. A la derecha está el botón que alterna entre la vista previa y la edición.
+2. **Barra superior**: justo debajo de los menús, con los comandos de la aplicación. De forma predeterminada es la **{{menu.view.topBarRibbon}}**, con pestañas; la otra opción es la barra **{{menu.view.topBarSimple}}**, que muestra los iconos adecuados al tipo de documento abierto (consulta la sección siguiente). La barra se puede ocultar en **{{menu.view}} → {{menu.view.toolbar}}**. A la derecha está el botón que alterna entre ver y editar.
 3. **Barra lateral** (a la izquierda): arriba, una lista elige el área de la aplicación que se muestra — **{{sidebar.area.files}}** (documentos abiertos, explorador de la carpeta abierta y, con la cuenta, la nube), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** y **{{sidebar.area.transfer}}** — y la flecha de al lado oculta la barra. Con la barra oculta, la flecha del borde izquierdo la muestra de nuevo; **Ctrl+Shift+B** hace lo mismo.
 4. **Pestañas**: cada documento tiene la suya. Un punto (●) junto al nombre indica que hay cambios que aún no se han escrito en el archivo. **Ctrl+Tab** pasa a la pestaña siguiente y **Ctrl+Shift+Tab** vuelve a la anterior.
 5. **Área de edición**: donde lees y escribes.
 6. **Panel inferior**: muestra los resultados de la búsqueda en archivos. Se abre solo cuando usas la búsqueda.
 7. **Barra de estado** (abajo): línea y columna del cursor, tamaño del archivo, codificación, tipo de fin de línea y lenguaje del documento.
+
+### Barra superior: cinta de opciones o barra simple
+
+![Cinta de opciones en la pestaña {{ribbon.tab.home}}, con el grupo de formato de un documento Markdown](img/s39-ribbon.png)
+
+La **{{menu.view.topBarRibbon}}** reúne casi todas las funciones de la aplicación en pestañas: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** y **{{ribbon.tab.integrations}}**. Cada pestaña tiene grupos con el nombre debajo; los botones grandes son los más usados y los botones con flecha abren una lista. Pasa el ratón sobre un botón para ver el nombre completo y el atajo.
+
+Algunas pestañas solo aparecen cuando sirven para el documento activo y se destacan en azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** y **{{ribbon.tab.remote}}** (archivo abierto desde un servidor de Transferencias).
+
+![Pestaña contextual {{ribbon.tab.csv}} de la cinta de opciones](img/s40-ribbon-csv.png)
+
+En ventanas estrechas la cinta se reduce poco a poco: los botones pequeños pierden el texto, después los grandes pasan a pequeños y, por último, los grupos de la derecha se convierten en un botón con la lista de comandos. Para ganar espacio, haz doble clic en una pestaña, usa **Ctrl+F1** o la flecha de la esquina derecha: la cinta queda contraída, solo con las pestañas, y al hacer clic en una pestaña el panel se abre sobre el editor. La elección se guarda.
+
+En **{{menu.view}} → {{menu.view.topBar}}** (o en **{{menu.preferences}} → {{prefs.title}}**) puedes cambiar a la barra **{{menu.view.topBarSimple}}**: solo iconos, en una línea. Siempre empieza con nuevo, abrir, guardar, guardar todo, deshacer, rehacer, buscar y reemplazar, y después muestra los iconos del tipo de documento abierto: formato en Markdown, herramientas de JSON, de CSV, de código, de XML, de HTML, etc. Lo que no quepa en el ancho de la ventana pasa al botón **⋯** ({{bar.more}}).
+
+![Barra simple con los iconos de un documento Markdown](img/s41-simple-bar.png)
+
+En **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}** eliges los iconos de cada tipo de documento: elige el tipo, añade o quita iconos con las flechas, cambia el orden y añade separadores. **{{customizeBar.restore}}** vuelve a la lista original de ese tipo.
+
+![Ventana {{customizeBar.title}}](img/s42-customize-bar.png)
 
 ## 3. Crear y abrir archivos
 

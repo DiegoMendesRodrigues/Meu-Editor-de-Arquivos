@@ -21,12 +21,32 @@ Ce que vous y trouverez :
 ![Écran principal avec un dossier ouvert et un document Markdown](img/s01-main.png)
 
 1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} et {{menu.help}}.
-2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. Le bouton **{{toolbar.compare}}** ouvre la comparaison de fichiers ; dans un fichier CSV apparaissent **{{toolbar.csvValidate}}** et **{{toolbar.csvQuery}}**, et **{{toolbar.problems}}** apparaît quand l’analyse de code laisse des résultats. La barre peut être masquée dans **{{menu.view}} → {{menu.view.toolbar}}**. À droite se trouve le bouton qui bascule entre l'aperçu et la modification.
+2. **Barre supérieure** : juste sous les menus, avec les commandes de l'application. Par défaut, c'est le **{{menu.view.topBarRibbon}}**, avec des onglets ; l'autre option est la barre **{{menu.view.topBarSimple}}**, qui affiche les icônes adaptées au type du document ouvert (voir la section ci-dessous). La barre peut être masquée dans **{{menu.view}} → {{menu.view.toolbar}}**. À droite se trouve le bouton qui bascule entre l'aperçu et l'édition.
 3. **Barre latérale** (à gauche) : en haut, une liste choisit la zone de l'application affichée — **{{sidebar.area.files}}** (documents ouverts, explorateur du dossier ouvert et, avec un compte, le cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** et **{{sidebar.area.transfer}}** — et la flèche à côté masque la barre. Barre masquée, la flèche du bord gauche la réaffiche ; **Ctrl+Shift+B** fait de même.
 4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier. **Ctrl+Tab** passe à l'onglet suivant et **Ctrl+Shift+Tab** revient au précédent.
 5. **Zone d'édition** : c'est là que vous lisez et écrivez.
 6. **Panneau inférieur** : affiche les résultats de la recherche dans les fichiers. Il s'ouvre tout seul quand vous utilisez la recherche.
 7. **Barre d'état** (en bas) : ligne et colonne du curseur, taille du fichier, encodage, type de fin de ligne et langage du document.
+
+### Barre supérieure : ruban ou barre simple
+
+![Ruban sur l'onglet {{ribbon.tab.home}}, avec le groupe de mise en forme d'un document Markdown](img/s39-ribbon.png)
+
+Le **{{menu.view.topBarRibbon}}** rassemble presque toutes les fonctions de l'application dans des onglets : **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** et **{{ribbon.tab.integrations}}**. Chaque onglet contient des groupes dont le nom figure en dessous ; les grands boutons sont les plus utilisés et les boutons avec une flèche ouvrent une liste. Survolez un bouton pour voir son nom complet et son raccourci.
+
+Certains onglets n'apparaissent que lorsqu'ils s'appliquent au document actif et sont mis en évidence en bleu : **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** et **{{ribbon.tab.remote}}** (fichier ouvert depuis un serveur des Transferts).
+
+![Onglet contextuel {{ribbon.tab.csv}} du ruban](img/s40-ribbon-csv.png)
+
+Dans les fenêtres étroites, le ruban se réduit progressivement : les petits boutons perdent leur texte, puis les grands deviennent petits et, enfin, les groupes de droite deviennent un bouton avec la liste des commandes. Pour gagner de la place, double-cliquez sur un onglet, appuyez sur **Ctrl+F1** ou utilisez la flèche dans le coin droit : le ruban est réduit aux onglets, et un clic sur un onglet ouvre le panneau par-dessus l'éditeur. Votre choix est conservé.
+
+Dans **{{menu.view}} → {{menu.view.topBar}}** (ou dans **{{menu.preferences}} → {{prefs.title}}**), vous pouvez passer à la barre **{{menu.view.topBarSimple}}** : uniquement des icônes, sur une ligne. Elle commence toujours par nouveau, ouvrir, enregistrer, tout enregistrer, annuler, rétablir, rechercher et remplacer, puis affiche les icônes du type de document ouvert : mise en forme pour le Markdown, outils JSON, CSV, de code, XML, HTML, etc. Ce qui ne tient pas dans la largeur de la fenêtre passe dans le bouton **⋯** ({{bar.more}}).
+
+![Barre simple avec les icônes d'un document Markdown](img/s41-simple-bar.png)
+
+Dans **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}**, vous choisissez les icônes de chaque type de document : choisissez le type, ajoutez ou retirez des icônes avec les flèches, changez l'ordre et ajoutez des séparateurs. **{{customizeBar.restore}}** revient à la liste d'origine de ce type.
+
+![Fenêtre {{customizeBar.title}}](img/s42-customize-bar.png)
 
 ## 3. Créer et ouvrir des fichiers
 

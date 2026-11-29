@@ -21,12 +21,32 @@ O que você encontra nele:
 ![Tela principal do aplicativo com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
 1. **Barra de menus** (no alto): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. O botão **{{toolbar.compare}}** abre a comparação de arquivos; num arquivo CSV aparecem **{{toolbar.csvValidate}}** e **{{toolbar.csvQuery}}**, e **{{toolbar.problems}}** aparece quando a análise de código deixa resultados. A barra pode ser escondida em **{{menu.view}} → {{menu.view.toolbar}}**. No lado direito fica o botão que alterna entre visualizar e editar.
+2. **Barra superior**: logo abaixo dos menus, com os comandos do aplicativo. Por padrão é a **{{menu.view.topBarRibbon}}**, com abas; a outra opção é a barra **{{menu.view.topBarSimple}}**, que mostra os ícones adequados ao tipo de documento aberto (veja a seção abaixo). A barra pode ser escondida em **{{menu.view}} → {{menu.view.toolbar}}**. No lado direito fica o botão que alterna entre visualizar e editar.
 3. **Barra lateral** (à esquerda): no topo, uma lista escolhe a área do aplicativo exibida — **{{sidebar.area.files}}** (documentos abertos, explorador da pasta aberta e, com a conta, a nuvem), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e **{{sidebar.area.transfer}}** — e a seta ao lado oculta a barra. Com a barra oculta, a seta na borda esquerda a exibe de novo; **Ctrl+Shift+B** faz o mesmo.
 4. **Abas**: cada documento tem uma aba. Um ponto (●) ao lado do nome indica que há alterações ainda não gravadas no arquivo. **Ctrl+Tab** passa para a próxima aba e **Ctrl+Shift+Tab** volta para a anterior.
 5. **Área de edição**: onde você lê e escreve.
 6. **Painel inferior**: mostra os resultados da busca em arquivos. Ele se abre sozinho quando você usa a busca.
 7. **Barra de status** (embaixo): linha e coluna do cursor, tamanho do arquivo, codificação, tipo de quebra de linha e linguagem do documento.
+
+### Barra superior: faixa de opções ou barra simples
+
+![Faixa de opções na aba {{ribbon.tab.home}}, com o grupo de formatação de um documento Markdown](img/s39-ribbon.png)
+
+A **{{menu.view.topBarRibbon}}** reúne praticamente todas as funções do aplicativo em abas: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** e **{{ribbon.tab.integrations}}**. Cada aba tem grupos com o nome embaixo; os botões grandes são os mais usados e os botões com seta abrem uma lista. Passe o mouse sobre um botão para ver o nome completo e o atalho.
+
+Algumas abas só aparecem quando servem para o documento ativo e ficam destacadas em azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** e **{{ribbon.tab.remote}}** (arquivo aberto de um servidor das Transferências).
+
+![Aba contextual {{ribbon.tab.csv}} da faixa de opções](img/s40-ribbon-csv.png)
+
+Em janelas estreitas a faixa encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita viram um botão com a lista dos comandos. Para ganhar espaço, dê um duplo clique numa aba, use **Ctrl+F1** ou a seta no canto direito: a faixa fica recolhida, só com as abas, e clicar numa aba abre o painel por cima do editor. A escolha fica guardada.
+
+Em **{{menu.view}} → {{menu.view.topBar}}** (ou em **{{menu.preferences}} → {{prefs.title}}**) você troca para a barra **{{menu.view.topBarSimple}}**: só ícones, numa linha. Ela começa sempre com novo, abrir, salvar, salvar todos, desfazer, refazer, buscar e substituir e depois mostra os ícones do tipo de documento aberto: formatação no Markdown, ferramentas de JSON, de CSV, de código, de XML, de HTML e assim por diante. O que não couber na largura da janela vai para o botão **⋯** ({{bar.more}}).
+
+![Barra simples com os ícones de um documento Markdown](img/s41-simple-bar.png)
+
+Em **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}** você escolhe os ícones de cada tipo de documento: escolha o tipo, inclua ou tire ícones com as setas, mude a ordem e inclua separadores. **{{customizeBar.restore}}** volta à lista original daquele tipo.
+
+![Janela {{customizeBar.title}}](img/s42-customize-bar.png)
 
 ## 3. Criar e abrir arquivos
 

@@ -21,12 +21,32 @@ Das bietet Ihnen das Programm:
 ![Hauptfenster mit geöffnetem Ordner und einem Markdown-Dokument](img/s01-main.png)
 
 1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} und {{menu.help}}.
-2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Die Schaltfläche **{{toolbar.compare}}** öffnet den Dateivergleich; in einer CSV-Datei erscheinen **{{toolbar.csvValidate}}** und **{{toolbar.csvQuery}}**, und **{{toolbar.problems}}** erscheint, wenn die Codeanalyse Ergebnisse liefert. Die Symbolleiste lässt sich unter **{{menu.view}} → {{menu.view.toolbar}}** ausblenden. Rechts befindet sich die Schaltfläche, die zwischen Vorschau und Bearbeiten wechselt.
+2. **Obere Leiste**: direkt unter den Menüs, mit den Befehlen der App. Standardmäßig ist es das **{{menu.view.topBarRibbon}}** mit Registerkarten; die andere Möglichkeit ist die Leiste **{{menu.view.topBarSimple}}**, die die passenden Symbole für den Typ des geöffneten Dokuments zeigt (siehe den Abschnitt unten). Die Leiste lässt sich unter **{{menu.view}} → {{menu.view.toolbar}}** ausblenden. Rechts befindet sich die Schaltfläche, die zwischen Ansicht und Bearbeitung wechselt.
 3. **Seitenleiste** (links): Oben wählt eine Liste den angezeigten Bereich der App — **{{sidebar.area.files}}** (geöffnete Dokumente, Explorer des geöffneten Ordners und, mit einem Konto, die Cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** und **{{sidebar.area.transfer}}** — und der Pfeil daneben blendet die Leiste aus. Bei ausgeblendeter Leiste blendet der Pfeil am linken Rand sie wieder ein; **Ctrl+Shift+B** bewirkt dasselbe.
 4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden. **Ctrl+Tab** wechselt zum nächsten Tab, **Ctrl+Shift+Tab** zurück zum vorherigen.
 5. **Bearbeitungsbereich**: Hier lesen und schreiben Sie.
 6. **Unterer Bereich**: zeigt die Ergebnisse der Suche in Dateien. Er öffnet sich von selbst, wenn Sie die Suche verwenden.
 7. **Statusleiste** (unten): Zeile und Spalte des Cursors, Dateigröße, Kodierung, Art der Zeilenenden und die Sprache des Dokuments.
+
+### Obere Leiste: Menüband oder einfache Leiste
+
+![Menüband auf der Registerkarte {{ribbon.tab.home}} mit der Formatierungsgruppe eines Markdown-Dokuments](img/s39-ribbon.png)
+
+Das **{{menu.view.topBarRibbon}}** fasst fast alle Funktionen der App in Registerkarten zusammen: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** und **{{ribbon.tab.integrations}}**. Jede Registerkarte enthält Gruppen mit ihrem Namen darunter; die großen Schaltflächen sind die meistgenutzten, Schaltflächen mit Pfeil öffnen eine Liste. Fahren Sie mit der Maus über eine Schaltfläche, um den vollständigen Namen und das Tastenkürzel zu sehen.
+
+Einige Registerkarten erscheinen nur, wenn sie zum aktiven Dokument passen, und sind blau hervorgehoben: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** und **{{ribbon.tab.remote}}** (eine von einem Server der Übertragungen geöffnete Datei).
+
+![Kontextregisterkarte {{ribbon.tab.csv}} des Menübands](img/s40-ribbon-csv.png)
+
+In schmalen Fenstern schrumpft das Menüband schrittweise: Kleine Schaltflächen verlieren ihren Text, dann werden große Schaltflächen klein und schließlich werden die Gruppen rechts zu einer Schaltfläche mit der Liste der Befehle. Um Platz zu sparen, doppelklicken Sie auf eine Registerkarte, drücken **Strg+F1** oder verwenden den Pfeil in der rechten Ecke: Das Menüband wird auf die Registerkarten minimiert, und ein Klick auf eine Registerkarte öffnet den Bereich über dem Editor. Die Auswahl wird gespeichert.
+
+Unter **{{menu.view}} → {{menu.view.topBar}}** (oder unter **{{menu.preferences}} → {{prefs.title}}**) wechseln Sie zur Leiste **{{menu.view.topBarSimple}}**: nur Symbole in einer Zeile. Sie beginnt immer mit Neu, Öffnen, Speichern, Alle speichern, Rückgängig, Wiederholen, Suchen und Ersetzen und zeigt danach die Symbole für den Typ des geöffneten Dokuments: Formatierung bei Markdown, JSON-, CSV-, Code-, XML-, HTML-Werkzeuge usw. Was nicht in die Fensterbreite passt, landet in der Schaltfläche **⋯** ({{bar.more}}).
+
+![Einfache Leiste mit den Symbolen eines Markdown-Dokuments](img/s41-simple-bar.png)
+
+Unter **{{menu.view}} → {{menu.view.topBar}} → {{menu.view.customizeBar}}** wählen Sie die Symbole für jeden Dokumenttyp: Typ auswählen, Symbole mit den Pfeilen hinzufügen oder entfernen, die Reihenfolge ändern und Trennlinien hinzufügen. **{{customizeBar.restore}}** stellt die ursprüngliche Liste dieses Typs wieder her.
+
+![Fenster {{customizeBar.title}}](img/s42-customize-bar.png)
 
 ## 3. Dateien erstellen und öffnen
 
