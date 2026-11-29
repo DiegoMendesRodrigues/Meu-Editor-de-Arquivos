@@ -4,10 +4,14 @@ import type { Theme } from '@shared/ipc'
 
 /** Preferências de exibição e de edição (guardadas na sessão). */
 export interface ViewValues {
+  /** Exibir → Barra de ferramentas. */
+  toolbarVisible: boolean
   sidebarVisible: boolean
   bottomPanelVisible: boolean
   wordWrap: boolean
   showInvisibles: boolean
+  /** Exibir → Minimapa (visão reduzida do documento à direita do editor). */
+  minimap: boolean
   /** Tab insere espaços (true) ou o caractere de tabulação (false). */
   insertSpaces: boolean
   fontSize: number
@@ -37,10 +41,12 @@ export const DEFAULT_FONT_SIZE = 14
 const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n))
 
 export const useView = create<ViewState>((set) => ({
+  toolbarVisible: true,
   sidebarVisible: true,
   bottomPanelVisible: false,
   wordWrap: false,
   showInvisibles: false,
+  minimap: false,
   insertSpaces: true,
   fontSize: DEFAULT_FONT_SIZE,
   tabSize: 4,

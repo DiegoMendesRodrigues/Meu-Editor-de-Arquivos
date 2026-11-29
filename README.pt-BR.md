@@ -44,7 +44,8 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 - Monaco Editor (o motor do VS Code), com realce de sintaxe, recolhimento de blocos e autocompletar
 - Múltiplos cursores, seleção por coluna (retangular, também com Shift+Ctrl) e edição em várias linhas
 - Abas para vários documentos abertos, com indicador de alterações
-- Ir para a linha, quebra de linha, tamanho da fonte e recuo ajustáveis, tela inteira (F11)
+- Ir para a linha, quebra de linha, tamanho da fonte e recuo ajustáveis, tela inteira (F11); Exibir mostra ou esconde a barra de ferramentas, a barra de status e o minimapa
+- Barra de ferramentas contextual: Comparar arquivos, além de Validar/Consultar CSV em arquivos CSV e Exibir problemas quando a análise de código deixa resultados
 - Exibição de caracteres invisíveis (espaços, tabulações e finais de linha)
 - Coluna dos números de linha com cores nos modos claro e escuro
 - Snippets e macros (gravar, repetir e salvar), paleta de comandos e atalhos de teclado

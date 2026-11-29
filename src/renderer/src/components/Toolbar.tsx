@@ -14,7 +14,9 @@ import {
   CopyX,
   Eye,
   FilePlus,
+  FileCheck2,
   FolderOpen,
+  GitCompareArrows,
   Heading,
   Italic,
   Link,
@@ -34,6 +36,8 @@ import {
   Send,
   Strikethrough,
   Table,
+  TableProperties,
+  TriangleAlert,
   Undo2,
   X,
   type LucideIcon
@@ -44,6 +48,8 @@ import { NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel, type NewType } from '@/newTyp
 import * as md from '@/markdown/editorFormatting'
 import { canPreview, useActiveDocument } from '@/store/documents'
 import { useShortcutText } from '@/keymap/dispatch'
+import { runToolCommand } from '@/docTools/commands'
+import { useProblems } from '@/store/problems'
 import { KEY_COMMAND_BY_ID } from '@/keymap/registry'
 import type { MessageKey } from '@shared/i18n'
 
@@ -78,14 +84,14 @@ function ToolButton({
       // Evita tirar o foco (e a seleção) do editor ao clicar no botão.
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className="mea-toolbar-icon rounded p-1.5 text-zinc-700 hover:bg-zinc-200 active:bg-zinc-300 disabled:pointer-events-none disabled:text-zinc-300"
+      className="mea-toolbar-icon shrink-0 rounded p-[5px] text-zinc-700 hover:bg-zinc-200 active:bg-zinc-300 disabled:pointer-events-none disabled:text-zinc-300"
     >
       <Icon size={17} strokeWidth={1.75} />
     </button>
   )
 }
 
-const Divider = () => <div className="mx-1 h-5 w-px bg-zinc-300" />
+const Divider = () => <div className="mx-1 h-5 w-px shrink-0 bg-zinc-300" />
 
 const HEADINGS = [
   { level: 1, className: 'text-xl font-semibold' },
@@ -111,7 +117,7 @@ function NewMenu() {
     </DropdownMenu.Item>
   )
   return (
-    <div className="flex items-center">
+    <div className="flex shrink-0 items-center">
       <ToolButton icon={FilePlus} label={tip('file.new', 'toolbar.new')} onClick={() => cmd.newFile()} />
       <DropdownMenu.Root modal={false}>
         <DropdownMenu.Trigger
@@ -161,7 +167,7 @@ function HeadingMenu({ disabled }: { disabled: boolean }) {
         title={t('toolbar.headings')}
         aria-label={t('toolbar.headings')}
         onMouseDown={(e) => e.preventDefault()}
-        className="mea-toolbar-icon flex items-center rounded p-1.5 text-zinc-700 outline-none hover:bg-zinc-200 disabled:pointer-events-none disabled:text-zinc-300 data-[state=open]:bg-zinc-200"
+        className="mea-toolbar-icon flex shrink-0 items-center rounded p-[5px] text-zinc-700 outline-none hover:bg-zinc-200 disabled:pointer-events-none disabled:text-zinc-300 data-[state=open]:bg-zinc-200"
       >
         <Heading size={17} strokeWidth={1.75} />
         <ChevronDown size={12} />
@@ -200,9 +206,15 @@ export function Toolbar() {
   const formatOff = !isMarkdown
   // Desfazer/refazer: no JSON em árvore não há o que desfazer; no Markdown formatado, sim.
   const historyOff = previewing && !isMarkdown
+  // CSV não tem linguagem própria no editor (é texto): vale a extensão do arquivo.
+  const isCsv = !!doc && /\.(csv|tsv)$/i.test(doc.name)
+  // "Exibir problemas" só aparece quando a análise de código deixou resultados.
+  const problemCount = useProblems((s) => s.problems.length)
 
   return (
-    <div className="flex h-9 shrink-0 items-center gap-0.5 border-b border-border bg-surface px-2">
+    <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border bg-surface px-2">
+      {/* Em janelas estreitas os ícones rolam na horizontal; o botão à direita fica sempre inteiro. */}
+      <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]" data-testid="toolbar-icons">
       <NewMenu />
       <ToolButton icon={FolderOpen} label={tip('file.open', 'toolbar.open')} onClick={() => void cmd.openFile()} />
       <ToolButton icon={Save} label={tip('file.save', 'toolbar.save')} onClick={() => void cmd.save()} />
@@ -224,6 +236,7 @@ export function Toolbar() {
       <Divider />
       <ToolButton icon={Search} label={tip('search.find', 'toolbar.find')} onClick={cmd.find} disabled={previewing} />
       <ToolButton icon={Replace} label={tip('search.replace', 'toolbar.replace')} onClick={cmd.replace} disabled={previewing} />
+      <ToolButton icon={GitCompareArrows} label={tip('tools.compare', 'toolbar.compare')} onClick={cmd.openCompare} />
 
       {isMarkdown && (
         <>
@@ -250,13 +263,30 @@ export function Toolbar() {
         </>
       )}
 
-      <div className="ml-auto flex items-center gap-2">
+      {isCsv && !previewing && (
+        <>
+          <Divider />
+          <ToolButton icon={FileCheck2} label={tip('csv.validate', 'toolbar.csvValidate')} onClick={() => runToolCommand('csv.validate')} />
+          <ToolButton icon={TableProperties} label={tip('csv.query', 'toolbar.csvQuery')} onClick={() => runToolCommand('csv.query')} />
+        </>
+      )}
+
+      {problemCount > 0 && (
+        <>
+          <Divider />
+          <ToolButton icon={TriangleAlert} label={tip('lint.panel', 'toolbar.problems')} onClick={() => runToolCommand('lint.panel')} />
+        </>
+      )}
+
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2">
         {hasPreview && (
           <button
             type="button"
             onClick={cmd.togglePreview}
             title={tip('view.togglePreview', 'toolbar.togglePreview')}
-            className="flex items-center gap-1.5 rounded border border-border px-2.5 py-1 text-zinc-700 hover:bg-zinc-100"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-border px-2.5 py-1 text-zinc-700 hover:bg-zinc-100"
           >
             {previewing ? <Pencil size={14} /> : isMarkdown ? <Eye size={14} /> : isApi ? <Send size={14} /> : <ListTree size={14} />}
             {previewing ? t('toolbar.editText') : isMarkdown ? t('toolbar.preview') : isApi ? t('apiClient.builder') : t('toolbar.tree')}

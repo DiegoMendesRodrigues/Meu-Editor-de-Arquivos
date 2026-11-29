@@ -39,7 +39,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   const setCursor = useDocuments((s) => s.setCursor)
   // Só os campos usados aqui: o editor não é redesenhado quando outras preferências mudam.
   const view = useView(
-    useShallow((s) => ({ fontSize: s.fontSize, wordWrap: s.wordWrap, showInvisibles: s.showInvisibles, tabSize: s.tabSize, insertSpaces: s.insertSpaces }))
+    useShallow((s) => ({ fontSize: s.fontSize, wordWrap: s.wordWrap, showInvisibles: s.showInvisibles, minimap: s.minimap, tabSize: s.tabSize, insertSpaces: s.insertSpaces }))
   )
   const locale = useLocale((s) => s.locale)
   const fontFamily = usePrefs((s) => s.prefs.editorFontFamily)
@@ -149,7 +149,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
         automaticLayout: true,
         fontSize: view.fontSize,
         fontFamily: editorFontFamily(fontFamily),
-        minimap: { enabled: false },
+        minimap: { enabled: view.minimap },
         wordWrap: view.wordWrap ? 'on' : 'off',
         renderWhitespace: view.showInvisibles ? 'all' : 'selection',
         renderControlCharacters: view.showInvisibles,

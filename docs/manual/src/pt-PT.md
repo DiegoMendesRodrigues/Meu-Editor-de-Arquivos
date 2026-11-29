@@ -21,7 +21,7 @@ O que vai encontrar:
 ![Ecrã principal com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
 1. **Barra de menus** (no topo): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, guardar, guardar todos, fechar, fechar todos, imprimir, cortar, copiar, colar, aumentar, diminuir e repor o tamanho do tipo de letra, anular, refazer, procurar e substituir. Os botões de formatação aparecem quando o documento é Markdown. No lado direito fica o botão que alterna entre pré-visualizar e editar.
+2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, guardar, guardar todos, fechar, fechar todos, imprimir, cortar, copiar, colar, aumentar, diminuir e repor o tamanho do tipo de letra, anular, refazer, procurar e substituir. Os botões de formatação aparecem quando o documento é Markdown. O botão **{{toolbar.compare}}** abre a comparação de ficheiros; num ficheiro CSV aparecem **{{toolbar.csvValidate}}** e **{{toolbar.csvQuery}}**, e **{{toolbar.problems}}** aparece quando a análise de código deixa resultados. A barra pode ser escondida em **{{menu.view}} → {{menu.view.toolbar}}**. No lado direito fica o botão que alterna entre pré-visualizar e editar.
 3. **Barra lateral** (à esquerda): no topo, uma lista escolhe a área da aplicação mostrada — **{{sidebar.area.files}}** (documentos abertos, explorador da pasta aberta e, com a conta, a nuvem), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e **{{sidebar.area.transfer}}** — e a seta ao lado oculta a barra. Com a barra oculta, a seta na margem esquerda volta a mostrá-la; **Ctrl+Shift+B** faz o mesmo.
 4. **Separadores**: cada documento tem o seu. Um ponto (●) junto ao nome indica que há alterações ainda não gravadas no ficheiro. **Ctrl+Tab** passa para o separador seguinte e **Ctrl+Shift+Tab** volta ao anterior.
 5. **Área de edição**: onde lê e escreve.
@@ -97,6 +97,7 @@ Os comandos de edição ficam em **{{menu.edit}}** e as opções de visualizaç�
 - **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} e o tamanho da tabulação (2, 4 ou 8 colunas).
 - **{{menu.view.invisibles}} (Alt+Shift+V):** mostra os espaços (·), as tabulações (→) e o fim de cada linha (¶). É ótimo para encontrar espaços a mais.
 - **{{menu.view.wordWrap}}** (Alt+Z) e **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** ajudam a ler ficheiros compridos.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** e **{{menu.view.minimap}}** mostram ou escondem a barra de ferramentas, a barra de estado e o minimapa (a vista reduzida do documento à direita do editor). A escolha fica guardada.
 - **Tamanho do tipo de letra:** Ctrl++ aumenta, Ctrl+- diminui e Ctrl+0 repõe o tamanho predefinido.
 - **Indentação:** em **{{menu.edit}}**, escolha entre espaços ou tabulação e o tamanho (2, 4 ou 8 colunas).
 - **{{menu.view.fullScreen}}** (F11, em **{{menu.view}}**): mostra só o documento, a ocupar o ecrã todo. Prima F11 outra vez, ou clique no botão do canto superior direito, para sair.
@@ -502,7 +503,7 @@ O menu **{{menu.preferences}}** reúne as definições da aplicação e a conta 
 Em **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
 - **{{prefs.language}}:** o idioma da aplicação (o mesmo de **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de estado.
+- **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de estado (o mesmo que **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}}:** a cor dos ícones da barra de ferramentas.
 - **{{prefs.dir}}:** a pasta em que as janelas Abrir e Guardar começam. **{{prefs.dir.document}}** usa a pasta do documento em uso; **{{prefs.dir.remember}}** volta à última pasta usada; **{{prefs.dir.custom}}** usa sempre a pasta escolhida em **{{prefs.dir.choose}}**.
 - **{{prefs.recent}}:** quantos ficheiros aparecem nos ficheiros recentes (de 0 a 20).

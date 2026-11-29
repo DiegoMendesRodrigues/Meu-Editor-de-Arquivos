@@ -21,7 +21,7 @@ Das bietet Ihnen das Programm:
 ![Hauptfenster mit geöffnetem Ordner und einem Markdown-Dokument](img/s01-main.png)
 
 1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} und {{menu.help}}.
-2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts befindet sich die Schaltfläche, die zwischen Vorschau und Bearbeiten wechselt.
+2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Die Schaltfläche **{{toolbar.compare}}** öffnet den Dateivergleich; in einer CSV-Datei erscheinen **{{toolbar.csvValidate}}** und **{{toolbar.csvQuery}}**, und **{{toolbar.problems}}** erscheint, wenn die Codeanalyse Ergebnisse liefert. Die Symbolleiste lässt sich unter **{{menu.view}} → {{menu.view.toolbar}}** ausblenden. Rechts befindet sich die Schaltfläche, die zwischen Vorschau und Bearbeiten wechselt.
 3. **Seitenleiste** (links): Oben wählt eine Liste den angezeigten Bereich der App — **{{sidebar.area.files}}** (geöffnete Dokumente, Explorer des geöffneten Ordners und, mit einem Konto, die Cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** und **{{sidebar.area.transfer}}** — und der Pfeil daneben blendet die Leiste aus. Bei ausgeblendeter Leiste blendet der Pfeil am linken Rand sie wieder ein; **Ctrl+Shift+B** bewirkt dasselbe.
 4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden. **Ctrl+Tab** wechselt zum nächsten Tab, **Ctrl+Shift+Tab** zurück zum vorherigen.
 5. **Bearbeitungsbereich**: Hier lesen und schreiben Sie.
@@ -97,6 +97,7 @@ Die Bearbeitungsbefehle finden Sie unter **{{menu.edit}}**, die Anzeigeoptionen 
 - **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} und die Tabulatorbreite (2, 4 oder 8 Spalten).
 - **{{menu.view.invisibles}} (Alt+Shift+V):** zeigt Leerzeichen (·), Tabulatoren (→) und das Ende jeder Zeile (¶). Damit finden Sie überflüssige Leerzeichen sofort.
 - **{{menu.view.wordWrap}}** (Alt+Z) und **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** helfen beim Lesen langer Dateien.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** und **{{menu.view.minimap}}** blenden die Symbolleiste, die Statusleiste und die Minimap (die verkleinerte Ansicht des Dokuments rechts im Editor) ein oder aus. Die Auswahl wird gespeichert.
 - **Schriftgröße:** Ctrl++ vergrößert, Ctrl+- verkleinert und Ctrl+0 stellt die Standardgröße wieder her.
 - **Einrückung:** Wählen Sie unter **{{menu.edit}}** zwischen Leerzeichen und Tabulator sowie die Größe (2, 4 oder 8 Spalten).
 - **{{menu.view.fullScreen}}** (F11, unter **{{menu.view}}**): zeigt nur das Dokument, bildschirmfüllend. Drücken Sie erneut F11 oder klicken Sie auf die Schaltfläche oben rechts, um den Modus zu verlassen.
@@ -502,7 +503,7 @@ Das Menü **{{menu.preferences}}** fasst die Einstellungen der App und das Cloud
 Unter **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
 - **{{prefs.language}}:** die Sprache der App (dieselbe wie unter **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}}:** Aktivieren Sie **{{prefs.statusBar.hide}}**, um die Statusleiste auszublenden.
+- **{{prefs.statusBar}}:** Aktivieren Sie **{{prefs.statusBar.hide}}**, um die Statusleiste auszublenden (wie **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}}:** die Farbe der Symbole in der Symbolleiste.
 - **{{prefs.dir}}:** der Ordner, in dem die Fenster Öffnen und Speichern beginnen. **{{prefs.dir.document}}** nutzt den Ordner des aktuellen Dokuments; **{{prefs.dir.remember}}** kehrt zum zuletzt genutzten Ordner zurück; **{{prefs.dir.custom}}** nutzt immer den mit **{{prefs.dir.choose}}** gewählten Ordner.
 - **{{prefs.recent}}:** wie viele Dateien unter Zuletzt geöffnet erscheinen (0 bis 20).

@@ -330,10 +330,12 @@ export interface SessionData {
   activeIndex: number
   documents: SessionDocument[]
   view: {
+    toolbarVisible?: boolean
     sidebarVisible: boolean
     bottomPanelVisible: boolean
     wordWrap: boolean
     showInvisibles: boolean
+    minimap?: boolean
     insertSpaces?: boolean
     fontSize?: number
     tabSize?: number

@@ -169,7 +169,7 @@ O aplicativo não traz um endereço de servidor embutido. Em **Conta → Entrar 
 - Windows: `%APPDATA%\Meu Editor de Arquivos`
 - Linux: `~/.config/Meu Editor de Arquivos`
 
-Ali ficam a sessão, as preferências, os logs, o cofre de segredos do Cliente de API, as configurações da IA, as do Git (`git-settings.json`), a conexão com o GitHub (`github-settings.json`, e o token cifrado em `github-secrets.json`) e os dados da Transferência de Arquivos (`transfer-connections.json` sem segredos, `transfer-settings.json`, senhas e chaves cifradas em `transfer-secrets.json` e as cópias de trabalho dos arquivos remotos em `transfer-work/`). Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
+Ali ficam a sessão (documentos abertos e as opções do menu Exibir, como barra de ferramentas, quebra de linha e minimapa), as preferências (inclusive se a barra de status aparece), os logs, o cofre de segredos do Cliente de API, as configurações da IA, as do Git (`git-settings.json`), a conexão com o GitHub (`github-settings.json`, e o token cifrado em `github-secrets.json`) e os dados da Transferência de Arquivos (`transfer-connections.json` sem segredos, `transfer-settings.json`, senhas e chaves cifradas em `transfer-secrets.json` e as cópias de trabalho dos arquivos remotos em `transfer-work/`). Seus documentos são sempre salvos onde você escolher. Tudo funciona sem internet, inclusive o corretor ortográfico e o assistente de IA local (que precisa do [Ollama](https://ollama.com/), instalável pelo painel do assistente).
 
 ---
 

@@ -21,7 +21,7 @@ Ce que vous y trouverez :
 ![Écran principal avec un dossier ouvert et un document Markdown](img/s01-main.png)
 
 1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} et {{menu.help}}.
-2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouve le bouton qui bascule entre l'aperçu et la modification.
+2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. Le bouton **{{toolbar.compare}}** ouvre la comparaison de fichiers ; dans un fichier CSV apparaissent **{{toolbar.csvValidate}}** et **{{toolbar.csvQuery}}**, et **{{toolbar.problems}}** apparaît quand l’analyse de code laisse des résultats. La barre peut être masquée dans **{{menu.view}} → {{menu.view.toolbar}}**. À droite se trouve le bouton qui bascule entre l'aperçu et la modification.
 3. **Barre latérale** (à gauche) : en haut, une liste choisit la zone de l'application affichée — **{{sidebar.area.files}}** (documents ouverts, explorateur du dossier ouvert et, avec un compte, le cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** et **{{sidebar.area.transfer}}** — et la flèche à côté masque la barre. Barre masquée, la flèche du bord gauche la réaffiche ; **Ctrl+Shift+B** fait de même.
 4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier. **Ctrl+Tab** passe à l'onglet suivant et **Ctrl+Shift+Tab** revient au précédent.
 5. **Zone d'édition** : c'est là que vous lisez et écrivez.
@@ -97,6 +97,7 @@ Les commandes de modification se trouvent dans **{{menu.edit}}** et les options 
 - **{{menu.edit.indentation}} :** {{menu.edit.indentSpaces}} et la taille de la tabulation (2, 4 ou 8 colonnes).
 - **{{menu.view.invisibles}} (Alt+Shift+V) :** affiche les espaces (·), les tabulations (→) et la fin de chaque ligne (¶). Très pratique pour repérer les espaces en trop.
 - **{{menu.view.wordWrap}}** (Alt+Z) et **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** aident à lire les longs fichiers.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** et **{{menu.view.minimap}}** affichent ou masquent la barre d'outils, la barre d'état et la minimap (la vue réduite du document à droite de l’éditeur). Le choix est conservé.
 - **Taille de la police :** Ctrl++ l'agrandit, Ctrl+- la réduit et Ctrl+0 rétablit la taille par défaut.
 - **Indentation :** dans **{{menu.edit}}**, choisissez entre espaces et tabulation, ainsi que la taille (2, 4 ou 8 colonnes).
 - **{{menu.view.fullScreen}}** (F11, dans **{{menu.view}}**) : affiche uniquement le document, sur tout l’écran. Appuyez de nouveau sur F11, ou cliquez sur le bouton en haut à droite, pour en sortir.
@@ -502,7 +503,7 @@ Le menu **{{menu.preferences}}** regroupe les paramètres de l'application et le
 Dans **{{menu.preferences}} → {{menu.prefs.preferences}}** :
 
 - **{{prefs.language}} :** la langue de l'application (la même que **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}} :** cochez **{{prefs.statusBar.hide}}** pour cacher la barre d'état.
+- **{{prefs.statusBar}} :** cochez **{{prefs.statusBar.hide}}** pour cacher la barre d'état (comme **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}} :** la couleur des icônes de la barre d'outils.
 - **{{prefs.dir}} :** le dossier où s'ouvrent les fenêtres Ouvrir et Enregistrer. **{{prefs.dir.document}}** utilise le dossier du document en cours ; **{{prefs.dir.remember}}** revient au dernier dossier utilisé ; **{{prefs.dir.custom}}** utilise toujours le dossier choisi avec **{{prefs.dir.choose}}**.
 - **{{prefs.recent}} :** combien de fichiers apparaissent dans Fichiers récents (de 0 à 20).

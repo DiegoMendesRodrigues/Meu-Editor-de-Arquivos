@@ -122,11 +122,14 @@ export const KEY_COMMANDS: KeyCommand[] = [
 
   // Exibir
   { id: 'view.togglePreview', group: 'menu.view', label: label('menu.view.togglePreview'), keys: ['Ctrl+Shift+E'], run: cmd.togglePreview },
+  { id: 'view.toolbar', group: 'menu.view', label: label('menu.view.toolbar'), run: () => useView.getState().toggle('toolbarVisible') },
   { id: 'view.sidebar', group: 'menu.view', label: label('menu.view.sidebar'), keys: ['Ctrl+Shift+B'], run: () => useView.getState().toggle('sidebarVisible') },
   { id: 'view.bottomPanel', group: 'menu.view', label: label('menu.view.bottomPanel'), run: () => useView.getState().toggle('bottomPanelVisible') },
+  { id: 'view.statusBar', group: 'menu.view', label: label('menu.view.statusBar'), run: () => cmd.toggleStatusBar() },
   { id: 'view.fullScreen', group: 'menu.view', label: label('menu.view.fullScreen'), keys: ['F11'], run: cmd.toggleFullScreen, inTerminal: true },
   { id: 'view.wordWrap', group: 'menu.view', label: label('menu.view.wordWrap'), keys: ['Alt+Z'], run: () => useView.getState().toggle('wordWrap') },
   { id: 'view.invisibles', group: 'menu.view', label: label('menu.view.invisibles'), keys: ['Alt+Shift+V'], run: () => useView.getState().toggle('showInvisibles') },
+  { id: 'view.minimap', group: 'menu.view', label: label('menu.view.minimap'), run: () => useView.getState().toggle('minimap') },
   { id: 'view.fontIncrease', group: 'menu.view', label: label('menu.view.fontIncrease'), keys: ['Ctrl+=', 'Ctrl+Num+'], run: cmd.zoomIn },
   { id: 'view.fontDecrease', group: 'menu.view', label: label('menu.view.fontDecrease'), keys: ['Ctrl+-', 'Ctrl+Num-'], run: cmd.zoomOut },
   { id: 'view.fontReset', group: 'menu.view', label: label('menu.view.fontReset'), keys: ['Ctrl+0', 'Ctrl+Num0'], run: cmd.zoomReset },

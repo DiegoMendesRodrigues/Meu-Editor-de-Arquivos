@@ -16,6 +16,7 @@ import { getActiveEditor, revealInDocument, runEditorAction } from '@/editor/edi
 import { useSearch } from '@/store/search'
 import { useProblems } from '@/store/problems'
 import { useView } from '@/store/view'
+import { usePrefs } from '@/store/prefs'
 import { pushToCloud, requestCloudSave } from '@/cloud'
 import { storageMode } from '@/store/cloud'
 import { useDialogs } from '@/store/dialogs'
@@ -351,6 +352,12 @@ export function toggleFullScreen(): void {
   const on = !useView.getState().fullScreen
   useView.getState().setFullScreen(on)
   void window.api.setFullScreen(on)
+}
+
+/** Exibir → Barra de status: a mesma opção de Preferências (gravada em preferences.json). */
+export function toggleStatusBar(): void {
+  const prefs = usePrefs.getState()
+  void prefs.update({ statusBarHidden: !prefs.prefs.statusBarHidden })
 }
 
 export const openHash = (algorithm: HashAlgorithm): void => useDialogs.getState().showHash(algorithm)

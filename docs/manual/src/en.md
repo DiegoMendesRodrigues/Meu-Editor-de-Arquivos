@@ -21,7 +21,7 @@ What you will find in it:
 ![Main screen with a folder open and a Markdown document](img/s01-main.png)
 
 1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} and {{menu.help}}.
-2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. On the right is the button that switches between preview and editing.
+2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. The **{{toolbar.compare}}** button opens the file comparison; in a CSV file, **{{toolbar.csvValidate}}** and **{{toolbar.csvQuery}}** appear, and **{{toolbar.problems}}** appears when code analysis leaves results. You can hide the toolbar in **{{menu.view}} → {{menu.view.toolbar}}**. On the right is the button that switches between preview and editing.
 3. **Sidebar** (on the left): at the top, a list chooses the app area shown — **{{sidebar.area.files}}** (open documents, the explorer for the open folder and, with an account, the cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** and **{{sidebar.area.transfer}}** — and the arrow next to it hides the sidebar. With the sidebar hidden, the arrow on the left edge shows it again; **Ctrl+Shift+B** does the same.
 4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file. **Ctrl+Tab** moves to the next tab and **Ctrl+Shift+Tab** goes back to the previous one.
 5. **Editing area**: where you read and write.
@@ -97,6 +97,7 @@ Editing commands are in **{{menu.edit}}** and display options are in **{{menu.vi
 - **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} and the tab size (2, 4 or 8 columns).
 - **{{menu.view.invisibles}} (Alt+Shift+V):** shows spaces (·), tabs (→) and the end of each line (¶). It is great for finding stray spaces.
 - **{{menu.view.wordWrap}}** (Alt+Z) and **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** help you read long files.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** and **{{menu.view.minimap}}** show or hide the toolbar, the status bar and the minimap (the scaled-down view of the document to the right of the editor). Your choice is kept.
 - **Font size:** Ctrl++ makes it larger, Ctrl+- makes it smaller and Ctrl+0 restores the default.
 - **Indentation:** in **{{menu.edit}}**, choose between spaces and tabs and the size (2, 4 or 8 columns).
 - **{{menu.view.fullScreen}}** (F11, in **{{menu.view}}**): shows only the document, filling the whole screen. Press F11 again, or click the button in the top right corner, to leave.
@@ -502,7 +503,7 @@ The **{{menu.preferences}}** menu gathers the app settings and the cloud account
 In **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
 - **{{prefs.language}}:** the app language (the same as **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}}:** check **{{prefs.statusBar.hide}}** to hide the status bar.
+- **{{prefs.statusBar}}:** check **{{prefs.statusBar.hide}}** to hide the status bar (the same as **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}}:** the color of the toolbar icons.
 - **{{prefs.dir}}:** the folder where the Open and Save windows start. **{{prefs.dir.document}}** uses the folder of the current document; **{{prefs.dir.remember}}** goes back to the last folder used; **{{prefs.dir.custom}}** always uses the folder picked with **{{prefs.dir.choose}}**.
 - **{{prefs.recent}}:** how many files appear in Recent files (0 to 20).

@@ -981,7 +981,7 @@ test.describe('Cliente de API (fase 0)', () => {
     await page.getByRole('menuitem', { name: 'Testar requisições e APIs' }).click()
     await page.getByRole('menuitem', { name: /Cliente de API/ }).click()
     await expect(page.getByTestId('api-request')).toBeVisible()
-    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
     await page.getByRole('menuitem', { name: 'Novo - Cliente de API' }).hover()
     await page.getByRole('menuitem', { name: '.apireq (arquivo de requisição de API)' }).click()
     await expect(docTab(page)).toContainText('Sem título 3.apireq')
@@ -1101,7 +1101,7 @@ test.describe('marcadores', () => {
 
 test.describe('menu Arquivo', () => {
   test('os itens de Novo vêm antes de Abrir, com os submenus do botão Novo', async ({ page }) => {
-    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
     const items = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
     // O texto de cada item traz o atalho no fim: compara só o nome.
     const labels = ['Novo (.md)', 'Novo (.txt)', 'Novo - Programação', 'Novo - Scripts', 'Novo - Web', 'Novo - Dados e configuração', 'Novo - Cliente de API', 'Abrir...']
@@ -1120,12 +1120,12 @@ test.describe('menu Arquivo', () => {
       ['Novo - Dados e configuração', '.yaml (YAML)', 'Sem título 5.yaml'],
       ['Novo - Cliente de API', '.apienv (ambiente de API)', 'Sem título 6.apienv']
     ]) {
-      if (submenu !== 'Novo - Programação') await page.getByRole('button', { name: 'Arquivo' }).click()
+      if (submenu !== 'Novo - Programação') await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
       await page.getByRole('menuitem', { name: submenu }).hover()
       await page.getByRole('menuitem', { name: item, exact: true }).click()
       await expect(page.getByRole('tab', { selected: true })).toContainText(tab)
     }
-    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
     await page.getByRole('menuitem', { name: /^Novo \(\.txt\)/ }).click()
     await expect(page.getByRole('tab', { selected: true })).toContainText('Sem título 7.txt')
   })
@@ -1160,7 +1160,7 @@ test.describe('menu Arquivo', () => {
     await stubOpenDialog(app, [workspace.file('notas.txt')])
     await page.keyboard.press('Control+O')
     await expect(page.locator('.view-lines')).toContainText('primeira laranja')
-    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
     await page.getByRole('menuitem', { name: /^Imprimir/ }).click()
     await expect.poll(async () => (await printed()).length).toBe(2)
     const txt = (await printed())[1]!

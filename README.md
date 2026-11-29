@@ -44,7 +44,8 @@ Building the Windows installer or portable version yourself is described in [INS
 - Monaco Editor (the engine behind VS Code), with syntax highlighting, code folding and autocomplete
 - Multiple cursors, column (rectangular) selection (also with Shift+Ctrl) and multi-line editing
 - Tabs for many open documents, with change indicators
-- Go to line, word wrap, adjustable font size and indentation, full screen (F11)
+- Go to line, word wrap, adjustable font size and indentation, full screen (F11); View shows or hides the toolbar, the status bar and the minimap
+- Context-aware toolbar: Compare files, plus Validate/Query CSV in CSV files and Show problems when code analysis leaves results
 - Show invisible characters (spaces, tabs and line endings)
 - Line-number column with colors for both the light and dark modes
 - Snippets and macros (record, replay and save), command palette and keyboard shortcuts

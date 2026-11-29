@@ -21,7 +21,7 @@ O que você encontra nele:
 ![Tela principal do aplicativo com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
 1. **Barra de menus** (no alto): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. No lado direito fica o botão que alterna entre visualizar e editar.
+2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. O botão **{{toolbar.compare}}** abre a comparação de arquivos; num arquivo CSV aparecem **{{toolbar.csvValidate}}** e **{{toolbar.csvQuery}}**, e **{{toolbar.problems}}** aparece quando a análise de código deixa resultados. A barra pode ser escondida em **{{menu.view}} → {{menu.view.toolbar}}**. No lado direito fica o botão que alterna entre visualizar e editar.
 3. **Barra lateral** (à esquerda): no topo, uma lista escolhe a área do aplicativo exibida — **{{sidebar.area.files}}** (documentos abertos, explorador da pasta aberta e, com a conta, a nuvem), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e **{{sidebar.area.transfer}}** — e a seta ao lado oculta a barra. Com a barra oculta, a seta na borda esquerda a exibe de novo; **Ctrl+Shift+B** faz o mesmo.
 4. **Abas**: cada documento tem uma aba. Um ponto (●) ao lado do nome indica que há alterações ainda não gravadas no arquivo. **Ctrl+Tab** passa para a próxima aba e **Ctrl+Shift+Tab** volta para a anterior.
 5. **Área de edição**: onde você lê e escreve.
@@ -97,6 +97,7 @@ Os comandos de edição ficam em **{{menu.edit}}**, e os de exibição em **{{me
 - **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} e o tamanho da tabulação (2, 4 ou 8 colunas).
 - **{{menu.view.invisibles}} (Alt+Shift+V):** mostra os espaços (·), as tabulações (→) e o fim de cada linha (¶). É ótimo para achar espaços sobrando.
 - **{{menu.view.wordWrap}}** (Alt+Z) e **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** ajudam a ler arquivos longos.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** e **{{menu.view.minimap}}** mostram ou escondem a barra de ferramentas, a barra de status e o minimapa (a visão reduzida do documento à direita do editor). A escolha fica guardada.
 - **Tamanho da letra:** Ctrl++ aumenta, Ctrl+- diminui e Ctrl+0 volta ao tamanho padrão.
 - **Indentação:** em **{{menu.edit}}**, escolha entre espaços ou tabulação e o tamanho (2, 4 ou 8 colunas).
 - **{{menu.view.fullScreen}}** (F11, em **{{menu.view}}**): mostra só o documento, ocupando a tela toda. Pressione F11 de novo, ou clique no botão do canto superior direito, para sair.
@@ -502,7 +503,7 @@ O menu **{{menu.preferences}}** reúne as configurações do aplicativo e a cont
 Em **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
 - **{{prefs.language}}:** o idioma do aplicativo (o mesmo de **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de status.
+- **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de status (o mesmo que **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}}:** a cor dos ícones da barra de ferramentas.
 - **{{prefs.dir}}:** a pasta em que as janelas Abrir e Salvar começam. **{{prefs.dir.document}}** usa a pasta do documento em uso; **{{prefs.dir.remember}}** volta à última pasta usada; **{{prefs.dir.custom}}** usa sempre a pasta escolhida em **{{prefs.dir.choose}}**.
 - **{{prefs.recent}}:** quantos arquivos aparecem em Arquivos recentes (de 0 a 20).

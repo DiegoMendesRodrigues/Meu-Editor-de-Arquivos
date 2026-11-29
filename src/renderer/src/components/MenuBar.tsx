@@ -9,6 +9,7 @@ import { API_NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel } from '@/newTypes'
 import { useAccount } from '@/store/account'
 import { useLibrary } from '@/store/library'
 import { useView } from '@/store/view'
+import { usePrefs } from '@/store/prefs'
 import { useSpelling } from '@/store/spelling'
 import { HIDEABLE_SECTIONS, SIDEBAR_AREAS, type SidebarSectionId } from '@/store/sidebarLayout'
 import { SIDEBAR_AREA_LABELS, toggleSectionVisible, useCanShowSection, useSectionVisible } from '@/sidebarVisibility'
@@ -123,6 +124,7 @@ function Menu({ title, items }: { title: string; items: Entry[] }) {
 export function MenuBar() {
   const t = useT()
   const view = useView()
+  const statusBarHidden = usePrefs((s) => s.prefs.statusBarHidden)
   const spelling = useSpelling()
   const sectionVisible = useSectionVisible()
   const canShowSection = useCanShowSection()
@@ -329,6 +331,7 @@ export function MenuBar() {
       items: [
         { label: t('menu.view.togglePreview'), shortcut: k('view.togglePreview'), action: cmd.togglePreview },
         'separator',
+        { label: t('menu.view.toolbar'), shortcut: k('view.toolbar'), checked: view.toolbarVisible, action: () => view.toggle('toolbarVisible') },
         { label: t('menu.view.sidebar'), shortcut: k('view.sidebar'), checked: view.sidebarVisible, action: () => view.toggle('sidebarVisible') },
         {
           label: t('menu.view.sidebarAreas'),
@@ -344,6 +347,7 @@ export function MenuBar() {
           }))
         },
         { label: t('menu.view.bottomPanel'), shortcut: k('view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
+        { label: t('menu.view.statusBar'), shortcut: k('view.statusBar'), checked: !statusBarHidden, action: cmd.toggleStatusBar },
         { label: t('menu.view.fullScreen'), shortcut: k('view.fullScreen'), checked: view.fullScreen, action: cmd.toggleFullScreen },
         'separator',
         {
@@ -358,6 +362,7 @@ export function MenuBar() {
         'separator',
         { label: t('menu.view.wordWrap'), shortcut: k('view.wordWrap'), checked: view.wordWrap, action: () => view.toggle('wordWrap') },
         { label: t('menu.view.invisibles'), shortcut: k('view.invisibles'), checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
+        { label: t('menu.view.minimap'), shortcut: k('view.minimap'), checked: view.minimap, action: () => view.toggle('minimap') },
         'separator',
         { label: t('menu.view.fontIncrease'), shortcut: k('view.fontIncrease'), action: cmd.zoomIn },
         { label: t('menu.view.fontDecrease'), shortcut: k('view.fontDecrease'), action: cmd.zoomOut },

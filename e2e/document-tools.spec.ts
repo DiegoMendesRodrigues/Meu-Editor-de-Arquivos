@@ -156,3 +156,59 @@ test.describe('Visualização hexadecimal e exportação', () => {
     await expect(dialog.getByTestId('compare-summary')).toHaveText('1 diferença')
   })
 })
+
+test.describe('Exibir e barra de ferramentas', () => {
+  test('Exibir liga e desliga a barra de ferramentas, a barra de status e o minimapa', async ({ app, page, workspace }) => {
+    await openWith(app, page, workspace.file('notas-curtas.txt'), 'uma linha\n', 'uma linha')
+    await page.getByRole('button', { name: 'Exibir', exact: true }).click()
+    const items = page.locator('[role=menu]').first()
+    await expect(items.getByRole('menuitem', { name: /^Barra de ferramentas/ })).toBeVisible()
+    await expect(items.getByRole('menuitem', { name: /^Barra de status/ })).toBeVisible()
+    await expect(items.getByRole('menuitem', { name: /^Minimapa/ })).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    await menu(page, 'Exibir', /^Barra de ferramentas/)
+    await expect(page.locator('.mea-toolbar-icon')).toHaveCount(0)
+    await menu(page, 'Exibir', /^Barra de ferramentas/)
+    await expect(page.locator('.mea-toolbar-icon').first()).toBeVisible()
+
+    await expect(page.locator('footer')).toBeVisible()
+    await menu(page, 'Exibir', /^Barra de status/)
+    await expect(page.locator('footer')).toBeHidden()
+    await menu(page, 'Exibir', /^Barra de status/)
+    await expect(page.locator('footer')).toBeVisible()
+
+    const minimapWidth = (): Promise<number> =>
+      page.locator('.monaco-editor .minimap').first().evaluate((el) => el.getBoundingClientRect().width).catch(() => 0)
+    expect(await minimapWidth()).toBe(0)
+    await menu(page, 'Exibir', /^Minimapa/)
+    await expect.poll(minimapWidth).toBeGreaterThan(0)
+    await menu(page, 'Exibir', /^Minimapa/)
+    await expect.poll(minimapWidth).toBe(0)
+  })
+
+  test('a barra de ferramentas mostra Comparar sempre, CSV só em arquivo CSV e Problemas só com resultados', async ({ app, page, workspace }) => {
+    const toolbarButton = (label: string) => page.locator(`.mea-toolbar-icon[aria-label="${label}"]`)
+    await openWith(app, page, workspace.file('dados-invalidos.txt'), '{"a": 1,}', '"a"')
+    await expect(toolbarButton('Validar CSV (Ctrl+Alt+V)')).toHaveCount(0)
+    await expect(toolbarButton('Exibir problemas')).toHaveCount(0)
+
+    await toolbarButton('Comparar arquivos (Ctrl+Alt+C)').click()
+    await expect(page.getByTestId('compare-dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('compare-dialog')).toBeHidden()
+
+    // A análise deixa resultados: o botão de problemas aparece e abre o painel.
+    await menu(page, 'Ferramentas', 'Dados estruturados', 'JSON', 'Validar JSON')
+    await expect(page.getByTestId('problems-panel')).toBeVisible()
+    await menu(page, 'Exibir', /^Painel inferior/)
+    await expect(page.getByTestId('problems-panel')).toBeHidden()
+    await toolbarButton('Exibir problemas').click()
+    await expect(page.getByTestId('problems-panel')).toBeVisible()
+
+    await openWith(app, page, workspace.file('tabela.csv'), 'nome;idade\nAna;30\nBruno;25\n', 'nome;idade')
+    await expect(toolbarButton('Validar CSV (Ctrl+Alt+V)')).toBeVisible()
+    await toolbarButton('Consultar CSV').click()
+    await expect(page.getByTestId('csv-query')).toBeVisible()
+  })
+})

@@ -69,6 +69,7 @@ export function App() {
   const sidebarKeys = useShortcutText()('view.sidebar')
   const bottomPanelVisible = useView((s) => s.bottomPanelVisible)
   const fullScreen = useView((s) => s.fullScreen)
+  const toolbarVisible = useView((s) => s.toolbarVisible)
   const hasTerminals = useTerminals((s) => s.tabs.length > 0)
   const assistantOpen = useAi((s) => s.open)
   const dialog = useDialogs((s) => s.open)
@@ -176,7 +177,7 @@ export function App() {
   return (
     <div className="relative flex h-full flex-col" {...(fullScreen ? { 'data-fullscreen': '' } : {})}>
       {!fullScreen && <MenuBar />}
-      {!fullScreen && <Toolbar />}
+      {!fullScreen && toolbarVisible && <Toolbar />}
       <div className="flex min-h-0 flex-1">
       {/* Barra lateral oculta: uma faixa estreita com o botão de reexibir (o mesmo comando de Ctrl+Shift+B). */}
       {!sidebarVisible && !fullScreen && (

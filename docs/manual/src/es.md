@@ -21,7 +21,7 @@ Lo que encontrarás en él:
 ![Pantalla principal con una carpeta abierta y un documento Markdown](img/s01-main.png)
 
 1. **Barra de menús** (arriba): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} y {{menu.help}}.
-2. **Barra de herramientas**: accesos directos a los comandos más usados: nuevo, abrir, guardar, guardar todo, cerrar, cerrar todo, imprimir, cortar, copiar, pegar, aumentar, reducir y restablecer el tamaño de la fuente, deshacer, rehacer, buscar y reemplazar. Los botones de formato aparecen cuando el documento es Markdown. A la derecha está el botón que alterna entre la vista previa y la edición.
+2. **Barra de herramientas**: accesos directos a los comandos más usados: nuevo, abrir, guardar, guardar todo, cerrar, cerrar todo, imprimir, cortar, copiar, pegar, aumentar, reducir y restablecer el tamaño de la fuente, deshacer, rehacer, buscar y reemplazar. Los botones de formato aparecen cuando el documento es Markdown. El botón **{{toolbar.compare}}** abre la comparación de archivos; en un archivo CSV aparecen **{{toolbar.csvValidate}}** y **{{toolbar.csvQuery}}**, y **{{toolbar.problems}}** aparece cuando el análisis de código deja resultados. La barra se puede ocultar en **{{menu.view}} → {{menu.view.toolbar}}**. A la derecha está el botón que alterna entre la vista previa y la edición.
 3. **Barra lateral** (a la izquierda): arriba, una lista elige el área de la aplicación que se muestra — **{{sidebar.area.files}}** (documentos abiertos, explorador de la carpeta abierta y, con la cuenta, la nube), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** y **{{sidebar.area.transfer}}** — y la flecha de al lado oculta la barra. Con la barra oculta, la flecha del borde izquierdo la muestra de nuevo; **Ctrl+Shift+B** hace lo mismo.
 4. **Pestañas**: cada documento tiene la suya. Un punto (●) junto al nombre indica que hay cambios que aún no se han escrito en el archivo. **Ctrl+Tab** pasa a la pestaña siguiente y **Ctrl+Shift+Tab** vuelve a la anterior.
 5. **Área de edición**: donde lees y escribes.
@@ -97,6 +97,7 @@ Los comandos de edición están en **{{menu.edit}}** y las opciones de visualiza
 - **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} y el tamaño de la tabulación (2, 4 u 8 columnas).
 - **{{menu.view.invisibles}} (Alt+Shift+V):** muestra los espacios (·), las tabulaciones (→) y el final de cada línea (¶). Es muy útil para encontrar espacios de más.
 - **{{menu.view.wordWrap}}** (Alt+Z) y **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** ayudan a leer archivos largos.
+- **{{menu.view.toolbar}}**, **{{menu.view.statusBar}}** y **{{menu.view.minimap}}** muestran u ocultan la barra de herramientas, la barra de estado y el minimapa (la vista reducida del documento a la derecha del editor). La elección se guarda.
 - **Tamaño de la letra:** Ctrl++ la agranda, Ctrl+- la reduce y Ctrl+0 vuelve al tamaño predeterminado.
 - **Sangría:** en **{{menu.edit}}**, elige entre espacios o tabulación y el tamaño (2, 4 u 8 columnas).
 - **{{menu.view.fullScreen}}** (F11, en **{{menu.view}}**): muestra solo el documento, ocupando toda la pantalla. Pulsa F11 de nuevo, o haz clic en el botón de la esquina superior derecha, para salir.
@@ -502,7 +503,7 @@ El menú **{{menu.preferences}}** reúne la configuración de la aplicación y l
 En **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
 - **{{prefs.language}}:** el idioma de la aplicación (el mismo de **{{menu.preferences}} → {{menu.prefs.language}}**).
-- **{{prefs.statusBar}}:** marca **{{prefs.statusBar.hide}}** para esconder la barra de estado.
+- **{{prefs.statusBar}}:** marca **{{prefs.statusBar.hide}}** para esconder la barra de estado (lo mismo que **{{menu.view}} → {{menu.view.statusBar}}**).
 - **{{prefs.iconColor}}:** el color de los iconos de la barra de herramientas.
 - **{{prefs.dir}}:** la carpeta en la que empiezan las ventanas Abrir y Guardar. **{{prefs.dir.document}}** usa la carpeta del documento actual; **{{prefs.dir.remember}}** vuelve a la última carpeta usada; **{{prefs.dir.custom}}** usa siempre la carpeta elegida con **{{prefs.dir.choose}}**.
 - **{{prefs.recent}}:** cuántos archivos aparecen en Archivos recientes (de 0 a 20).

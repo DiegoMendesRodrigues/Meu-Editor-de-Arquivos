@@ -47,10 +47,12 @@ export function snapshot(includeUnsaved: boolean): SessionData {
     activeIndex: kept.findIndex((d) => d.id === activeId),
     documents: sessionDocs,
     view: {
+      toolbarVisible: view.toolbarVisible,
       sidebarVisible: view.sidebarVisible,
       bottomPanelVisible: view.bottomPanelVisible,
       wordWrap: view.wordWrap,
       showInvisibles: view.showInvisibles,
+      minimap: view.minimap,
       insertSpaces: view.insertSpaces,
       fontSize: view.fontSize,
       tabSize: view.tabSize,

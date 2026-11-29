@@ -35,10 +35,12 @@ export const sessionSchema = z.object({
     )
     .max(500),
   view: z.object({
+    toolbarVisible: z.boolean().optional(),
     sidebarVisible: z.boolean(),
     bottomPanelVisible: z.boolean(),
     wordWrap: z.boolean(),
     showInvisibles: z.boolean(),
+    minimap: z.boolean().optional(),
     insertSpaces: z.boolean().optional(),
     fontSize: z.number().int().min(8).max(40).optional(),
     tabSize: z.number().int().min(1).max(16).optional(),

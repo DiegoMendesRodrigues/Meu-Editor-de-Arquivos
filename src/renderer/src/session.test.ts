@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { snapshot } from './session'
 import { useDocuments } from './store/documents'
 import { useWorkspace } from './store/workspace'
+import { useView } from './store/view'
 
 const file = (path: string, content: string) => ({
   path,
@@ -32,6 +33,13 @@ describe('sessão', () => {
 
     const final = snapshot(false)
     expect(final.documents[0].unsavedContent).toBeUndefined()
+  })
+
+  it('guarda na sessão a barra de ferramentas e o minimapa do menu Exibir', () => {
+    useView.setState({ toolbarVisible: false, minimap: true })
+    expect(snapshot(false).view).toMatchObject({ toolbarVisible: false, minimap: true })
+    useView.setState({ toolbarVisible: true, minimap: false })
+    expect(snapshot(false).view).toMatchObject({ toolbarVisible: true, minimap: false })
   })
 
   it('não guarda conteúdo de arquivos sem alterações', () => {
