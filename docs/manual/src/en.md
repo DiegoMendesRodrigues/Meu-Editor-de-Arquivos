@@ -112,10 +112,18 @@ At the end of the **{{menu.edit}}** menu there are three submenus:
 
 ![Window that generates the SHA-256 of a text](img/s21-hash.png)
 
-At the end of the **{{menu.tools}}** menu, each algorithm has two options:
+In **{{menu.tools}} → {{menu.tools.hashSubmenu}}**, each algorithm has two options:
 
 - **{{menu.tools.hashGenerate}}:** opens a window; type or paste the text and the result appears right away, just below. **{{hash.copy}}** puts the result on the clipboard.
 - **{{menu.tools.hashSelection}}:** computes the result from the text selected in the document and puts it on the clipboard, ready to paste. A notice appears in the status bar.
+
+### Compare files
+
+![Two versions of a configuration file compared side by side](img/s32-compare.png)
+
+In **{{menu.tools}} → {{menu.tools.compare}}**, choose what goes on each side: **{{compare.original}}** on the left and **{{compare.modified}}** on the right. Each side can be an open document (with its current text, even if unsaved) or a file from your computer, chosen with **{{compare.openFile}}**; if you choose two files at once, each goes to one side. The chosen file does not open a tab.
+
+Removed lines are shown in red and added lines in green, with the changed parts highlighted within the line. At the top, the app shows how many differences it found (or that the files are identical); the **{{compare.previous}}** and **{{compare.next}}** arrows move from one difference to the next. **{{compare.swap}}** switches the sides, **{{compare.inline}}** shows everything in a single pane and **{{compare.ignoreWhitespace}}** stops counting indentation and spaces at the end of lines. The comparison is read-only: to make changes, edit the document.
 
 ### Terminal
 
@@ -323,7 +331,7 @@ The current encoding and line ending appear in the status bar.
 
 ![Macros window](img/s13-macros.png)
 
-**Macros** repeat a sequence you performed. Press **Ctrl+Shift+R** to start recording, type or edit whatever you like, and press **Ctrl+Shift+R** again to stop. After that, **Ctrl+Shift+M** runs the last recording. In **{{menu.tools.macros}}** you choose how many times to repeat it and can save the macro with a name. What gets recorded: typed text, pasted text, the arrow keys, Home, End, Backspace, Delete, Tab, Enter and menu commands. Mouse clicks and Ctrl+Z are not recorded.
+**Macros** repeat a sequence you performed. Press **Ctrl+Shift+R** to start recording, type or edit whatever you like, and press **Ctrl+Shift+R** again to stop. After that, **Ctrl+Shift+M** runs the last recording. In **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** you choose how many times to repeat it and can save the macro with a name. What gets recorded: typed text, pasted text, the arrow keys, Home, End, Backspace, Delete, Tab, Enter and menu commands. Mouse clicks and Ctrl+Z are not recorded.
 
 ## 12. Source control (Git and GitHub)
 

@@ -157,6 +157,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.apiHistory', group: 'menu.tools', label: label('menu.tools.apiHistory'), run: cmd.showApiHistory },
   ...GIT_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.git' as MessageKey, label: plain(c.label), run: c.run })),
   ...GITHUB_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.github' as MessageKey, label: plain(c.label), run: c.run })),
+  { id: 'tools.compare', group: 'menu.tools', label: plain('menu.tools.compare'), run: cmd.openCompare },
   { id: 'tools.spellCheck', group: 'menu.tools', label: label('menu.tools.spellCheck'), keys: ['F7'], run: () => useSpelling.getState().toggle() },
   ...HASH_ALGORITHMS.map((algorithm) => ({
     id: `tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`,

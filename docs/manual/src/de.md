@@ -112,10 +112,18 @@ Am Ende des Menüs **{{menu.edit}}** gibt es drei Untermenüs:
 
 ![Fenster zum Erzeugen des SHA-256-Werts eines Textes](img/s21-hash.png)
 
-Am Ende des Menüs **{{menu.tools}}** bietet jeder Algorithmus zwei Optionen:
+Unter **{{menu.tools}} → {{menu.tools.hashSubmenu}}** bietet jeder Algorithmus zwei Optionen:
 
 - **{{menu.tools.hashGenerate}}:** öffnet ein Fenster; geben Sie den Text ein oder fügen Sie ihn ein, und das Ergebnis erscheint sofort darunter. **{{hash.copy}}** legt das Ergebnis in die Zwischenablage.
 - **{{menu.tools.hashSelection}}:** berechnet das Ergebnis aus dem im Dokument markierten Text und legt es in die Zwischenablage, bereit zum Einfügen. In der Statusleiste erscheint ein Hinweis.
+
+### Dateien vergleichen
+
+![Zwei Versionen einer Konfigurationsdatei nebeneinander verglichen](img/s32-compare.png)
+
+Wählen Sie unter **{{menu.tools}} → {{menu.tools.compare}}**, was auf welche Seite kommt: **{{compare.original}}** links und **{{compare.modified}}** rechts. Jede Seite kann ein geöffnetes Dokument sein (mit dem aktuellen Text, auch ungespeichert) oder eine Datei vom Computer, ausgewählt mit **{{compare.openFile}}**; wählen Sie zwei Dateien auf einmal, kommt jede auf eine Seite. Die gewählte Datei öffnet keinen Tab.
+
+Entfernte Zeilen erscheinen rot, hinzugefügte grün, und geänderte Stellen sind innerhalb der Zeile hervorgehoben. Oben zeigt die App, wie viele Unterschiede sie gefunden hat (oder dass die Dateien identisch sind); die Pfeile **{{compare.previous}}** und **{{compare.next}}** springen von einem Unterschied zum nächsten. **{{compare.swap}}** vertauscht die Seiten, **{{compare.inline}}** zeigt alles in einem Bereich, und **{{compare.ignoreWhitespace}}** zählt Einrückung und Leerzeichen am Zeilenende nicht mehr mit. Der Vergleich ist schreibgeschützt: Zum Ändern bearbeiten Sie das Dokument.
 
 ### Terminal
 
@@ -323,7 +331,7 @@ Kodierung und Zeilenenden werden in der Statusleiste angezeigt.
 
 ![Fenster „Makros“](img/s13-macros.png)
 
-**Makros** wiederholen eine Abfolge, die Sie ausgeführt haben. Mit **Ctrl+Shift+R** starten Sie die Aufzeichnung, schreiben oder bearbeiten, was Sie möchten, und beenden sie mit **Ctrl+Shift+R**. Danach führt **Ctrl+Shift+M** die letzte Aufzeichnung aus. Unter **{{menu.tools.macros}}** legen Sie fest, wie oft sie wiederholt wird, und können das Makro unter einem Namen speichern. Aufgezeichnet werden eingegebener Text, eingefügter Text, die Pfeiltasten, Pos1, Ende, Rücktaste, Entf, Tab, die Eingabetaste und Menübefehle. Mausklicks und Ctrl+Z werden nicht aufgezeichnet.
+**Makros** wiederholen eine Abfolge, die Sie ausgeführt haben. Mit **Ctrl+Shift+R** starten Sie die Aufzeichnung, schreiben oder bearbeiten, was Sie möchten, und beenden sie mit **Ctrl+Shift+R**. Danach führt **Ctrl+Shift+M** die letzte Aufzeichnung aus. Unter **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** legen Sie fest, wie oft sie wiederholt wird, und können das Makro unter einem Namen speichern. Aufgezeichnet werden eingegebener Text, eingefügter Text, die Pfeiltasten, Pos1, Ende, Rücktaste, Entf, Tab, die Eingabetaste und Menübefehle. Mausklicks und Ctrl+Z werden nicht aufgezeichnet.
 
 ## 12. Versionskontrolle (Git und GitHub)
 

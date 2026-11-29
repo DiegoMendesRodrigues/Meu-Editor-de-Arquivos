@@ -13,7 +13,7 @@ import { createServer as createHttpServer } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join, parse, resolve } from 'node:path'
-import { _electron as electron, type ElectronApplication, type Locator, type Page } from '@playwright/test'
+import { _electron as electron, expect, type ElectronApplication, type Locator, type Page } from '@playwright/test'
 import { translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
 
 interface Demo {
@@ -454,6 +454,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.keyboard.type('OK')
     await page.keyboard.press('Control+Shift+R')
     await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.macroSubmenu') }).hover()
     await page.getByRole('menuitem', { name: t('menu.tools.macros') }).click()
     await shotDialog(page, img('s13-macros'))
 
@@ -474,11 +475,32 @@ async function captureLocale(locale: Locale): Promise<void> {
 
     // --- MD5 e SHA: janela "Gerar SHA-256" com um texto
     await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.hashSubmenu') }).hover()
     await page.getByRole('menuitem', { name: 'SHA-256' }).hover()
-    await page.getByRole('menuitem', { name: t('menu.tools.hashGenerate'), exact: true }).click()
+    // Pelo teclado: com o mouse, o caminho até o 3º nível passa por SHA-512 e fecha o submenu.
+    await page.getByRole('menuitem', { name: 'SHA-256' }).focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByRole('menu', { name: 'SHA-256' }).getByRole('menuitem', { name: t('menu.tools.hashGenerate'), exact: true })).toBeFocused()
+    await page.keyboard.press('Enter')
     await page.getByRole('dialog').locator('textarea').first().fill('Meu Editor de Arquivos')
     await sleep(300)
     await shotDialog(page, img('s21-hash'))
+
+    // --- Comparar arquivos: duas versões de um arquivo de configuração, lado a lado
+    const compareDir = join(work, 'comparar') // fora da pasta de exemplo (não aparece no explorador)
+    mkdirSync(compareDir, { recursive: true })
+    const configV1 = join(compareDir, 'config-1.ini')
+    const configV2 = join(compareDir, 'config-2.ini')
+    writeFileSync(configV1, '[app]\nname = Meu Editor de Arquivos\nversion = 1.1.0\ntheme = light\nautosave = true\n\n[editor]\nfontSize = 14\ntabSize = 4\n')
+    writeFileSync(configV2, '[app]\nname = Meu Editor de Arquivos\nversion = 1.2.0\ntheme = dark\nautosave = true\nlanguage = pt-BR\n\n[editor]\nfontSize = 16\ntabSize = 4\n')
+    await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.compare') }).click()
+    await stubOpen(app, [configV1, configV2])
+    await page.getByRole('button', { name: t('compare.openFile') }).first().click()
+    await page.getByTestId('compare-summary').filter({ hasText: /\d/ }).waitFor()
+    await sleep(400)
+    await shotDialog(page, img('s32-compare'))
+    rmSync(compareDir, { recursive: true, force: true })
 
     // --- Modo escuro: a janela inteira, e depois volta ao claro
     await page.locator('nav button').nth(MENU.view).click()

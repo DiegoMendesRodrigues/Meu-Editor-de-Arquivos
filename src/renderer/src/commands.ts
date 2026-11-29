@@ -373,6 +373,7 @@ export const zoomReset = (): void => useView.getState().resetFont()
 
 export const openSnippets = (): void => useDialogs.getState().show('snippets')
 export const openMacros = (): void => useDialogs.getState().show('macros')
+export const openCompare = (): void => useDialogs.getState().show('compare')
 
 /** Inicia ou encerra a gravação de macro. */
 export function toggleMacroRecording(): void {

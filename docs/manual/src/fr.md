@@ -112,10 +112,18 @@ Vos préférences d'affichage sont conservées pour la prochaine fois. Les texte
 
 ![Fenêtre qui génère le SHA-256 d’un texte](img/s21-hash.png)
 
-À la fin du menu **{{menu.tools}}**, chaque algorithme propose deux options :
+Dans **{{menu.tools}} → {{menu.tools.hashSubmenu}}**, chaque algorithme propose deux options :
 
 - **{{menu.tools.hashGenerate}} :** ouvre une fenêtre ; saisissez ou collez le texte et le résultat s’affiche aussitôt, juste en dessous. **{{hash.copy}}** place le résultat dans le presse-papiers.
 - **{{menu.tools.hashSelection}} :** calcule le résultat à partir du texte sélectionné dans le document et le place dans le presse-papiers, prêt à être collé. Un message s’affiche dans la barre d’état.
+
+### Comparer des fichiers
+
+![Deux versions d’un fichier de configuration comparées côte à côte](img/s32-compare.png)
+
+Dans **{{menu.tools}} → {{menu.tools.compare}}**, choisissez ce qui va de chaque côté : **{{compare.original}}** à gauche et **{{compare.modified}}** à droite. Chaque côté peut être un document ouvert (avec son texte actuel, même non enregistré) ou un fichier de l’ordinateur, choisi avec **{{compare.openFile}}** ; si vous choisissez deux fichiers à la fois, chacun va d’un côté. Le fichier choisi n’ouvre pas d’onglet.
+
+Les lignes supprimées apparaissent en rouge et les lignes ajoutées en vert, avec les parties modifiées mises en évidence dans la ligne. En haut, l’application indique combien de différences elle a trouvées (ou que les fichiers sont identiques) ; les flèches **{{compare.previous}}** et **{{compare.next}}** passent d’une différence à l’autre. **{{compare.swap}}** échange les côtés, **{{compare.inline}}** affiche tout dans un seul panneau et **{{compare.ignoreWhitespace}}** ne tient plus compte de l’indentation ni des espaces en fin de ligne. La comparaison est en lecture seule : pour modifier, éditez le document.
 
 ### Terminal
 
@@ -323,7 +331,7 @@ Les **snippets** sont des extraits de texte tout prêts. Ouvrez **{{menu.tools}}
 
 ![Fenêtre des macros](img/s13-macros.png)
 
-Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **Ctrl+Shift+R** pour commencer l'enregistrement, saisissez ou modifiez ce que vous voulez, puis appuyez de nouveau sur **Ctrl+Shift+R** pour l'arrêter. Ensuite, **Ctrl+Shift+M** exécute le dernier enregistrement. Dans **{{menu.tools.macros}}**, vous choisissez le nombre de répétitions et pouvez enregistrer la macro sous un nom. Sont enregistrés : le texte saisi, le texte collé, les touches fléchées, Début, Fin, Retour arrière, Suppr, Tab, Entrée et les commandes des menus. Les clics de souris et Ctrl+Z ne sont pas enregistrés.
+Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **Ctrl+Shift+R** pour commencer l'enregistrement, saisissez ou modifiez ce que vous voulez, puis appuyez de nouveau sur **Ctrl+Shift+R** pour l'arrêter. Ensuite, **Ctrl+Shift+M** exécute le dernier enregistrement. Dans **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}**, vous choisissez le nombre de répétitions et pouvez enregistrer la macro sous un nom. Sont enregistrés : le texte saisi, le texte collé, les touches fléchées, Début, Fin, Retour arrière, Suppr, Tab, Entrée et les commandes des menus. Les clics de souris et Ctrl+Z ne sont pas enregistrés.
 
 ## 12. Contrôle de version (Git et GitHub)
 

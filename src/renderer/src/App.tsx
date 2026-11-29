@@ -23,6 +23,7 @@ import { SidebarDialogs } from '@/components/SidebarMenus'
 import { MacrosDialog } from '@/components/MacrosDialog'
 import { SnippetsDialog } from '@/components/SnippetsDialog'
 import { HashDialog } from '@/components/HashDialog'
+import { CompareDialog } from '@/components/CompareDialog'
 import { KeymapDialog } from '@/keymap/KeymapDialog'
 import { PreferencesDialog, StylesDialog } from '@/components/PreferencesDialogs'
 import { useKeymap } from '@/keymap/dispatch'
@@ -152,6 +153,7 @@ export function App() {
       {dialog === 'about' && <AboutDialog />}
       {dialog === 'update' && <UpdateDialog />}
       {dialog === 'hash' && <HashDialog />}
+      {dialog === 'compare' && <CompareDialog />}
       {dialog === 'preferences' && <PreferencesDialog />}
       {dialog === 'styles' && <StylesDialog />}
       {dialog === 'keymap' && <KeymapDialog />}
