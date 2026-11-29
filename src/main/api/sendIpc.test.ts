@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync } from 'node:fs'
+import { tmpdir as osTmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
@@ -25,6 +25,10 @@ import { apiRequestSchema } from '@shared/api/schema'
 import { authorizeRoot } from '../ipc/access'
 import { addHistory, clearHistory, listHistory, maskRequestForHistory, resetHistoryCache } from './history'
 import { safeSegments, writeCollectionFiles } from './sendIpc'
+
+// Caminho real da pasta temporária: no runner Windows o TEMP vem no formato curto 8.3 (RUNNER~1), e a conferência
+// de acesso compara com o caminho real (longo). Pelo diálogo nativo o app sempre recebe o caminho longo.
+const tmpdir = (): string => realpathSync.native(osTmpdir())
 
 beforeAll(() => {
   h.dir = mkdtempSync(join(tmpdir(), 'apiud-'))
