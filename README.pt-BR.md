@@ -71,6 +71,7 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 
 - Ordenar linhas, remover linhas duplicadas, remover espaços no fim da linha, maiúsculas, minúsculas e primeira letra maiúscula, limpeza de espaços
 - Auto formatação offline no estilo padrão de cada linguagem: Prettier (com plugins PHP e XML), clang-format, Ruff, gofmt, lua-format, shfmt e sql-formatter
+- Comparar arquivos: dois documentos abertos (mesmo sem salvar) ou arquivos do disco, lado a lado ou em uma coluna, com as alterações destacadas, contagem de diferenças, navegação entre elas e opção de ignorar espaços no início e no fim das linhas
 - Codificar e decodificar URL, e hashes MD5, SHA-1, SHA-256 e SHA-512
 - UTF-8 e UTF-8 com BOM, e conversão entre finais de linha Windows (CRLF), Unix (LF) e Mac (CR)
 - Corretor ortográfico (Hunspell em WebAssembly, dicionários embutidos, sem internet) em alemão, inglês, francês, português do Brasil, português de Portugal e espanhol, para Markdown, texto e LaTeX

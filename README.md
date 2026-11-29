@@ -71,6 +71,7 @@ Building the Windows installer or portable version yourself is described in [INS
 
 - Sort lines, remove duplicate lines, trim trailing spaces, uppercase, lowercase and sentence case, whitespace cleanup
 - Offline auto format in each language's standard style: Prettier (with PHP and XML plugins), clang-format, Ruff, gofmt, lua-format, shfmt and sql-formatter
+- Compare files: two open documents (even unsaved) or files from disk, side by side or in one column, with highlighted changes, a difference count, next/previous navigation and an option to ignore leading and trailing whitespace
 - URL encode and decode, and MD5, SHA-1, SHA-256 and SHA-512 hashes
 - UTF-8 and UTF-8 with BOM, and conversion between Windows (CRLF), Unix (LF) and Mac (CR) line endings
 - Spell checker (Hunspell in WebAssembly, bundled dictionaries, no internet) in German, English, French, Brazilian Portuguese, European Portuguese and Spanish, for Markdown, text and LaTeX
