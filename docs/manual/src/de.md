@@ -76,6 +76,10 @@ Beim **Schließen einer Registerkarte** mit Änderungen fragt die Anwendung, ob 
 
 **{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) öffnet das Druckfenster des Systems, in dem Sie Drucker (oder PDF), Seiten, Ausrichtung und Ränder wählen. Ein Markdown-Dokument in der formatierten Ansicht wird formatiert gedruckt, wie auf dem Bildschirm; andere Dokumente und Markdown im Textbearbeitungsmodus werden mit Syntaxhervorhebung und Zeilennummern gedruckt. Gedruckt wird immer im hellen Design, mit dem Dateinamen oben auf der ersten Seite und der Seitenzahl in der Fußzeile (zum Beispiel 2 / 5).
 
+### Exportieren
+
+**{{menu.file}} → {{menu.file.export}}** speichert das Dokument in einem anderen Format: **{{menu.export.html}}**, **{{menu.export.rtf}}** (öffnet sich in Word und LibreOffice), **{{menu.export.pdf}}** und **{{menu.export.txt}}**. Im Fenster wählen Sie, ob **{{export.syntax}}** und **{{export.lineNumbers}}** enthalten sein sollen; Markdown in der formatierten Ansicht wird formatiert exportiert. **{{menu.export.copyHtml}}** kopiert den farbigen Text, um ihn in eine E-Mail oder ein Dokument einzufügen. Der Export verwendet immer das helle Design und braucht kein Internet.
+
 ## 5. Text bearbeiten
 
 ![Unsichtbare Zeichen: Leerzeichen, Tabulatoren und Zeilenenden](img/s11-invisibles.png)
@@ -121,13 +125,37 @@ Unter **{{menu.tools}} → {{menu.tools.hashSubmenu}}** bietet jeder Algorithmus
 - **{{menu.tools.hashGenerate}}:** öffnet ein Fenster; geben Sie den Text ein oder fügen Sie ihn ein, und das Ergebnis erscheint sofort darunter. **{{hash.copy}}** legt das Ergebnis in die Zwischenablage.
 - **{{menu.tools.hashSelection}}:** berechnet das Ergebnis aus dem im Dokument markierten Text und legt es in die Zwischenablage, bereit zum Einfügen. In der Statusleiste erscheint ein Hinweis.
 
+### Auswahl und Spalten
+
+Unter **{{menu.edit}} → {{menu.edit.selectionColumns}}**:
+
+- **{{menu.edit.columnEditor}}** (**Strg+Alt+K**) arbeitet mit dem ausgewählten rechteckigen Block (mit **Alt+Shift** und der Maus oder **Alt+Shift+C**): Text in allen Zeilen einfügen oder ersetzen, den Block löschen, Präfix oder Suffix anfügen und die Zeilen nummerieren, mit Startwert, Schrittweite und führenden Nullen.
+- **{{menu.edit.splitSelection}}** setzt einen Cursor in jede Zeile der Auswahl; **{{menu.edit.cursorAbove}}** und **{{menu.edit.cursorBelow}}** fügen Cursor hinzu.
+- **{{menu.edit.selectOccurrences}}** und **{{menu.edit.nextOccurrence}}** wählen die weiteren Vorkommen des Wortes aus, um alle auf einmal zu bearbeiten.
+
+### Ausrichtung und Begrenzer
+
+**{{menu.edit}} → {{menu.edit.alignment}}** ordnet die ausgewählten Zeilen: **{{menu.align.equals}}** richtet Zuweisungen (`=`, `+=`, `:=`) aus, ohne sie mit Vergleichen zu verwechseln; **{{menu.align.separator}}** nutzt das erste Vorkommen eines Zeichens Ihrer Wahl; **{{menu.align.delimiters}}** bildet Spalten an jedem Vorkommen, wie in einer Tabelle; **{{menu.align.left}}**, **{{menu.align.right}}** und **{{menu.align.remove}}** vervollständigen das Menü.
+
+Unter **{{menu.edit}} → {{menu.edit.brackets}}** springt **{{menu.brackets.match}}** zwischen `(` und `)`, `[` und `]`, `{` und `}`; **{{menu.brackets.selectInside}}** (**Strg+Alt+B**) wählt den Inhalt dazwischen aus; **{{menu.brackets.remove}}** entfernt das nächste Paar; und Einträge wie **{{menu.brackets.wrapParentheses}}** umschließen die Auswahl. Begrenzer in Texten in Anführungszeichen und in Kommentaren werden ignoriert.
+
+### HTML einfügen
+
+In HTML-, PHP- und Vorlagendokumenten (Handlebars, Twig, Razor, Liquid) erstellt **{{menu.edit}} → {{menu.edit.html}}** Links, Bilder, Tabellen, Listen, Überschriften und andere Elemente in einem kleinen Fenster, bereits mit der Einrückung der Zeile. Der ausgewählte Text kommt in das Element. Adressen mit `javascript:` und `vbscript:` werden abgelehnt.
+
+### Hexadezimalansicht
+
+**{{menu.view}} → {{menu.view.hex}}** (**Strg+Alt+H**) zeigt die Bytes der gespeicherten Datei: Offset, Hexadezimalwerte und ASCII-Zeichen. Große Dateien werden stückweise gelesen. Überschreiben Sie die Werte, um sie zu ändern (**Tab** wechselt zwischen der Hexadezimal- und der ASCII-Spalte), suchen Sie Bytefolgen oder Text und springen Sie zu einem Offset. Änderungen gelangen erst mit **{{hex.save}}** auf den Datenträger; hat ein anderes Programm die Datei geändert, fragt die Anwendung vorher. **{{hex.backToText}}** kehrt zum Editor zurück.
+
 ### Dateien vergleichen
 
 ![Zwei Versionen einer Konfigurationsdatei nebeneinander verglichen](img/s32-compare.png)
 
-Wählen Sie unter **{{menu.tools}} → {{menu.tools.compare}}**, was auf welche Seite kommt: **{{compare.original}}** links und **{{compare.modified}}** rechts. Jede Seite kann ein geöffnetes Dokument sein (mit dem aktuellen Text, auch ungespeichert) oder eine Datei vom Computer, ausgewählt mit **{{compare.openFile}}**; wählen Sie zwei Dateien auf einmal, kommt jede auf eine Seite. Die gewählte Datei öffnet keinen Tab.
+Wählen Sie unter **{{menu.view}} → {{menu.view.compare}} → {{menu.tools.compare}}**, was auf welche Seite kommt: **{{compare.original}}** links und **{{compare.modified}}** rechts. Jede Seite kann ein geöffnetes Dokument sein (mit dem aktuellen Text, auch ungespeichert) oder eine Datei vom Computer, ausgewählt mit **{{compare.openFile}}**; wählen Sie zwei Dateien auf einmal, kommt jede auf eine Seite. Die gewählte Datei öffnet keinen Tab.
 
 Entfernte Zeilen erscheinen rot, hinzugefügte grün, und geänderte Stellen sind innerhalb der Zeile hervorgehoben. Oben zeigt die App, wie viele Unterschiede sie gefunden hat (oder dass die Dateien identisch sind); die Pfeile **{{compare.previous}}** und **{{compare.next}}** springen von einem Unterschied zum nächsten. **{{compare.swap}}** vertauscht die Seiten, **{{compare.inline}}** zeigt alles in einem Bereich, und **{{compare.ignoreWhitespace}}** zählt Einrückung und Leerzeichen am Zeilenende nicht mehr mit. Der Vergleich ist schreibgeschützt: Zum Ändern bearbeiten Sie das Dokument.
+
+Unter **{{menu.view}} → {{menu.view.compare}}** finden Sie außerdem **{{menu.compare.withFile}}**, das das aktuelle Dokument mit einer Datei auf dem Computer vergleicht, und **{{menu.compare.withSaved}}**, das zeigt, was sich seit dem letzten Speichern geändert hat. **{{compare.onlyChanges}}** blendet gleiche Bereiche aus. Bei geöffnetem Fenster springen **Alt+F5** und **Alt+Shift+F5** zum nächsten und zum vorherigen Unterschied.
 
 ### Terminal
 
@@ -181,6 +209,16 @@ Zum Bearbeiten klicken Sie auf **{{toolbar.editText}}**. Im Bearbeitungsmodus or
 ![Fehlermeldung bei ungültigem JSON mit Zeile und Spalte](img/s05-json-error.png)
 
 Enthält die Datei einen Fehler, erklärt die Anwendung das Problem und nennt Zeile und Spalte. Die Schaltfläche **{{json.editGoToError}}** öffnet den Editor direkt an der Fehlerstelle.
+
+### JSON- und XML-Werkzeuge
+
+Unter **{{menu.tools}} → {{menu.tools.structured}}** formatiert das Untermenü **JSON** (**Strg+Alt+J**), minimiert, sortiert Schlüssel, prüft (auch wiederholte Schlüssel) und prüft mit einem **JSON Schema** aus den geöffneten Dokumenten oder vom Datenträger, ohne etwas herunterzuladen. Außerdem maskiert und demaskiert es Text für die Verwendung in einer JSON-Zeichenkette. Das Untermenü **XML** formatiert (**Strg+Alt+X**), minimiert, prüft und kontrolliert die Struktur (Wurzelelement, Anzahlen, Tiefe und Namensräume). Externe Entitäten und DTDs werden nie aufgelöst. Fehler erscheinen im Bereich **{{bottom.problems}}** und unterstrichen im Editor.
+
+### Tabellendaten (CSV)
+
+![SQL-Abfrage über eine CSV-Datei mit gruppiertem Ergebnis](img/s37-csv-query.png)
+
+Unter **{{menu.tools}} → {{menu.tools.tabular}}** erkennt **{{menu.csv.validate}}** (**Strg+Alt+V**) das Trennzeichen, prüft, ob alle Zeilen gleich viele Felder haben, meldet offene Anführungszeichen sowie leere oder doppelte Kopfzeilen und schlägt den Typ jeder Spalte vor. **{{menu.csv.query}}** fragt die Daten mit SQL ab (die Tabelle heißt `data`) oder über die Registerkarte **{{csvQuery.tab.visual}}**: Spalten, Filter, Gruppierung, Sortierung und Limit. **Strg+Eingabe** führt sie aus und **{{csvQuery.toDocument}}** öffnet das Ergebnis in einem neuen Tab.
 
 ## 8. API-Client
 
@@ -311,6 +349,19 @@ In Skripten stellt <code>pm.sendRequest</code> Hilfsanfragen (zum Beispiel, um e
 Zum Ersetzen geben Sie den neuen Text im Ersetzungsfeld ein und klicken auf **{{search.replaceAll}}**. Entfernen Sie das Häkchen bei Dateien, die sich nicht ändern sollen. Die Anwendung bittet um Bestätigung, denn **das Ersetzen wird direkt in die Dateien geschrieben und lässt sich im Editor nicht rückgängig machen**. Geöffnete Dateien mit nicht gespeicherten Änderungen werden übersprungen, damit keine Arbeit verloren geht.
 
 Die Suche durchsucht keine Ordner wie `node_modules` und `.git` und auch keine Binärdateien oder Dateien über 5 MB. Sie zeigt höchstens 5.000 Treffer auf einmal.
+
+### Mehrfach ersetzen, Gehe zu und Symbole
+
+- **{{menu.search.multiReplace}}** (**Strg+Shift+H**) wendet eine Liste von Regeln der Reihe nach auf das Dokument (oder nur auf die Auswahl) an, jede mit Text oder regulärem Ausdruck, Groß-/Kleinschreibung und ganzem Wort. **{{multiReplace.count}}** zeigt, wie viele Ersetzungen jede Regel vornimmt, bevor Sie **{{multiReplace.replaceAll}}** verwenden, und ein einziges Strg+Z macht alles rückgängig.
+- **{{menu.search.findNext}}** (**F3**) und **{{menu.search.findPrevious}}** (**Shift+F3**) wiederholen die letzte Suche.
+- **{{menu.search.goTo}}** (**Strg+Alt+G**) springt zu einer Zeile und Spalte (`120:5`) oder zu einer Zeichenposition.
+- Unter **{{menu.search.symbols}}** listet **{{menu.symbols.find}}** (**Strg+T**) Funktionen, Klassen und Überschriften auf; **{{menu.symbols.definition}}** (**F12**) und **{{menu.symbols.references}}** (**Shift+F12**) nutzen bei TypeScript und JavaScript den Editor selbst und bei anderen Sprachen die geöffneten Dokumente und den mit **{{menu.symbols.index}}** erstellten Index.
+
+### Codeanalyse und der Bereich Probleme
+
+![Bereich Probleme mit den Warnungen aus der Analyse einer CSV-Datei](img/s38-problems.png)
+
+**{{menu.tools}} → {{menu.tools.codeAnalysis}} → {{menu.lint.document}}** (**Strg+Alt+L**) prüft die Syntax von JSON, XML und CSV, die Diagnosen des Editors (TypeScript, JavaScript, CSS und HTML), Leerzeichen am Zeilenende, gemischte Einrückung und TODO-Kommentare. **{{menu.lint.project}}** analysiert alle Dateien des geöffneten Ordners. Die Ergebnisse stehen im Bereich **{{bottom.problems}}** neben der Suche, mit Filtern nach Schweregrad und Text; klicken Sie auf einen Eintrag, um dorthin zu springen, oder verwenden Sie **Alt+F8** und **Alt+Shift+F8**. **{{menu.lint.config}}** schaltet jede Regel ein oder aus.
 
 ## 10. Sprache, Kodierung und Zeilenenden
 

@@ -6,7 +6,7 @@
  * A autorização dos caminhos é feita no processo principal, antes de chegar aqui.
  */
 import { parentPort } from 'node:worker_threads'
-import { chmod, open, readdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { chmod, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { randomBytes } from 'node:crypto'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import type { SearchFileResult, SearchResponse } from '@shared/ipc'
@@ -14,51 +14,11 @@ import { buildGlobFilter, buildRegex, replaceText, searchText } from '@shared/se
 import { toStoredText } from '@shared/eol'
 import { decodeText, encodeText } from './textCodec'
 import { MAX_FILES_SCANNED, type ReplaceWorkResult, type WorkRequest } from './searchTypes'
+import { looksBinary, toPosix, walk } from './folderWalk'
 
 /** Limites para manter a busca rápida em pastas grandes. */
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 const MAX_MATCHES = 5000
-
-/** Pastas que quase nunca interessam numa busca (dependências, controle de versão, builds). */
-const IGNORED_DIRS = new Set(['node_modules', '.git', '.svn', '.hg', 'out', 'dist', 'build', '.next', '.cache', '__pycache__'])
-
-const toPosix = (p: string): string => p.split('\\').join('/')
-
-/** Arquivos com byte NUL no início são tratados como binários. */
-async function looksBinary(path: string): Promise<boolean> {
-  const fh = await open(path, 'r')
-  try {
-    const buf = Buffer.alloc(8192)
-    const { bytesRead } = await fh.read(buf, 0, buf.length, 0)
-    return buf.subarray(0, bytesRead).includes(0)
-  } finally {
-    await fh.close()
-  }
-}
-
-/** Percorre a pasta (sem seguir links simbólicos, para evitar laços e saídas da pasta). */
-async function* walk(root: string): AsyncGenerator<string> {
-  const stack = [root]
-  while (stack.length > 0) {
-    const dir = stack.pop()!
-    let dirents
-    try {
-      dirents = await readdir(dir, { withFileTypes: true })
-    } catch {
-      continue // sem permissão ou pasta removida durante a busca
-    }
-    dirents.sort((a, b) => a.name.localeCompare(b.name))
-    const subdirs: string[] = []
-    for (const d of dirents) {
-      if (d.isDirectory()) {
-        if (!IGNORED_DIRS.has(d.name)) subdirs.push(join(dir, d.name))
-      } else if (d.isFile()) {
-        yield join(dir, d.name)
-      }
-    }
-    stack.push(...subdirs.reverse())
-  }
-}
 
 async function searchFolder(root: string, options: Extract<WorkRequest, { kind: 'search' }>['options'], include: string): Promise<SearchResponse> {
   const re = buildRegex(options)

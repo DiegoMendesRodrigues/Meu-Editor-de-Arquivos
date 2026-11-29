@@ -5,6 +5,7 @@ import type { GitApi } from '@shared/git'
 import type { GitHubApi } from '@shared/github'
 import { GitChannels, GitHubChannels } from '@shared/vcsChannels'
 import type { TransferApi, TransferEvent } from '@shared/transfer'
+import type { DocumentToolsApi } from '@shared/documentTools/api'
 import { TransferChannels, TransferEventChannels } from '@shared/transferChannels'
 
 /**
@@ -33,10 +34,23 @@ const transfer: TransferApi = {
   }
 }
 
+/** Ferramentas de documento: um método por canal fixo (o Main valida e confere a autorização de cada caminho). */
+const documentTools: DocumentToolsApi = {
+  binaryInfo: (path) => ipcRenderer.invoke(IpcChannels.binaryInfo, path),
+  binaryRead: (input) => ipcRenderer.invoke(IpcChannels.binaryRead, input),
+  binaryWrite: (input) => ipcRenderer.invoke(IpcChannels.binaryWrite, input),
+  binaryFind: (input) => ipcRenderer.invoke(IpcChannels.binaryFind, input),
+  exportFile: (input) => ipcRenderer.invoke(IpcChannels.exportFile, input),
+  projectSymbols: (folder) => ipcRenderer.invoke(IpcChannels.projectSymbols, folder),
+  projectLint: (folder, settings) => ipcRenderer.invoke(IpcChannels.projectLint, folder, settings),
+  jsonSchema: (text, schema) => ipcRenderer.invoke(IpcChannels.jsonSchema, text, schema)
+}
+
 const api: EditorApi = {
   git,
   github,
   transfer,
+  documentTools,
   openFiles: (documentPath) => ipcRenderer.invoke(IpcChannels.openFiles, documentPath),
   // Só arquivos reais do disco têm caminho (um File criado pela página devolve ''), então a página
   // não consegue pedir um caminho qualquer por aqui.

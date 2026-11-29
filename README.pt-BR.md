@@ -67,16 +67,30 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 - Documentos com HTML aparecem só para leitura na visualização formatada, porque esse editor não preserva HTML
 - Visualizador de JSON com nós que abrem e fecham e a posição do erro em JSON inválido
 
+### Dados estruturados e tabulares
+
+- JSON: formatar (Ctrl+Alt+J), minimizar, ordenar as chaves, validar (inclusive chaves repetidas), validar com um JSON Schema de um documento aberto ou de um arquivo, escapar e desfazer o escape de textos
+- XML: formatar (Ctrl+Alt+X), minimizar, validar e verificar a estrutura; entidades e DTDs externos nunca são resolvidos
+- CSV: validar (Ctrl+Alt+V) delimitadores, cabeçalhos e quantidade de campos, e consultar os dados com SQL ou com um construtor visual, abrindo o resultado como um CSV novo
+
 ### Busca
 
-- Localizar e substituir no documento, com expressões regulares
+- Localizar e substituir no documento, com expressões regulares; Localizar próximo/anterior (F3, Shift+F3) e Substituir próximo/todos
+- Substituição múltipla (Ctrl+Shift+H): lista ordenada de regras de texto ou regex, com contagem antes de substituir e um único desfazer
+- Ir para linha:coluna ou posição em caracteres (Ctrl+Alt+G) e navegação por símbolos: localizar símbolo (Ctrl+T), símbolos do documento, ir para a definição (F12), localizar referências (Shift+F12) e índice da pasta aberta
 - Busca e substituição em uma pasta, com filtros de arquivos, executadas numa thread com tempo limite
 
 ### Ferramentas de texto, formatação e codificação
 
 - Ordenar linhas, remover linhas duplicadas, remover espaços no fim da linha, maiúsculas, minúsculas e primeira letra maiúscula, limpeza de espaços
 - Auto formatação offline no estilo padrão de cada linguagem: Prettier (com plugins PHP e XML), clang-format, Ruff, gofmt, lua-format, shfmt e sql-formatter
-- Comparar arquivos: dois documentos abertos (mesmo sem salvar) ou arquivos do disco, lado a lado ou em uma coluna, com as alterações destacadas, contagem de diferenças, navegação entre elas e opção de ignorar espaços no início e no fim das linhas
+- Comparar arquivos (Exibir → Comparação de arquivos): dois documentos abertos (mesmo sem salvar) ou arquivos do disco, o documento atual com um arquivo ou com a versão salva, lado a lado ou em uma coluna, com as alterações destacadas, contagem de diferenças, navegação entre elas (Alt+F5, Alt+Shift+F5), recolhimento dos trechos iguais e opção de ignorar espaços no início e no fim das linhas
+- Editor de colunas (Ctrl+Alt+K): inserir, substituir, excluir, prefixar, sufixar e numerar um bloco retangular; dividir a seleção em linhas, adicionar cursores e selecionar ocorrências
+- Alinhamento pelo sinal de atribuição, por um separador ou em colunas; ferramentas de delimitadores (ir ao correspondente, selecionar o conteúdo com Ctrl+Alt+B, remover o par, envolver a seleção)
+- Inserção de HTML (link, imagem, tabela, listas, título, elemento) em documentos HTML, PHP e modelos
+- Visualização e edição hexadecimal (Ctrl+Alt+H) do arquivo salvo, lido aos poucos, com busca, ir para deslocamento e conferência de conflito antes de gravar
+- Análise de código (Ctrl+Alt+L) do documento ou da pasta aberta, com os resultados no painel Problemas (filtros, Alt+F8 / Alt+Shift+F8) e regras configuráveis
+- Exportar para HTML, RTF, PDF e texto, e copiar com realce de sintaxe
 - Codificar e decodificar URL, e hashes MD5, SHA-1, SHA-256 e SHA-512
 - UTF-8 e UTF-8 com BOM, e conversão entre finais de linha Windows (CRLF), Unix (LF) e Mac (CR)
 - Corretor ortográfico (Hunspell em WebAssembly, dicionários embutidos, sem internet) em alemão, inglês, francês, português do Brasil, português de Portugal e espanhol, para Markdown, texto e LaTeX

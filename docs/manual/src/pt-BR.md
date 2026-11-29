@@ -76,6 +76,10 @@ Ao **fechar uma aba** que tem alterações, o aplicativo pergunta se você quer 
 
 **{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) abre a janela de impressão do sistema, onde você escolhe a impressora (ou um PDF), as páginas, a orientação e as margens. Um documento Markdown na visualização formatada sai formatado, como aparece na tela; os demais documentos, e o Markdown no modo de edição do texto, saem com o realce de sintaxe e os números de linha. A impressão é sempre no tema claro, com o nome do arquivo no alto da primeira página e o número da página no rodapé (por exemplo, 2 / 5).
 
+### Exportar
+
+**{{menu.file}} → {{menu.file.export}}** grava o documento em outro formato: **{{menu.export.html}}**, **{{menu.export.rtf}}** (abre no Word e no LibreOffice), **{{menu.export.pdf}}** e **{{menu.export.txt}}**. Na janela, escolha se quer o **{{export.syntax}}** e os **{{export.lineNumbers}}**; um Markdown na visualização formatada sai formatado. **{{menu.export.copyHtml}}** copia o texto colorido para colar num e-mail ou num documento. A exportação usa sempre o tema claro e não depende da internet.
+
 ## 5. Editando texto
 
 ![Caracteres invisíveis: espaços, tabulações e fim de linha](img/s11-invisibles.png)
@@ -121,13 +125,37 @@ Em **{{menu.tools}} → {{menu.tools.hashSubmenu}}**, cada algoritmo tem duas op
 - **{{menu.tools.hashGenerate}}:** abre uma janela; digite ou cole o texto e o resultado aparece na hora, logo abaixo. **{{hash.copy}}** leva o resultado para a área de transferência.
 - **{{menu.tools.hashSelection}}:** calcula o resultado a partir do texto selecionado no documento e o deixa na área de transferência, pronto para colar. Um aviso aparece na barra de status.
 
+### Seleção e colunas
+
+Em **{{menu.edit}} → {{menu.edit.selectionColumns}}**:
+
+- **{{menu.edit.columnEditor}}** (**Ctrl+Alt+K**) trabalha no bloco retangular selecionado (com **Alt+Shift** e o mouse, ou **Alt+Shift+C**): insere ou substitui texto em todas as linhas, exclui o bloco, coloca prefixo ou sufixo e numera as linhas, com início, passo e zeros à esquerda.
+- **{{menu.edit.splitSelection}}** põe um cursor em cada linha da seleção; **{{menu.edit.cursorAbove}}** e **{{menu.edit.cursorBelow}}** acrescentam cursores.
+- **{{menu.edit.selectOccurrences}}** e **{{menu.edit.nextOccurrence}}** selecionam as outras ocorrências da palavra, para editar todas de uma vez.
+
+### Alinhamento e delimitadores
+
+**{{menu.edit}} → {{menu.edit.alignment}}** organiza as linhas selecionadas: **{{menu.align.equals}}** alinha atribuições (`=`, `+=`, `:=`) sem confundir com comparações; **{{menu.align.separator}}** usa a primeira ocorrência de um caractere à sua escolha; **{{menu.align.delimiters}}** forma colunas em todas as ocorrências, como numa tabela; **{{menu.align.left}}**, **{{menu.align.right}}** e **{{menu.align.remove}}** completam o menu.
+
+Em **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** salta entre `(` e `)`, `[` e `]`, `{` e `}`; **{{menu.brackets.selectInside}}** (**Ctrl+Alt+B**) seleciona o conteúdo entre eles; **{{menu.brackets.remove}}** apaga o par mais próximo; e itens como **{{menu.brackets.wrapParentheses}}** envolvem a seleção. Delimitadores dentro de textos entre aspas e de comentários são ignorados.
+
+### Inserir HTML
+
+Em documentos HTML, PHP e modelos (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** monta links, imagens, tabelas, listas, títulos e outros elementos numa pequena janela, já com o recuo da linha. O texto selecionado vai para dentro do elemento. Endereços `javascript:` e `vbscript:` são recusados.
+
+### Visualização hexadecimal
+
+**{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) mostra os bytes do arquivo salvo: deslocamento, valores hexadecimais e caracteres ASCII. Arquivos grandes são lidos aos poucos. Digite sobre os valores para alterá-los (**Tab** alterna entre a coluna hexadecimal e a ASCII), procure sequências de bytes ou texto e vá para um deslocamento. As alterações só vão para o disco em **{{hex.save}}**; se outro programa tiver mudado o arquivo, o aplicativo pergunta antes. **{{hex.backToText}}** volta ao editor.
+
 ### Comparar arquivos
 
 ![Duas versões de um arquivo de configuração comparadas lado a lado](img/s32-compare.png)
 
-Em **{{menu.tools}} → {{menu.tools.compare}}**, escolha o que fica em cada lado: **{{compare.original}}** à esquerda e **{{compare.modified}}** à direita. Cada lado pode ser um documento aberto (com o texto atual, mesmo sem salvar) ou um arquivo do computador, escolhido em **{{compare.openFile}}**; escolhendo dois arquivos de uma vez, cada um vai para um lado. O arquivo escolhido não abre uma aba.
+Em **{{menu.view}} → {{menu.view.compare}} → {{menu.tools.compare}}**, escolha o que fica em cada lado: **{{compare.original}}** à esquerda e **{{compare.modified}}** à direita. Cada lado pode ser um documento aberto (com o texto atual, mesmo sem salvar) ou um arquivo do computador, escolhido em **{{compare.openFile}}**; escolhendo dois arquivos de uma vez, cada um vai para um lado. O arquivo escolhido não abre uma aba.
 
 As linhas removidas aparecem em vermelho e as adicionadas em verde, com os trechos alterados destacados dentro da linha. No alto, o aplicativo mostra quantas diferenças encontrou (ou que os arquivos são iguais); as setas **{{compare.previous}}** e **{{compare.next}}** levam de uma diferença a outra. **{{compare.swap}}** troca os lados, **{{compare.inline}}** mostra tudo num painel só e **{{compare.ignoreWhitespace}}** deixa de contar a indentação e os espaços no fim das linhas. A comparação é só para leitura: para alterar, edite o documento.
+
+Em **{{menu.view}} → {{menu.view.compare}}** também estão **{{menu.compare.withFile}}**, que compara o documento atual com um arquivo do computador, e **{{menu.compare.withSaved}}**, que mostra o que mudou desde a última gravação. **{{compare.onlyChanges}}** esconde os trechos iguais. Com a janela aberta, **Alt+F5** e **Alt+Shift+F5** levam à próxima diferença e à anterior.
 
 ### Terminal
 
@@ -181,6 +209,16 @@ Para editar, clique em **{{toolbar.editText}}**. No modo de edição, o botão *
 ![Mensagem de erro de um JSON inválido, com linha e coluna](img/s05-json-error.png)
 
 Se o arquivo tiver um erro, o aplicativo explica o problema e diz a linha e a coluna. O botão **{{json.editGoToError}}** abre o editor já no ponto do erro.
+
+### Ferramentas de JSON e XML
+
+Em **{{menu.tools}} → {{menu.tools.structured}}**, o submenu **JSON** formata (**Ctrl+Alt+J**), minimiza, ordena as chaves, valida (inclusive chaves repetidas) e valida com um **JSON Schema** escolhido entre os documentos abertos ou no disco, sem baixar nada da internet. Também escapa e desfaz o escape de textos para usar dentro de uma string JSON. O submenu **XML** formata (**Ctrl+Alt+X**), minimiza, valida e verifica a estrutura (elemento raiz, contagens, profundidade e namespaces). Entidades e DTDs externos nunca são resolvidos. Os erros aparecem no painel **{{bottom.problems}}** e sublinhados no editor.
+
+### Dados tabulares (CSV)
+
+![Consulta SQL sobre um arquivo CSV, com o resultado agrupado](img/s37-csv-query.png)
+
+Em **{{menu.tools}} → {{menu.tools.tabular}}**, **{{menu.csv.validate}}** (**Ctrl+Alt+V**) descobre o delimitador, confere se todas as linhas têm o mesmo número de campos, aponta aspas sem fechamento e cabeçalhos vazios ou repetidos e sugere o tipo de cada coluna. **{{menu.csv.query}}** consulta os dados com SQL (a tabela se chama `data`) ou montando a consulta na aba **{{csvQuery.tab.visual}}**: colunas, filtros, agrupamento, ordenação e limite. **Ctrl+Enter** executa e **{{csvQuery.toDocument}}** abre o resultado numa aba nova.
 
 ## 8. Cliente de API
 
@@ -311,6 +349,19 @@ Abra uma pasta e use **{{menu.search}} → {{menu.search.findInFiles}}** (**Ctrl
 Para trocar o texto, escreva o novo no campo de substituição e clique em **{{search.replaceAll}}**. Desmarque os arquivos que não devem mudar. O aplicativo pede confirmação, porque **a substituição é gravada direto nos arquivos e não pode ser desfeita pelo editor**. Arquivos abertos com alterações não salvas são ignorados, para você não perder trabalho.
 
 A busca não entra em pastas como `node_modules` e `.git`, nem em arquivos binários ou maiores que 5 MB. Ela mostra no máximo 5.000 ocorrências por vez.
+
+### Substituição múltipla, Ir para e símbolos
+
+- **{{menu.search.multiReplace}}** (**Ctrl+Shift+H**) aplica uma lista de regras em ordem no documento (ou só na seleção), cada uma com texto ou expressão regular, maiúsculas e palavra inteira. **{{multiReplace.count}}** mostra quantas trocas cada regra fará antes de você usar **{{multiReplace.replaceAll}}**, e um Ctrl+Z desfaz tudo.
+- **{{menu.search.findNext}}** (**F3**) e **{{menu.search.findPrevious}}** (**Shift+F3**) repetem a última busca.
+- **{{menu.search.goTo}}** (**Ctrl+Alt+G**) vai para uma linha e coluna (`120:5`) ou para uma posição em caracteres.
+- Em **{{menu.search.symbols}}**, **{{menu.symbols.find}}** (**Ctrl+T**) lista funções, classes e títulos; **{{menu.symbols.definition}}** (**F12**) e **{{menu.symbols.references}}** (**Shift+F12**) usam o próprio editor em TypeScript e JavaScript e, nas demais linguagens, os documentos abertos e o índice criado por **{{menu.symbols.index}}**.
+
+### Análise de código e painel Problemas
+
+![Painel Problemas com os avisos da análise de um CSV](img/s38-problems.png)
+
+**{{menu.tools}} → {{menu.tools.codeAnalysis}} → {{menu.lint.document}}** (**Ctrl+Alt+L**) confere a sintaxe de JSON, XML e CSV, os diagnósticos do editor (TypeScript, JavaScript, CSS e HTML), espaços no fim das linhas, recuo misturado e comentários TODO. **{{menu.lint.project}}** analisa todos os arquivos da pasta aberta. Os resultados ficam no painel **{{bottom.problems}}**, ao lado da busca, com filtros por gravidade e por texto; clique num item para ir até ele, ou use **Alt+F8** e **Alt+Shift+F8**. **{{menu.lint.config}}** liga e desliga cada regra.
 
 ## 10. Linguagem, codificação e quebras de linha
 

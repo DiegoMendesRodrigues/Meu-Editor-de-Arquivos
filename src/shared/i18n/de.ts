@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { toolsDe } from './tools/de'
 import type { Messages } from './pt-BR'
 
 export const de: Messages = {
@@ -2107,4 +2108,5 @@ export const de: Messages = {
   "transfer.err.protocolFailure": "Der Server hat unerwartet geantwortet.",
   "transfer.err.storageUnavailable": "Die Übertragungseinstellungen konnten nicht gelesen oder geschrieben werden.",
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
+  ...toolsDe
 }

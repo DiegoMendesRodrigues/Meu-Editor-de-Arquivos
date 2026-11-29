@@ -13,7 +13,7 @@ import { monacoLanguage } from '@/editor/languages'
 import { markdownExtensions, MARKDOWN_INDENTATION } from '@/markdown/extensions'
 import { splitFrontMatter } from '@/markdown/wysiwygText'
 
-const escapeHtml = (text: string): string =>
+export const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 const PAGE_CSS = `
@@ -74,7 +74,7 @@ export function numberedLines(lines: string[]): string {
 }
 
 /** Cores do realce no tema claro (classes .mtkN do Monaco) e as linhas coloridas do texto. */
-async function colorizeLight(text: string, language: string): Promise<{ css: string; lines: string[] }> {
+export async function colorizeLight(text: string, language: string): Promise<{ css: string; lines: string[] }> {
   const current = document.documentElement.classList.contains('dark') ? 'meu-escuro' : 'meu-claro'
   monaco.editor.setTheme('meu-impressao')
   try {

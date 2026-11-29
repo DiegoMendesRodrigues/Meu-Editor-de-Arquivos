@@ -24,6 +24,7 @@ import { MacrosDialog } from '@/components/MacrosDialog'
 import { SnippetsDialog } from '@/components/SnippetsDialog'
 import { HashDialog } from '@/components/HashDialog'
 import { CompareDialog } from '@/components/CompareDialog'
+import { DocToolDialogs } from '@/docTools/ToolDialogs'
 import { KeymapDialog } from '@/keymap/KeymapDialog'
 import { PreferencesDialog, StylesDialog } from '@/components/PreferencesDialogs'
 import { useKeymap, useShortcutText } from '@/keymap/dispatch'
@@ -159,6 +160,7 @@ export function App() {
       {dialog === 'update' && <UpdateDialog />}
       {dialog === 'hash' && <HashDialog />}
       {dialog === 'compare' && <CompareDialog />}
+      <DocToolDialogs />
       {dialog === 'preferences' && <PreferencesDialog />}
       {dialog === 'styles' && <StylesDialog />}
       {dialog === 'keymap' && <KeymapDialog />}

@@ -14,6 +14,7 @@ import type { MessageKey, Params } from '@shared/i18n'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
+import { TOOL_COMMANDS } from '@/docTools/commands'
 
 type Translate = (key: MessageKey, params?: Params) => string
 
@@ -69,7 +70,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'edit.copy', group: 'menu.edit', label: label('toolbar.copy'), keys: ['Ctrl+C'], run: () => cmd.editCommand('copy'), monaco: 'editor.action.clipboardCopyAction', monacoWhen: 'textInputFocus' },
   { id: 'edit.paste', group: 'menu.edit', label: label('toolbar.paste'), keys: ['Ctrl+V'], run: () => cmd.editCommand('paste'), monaco: 'editor.action.clipboardPasteAction', monacoWhen: 'textInputFocus' },
   { id: 'edit.selectAll', group: 'menu.edit', label: label('menu.edit.selectAll'), keys: ['Ctrl+A'], run: cmd.selectAll, monaco: 'editor.action.selectAll', monacoWhen: 'textInputFocus' },
-  { id: 'edit.columnSelection', group: 'menu.edit', label: label('menu.edit.columnSelection'), run: cmd.toggleColumnSelection },
+  { id: 'edit.columnSelection', group: 'menu.edit', label: label('menu.edit.columnSelection'), keys: ['Alt+Shift+C'], run: cmd.toggleColumnSelection },
   { id: 'edit.duplicate', group: 'menu.edit', label: label('sc.duplicate'), keys: ['Ctrl+D'], run: () => getActiveEditor()?.trigger('keymap', 'editor.action.duplicateSelection', null), monaco: 'editor.action.duplicateSelection' },
   { id: 'edit.deleteLine', group: 'menu.edit', label: label('sc.deleteLine'), keys: ['Ctrl+L'], run: () => getActiveEditor()?.trigger('keymap', 'editor.action.deleteLines', null), monaco: 'editor.action.deleteLines' },
   { id: 'edit.comment', group: 'menu.edit', label: label('sc.comment'), keys: ['Ctrl+Q'], run: () => getActiveEditor()?.trigger('keymap', 'editor.action.commentLine', null), monaco: 'editor.action.commentLine' },
@@ -158,7 +159,8 @@ export const KEY_COMMANDS: KeyCommand[] = [
   ...GIT_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.git' as MessageKey, label: plain(c.label), run: c.run })),
   ...GITHUB_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.github' as MessageKey, label: plain(c.label), run: c.run })),
   ...TRANSFER_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.transfer' as MessageKey, label: plain(c.label), run: c.run })),
-  { id: 'tools.compare', group: 'menu.tools', label: plain('menu.tools.compare'), run: cmd.openCompare },
+  { id: 'tools.compare', group: 'menu.view', label: plain('menu.tools.compare'), keys: ['Ctrl+Alt+C'], run: cmd.openCompare },
+  ...TOOL_COMMANDS.map(({ label: key, ...c }) => ({ ...c, label: plain(key) })),
   { id: 'tools.spellCheck', group: 'menu.tools', label: label('menu.tools.spellCheck'), keys: ['F7'], run: () => useSpelling.getState().toggle() },
   ...HASH_ALGORITHMS.map((algorithm) => ({
     id: `tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`,

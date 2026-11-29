@@ -67,16 +67,30 @@ Building the Windows installer or portable version yourself is described in [INS
 - Documents containing HTML are shown read-only in the formatted view, because that editor does not preserve HTML
 - JSON viewer with collapsible nodes and the error position for invalid JSON
 
+### Structured and tabular data
+
+- JSON: format (Ctrl+Alt+J), minify, sort keys, validate (including repeated keys), validate against a JSON Schema from an open document or a file, escape and unescape strings
+- XML: format (Ctrl+Alt+X), minify, validate and check the structure; external entities and DTDs are never resolved
+- CSV: validate (Ctrl+Alt+V) delimiters, headers and field counts, and query the data with SQL or a visual builder, opening the result as a new CSV
+
 ### Search
 
-- Find and replace in the document, with regular expressions
+- Find and replace in the document, with regular expressions; Find next/previous (F3, Shift+F3) and Replace next/all
+- Multiple replace (Ctrl+Shift+H): an ordered list of text or regex rules with a count before replacing and a single undo
+- Go to line:column or character offset (Ctrl+Alt+G), and symbol navigation: find symbol (Ctrl+T), document symbols, go to definition (F12), find references (Shift+F12) and an index of the open folder
 - Search and replace across a folder, with file filters, running in a worker thread with a time limit
 
 ### Text, formatting and encoding tools
 
 - Sort lines, remove duplicate lines, trim trailing spaces, uppercase, lowercase and sentence case, whitespace cleanup
 - Offline auto format in each language's standard style: Prettier (with PHP and XML plugins), clang-format, Ruff, gofmt, lua-format, shfmt and sql-formatter
-- Compare files: two open documents (even unsaved) or files from disk, side by side or in one column, with highlighted changes, a difference count, next/previous navigation and an option to ignore leading and trailing whitespace
+- Compare files (View → File comparison): two open documents (even unsaved) or files from disk, the current document with a file or with its saved version, side by side or in one column, with highlighted changes, a difference count, next/previous navigation (Alt+F5, Alt+Shift+F5), collapsing of unchanged regions and an option to ignore leading and trailing whitespace
+- Column editor (Ctrl+Alt+K): insert, replace, delete, prefix, suffix and number a rectangular block; split a selection into lines, add cursors and select occurrences
+- Alignment by assignment sign, by a separator or in columns; delimiter tools (go to match, select inside with Ctrl+Alt+B, remove the pair, wrap the selection)
+- HTML insertion (link, image, table, lists, heading, element) in HTML, PHP and template documents
+- Hexadecimal view and editor (Ctrl+Alt+H) for the saved file, read in pieces, with search, go to offset and a conflict check before writing
+- Code analysis (Ctrl+Alt+L) of the document or the open folder, with results in the Problems panel (filters, Alt+F8 / Alt+Shift+F8) and configurable rules
+- Export to HTML, RTF, PDF and text, and copy with syntax highlighting
 - URL encode and decode, and MD5, SHA-1, SHA-256 and SHA-512 hashes
 - UTF-8 and UTF-8 with BOM, and conversion between Windows (CRLF), Unix (LF) and Mac (CR) line endings
 - Spell checker (Hunspell in WebAssembly, bundled dictionaries, no internet) in German, English, French, Brazilian Portuguese, European Portuguese and Spanish, for Markdown, text and LaTeX

@@ -12,6 +12,7 @@ import { setWatchTarget } from './watcher'
 import { loadAccount, registerAccountHandlers } from './ipc/account'
 import { registerLibraryHandlers } from './ipc/library'
 import { registerSessionHandlers } from './ipc/session'
+import { registerDocumentToolsHandlers } from './ipc/documentTools'
 import { killAllTerminals, registerTerminalHandlers } from './ipc/terminal'
 import { registerFormatHandlers } from './ipc/format'
 import { registerPrintHandlers } from './ipc/print'
@@ -132,6 +133,7 @@ app.whenReady().then(async () => {
   registerTerminalHandlers()
   registerFormatHandlers()
   registerPrintHandlers()
+  registerDocumentToolsHandlers()
   registerPrefsHandlers()
   registerGitHandlers()
   registerGitHubHandlers()

@@ -76,6 +76,10 @@ When you **close a tab** that has changes, the application asks whether to save,
 
 **{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) opens the system print dialog, where you choose the printer (or a PDF), the pages, the orientation and the margins. A Markdown document in the formatted view prints formatted, as it appears on screen; other documents, and Markdown in text editing mode, print with syntax highlighting and line numbers. Printing always uses the light theme, with the file name at the top of the first page and the page number in the footer (for example, 2 / 5).
 
+### Export
+
+**{{menu.file}} → {{menu.file.export}}** saves the document in another format: **{{menu.export.html}}**, **{{menu.export.rtf}}** (opens in Word and LibreOffice), **{{menu.export.pdf}}** and **{{menu.export.txt}}**. In the window, choose whether you want **{{export.syntax}}** and **{{export.lineNumbers}}**; Markdown in the formatted view is exported formatted. **{{menu.export.copyHtml}}** copies the colored text so you can paste it into an email or a document. Exporting always uses the light theme and does not need the internet.
+
 ## 5. Editing text
 
 ![Invisible characters: spaces, tabs and line endings](img/s11-invisibles.png)
@@ -121,13 +125,37 @@ In **{{menu.tools}} → {{menu.tools.hashSubmenu}}**, each algorithm has two opt
 - **{{menu.tools.hashGenerate}}:** opens a window; type or paste the text and the result appears right away, just below. **{{hash.copy}}** puts the result on the clipboard.
 - **{{menu.tools.hashSelection}}:** computes the result from the text selected in the document and puts it on the clipboard, ready to paste. A notice appears in the status bar.
 
+### Selection and columns
+
+In **{{menu.edit}} → {{menu.edit.selectionColumns}}**:
+
+- **{{menu.edit.columnEditor}}** (**Ctrl+Alt+K**) works on the selected rectangular block (with **Alt+Shift** and the mouse, or **Alt+Shift+C**): it inserts or replaces text on every line, deletes the block, adds a prefix or suffix, and numbers the lines with a start value, a step and leading zeros.
+- **{{menu.edit.splitSelection}}** puts a cursor on each line of the selection; **{{menu.edit.cursorAbove}}** and **{{menu.edit.cursorBelow}}** add cursors.
+- **{{menu.edit.selectOccurrences}}** and **{{menu.edit.nextOccurrence}}** select the other occurrences of the word, so you can edit them all at once.
+
+### Alignment and delimiters
+
+**{{menu.edit}} → {{menu.edit.alignment}}** lines up the selected lines: **{{menu.align.equals}}** aligns assignments (`=`, `+=`, `:=`) without mistaking them for comparisons; **{{menu.align.separator}}** uses the first occurrence of a character you choose; **{{menu.align.delimiters}}** builds columns at every occurrence, like a table; **{{menu.align.left}}**, **{{menu.align.right}}** and **{{menu.align.remove}}** complete the menu.
+
+In **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** jumps between `(` and `)`, `[` and `]`, `{` and `}`; **{{menu.brackets.selectInside}}** (**Ctrl+Alt+B**) selects what is between them; **{{menu.brackets.remove}}** deletes the nearest pair; and items such as **{{menu.brackets.wrapParentheses}}** wrap the selection. Delimiters inside quoted strings and comments are ignored.
+
+### Insert HTML
+
+In HTML, PHP and template documents (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** builds links, images, tables, lists, headings and other elements in a small window, already indented like the current line. The selected text goes inside the element. `javascript:` and `vbscript:` addresses are refused.
+
+### Hexadecimal view
+
+**{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) shows the bytes of the saved file: offset, hexadecimal values and ASCII characters. Large files are read a piece at a time. Type over the values to change them (**Tab** switches between the hexadecimal and ASCII columns), search for byte sequences or text, and go to an offset. Changes only reach the disk with **{{hex.save}}**; if another program changed the file, the app asks first. **{{hex.backToText}}** returns to the editor.
+
 ### Compare files
 
 ![Two versions of a configuration file compared side by side](img/s32-compare.png)
 
-In **{{menu.tools}} → {{menu.tools.compare}}**, choose what goes on each side: **{{compare.original}}** on the left and **{{compare.modified}}** on the right. Each side can be an open document (with its current text, even if unsaved) or a file from your computer, chosen with **{{compare.openFile}}**; if you choose two files at once, each goes to one side. The chosen file does not open a tab.
+In **{{menu.view}} → {{menu.view.compare}} → {{menu.tools.compare}}**, choose what goes on each side: **{{compare.original}}** on the left and **{{compare.modified}}** on the right. Each side can be an open document (with its current text, even if unsaved) or a file from your computer, chosen with **{{compare.openFile}}**; if you choose two files at once, each goes to one side. The chosen file does not open a tab.
 
 Removed lines are shown in red and added lines in green, with the changed parts highlighted within the line. At the top, the app shows how many differences it found (or that the files are identical); the **{{compare.previous}}** and **{{compare.next}}** arrows move from one difference to the next. **{{compare.swap}}** switches the sides, **{{compare.inline}}** shows everything in a single pane and **{{compare.ignoreWhitespace}}** stops counting indentation and spaces at the end of lines. The comparison is read-only: to make changes, edit the document.
+
+**{{menu.view}} → {{menu.view.compare}}** also has **{{menu.compare.withFile}}**, which compares the current document with a file on your computer, and **{{menu.compare.withSaved}}**, which shows what changed since the last save. **{{compare.onlyChanges}}** hides the identical parts. While the window is open, **Alt+F5** and **Alt+Shift+F5** go to the next and previous difference.
 
 ### Terminal
 
@@ -181,6 +209,16 @@ To edit, click **{{toolbar.editText}}**. In editing mode, the **{{toolbar.format
 ![Error message for invalid JSON, with line and column](img/s05-json-error.png)
 
 If the file has an error, the application explains the problem and gives the line and column. The **{{json.editGoToError}}** button opens the editor right at the error.
+
+### JSON and XML tools
+
+In **{{menu.tools}} → {{menu.tools.structured}}**, the **JSON** submenu formats (**Ctrl+Alt+J**), minifies, sorts keys, validates (including repeated keys) and validates against a **JSON Schema** picked from the open documents or from disk, without downloading anything. It also escapes and unescapes text for use inside a JSON string. The **XML** submenu formats (**Ctrl+Alt+X**), minifies, validates and checks the structure (root element, counts, depth and namespaces). External entities and DTDs are never resolved. Errors appear in the **{{bottom.problems}}** panel and are underlined in the editor.
+
+### Tabular data (CSV)
+
+![SQL query on a CSV file, with the grouped result](img/s37-csv-query.png)
+
+In **{{menu.tools}} → {{menu.tools.tabular}}**, **{{menu.csv.validate}}** (**Ctrl+Alt+V**) detects the delimiter, checks that every line has the same number of fields, points out unclosed quotes and empty or repeated headers, and suggests the type of each column. **{{menu.csv.query}}** queries the data with SQL (the table is called `data`) or by building the query on the **{{csvQuery.tab.visual}}** tab: columns, filters, grouping, sorting and limit. **Ctrl+Enter** runs it and **{{csvQuery.toDocument}}** opens the result in a new tab.
 
 ## 8. API Client
 
@@ -311,6 +349,19 @@ Open a folder and choose **{{menu.search}} → {{menu.search.findInFiles}}** (**
 To replace the text, type the new text in the replacement field and click **{{search.replaceAll}}**. Untick the files that must not change. The application asks for confirmation, because **the replacement is written straight to the files and cannot be undone from the editor**. Open files with unsaved changes are skipped, so you do not lose work.
 
 The search does not enter folders such as `node_modules` and `.git`, nor binary files or files larger than 5 MB. It shows at most 5,000 matches at a time.
+
+### Multiple replace, Go to and symbols
+
+- **{{menu.search.multiReplace}}** (**Ctrl+Shift+H**) applies a list of rules in order to the document (or only to the selection), each with plain text or a regular expression, case matching and whole word. **{{multiReplace.count}}** shows how many replacements each rule will make before you use **{{multiReplace.replaceAll}}**, and one Ctrl+Z undoes everything.
+- **{{menu.search.findNext}}** (**F3**) and **{{menu.search.findPrevious}}** (**Shift+F3**) repeat the last search.
+- **{{menu.search.goTo}}** (**Ctrl+Alt+G**) goes to a line and column (`120:5`) or to a character position.
+- In **{{menu.search.symbols}}**, **{{menu.symbols.find}}** (**Ctrl+T**) lists functions, classes and headings; **{{menu.symbols.definition}}** (**F12**) and **{{menu.symbols.references}}** (**Shift+F12**) use the editor itself for TypeScript and JavaScript and, for other languages, the open documents and the index built by **{{menu.symbols.index}}**.
+
+### Code analysis and the Problems panel
+
+![Problems panel with the warnings from analyzing a CSV](img/s38-problems.png)
+
+**{{menu.tools}} → {{menu.tools.codeAnalysis}} → {{menu.lint.document}}** (**Ctrl+Alt+L**) checks JSON, XML and CSV syntax, the editor's diagnostics (TypeScript, JavaScript, CSS and HTML), trailing spaces, mixed indentation and TODO comments. **{{menu.lint.project}}** analyzes every file in the open folder. The results go to the **{{bottom.problems}}** panel, next to the search, with filters by severity and by text; click an item to go to it, or use **Alt+F8** and **Alt+Shift+F8**. **{{menu.lint.config}}** turns each rule on or off.
 
 ## 10. Language, encoding and line endings
 

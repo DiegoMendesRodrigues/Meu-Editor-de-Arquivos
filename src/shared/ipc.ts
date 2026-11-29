@@ -39,6 +39,7 @@ import type {
   ApiMonitorEvent,
   ApiScriptTrustInput
 } from './api/protocol'
+import type { DocumentToolsApi } from './documentTools/api'
 export type { SearchMatch, SearchOptions } from './search'
 
 /**
@@ -115,6 +116,14 @@ export const IpcChannels = {
   prefsPickDir: 'prefs:pick-dir',
   listFonts: 'prefs:list-fonts',
   formatCode: 'tools:format-code',
+  binaryInfo: 'document:binary:info',
+  binaryRead: 'document:binary:read',
+  binaryWrite: 'document:binary:write',
+  binaryFind: 'document:binary:find',
+  exportFile: 'document:export',
+  projectSymbols: 'document:project-symbols',
+  projectLint: 'document:project-lint',
+  jsonSchema: 'document:json-schema',
   setTheme: 'app:set-theme',
   terminalCreate: 'terminal:create',
   terminalWrite: 'terminal:write',
@@ -451,6 +460,8 @@ export interface EditorApi {
   github: GitHubApi
   /** Transferência de Arquivos (FTP, FTPS, SFTP): rede e segredos só no Main. */
   transfer: TransferApi
+  /** Ferramentas de documento que precisam do Main: bytes (hexadecimal), exportação e análise da pasta. */
+  documentTools: DocumentToolsApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

@@ -59,10 +59,10 @@ npx playwright install
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `src/main` | Processo principal do Electron: janelas, arquivos, diálogos, IPC, controle de acesso, terminal, formatação, Cliente de API e assistente de IA |
+| `src/main` | Processo principal do Electron: janelas, arquivos, diálogos, IPC, controle de acesso, terminal, formatação, ferramentas de documento (leitura e gravação hexadecimal, exportação, análise da pasta), Cliente de API e assistente de IA |
 | `src/preload` | A API segura exposta à interface (`contextBridge`) |
-| `src/renderer` | Interface em React + TypeScript: Monaco Editor, Tiptap, menus, abas, painéis, corretor ortográfico |
-| `src/shared` | Código compartilhado entre os processos: tipos de IPC, contrato e esquema do Cliente de API, busca e as seis traduções (`src/shared/i18n`) |
+| `src/renderer` | Interface em React + TypeScript: Monaco Editor, Tiptap, menus, abas, painéis (Busca, Problemas), editor hexadecimal, corretor ortográfico |
+| `src/shared` | Código compartilhado entre os processos: tipos de IPC, contrato e esquema do Cliente de API, busca, ferramentas de documento (JSON, XML, CSV, SQL sobre CSV, símbolos, análise de código em `src/shared/documentTools`) e as seis traduções (`src/shared/i18n`) |
 | `server` | API opcional de contas e sincronização (Fastify + MySQL/MariaDB) |
 | `docs/manual` | Manual do usuário: fontes em `docs/manual/src` e o HTML gerado por idioma |
 | `docs/store` | Material da Microsoft Store (veja `docs/store/README.md`) |

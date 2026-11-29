@@ -21,6 +21,8 @@ import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { useTransfer } from '@/store/transfer'
+import { runToolCommand, TOOL_COMMAND_BY_ID } from '@/docTools/commands'
+import { useDocTools } from '@/docTools/store'
 
 interface Item {
   label: string
@@ -136,6 +138,16 @@ export function MenuBar() {
   const transferConnected = useTransfer((s) => Object.values(s.statuses).some((x) => x.state === 'connected'))
   const recentFiles = useWorkspace((s) => s.recentFiles)
   const locale = useLocale((s) => s.locale)
+  const hexOn = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
+  /** Item de um comando das ferramentas de documento (precisa de um documento aberto). */
+  const tool = (id: string, extra: Partial<Item> = {}): Item => ({
+    label: t(TOOL_COMMAND_BY_ID.get(id)!.label),
+    shortcut: k(id),
+    action: withDoc(() => runToolCommand(id)),
+    ...extra
+  })
+  /** Comando que não depende de um documento aberto. */
+  const toolAny = (id: string): Item => ({ label: t(TOOL_COMMAND_BY_ID.get(id)!.label), shortcut: k(id), action: () => runToolCommand(id) })
 
   const menus: { title: string; items: Entry[] }[] = [
     {
@@ -163,6 +175,7 @@ export function MenuBar() {
         { label: t('menu.file.saveCloud'), shortcut: k('file.saveCloud'), action: withDoc(cmd.saveToCloudDialog) },
         'separator',
         { label: t('menu.file.print'), shortcut: k('file.print'), action: withDoc(() => void cmd.printDocument()) },
+        { label: t('menu.file.export'), items: [tool('export.html'), tool('export.rtf'), tool('export.pdf'), tool('export.txt'), 'separator', tool('export.copyHtml')] },
         'separator',
         { label: t('menu.file.closeTab'), shortcut: k('file.close'), action: () => void cmd.closeFile() },
         { label: t('menu.file.closeAllTabs'), shortcut: k('file.closeAll'), action: () => void cmd.closeAll() },
@@ -179,6 +192,10 @@ export function MenuBar() {
         'separator',
         { label: t('menu.edit.selectAll'), shortcut: k('edit.selectAll'), action: cmd.selectAll },
         { label: t('menu.edit.columnSelection'), shortcut: k('edit.columnSelection') ?? t('menu.edit.columnSelectionKeys'), action: cmd.toggleColumnSelection },
+        {
+          label: t('menu.edit.selectionColumns'),
+          items: [tool('edit.columnEditor'), tool('edit.splitSelection'), 'separator', tool('edit.cursorAbove'), tool('edit.cursorBelow'), tool('edit.selectOccurrences'), tool('edit.nextOccurrence')]
+        },
         'separator',
         {
           label: t('menu.edit.eol'),
@@ -234,6 +251,29 @@ export function MenuBar() {
             { label: t('menu.edit.indentSpaces'), shortcut: k('edit.indentSpaces'), checked: view.insertSpaces, action: () => view.toggle('insertSpaces') },
             ...[2, 4, 8].map((n) => ({ label: t('menu.edit.tabSize', { n }), shortcut: k(`edit.tabSize${n}`), checked: view.tabSize === n, action: () => view.setTabSize(n) }))
           ]
+        },
+        {
+          label: t('menu.edit.alignment'),
+          items: [tool('align.left'), tool('align.right'), 'separator', tool('align.equals'), tool('align.separator'), tool('align.delimiters'), 'separator', tool('align.remove')]
+        },
+        {
+          label: t('menu.edit.brackets'),
+          items: [
+            tool('brackets.match'),
+            tool('brackets.selectInside'),
+            tool('brackets.remove'),
+            'separator',
+            tool('brackets.wrapParentheses'),
+            tool('brackets.wrapSquare'),
+            tool('brackets.wrapCurly'),
+            tool('brackets.wrapDoubleQuote'),
+            tool('brackets.wrapSingleQuote'),
+            tool('brackets.wrapBacktick')
+          ]
+        },
+        {
+          label: t('menu.edit.html'),
+          items: [tool('html.link'), tool('html.image'), tool('html.table'), tool('html.unorderedList'), tool('html.orderedList'), tool('html.heading'), 'separator', tool('html.element')]
         }
       ]
     },
@@ -242,6 +282,11 @@ export function MenuBar() {
       items: [
         { label: t('menu.search.find'), shortcut: k('search.find'), action: cmd.find },
         { label: t('menu.search.replace'), shortcut: k('search.replace'), action: cmd.replace },
+        tool('search.findNext'),
+        tool('search.findPrevious'),
+        tool('search.replaceNext'),
+        tool('search.replaceAll'),
+        tool('search.multiReplace'),
         { label: t('menu.search.findInFiles'), shortcut: k('search.findInFiles'), action: () => cmd.openSearch() },
         'separator',
         { label: t('menu.search.goToLine'), shortcut: k('search.goToLine'), action: cmd.goToLine },
@@ -261,6 +306,20 @@ export function MenuBar() {
             { label: t('menu.bookmarks.deleteOthers'), shortcut: k('bookmarks.deleteOthers'), action: cmd.deleteUnbookmarkedLines },
             'separator',
             { label: t('menu.bookmarks.invert'), shortcut: k('bookmarks.invert'), action: cmd.invertBookmarks }
+          ]
+        },
+        'separator',
+        tool('search.goTo'),
+        {
+          label: t('menu.search.symbols'),
+          items: [
+            toolAny('symbols.find'),
+            tool('symbols.document'),
+            'separator',
+            tool('symbols.definition'),
+            tool('symbols.references'),
+            'separator',
+            { ...toolAny('symbols.index'), action: folderOpen ? () => runToolCommand('symbols.index') : undefined }
           ]
         }
       ]
@@ -286,6 +345,16 @@ export function MenuBar() {
         },
         { label: t('menu.view.bottomPanel'), shortcut: k('view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
         { label: t('menu.view.fullScreen'), shortcut: k('view.fullScreen'), checked: view.fullScreen, action: cmd.toggleFullScreen },
+        'separator',
+        {
+          label: t('menu.view.compare'),
+          items: [
+            { label: t('menu.tools.compare'), shortcut: k('tools.compare'), action: cmd.openCompare },
+            tool('compare.withFile'),
+            tool('compare.withSaved', { action: doc?.path ? () => runToolCommand('compare.withSaved') : undefined })
+          ]
+        },
+        tool('hex.toggle', { checked: hexOn, action: doc?.path || hexOn ? () => runToolCommand('hex.toggle') : undefined }),
         'separator',
         { label: t('menu.view.wordWrap'), shortcut: k('view.wordWrap'), checked: view.wordWrap, action: () => view.toggle('wordWrap') },
         { label: t('menu.view.invisibles'), shortcut: k('view.invisibles'), checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
@@ -377,7 +446,34 @@ export function MenuBar() {
           ]
         },
         'separator',
-        { label: t('menu.tools.compare'), shortcut: k('tools.compare'), action: cmd.openCompare },
+        {
+          label: t('menu.tools.structured'),
+          items: [
+            {
+              label: 'JSON',
+              items: [tool('json.format'), tool('json.minify'), tool('json.sort'), 'separator', tool('json.validate'), tool('json.schema'), 'separator', tool('json.escape'), tool('json.unescape'), 'separator', tool('json.tree')]
+            },
+            { label: 'XML', items: [tool('xml.format'), tool('xml.minify'), 'separator', tool('xml.validate'), tool('xml.structure')] }
+          ]
+        },
+        {
+          label: t('menu.tools.tabular'),
+          items: [tool('csv.validate'), tool('csv.delimiters'), tool('csv.headers'), tool('csv.inconsistencies'), 'separator', tool('csv.query')]
+        },
+        {
+          label: t('menu.tools.codeAnalysis'),
+          items: [
+            tool('lint.document'),
+            { ...toolAny('lint.project'), action: folderOpen ? () => runToolCommand('lint.project') : undefined },
+            'separator',
+            toolAny('lint.next'),
+            toolAny('lint.previous'),
+            toolAny('lint.panel'),
+            toolAny('lint.clear'),
+            'separator',
+            toolAny('lint.config')
+          ]
+        },
         'separator',
         {
           label: t('menu.tools.hashSubmenu'),

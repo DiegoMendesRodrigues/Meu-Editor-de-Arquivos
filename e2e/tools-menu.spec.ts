@@ -37,10 +37,11 @@ test.describe('menu Ferramentas: submenus de macros e de hash', () => {
   })
 })
 
-test.describe('Ferramentas → Comparar arquivos', () => {
+test.describe('Exibir → Comparação de arquivos → Comparar arquivos', () => {
   const openCompare = async (page: import('@playwright/test').Page) => {
-    await page.getByRole('button', { name: 'Ferramentas', exact: true }).click()
-    await page.getByRole('menuitem', { name: 'Comparar arquivos...' }).click()
+    await page.getByRole('button', { name: 'Exibir', exact: true }).click()
+    await page.getByRole('menuitem', { name: 'Comparação de arquivos' }).hover()
+    await page.locator('[role=menu]').nth(1).getByRole('menuitem', { name: /^Comparar arquivos\.\.\./ }).click()
     return page.getByTestId('compare-dialog')
   }
 

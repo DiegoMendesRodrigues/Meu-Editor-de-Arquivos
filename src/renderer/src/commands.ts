@@ -14,6 +14,7 @@ import { useSidebarLayout } from '@/store/sidebarLayout'
 import { revealArea, selectArea } from '@/sidebarVisibility'
 import { getActiveEditor, revealInDocument, runEditorAction } from '@/editor/editorRef'
 import { useSearch } from '@/store/search'
+import { useProblems } from '@/store/problems'
 import { useView } from '@/store/view'
 import { pushToCloud, requestCloudSave } from '@/cloud'
 import { storageMode } from '@/store/cloud'
@@ -315,6 +316,7 @@ export function openSearch(): void {
   const ed = getActiveEditor()
   const sel = ed?.getModel() && ed.getSelection() && !ed.getSelection()!.isEmpty() ? ed.getModel()!.getValueInRange(ed.getSelection()!) : ''
   if (sel && !sel.includes('\n') && sel.length <= 200) useSearch.getState().setField('query', sel)
+  useProblems.getState().setBottomTab('search')
   if (!useView.getState().bottomPanelVisible) useView.getState().toggle('bottomPanelVisible')
   useSearch.getState().focusQuery()
 }

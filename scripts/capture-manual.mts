@@ -322,6 +322,16 @@ async function shotDialog(page: Page, file: string): Promise<void> {
   await dialog.waitFor({ state: 'hidden' })
 }
 
+/** CSV de exemplo das capturas de Dados tabulares (nome do arquivo, colunas e linhas). */
+const CSV_DEMO: Record<Locale, { file: string; columns: string[]; rows: (string | number)[][] }> = {
+  'pt-BR': { file: 'estoque', columns: ['produto', 'categoria', 'quantidade'], rows: [['Caneta', 'Papelaria', 120], ['Caderno', 'Papelaria', 45], ['Mouse', 'Informática', 30], ['Teclado', 'Informática', 18], ['Grampeador', 'Escritório', 12]] },
+  'pt-PT': { file: 'stock', columns: ['produto', 'categoria', 'quantidade'], rows: [['Caneta', 'Papelaria', 120], ['Caderno', 'Papelaria', 45], ['Rato', 'Informática', 30], ['Teclado', 'Informática', 18], ['Agrafador', 'Escritório', 12]] },
+  en: { file: 'inventory', columns: ['product', 'category', 'quantity'], rows: [['Pen', 'Stationery', 120], ['Notebook', 'Stationery', 45], ['Mouse', 'Computers', 30], ['Keyboard', 'Computers', 18], ['Stapler', 'Office', 12]] },
+  es: { file: 'inventario', columns: ['producto', 'categoria', 'cantidad'], rows: [['Bolígrafo', 'Papelería', 120], ['Cuaderno', 'Papelería', 45], ['Ratón', 'Informática', 30], ['Teclado', 'Informática', 18], ['Grapadora', 'Oficina', 12]] },
+  fr: { file: 'inventaire', columns: ['produit', 'categorie', 'quantite'], rows: [['Stylo', 'Papeterie', 120], ['Cahier', 'Papeterie', 45], ['Souris', 'Informatique', 30], ['Clavier', 'Informatique', 18], ['Agrafeuse', 'Bureau', 12]] },
+  de: { file: 'bestand', columns: ['produkt', 'kategorie', 'menge'], rows: [['Kugelschreiber', 'Schreibwaren', 120], ['Heft', 'Schreibwaren', 45], ['Maus', 'Computer', 30], ['Tastatur', 'Computer', 18], ['Hefter', 'Büro', 12]] }
+}
+
 /** Nome da conexão de exemplo da Transferência de Arquivos. */
 const TRANSFER_DEMO: Record<Locale, string> = {
   'pt-BR': 'Site da empresa',
@@ -528,14 +538,52 @@ async function captureLocale(locale: Locale): Promise<void> {
     const configV2 = join(compareDir, 'config-2.ini')
     writeFileSync(configV1, '[app]\nname = Meu Editor de Arquivos\nversion = 1.1.0\ntheme = light\nautosave = true\n\n[editor]\nfontSize = 14\ntabSize = 4\n')
     writeFileSync(configV2, '[app]\nname = Meu Editor de Arquivos\nversion = 1.2.0\ntheme = dark\nautosave = true\nlanguage = pt-BR\n\n[editor]\nfontSize = 16\ntabSize = 4\n')
-    await page.locator('nav button').nth(MENU.tools).click()
-    await page.getByRole('menuitem', { name: t('menu.tools.compare') }).click()
+    await page.locator('nav button').nth(MENU.view).click()
+    await page.getByRole('menuitem', { name: t('menu.view.compare'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.tools.compare') }).click()
     await stubOpen(app, [configV1, configV2])
     await page.getByRole('button', { name: t('compare.openFile') }).first().click()
     await page.getByTestId('compare-summary').filter({ hasText: /\d/ }).waitFor()
     await sleep(400)
     await shotDialog(page, img('s32-compare'))
     rmSync(compareDir, { recursive: true, force: true })
+
+    // --- Dados tabulares: consulta SQL sobre um CSV e painel Problemas com o resultado da validação
+    const csvDir = join(work, 'tabelas') // fora da pasta de exemplo (não aparece no explorador)
+    mkdirSync(csvDir, { recursive: true })
+    const csvHead = CSV_DEMO[locale]
+    const csvPath = join(csvDir, `${csvHead.file}.csv`)
+    const csvLines = (rows: string[]): string => rows.map((r) => `${r}\n`).join('')
+    writeFileSync(csvPath, csvLines([csvHead.columns.join(';'), ...csvHead.rows.map((r) => r.join(';'))]))
+    await stubOpen(app, [csvPath])
+    await page.keyboard.press('Control+O')
+    await page.locator('.view-lines').filter({ hasText: csvHead.columns[0]! }).waitFor()
+    await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.tabular'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.csv.query') }).click()
+    await page.getByTestId('csv-query').locator('textarea').fill(`SELECT ${csvHead.columns[1]}, SUM(${csvHead.columns[2]}) AS total FROM data GROUP BY ${csvHead.columns[1]} ORDER BY total DESC`)
+    await page.getByTestId('csv-query').getByRole('button', { name: t('common.run'), exact: true }).click()
+    await page.getByTestId('csv-query-result').waitFor()
+    await sleep(300)
+    await shotDialog(page, img('s37-csv-query'))
+
+    // Uma linha com campo a menos e um espaço no fim: Analisar documento lista os dois no painel Problemas.
+    const csvPath2 = join(csvDir, `${csvHead.file}-2.csv`)
+    writeFileSync(csvPath2, csvLines([csvHead.columns.join(';'), `${csvHead.rows[0]!.join(';')} `, csvHead.rows[1]!.slice(0, 2).join(';'), ...csvHead.rows.slice(2).map((r) => r.join(';'))]))
+    await stubOpen(app, [csvPath2])
+    await page.keyboard.press('Control+O')
+    await page.getByRole('tab', { name: new RegExp(`${csvHead.file}-2\\.csv`) }).waitFor()
+    await sleep(500)
+    await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.codeAnalysis'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.lint.document') }).click()
+    await page.getByTestId('problem-row').first().waitFor()
+    await sleep(400)
+    await shot(page, img('s38-problems'))
+    await page.locator('nav button').nth(MENU.tools).click()
+    await page.getByRole('menuitem', { name: t('menu.tools.codeAnalysis'), exact: true }).hover()
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.lint.clear') }).click()
+    await sleep(150)
 
     // --- Transferência de Arquivos: servidor SFTP local de teste (127.0.0.1), área da barra lateral com um
     // arquivo remoto aberto para editar, e o gerenciador com a fila

@@ -3,6 +3,8 @@
  * Ferramentas → Comparar arquivos: dois textos lado a lado (ou numa coluna) no editor de diferenças do Monaco.
  * Cada lado é um documento aberto (com o texto atual, mesmo sem salvar) ou um arquivo escolhido no diálogo
  * do sistema (lido pelo Main, sem abrir uma aba). A comparação é só leitura.
+ * Exibir → Comparação de arquivos também compara com um arquivo escolhido ou com a versão salva; Alt+F5 e
+ * Alt+Shift+F5 vão para a próxima e a anterior diferença enquanto a janela está aberta.
  */
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { DiffEditor, type DiffOnMount } from '@monaco-editor/react'
@@ -15,6 +17,8 @@ import { useNotice } from '@/store/notice'
 import { useTheme } from '@/theme'
 import { languageFromName, monacoLanguage } from '@/editor/languages'
 import { buttonClass, fieldClass, Modal } from './Modal'
+import { setCompareOpen } from '@/docTools/commands'
+import { compareControl } from '@/docTools/actions'
 
 /** Um lado da comparação: documento aberto (id) ou arquivo lido do disco. */
 export type CompareSource = { kind: 'doc'; id: string } | { kind: 'file'; key: string; name: string; path: string; content: string }
@@ -59,6 +63,7 @@ export function CompareDialog() {
   })
   const [inline, setInline] = useState(false)
   const [ignoreWhitespace, setIgnoreWhitespace] = useState(false)
+  const [onlyChanges, setOnlyChanges] = useState(false)
   const [changes, setChanges] = useState<number | null>(null)
   const diffRef = useRef<editor.IStandaloneDiffEditor | null>(null)
 
@@ -124,6 +129,18 @@ export function CompareDialog() {
     diffRef.current?.getModifiedEditor().focus()
   }
 
+  // Atalhos de próxima/anterior diferença (registro de atalhos) só valem com a janela aberta.
+  useEffect(() => {
+    setCompareOpen(true)
+    compareControl.next = () => go('next')
+    compareControl.previous = () => go('previous')
+    return () => {
+      setCompareOpen(false)
+      compareControl.next = undefined
+      compareControl.previous = undefined
+    }
+  }, [])
+
   const summary = !a || !b ? t('compare.chooseBoth') : changes === null ? '' : changes === 0 ? t('compare.identical') : t(changes === 1 ? 'compare.count.one' : 'compare.count', { n: changes })
 
   const sidePicker = (side: 'left' | 'right', value: CompareSource | null, id: string, labelKey: 'compare.original' | 'compare.modified') => (
@@ -167,6 +184,10 @@ export function CompareDialog() {
             <input type="checkbox" checked={ignoreWhitespace} onChange={(e) => setIgnoreWhitespace(e.target.checked)} />
             {t('compare.ignoreWhitespace')}
           </label>
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={onlyChanges} onChange={(e) => setOnlyChanges(e.target.checked)} />
+            {t('compare.onlyChanges')}
+          </label>
           <span className="flex-1 text-right text-zinc-600" data-testid="compare-summary" aria-live="polite">
             {summary}
           </span>
@@ -192,6 +213,7 @@ export function CompareDialog() {
                 renderSideBySide: !inline,
                 useInlineViewWhenSpaceIsLimited: false,
                 ignoreTrimWhitespace: ignoreWhitespace,
+                hideUnchangedRegions: { enabled: onlyChanges, contextLineCount: 3, minimumLineCount: 3, revealLineCount: 20 },
                 automaticLayout: true,
                 minimap: { enabled: false },
                 scrollBeyondLastLine: false,

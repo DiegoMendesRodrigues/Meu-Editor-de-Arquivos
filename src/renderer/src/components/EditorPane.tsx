@@ -25,6 +25,9 @@ import { useLocale, useT } from '@/i18n'
 import { monacoSpeaks } from '@/editor/monacoNls'
 import { attachSpellcheck, registerSpellcheck } from '@/spell/spellcheck'
 import { attachTransferActions } from '@/transfer/editorActions'
+import { attachDocToolsActions } from '@/docTools/editorActions'
+import { HexEditor } from '@/docTools/HexEditor'
+import { useDocTools } from '@/docTools/store'
 import { useTheme } from '@/theme'
 import { usePrefs } from '@/store/prefs'
 import { editorFontFamily } from '@/applyStyles'
@@ -45,6 +48,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
   const spellRef = useRef<IDisposable | null>(null)
   const transferRef = useRef<IDisposable | null>(null)
+  const toolsRef = useRef<IDisposable | null>(null)
 
   const handleMount: OnMount = (ed) => {
     editorRef.current = ed
@@ -59,6 +63,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     attachRecorder(ed)
     spellRef.current = attachSpellcheck(ed)
     transferRef.current = attachTransferActions(ed)
+    toolsRef.current = attachDocToolsActions(ed)
     attachBookmarks(ed)
 
     const reportCursor = () => {
@@ -82,6 +87,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     () => () => {
       spellRef.current?.dispose()
       transferRef.current?.dispose()
+      toolsRef.current?.dispose()
       setActiveEditor(null)
     },
     []
@@ -175,6 +181,7 @@ export function EditorPane() {
   const documents = useDocuments((s) => s.documents)
   const setMode = useDocuments((s) => s.setMode)
   const updateContent = useDocuments((s) => s.updateContent)
+  const hex = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
 
   // Descarta os modelos dos documentos fechados para liberar memória.
   useEffect(() => {
@@ -203,6 +210,9 @@ export function EditorPane() {
       </div>
     )
   }
+
+  // Exibir → Visualização hexadecimal: os bytes do arquivo no disco.
+  if (hex && doc.path) return <HexEditor key={doc.id} doc={doc} />
 
   if (canPreview(doc) && doc.mode === 'preview') {
     // key: cada requisição tem o seu construtor (aba e painel abertos).

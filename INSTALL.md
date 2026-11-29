@@ -59,10 +59,10 @@ npx playwright install
 
 | Folder | Contents |
 | --- | --- |
-| `src/main` | Electron main process: windows, files, dialogs, IPC, access control, terminal, formatting, API client and AI assistant |
+| `src/main` | Electron main process: windows, files, dialogs, IPC, access control, terminal, formatting, document tools (hexadecimal read and write, export, folder analysis), API client and AI assistant |
 | `src/preload` | The safe API exposed to the interface (`contextBridge`) |
-| `src/renderer` | Interface in React + TypeScript: Monaco Editor, Tiptap, menus, tabs, panels, spell checker |
-| `src/shared` | Code shared by the processes: IPC types, API client contract and schema, search and the six translations (`src/shared/i18n`) |
+| `src/renderer` | Interface in React + TypeScript: Monaco Editor, Tiptap, menus, tabs, panels (Search, Problems), hexadecimal editor, spell checker |
+| `src/shared` | Code shared by the processes: IPC types, API client contract and schema, search, document tools (JSON, XML, CSV, SQL over CSV, symbols, code analysis in `src/shared/documentTools`) and the six translations (`src/shared/i18n`) |
 | `server` | Optional account and sync API (Fastify + MySQL/MariaDB) |
 | `docs/manual` | User manual: sources in `docs/manual/src` and the generated HTML per language |
 | `docs/store` | Microsoft Store material (see `docs/store/README.md`) |
