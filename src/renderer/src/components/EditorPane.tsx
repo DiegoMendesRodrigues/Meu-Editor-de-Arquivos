@@ -14,6 +14,7 @@ import { WebSocketView } from '@/api/WebSocketView'
 import { GrpcView } from '@/api/GrpcView'
 import { monacoLanguage } from '@/editor/languages'
 import { attachRecorder } from '@/editor/macros'
+import { attachBookmarks } from '@/editor/bookmarks'
 import { registerMarkdownKeybindings } from '@/markdown/editorFormatting'
 import { MarkdownWysiwyg } from '@/markdown/MarkdownWysiwyg'
 import { canPreview, modelPath, useActiveDocument, useDocuments, type EditorDocument } from '@/store/documents'
@@ -51,6 +52,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     registerMarkdownKeybindings(ed)
     attachRecorder(ed)
     spellRef.current = attachSpellcheck(ed)
+    attachBookmarks(ed)
 
     const reportCursor = () => {
       const pos = ed.getPosition()
@@ -137,6 +139,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
         wordWrap: view.wordWrap ? 'on' : 'off',
         renderWhitespace: view.showInvisibles ? 'all' : 'selection',
         renderControlCharacters: view.showInvisibles,
+        lineDecorationsWidth: 16,
         folding: true,
         showFoldingControls: 'always',
         multiCursorModifier: 'ctrlCmd',

@@ -23,7 +23,7 @@ O que vai encontrar:
 1. **Barra de menus** (no topo): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} e {{menu.help}}.
 2. **Barra de ferramentas**: atalhos para os comandos mais usados. Os botões de formatação aparecem quando o documento é Markdown. Do lado direito ficam as **bandeiras dos idiomas** e o botão que alterna entre pré-visualizar e editar.
 3. **Barra lateral** (à esquerda): os documentos abertos, o explorador da pasta aberta e os ficheiros recentes. Para a ocultar ou mostrar, use **Ctrl+Shift+B**.
-4. **Separadores**: cada documento tem o seu. Um ponto (●) junto ao nome indica que há alterações ainda não gravadas no ficheiro.
+4. **Separadores**: cada documento tem o seu. Um ponto (●) junto ao nome indica que há alterações ainda não gravadas no ficheiro. **Ctrl+Tab** passa para o separador seguinte e **Ctrl+Shift+Tab** volta ao anterior.
 5. **Área de edição**: onde lê e escreve.
 6. **Painel inferior**: mostra os resultados da pesquisa em ficheiros. Abre-se sozinho quando usa a pesquisa.
 7. **Barra de estado** (em baixo): linha e coluna do cursor, tamanho do ficheiro, codificação, tipo de fim de linha e linguagem do documento.
@@ -58,8 +58,9 @@ As áreas da barra lateral ({{sidebar.openDocs}}, {{sidebar.recent}}, as do Clie
 ## 4. Guardar e documentos temporários
 
 - **{{menu.file.save}}** (**Ctrl+S**) grava o documento no ficheiro. Num documento novo, a aplicação pede o nome e a localização.
-- **{{menu.file.saveAs}}** (**Ctrl+Shift+S**) grava uma cópia com outro nome ou noutro local.
-- **{{menu.file.saveAll}}** grava todos os documentos com alterações.
+- **{{menu.file.saveAs}}** (**Ctrl+Alt+S**) grava uma cópia com outro nome ou noutro local.
+- **{{menu.file.saveAll}}** (**Ctrl+Shift+S**) grava todos os documentos com alterações.
+- **{{menu.file.reopenClosed}}** (**Ctrl+Shift+T**) abre de novo o último ficheiro fechado com Ctrl+W.
 
 **Não perde o que escreveu.** Alguns segundos depois de cada alteração, a aplicação guarda automaticamente todos os documentos abertos, incluindo os que nunca foram guardados. Isto acontece quer guarde, quer não.
 
@@ -75,12 +76,15 @@ Os comandos de edição ficam em **{{menu.edit}}** e as opções de visualizaç�
 
 - **Anular e refazer:** Ctrl+Z e Ctrl+Y.
 - **Localizar e substituir** no documento: Ctrl+F e Ctrl+H. Para ir para uma linha, use Ctrl+G.
-- **Vários cursores:** mantenha Ctrl premido e clique onde quiser outro cursor, ou use Ctrl+D para selecionar a próxima ocorrência da palavra.
+- **Vários cursores:** mantenha Ctrl premido e clique onde quiser outro cursor.
 - **{{menu.edit.columnSelection}}:** mantenha Shift+Ctrl premido e arraste o rato para editar várias linhas na mesma coluna.
-- **Linhas:** Alt+↑ e Alt+↓ movem a linha; Shift+Alt+↑ e Shift+Alt+↓ duplicam-na; Ctrl+/ comenta ou descomenta.
-- **Arrumar:** {{menu.edit.sortAsc}}, {{menu.edit.sortDesc}}, {{menu.edit.removeDuplicates}} e {{menu.edit.trimWhitespace}}.
-- **{{menu.view.invisibles}}:** mostra os espaços (·), as tabulações (→) e o fim de cada linha (¶). É ótimo para encontrar espaços a mais.
-- **{{menu.view.wordWrap}}** e **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** ajudam a ler ficheiros compridos.
+- **Linhas:** Ctrl+D duplica a linha (ou a seleção); Ctrl+L elimina a linha; Ctrl+Shift+↑ e Ctrl+Shift+↓ (ou Alt+↑ e Alt+↓) movem a linha; Ctrl+Q (ou Ctrl+/) comenta ou descomenta a linha ou o bloco; Tab e Shift+Tab indentam e removem a indentação.
+- **Maiúsculas e minúsculas:** Ctrl+U converte a seleção para minúsculas e Ctrl+Shift+U para MAIÚSCULAS.
+- **Tamanho do texto:** Ctrl + roda do rato (ou Ctrl++ e Ctrl+-) aumenta ou diminui o texto.
+- **{{menu.edit.lines}}:** {{menu.edit.splitLines}} (Ctrl+I, quebra as linhas longas em até 80 colunas; no Markdown, Ctrl+I continua a ser itálico), {{menu.edit.joinLines}} (Ctrl+J), {{menu.edit.moveLineUp}} (Ctrl+Shift+↑), {{menu.edit.moveLineDown}} (Ctrl+Shift+↓), {{menu.edit.insertLineAbove}} (Ctrl+Alt+Enter), {{menu.edit.insertLineBelow}} (Ctrl+Alt+Shift+Enter), {{menu.edit.sortAsc}} (F9), {{menu.edit.sortDesc}} (Shift+F9), {{menu.edit.removeDuplicates}} (Alt+Shift+D), {{menu.edit.removeEmpty}} (Alt+Shift+L), {{menu.edit.removeEmptyBlank}} e {{menu.edit.trimWhitespace}}. Sem seleção, a remoção de linhas vazias aplica-se a todo o documento.
+- **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} e o tamanho da tabulação (2, 4 ou 8 colunas).
+- **{{menu.view.invisibles}} (Alt+Shift+V):** mostra os espaços (·), as tabulações (→) e o fim de cada linha (¶). É ótimo para encontrar espaços a mais.
+- **{{menu.view.wordWrap}}** (Alt+Z) e **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** ajudam a ler ficheiros compridos.
 - **Tamanho do tipo de letra:** Ctrl++ aumenta, Ctrl+- diminui e Ctrl+0 repõe o tamanho predefinido.
 - **Indentação:** em **{{menu.edit}}**, escolha entre espaços ou tabulação e o tamanho (2, 4 ou 8 colunas).
 - **{{menu.view.fullScreen}}** (F11, em **{{menu.view}}**): mostra só o documento, a ocupar o ecrã todo. Prima F11 outra vez, ou clique no botão do canto superior direito, para sair.
@@ -97,8 +101,8 @@ As suas preferências de visualização ficam guardadas para a próxima vez. Os 
 No fim do menu **{{menu.edit}}** há três submenus:
 
 - **{{menu.edit.eol}}:** converte as quebras de linha do documento para o formato Windows (CRLF), Unix (LF) ou Mac (CR). A conversão marca o documento como alterado; basta guardar para ter efeito.
-- **{{menu.edit.case}}:** com um texto selecionado, escolha {{menu.edit.caseUpper}}, {{menu.edit.caseLower}} ou {{menu.edit.caseSentence}} (só a primeira letra de cada frase fica em maiúscula).
-- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} e {{menu.edit.trimBoth}} aplicam-se à linha do cursor (ou às linhas selecionadas). {{menu.edit.collapseSpaces}} troca dois ou mais espaços seguidos por um só no documento inteiro, sem mexer na indentação do início das linhas.
+- **{{menu.edit.case}}:** com um texto selecionado, escolha {{menu.edit.caseUpper}} (Ctrl+Shift+U), {{menu.edit.caseLower}} (Ctrl+U), {{menu.edit.caseTitle}} (Alt+U, inicial maiúscula em cada palavra), {{menu.edit.caseSentence}} (Ctrl+Alt+U, só a primeira letra de cada frase fica maiúscula) ou as versões "misturar": {{menu.edit.caseTitleBlend}} (Alt+Shift+U) e {{menu.edit.caseSentenceBlend}} (Ctrl+Alt+Shift+U), que só põem as iniciais em maiúscula e deixam as outras letras como estão (siglas como API continuam em maiúsculas).
+- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} e {{menu.edit.trimBoth}} (Alt+Shift+T) aplicam-se à linha do cursor (ou às linhas selecionadas). {{menu.edit.collapseSpaces}} (Alt+Shift+W) troca dois ou mais espaços seguidos por um só no documento inteiro, sem mexer na indentação do início das linhas.
 
 ### MD5, SHA-1, SHA-256 e SHA-512
 
@@ -111,7 +115,7 @@ No fim do menu **{{menu.tools}}**, cada algoritmo tem duas opções:
 
 ### Terminal
 
-Em **{{menu.tools}} → {{menu.tools.openTerminal}}**, abre-se um terminal logo abaixo do documento, na sua pasta pessoal: o PowerShell no Windows e o seu shell (normalmente o bash) no Linux. Escreva os comandos e veja os resultados aí mesmo; o documento continua aberto acima, e o divisor entre os dois pode ser arrastado.
+Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), abre-se um terminal logo abaixo do documento, na sua pasta pessoal: o PowerShell no Windows e o seu shell (normalmente o bash) no Linux. Escreva os comandos e veja os resultados aí mesmo; o documento continua aberto acima, e o divisor entre os dois pode ser arrastado.
 
 - Cada clique abre mais um terminal, num separador próprio (Terminal 1, Terminal 2…). O **×** do separador fecha o terminal; o comando `exit` também.
 - Com texto selecionado no terminal, Ctrl+C copia; sem seleção, Ctrl+C interrompe o comando em execução. Ctrl+V cola.
@@ -301,9 +305,9 @@ A pesquisa não entra em pastas como `node_modules` e `.git`, nem em ficheiros b
 ![Menu Linguagem](img/s10-menu-language.png)
 
 - **{{menu.encoding}}:** converta o documento para **UTF-8** ou **UTF-8 com BOM**, e escolha a quebra de linha do **Windows (CRLF)**, do **Unix (LF)** ou do **Mac (CR)**. A conversão marca o documento como alterado; basta guardar para ter efeito.
-  - **{{menu.encoding.autoFormat}}** remove os espaços duplos do documento (a indentação das linhas mantém-se) e formata-o no padrão da linguagem: Python como Python (PEP 8), C e C++ no estilo LLVM, Java no estilo Google, C# no estilo Microsoft, Go com o gofmt, e JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP e XML com o Prettier; também Lua, Shell e SQL. Funciona sem internet. Nas linguagens sem formatador (Rust, PowerShell, Batch, LaTeX, INI, TOML e texto), só os espaços duplos são removidos, e a barra de estado avisa. Se o código tiver erro de sintaxe, uma janela indica a linha do erro.
+  - **{{menu.encoding.autoFormat}}** (Alt+Shift+F) remove os espaços duplos do documento (a indentação das linhas mantém-se) e formata-o no padrão da linguagem: Python como Python (PEP 8), C e C++ no estilo LLVM, Java no estilo Google, C# no estilo Microsoft, Go com o gofmt, e JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP e XML com o Prettier; também Lua, Shell e SQL. Funciona sem internet. Nas linguagens sem formatador (Rust, PowerShell, Batch, LaTeX, INI, TOML e texto), só os espaços duplos são removidos, e a barra de estado avisa. Se o código tiver erro de sintaxe, uma janela indica a linha do erro.
   - No Python, se a indentação estiver em falta, é deduzida: depois de uma linha terminada em `:` o bloco abre um nível; blocos de `if`, `for`, `while`, `try` e `with` ficam com a linha seguinte; o corpo de um `def` vai até uma linha em branco ou um `return`. Confirme o resultado, porque em Python a indentação muda o que o programa faz. As aspas ficam como as escreveu. Atenção: espaços duplos dentro de textos entre aspas também são removidos. Ctrl+Z anula tudo de uma vez.
-  - **{{menu.encoding.url}}** codifica o texto selecionado no formato de endereços web (`minha página` passa a `minha%20p%C3%A1gina`); se o texto já estiver codificado, descodifica. Num endereço completo (`https://…`), os separadores `: / ? & = #` são mantidos.
+  - **{{menu.encoding.url}}** (Alt+Shift+E) codifica o texto selecionado no formato de endereços web (`minha página` passa a `minha%20p%C3%A1gina`); se o texto já estiver codificado, descodifica. Num endereço completo (`https://…`), os separadores `: / ? & = #` são mantidos.
 
 A codificação e a quebra de linha atuais aparecem na barra de estado.
 
@@ -337,7 +341,7 @@ Com uma conta, guarda ficheiros na nuvem e abre-os noutros computadores. Abra o 
 ![Lista de ficheiros na nuvem](img/s17-cloud-open.png)
 
 5. **Guardar na nuvem:** **{{menu.file}} → {{menu.file.saveCloud}}**. Escolha o caminho, por exemplo `trabalho/ata.md`.
-6. **Abrir da nuvem:** **{{menu.file}} → {{menu.file.openCloud}}**. No topo aparecem quantos ficheiros guarda, o tamanho total e os limites do seu plano. Os ficheiros ficam organizados por pasta, como na barra lateral, com a versão, o tamanho e a data da última alteração a cinzento. Faça duplo clique num ficheiro para o abrir; arraste ficheiros e pastas para outra pasta (ou para **{{cloud.root}}**), como na barra lateral, e use o botão direito para **{{sidebar.rename}}**, **{{sidebar.folderColor}}** e **{{common.delete}}**. Num documento aberto da nuvem, **Ctrl+S** volta a guardar na nuvem.
+6. **Abrir da nuvem:** **{{menu.file}} → {{menu.file.openCloud}}** (Ctrl+Shift+O). No topo aparecem quantos ficheiros guarda, o tamanho total e os limites do seu plano. Os ficheiros ficam organizados por pasta, como na barra lateral, com a versão, o tamanho e a data da última alteração a cinzento. Faça duplo clique num ficheiro para o abrir; arraste ficheiros e pastas para outra pasta (ou para **{{cloud.root}}**), como na barra lateral, e use o botão direito para **{{sidebar.rename}}**, **{{sidebar.folderColor}}** e **{{common.delete}}**. Num documento aberto da nuvem, **Ctrl+S** volta a guardar na nuvem.
 
 Se o ficheiro tiver mudado na nuvem desde a última vez, a aplicação avisa e pergunta se quer substituí-lo. Cada ficheiro pode ter até 10 MB. Se o seu sistema não tiver cofre de credenciais, a aplicação avisa que terá de iniciar sessão sempre que a abrir.
 

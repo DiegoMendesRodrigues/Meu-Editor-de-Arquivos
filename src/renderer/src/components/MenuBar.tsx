@@ -113,16 +113,17 @@ export function MenuBar() {
         { label: t('menu.file.closeFolder'), action: folderOpen ? cmd.closeFolder : undefined },
         'separator',
         { label: t('menu.file.save'), shortcut: 'Ctrl+S', action: () => void cmd.save() },
-        { label: t('menu.file.saveAs'), shortcut: 'Ctrl+Shift+S', action: () => void cmd.saveAs() },
-        { label: t('menu.file.saveAll'), action: () => void cmd.saveAll() },
+        { label: t('menu.file.saveAs'), shortcut: 'Ctrl+Alt+S', action: () => void cmd.saveAs() },
+        { label: t('menu.file.saveAll'), shortcut: 'Ctrl+Shift+S', action: () => void cmd.saveAll() },
         'separator',
-        { label: t('menu.file.openCloud'), action: cmd.openCloudFiles },
+        { label: t('menu.file.openCloud'), shortcut: 'Ctrl+Shift+O', action: cmd.openCloudFiles },
         { label: t('menu.file.saveCloud'), action: withDoc(cmd.saveToCloudDialog) },
         'separator',
         { label: t('menu.file.print') },
         'separator',
         { label: t('menu.file.closeTab'), shortcut: 'Ctrl+W', action: () => void cmd.closeFile() },
         { label: t('menu.file.closeAllTabs'), action: () => void cmd.closeAll() },
+        { label: t('menu.file.reopenClosed'), shortcut: 'Ctrl+Shift+T', action: () => void cmd.reopenClosed() },
         'separator',
         { label: t('menu.file.exit'), shortcut: 'Alt+F4', action: () => void cmd.requestQuit() }
       ]
@@ -136,14 +137,6 @@ export function MenuBar() {
         { label: t('menu.edit.selectAll'), shortcut: 'Ctrl+A', action: cmd.selectAll },
         { label: t('menu.edit.columnSelection'), shortcut: t('menu.edit.columnSelectionKeys'), action: cmd.toggleColumnSelection },
         'separator',
-        { label: t('menu.edit.sortAsc'), action: cmd.sortLinesAsc },
-        { label: t('menu.edit.sortDesc'), action: cmd.sortLinesDesc },
-        { label: t('menu.edit.removeDuplicates'), action: cmd.removeDuplicateLines },
-        { label: t('menu.edit.trimWhitespace'), action: cmd.trimWhitespace },
-        'separator',
-        { label: t('menu.edit.indentSpaces'), checked: view.insertSpaces, action: () => view.toggle('insertSpaces') },
-        ...[2, 4, 8].map((n) => ({ label: t('menu.edit.tabSize', { n }), checked: view.tabSize === n, action: () => view.setTabSize(n) })),
-        'separator',
         {
           label: t('menu.edit.eol'),
           items: [
@@ -155,9 +148,12 @@ export function MenuBar() {
         {
           label: t('menu.edit.case'),
           items: [
-            { label: t('menu.edit.caseUpper'), action: withDoc(() => cmd.convertCase('upper')) },
-            { label: t('menu.edit.caseLower'), action: withDoc(() => cmd.convertCase('lower')) },
-            { label: t('menu.edit.caseSentence'), action: withDoc(() => cmd.convertCase('sentence')) }
+            { label: t('menu.edit.caseUpper'), shortcut: 'Ctrl+Shift+U', action: withDoc(() => cmd.convertCase('upper')) },
+            { label: t('menu.edit.caseLower'), shortcut: 'Ctrl+U', action: withDoc(() => cmd.convertCase('lower')) },
+            { label: t('menu.edit.caseTitle'), shortcut: 'Alt+U', action: withDoc(() => cmd.convertCase('title')) },
+            { label: t('menu.edit.caseTitleBlend'), shortcut: 'Alt+Shift+U', action: withDoc(() => cmd.convertCase('titleBlend')) },
+            { label: t('menu.edit.caseSentence'), shortcut: 'Ctrl+Alt+U', action: withDoc(() => cmd.convertCase('sentence')) },
+            { label: t('menu.edit.caseSentenceBlend'), shortcut: 'Ctrl+Alt+Shift+U', action: withDoc(() => cmd.convertCase('sentenceBlend')) }
           ]
         },
         {
@@ -165,8 +161,35 @@ export function MenuBar() {
           items: [
             { label: t('menu.edit.trimRight'), action: withDoc(() => cmd.trimSpaces('right')) },
             { label: t('menu.edit.trimLeft'), action: withDoc(() => cmd.trimSpaces('left')) },
-            { label: t('menu.edit.trimBoth'), action: withDoc(() => cmd.trimSpaces('both')) },
-            { label: t('menu.edit.collapseSpaces'), action: withDoc(cmd.collapseSpaces) }
+            { label: t('menu.edit.trimBoth'), shortcut: 'Alt+Shift+T', action: withDoc(() => cmd.trimSpaces('both')) },
+            { label: t('menu.edit.collapseSpaces'), shortcut: 'Alt+Shift+W', action: withDoc(cmd.collapseSpaces) }
+          ]
+        },
+        {
+          label: t('menu.edit.lines'),
+          items: [
+            { label: t('menu.edit.splitLines'), shortcut: 'Ctrl+I', action: withDoc(cmd.splitLines) },
+            { label: t('menu.edit.joinLines'), shortcut: 'Ctrl+J', action: withDoc(cmd.joinLines) },
+            { label: t('menu.edit.moveLineUp'), shortcut: 'Ctrl+Shift+↑', action: withDoc(cmd.moveLineUp) },
+            { label: t('menu.edit.moveLineDown'), shortcut: 'Ctrl+Shift+↓', action: withDoc(cmd.moveLineDown) },
+            { label: t('menu.edit.insertLineAbove'), shortcut: 'Ctrl+Alt+Enter', action: withDoc(cmd.insertLineAbove) },
+            { label: t('menu.edit.insertLineBelow'), shortcut: 'Ctrl+Alt+Shift+Enter', action: withDoc(cmd.insertLineBelow) },
+            'separator',
+            { label: t('menu.edit.sortAsc'), shortcut: 'F9', action: cmd.sortLinesAsc },
+            { label: t('menu.edit.sortDesc'), shortcut: 'Shift+F9', action: cmd.sortLinesDesc },
+            'separator',
+            { label: t('menu.edit.removeDuplicates'), shortcut: 'Alt+Shift+D', action: cmd.removeDuplicateLines },
+            { label: t('menu.edit.removeEmpty'), shortcut: 'Alt+Shift+L', action: withDoc(() => cmd.removeEmpty(false)) },
+            { label: t('menu.edit.removeEmptyBlank'), action: withDoc(() => cmd.removeEmpty(true)) },
+            { label: t('menu.edit.trimWhitespace'), action: cmd.trimWhitespace }
+          ]
+        },
+        'separator',
+        {
+          label: t('menu.edit.indentation'),
+          items: [
+            { label: t('menu.edit.indentSpaces'), checked: view.insertSpaces, action: () => view.toggle('insertSpaces') },
+            ...[2, 4, 8].map((n) => ({ label: t('menu.edit.tabSize', { n }), checked: view.tabSize === n, action: () => view.setTabSize(n) }))
           ]
         }
       ]
@@ -178,7 +201,25 @@ export function MenuBar() {
         { label: t('menu.search.replace'), shortcut: 'Ctrl+H', action: cmd.replace },
         { label: t('menu.search.findInFiles'), shortcut: 'Ctrl+Shift+F', action: () => cmd.openSearch() },
         'separator',
-        { label: t('menu.search.goToLine'), shortcut: 'Ctrl+G', action: cmd.goToLine }
+        { label: t('menu.search.goToLine'), shortcut: 'Ctrl+G', action: cmd.goToLine },
+        'separator',
+        {
+          label: t('menu.search.bookmarks'),
+          items: [
+            { label: t('menu.bookmarks.toggle'), shortcut: 'Ctrl+F2', action: cmd.toggleBookmarkAtCursor },
+            { label: t('menu.bookmarks.next'), shortcut: 'F2', action: () => cmd.goToBookmark(true) },
+            { label: t('menu.bookmarks.previous'), shortcut: 'Shift+F2', action: () => cmd.goToBookmark(false) },
+            { label: t('menu.bookmarks.clear'), action: cmd.clearBookmarks },
+            'separator',
+            { label: t('menu.bookmarks.cut'), action: () => void cmd.cutBookmarkedLines() },
+            { label: t('menu.bookmarks.copy'), action: () => void cmd.copyBookmarkedLines() },
+            { label: t('menu.bookmarks.paste'), action: () => void cmd.pasteToBookmarkedLines() },
+            { label: t('menu.bookmarks.delete'), action: cmd.deleteBookmarkedLines },
+            { label: t('menu.bookmarks.deleteOthers'), action: cmd.deleteUnbookmarkedLines },
+            'separator',
+            { label: t('menu.bookmarks.invert'), action: cmd.invertBookmarks }
+          ]
+        }
       ]
     },
     {
@@ -199,8 +240,8 @@ export function MenuBar() {
         { label: t('menu.view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
         { label: t('menu.view.fullScreen'), shortcut: 'F11', checked: view.fullScreen, action: cmd.toggleFullScreen },
         'separator',
-        { label: t('menu.view.wordWrap'), checked: view.wordWrap, action: () => view.toggle('wordWrap') },
-        { label: t('menu.view.invisibles'), checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
+        { label: t('menu.view.wordWrap'), shortcut: 'Alt+Z', checked: view.wordWrap, action: () => view.toggle('wordWrap') },
+        { label: t('menu.view.invisibles'), shortcut: 'Alt+Shift+V', checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
         'separator',
         { label: t('menu.view.fontIncrease'), shortcut: 'Ctrl++', action: cmd.zoomIn },
         { label: t('menu.view.fontDecrease'), shortcut: 'Ctrl+-', action: cmd.zoomOut },
@@ -222,8 +263,8 @@ export function MenuBar() {
         { label: t('menu.encoding.lf'), checked: doc?.eol === 'LF', action: withDoc(() => cmd.convertEol('LF')) },
         { label: t('menu.encoding.cr'), checked: doc?.eol === 'CR', action: withDoc(() => cmd.convertEol('CR')) },
         'separator',
-        { label: t('menu.encoding.autoFormat'), action: withDoc(() => void cmd.autoFormat()) },
-        { label: t('menu.encoding.url'), action: withDoc(cmd.urlEncodeDecode) }
+        { label: t('menu.encoding.autoFormat'), shortcut: 'Alt+Shift+F', action: withDoc(() => void cmd.autoFormat()) },
+        { label: t('menu.encoding.url'), shortcut: 'Alt+Shift+E', action: withDoc(cmd.urlEncodeDecode) }
       ]
     },
     {
@@ -243,7 +284,7 @@ export function MenuBar() {
         { label: recording ? t('menu.tools.macroStop') : t('menu.tools.macroRecord'), shortcut: 'Ctrl+Shift+R', action: cmd.toggleMacroRecording },
         { label: t('menu.tools.macroRunLast'), shortcut: 'Ctrl+Shift+M', action: hasRecording && !recording ? cmd.playLastMacro : undefined },
         { label: t('menu.tools.macros'), action: cmd.openMacros },
-        { label: t('menu.tools.openTerminal'), action: cmd.openTerminal },
+        { label: t('menu.tools.openTerminal'), shortcut: 'Ctrl+`', action: cmd.openTerminal },
         { label: t('menu.tools.ai'), shortcut: 'Ctrl+Shift+I', action: cmd.toggleAssistant },
         'separator',
         {
@@ -285,7 +326,7 @@ export function MenuBar() {
       title: t('menu.account'),
       items: [
         account ? { label: t('menu.account.profile', { name: account.name }), action: cmd.openAccount } : { label: t('menu.account.signIn'), action: cmd.openAccount },
-        { label: t('menu.account.cloudFiles'), action: cmd.openCloudFiles },
+        { label: t('menu.account.cloudFiles'), shortcut: 'Ctrl+Shift+O', action: cmd.openCloudFiles },
         { label: t('menu.account.manage'), action: account ? cmd.manageSubscription : undefined }
       ]
     },

@@ -1003,3 +1003,49 @@ test.describe('Cliente de API (fase 0)', () => {
     if (persistent.persistent) expect(readFileSync(join(userData, 'api-secrets.json'), 'utf8')).not.toContain('valor-super-secreto')
   })
 })
+
+test.describe('marcadores', () => {
+  test('Pesquisar → Marcadores tem os itens na ordem pedida e os atalhos funcionam', async ({ app, page, workspace }) => {
+    await stubOpenDialog(app, [workspace.file('notas.txt')])
+    await page.keyboard.press('Control+O')
+    await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+
+    await page.getByRole('button', { name: 'Pesquisar' }).click()
+    const principais = (await page.getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
+    expect(principais.indexOf('Marcadores')).toBe(principais.findIndex((t) => t.startsWith('Ir para linha')) + 1)
+    await page.getByRole('menuitem', { name: 'Marcadores' }).hover()
+    const esperados = [
+      ['Alternar marcador', 'Ctrl+F2'],
+      ['Próximo marcador', 'F2'],
+      ['Marcador anterior', 'Shift+F2'],
+      ['Limpar todos os marcadores'],
+      ['Recortar linhas com marcadores'],
+      ['Copiar linhas com marcadores'],
+      ['Colar (Substituir) linhas com marcadores'],
+      ['Apagar linhas com marcadores'],
+      ['Apagar linhas sem marcadores'],
+      ['Inverter marcadores']
+    ]
+    const sub = page.getByRole('menu').last().getByRole('menuitem')
+    await expect(sub).toHaveCount(esperados.length)
+    for (const [i, [nome, atalho]] of esperados.entries()) {
+      await expect(sub.nth(i)).toContainText(nome!)
+      if (atalho) await expect(sub.nth(i)).toContainText(atalho)
+    }
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+
+    // Ctrl+F2 na linha 1 marca; F2 vai até ela; "Apagar linhas sem marcadores" deixa só a linha marcada.
+    await page.locator('.view-line').first().click()
+    await page.keyboard.press('Control+F2')
+    await expect(page.locator('.mea-bookmark')).toHaveCount(1)
+    await page.locator('.view-line').nth(1).click()
+    await page.keyboard.press('F2')
+    await expect(page.getByRole('contentinfo')).toContainText('Ln 1, Col 1')
+    await page.getByRole('button', { name: 'Pesquisar' }).click()
+    await page.getByRole('menuitem', { name: 'Marcadores' }).hover()
+    await page.getByRole('menuitem', { name: 'Apagar linhas sem marcadores' }).click()
+    await expect(page.locator('.view-lines')).not.toContainText('segunda laranja')
+    await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+  })
+})

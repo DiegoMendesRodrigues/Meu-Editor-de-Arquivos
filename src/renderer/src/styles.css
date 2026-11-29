@@ -129,3 +129,21 @@ body {
 .ProseMirror blockquote p::after {
   content: none;
 }
+
+/* Marcadores: bola azul na margem à direita do número da linha. */
+.mea-bookmark {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mea-bookmark::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+.dark .mea-bookmark::before {
+  background: #3b82f6;
+}

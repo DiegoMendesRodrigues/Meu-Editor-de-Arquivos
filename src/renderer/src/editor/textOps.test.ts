@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { describe, expect, it } from 'vitest'
-import { collapseDoubleSpaces, convertCaseText, sentenceCaser, toggleUrlEncoding, trimLine } from './textOps'
+import { collapseDoubleSpaces, removeEmptyLines, splitLine, convertCaseText, sentenceCaser, toggleUrlEncoding, trimLine } from './textOps'
 
 describe('conversão de letras', () => {
   it('maiúsculas e minúsculas, com acentos', () => {
@@ -55,3 +55,37 @@ describe('codificar/decodificar URL', () => {
     expect(toggleUrlEncoding('%E0%A4%A')).toEqual({ text: '%25E0%25A4%25A', mode: 'encoded' })
   })
 })
+
+describe('modo Título e modo frase (misturar)', () => {
+  it('Título: cada palavra com inicial maiúscula', () => {
+    expect(convertCaseText('o EDITOR de arquivos', 'title')).toBe('O Editor De Arquivos')
+    expect(convertCaseText("copo d'água e versão 2x", 'title')).toBe("Copo D'água E Versão 2x")
+  })
+
+  it('misturar: só as iniciais mudam, o resto fica como está', () => {
+    expect(convertCaseText('meu iPhone e a API REST', 'titleBlend')).toBe('Meu IPhone E A API REST')
+    expect(convertCaseText('use a API REST. depois o iPhone', 'sentenceBlend')).toBe('Use a API REST. Depois o iPhone')
+    expect(convertCaseText('use a API REST. depois o iPhone', 'sentence')).toBe('Use a api rest. Depois o iphone')
+  })
+})
+
+describe('operações com linhas', () => {
+  it('Dividir linhas: quebra nos espaços e repete a indentação', () => {
+    const long = '  ' + Array.from({ length: 30 }, (_, i) => 'palavra' + i).join(' ')
+    const parts = splitLine(long, 40)
+    expect(parts.length).toBeGreaterThan(1)
+    for (const p of parts) {
+      expect(p.startsWith('  ')).toBe(true)
+      expect(p.length).toBeLessThanOrEqual(40)
+    }
+    expect(parts.join(' ').replace(/ {2,}/g, ' ').trim()).toBe(long.trim())
+    expect(splitLine('curta', 80)).toEqual(['curta'])
+  })
+
+  it('Remover linhas vazias, com e sem espaços', () => {
+    const lines = ['a', '', '   ', '	', 'b']
+    expect(removeEmptyLines(lines, false)).toEqual(['a', '   ', '	', 'b'])
+    expect(removeEmptyLines(lines, true)).toEqual(['a', 'b'])
+  })
+})
+

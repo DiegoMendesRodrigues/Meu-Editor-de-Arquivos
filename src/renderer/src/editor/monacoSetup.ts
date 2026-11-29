@@ -37,6 +37,31 @@ self.MonacoEnvironment = {
 registerExtraLanguages(monaco)
 registerSnippetCompletion(monaco)
 
+// Dividir linhas (Editar → Operações com linhas); importado sob demanda para não criar ciclo de módulos.
+monaco.editor.registerCommand('mea.splitLines', () => void import('@/textCommands').then((m) => m.splitLines()))
+
+// Atalhos de edição do aplicativo (substituem os padrões do Monaco nas mesmas teclas).
+{
+  const { KeyMod, KeyCode } = monaco
+  const ctrl = KeyMod.CtrlCmd
+  const when = 'editorTextFocus && !editorReadonly'
+  monaco.editor.addKeybindingRules([
+    // Ctrl+D e Ctrl+L tinham outro uso no Monaco (próxima ocorrência e selecionar linha).
+    { keybinding: ctrl | KeyCode.KeyD, command: '-editor.action.addSelectionToNextFindMatch' },
+    { keybinding: ctrl | KeyCode.KeyL, command: '-expandLineSelection' },
+    { keybinding: ctrl | KeyCode.KeyD, command: 'editor.action.duplicateSelection', when },
+    { keybinding: ctrl | KeyCode.KeyL, command: 'editor.action.deleteLines', when },
+    { keybinding: ctrl | KeyMod.Shift | KeyCode.UpArrow, command: 'editor.action.moveLinesUpAction', when },
+    { keybinding: ctrl | KeyMod.Shift | KeyCode.DownArrow, command: 'editor.action.moveLinesDownAction', when },
+    { keybinding: ctrl | KeyCode.KeyQ, command: 'editor.action.commentLine', when },
+    // Ctrl+I divide as linhas; no Markdown, Ctrl+I continua sendo itálico.
+    { keybinding: ctrl | KeyCode.KeyI, command: 'mea.splitLines', when: when + " && editorLangId != 'markdown'" },
+    { keybinding: ctrl | KeyCode.KeyJ, command: 'editor.action.joinLines', when },
+    { keybinding: ctrl | KeyMod.Alt | KeyCode.Enter, command: 'editor.action.insertLineBefore', when },
+    { keybinding: ctrl | KeyMod.Alt | KeyMod.Shift | KeyCode.Enter, command: 'editor.action.insertLineAfter', when }
+  ])
+}
+
 // Tema claro do app: o "vs" com espaços e tabulações visíveis o bastante para serem notados.
 monaco.editor.defineTheme('meu-claro', {
   base: 'vs',

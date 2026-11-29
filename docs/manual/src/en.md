@@ -23,7 +23,7 @@ What you will find in it:
 1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} and {{menu.help}}.
 2. **Toolbar**: shortcuts for the most common commands. The formatting buttons appear when the document is Markdown. On the right you will find the **language flags** and the button that switches between preview and editing.
 3. **Sidebar** (on the left): the open documents, the explorer for the open folder and your recent files. To hide or show it, use **Ctrl+Shift+B**.
-4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file.
+4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file. **Ctrl+Tab** moves to the next tab and **Ctrl+Shift+Tab** goes back to the previous one.
 5. **Editing area**: where you read and write.
 6. **Bottom panel**: shows the results of searching in files. It opens by itself when you use the search.
 7. **Status bar** (at the bottom): cursor line and column, file size, encoding, line ending type and the document's language.
@@ -58,8 +58,9 @@ The sidebar areas ({{sidebar.openDocs}}, {{sidebar.recent}}, the API client area
 ## 4. Saving and temporary documents
 
 - **{{menu.file.save}}** (**Ctrl+S**) writes the document to its file. For a new document, the application asks for a name and a location.
-- **{{menu.file.saveAs}}** (**Ctrl+Shift+S**) writes a copy under another name or in another place.
-- **{{menu.file.saveAll}}** writes every document that has changes.
+- **{{menu.file.saveAs}}** (**Ctrl+Alt+S**) writes a copy under another name or in another place.
+- **{{menu.file.saveAll}}** (**Ctrl+Shift+S**) writes every document that has changes.
+- **{{menu.file.reopenClosed}}** (**Ctrl+Shift+T**) opens again the last file you closed with Ctrl+W.
 
 **You do not lose what you typed.** A few seconds after each change, the application automatically keeps all open documents, including those that were never saved. This works whether or not you save.
 
@@ -75,12 +76,15 @@ Editing commands are in **{{menu.edit}}** and display options are in **{{menu.vi
 
 - **Undo and redo:** Ctrl+Z and Ctrl+Y.
 - **Find and replace** in the document: Ctrl+F and Ctrl+H. To jump to a line, use Ctrl+G.
-- **Multiple cursors:** hold Ctrl and click wherever you want another cursor, or press Ctrl+D to select the next occurrence of the word.
+- **Multiple cursors:** hold Ctrl and click wherever you want another cursor.
 - **{{menu.edit.columnSelection}}:** hold Shift+Ctrl and drag the mouse to edit several lines in the same column.
-- **Lines:** Alt+↑ and Alt+↓ move the line; Shift+Alt+↑ and Shift+Alt+↓ duplicate it; Ctrl+/ comments or uncomments it.
-- **Tidying up:** {{menu.edit.sortAsc}}, {{menu.edit.sortDesc}}, {{menu.edit.removeDuplicates}} and {{menu.edit.trimWhitespace}}.
-- **{{menu.view.invisibles}}:** shows spaces (·), tabs (→) and the end of each line (¶). It is great for finding stray spaces.
-- **{{menu.view.wordWrap}}** and **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** help you read long files.
+- **Lines:** Ctrl+D duplicates the line (or the selection); Ctrl+L deletes the line; Ctrl+Shift+↑ and Ctrl+Shift+↓ (or Alt+↑ and Alt+↓) move the line; Ctrl+Q (or Ctrl+/) comments or uncomments the line or block; Tab and Shift+Tab indent and outdent.
+- **Upper and lower case:** Ctrl+U converts the selection to lowercase and Ctrl+Shift+U to UPPERCASE.
+- **Text size:** Ctrl + mouse wheel (or Ctrl++ and Ctrl+-) zooms the text in or out.
+- **{{menu.edit.lines}}:** {{menu.edit.splitLines}} (Ctrl+I, wraps long lines at 80 columns; in Markdown, Ctrl+I is still italic), {{menu.edit.joinLines}} (Ctrl+J), {{menu.edit.moveLineUp}} (Ctrl+Shift+↑), {{menu.edit.moveLineDown}} (Ctrl+Shift+↓), {{menu.edit.insertLineAbove}} (Ctrl+Alt+Enter), {{menu.edit.insertLineBelow}} (Ctrl+Alt+Shift+Enter), {{menu.edit.sortAsc}} (F9), {{menu.edit.sortDesc}} (Shift+F9), {{menu.edit.removeDuplicates}} (Alt+Shift+D), {{menu.edit.removeEmpty}} (Alt+Shift+L), {{menu.edit.removeEmptyBlank}} and {{menu.edit.trimWhitespace}}. With nothing selected, removing empty lines applies to the whole document.
+- **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} and the tab size (2, 4 or 8 columns).
+- **{{menu.view.invisibles}} (Alt+Shift+V):** shows spaces (·), tabs (→) and the end of each line (¶). It is great for finding stray spaces.
+- **{{menu.view.wordWrap}}** (Alt+Z) and **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** help you read long files.
 - **Font size:** Ctrl++ makes it larger, Ctrl+- makes it smaller and Ctrl+0 restores the default.
 - **Indentation:** in **{{menu.edit}}**, choose between spaces and tabs and the size (2, 4 or 8 columns).
 - **{{menu.view.fullScreen}}** (F11, in **{{menu.view}}**): shows only the document, filling the whole screen. Press F11 again, or click the button in the top right corner, to leave.
@@ -97,8 +101,8 @@ Your display preferences are remembered for next time. The editor's own texts, s
 At the end of the **{{menu.edit}}** menu there are three submenus:
 
 - **{{menu.edit.eol}}:** converts the document's line endings to Windows (CRLF), Unix (LF) or Mac (CR) format. A conversion marks the document as changed; just save for it to take effect.
-- **{{menu.edit.case}}:** with some text selected, choose {{menu.edit.caseUpper}}, {{menu.edit.caseLower}} or {{menu.edit.caseSentence}} (only the first letter of each sentence is capitalized).
-- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} and {{menu.edit.trimBoth}} apply to the cursor's line (or to the selected lines). {{menu.edit.collapseSpaces}} replaces two or more consecutive spaces with a single one in the whole document, without touching the indentation at the start of lines.
+- **{{menu.edit.case}}:** with some text selected, choose {{menu.edit.caseUpper}} (Ctrl+Shift+U), {{menu.edit.caseLower}} (Ctrl+U), {{menu.edit.caseTitle}} (Alt+U, a capital at the start of each word), {{menu.edit.caseSentence}} (Ctrl+Alt+U, only the first letter of each sentence is capitalized) or the "blend" versions, {{menu.edit.caseTitleBlend}} (Alt+Shift+U) and {{menu.edit.caseSentenceBlend}} (Ctrl+Alt+Shift+U), which only capitalize the initials and leave the other letters as they are (acronyms such as API stay in capitals).
+- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} and {{menu.edit.trimBoth}} (Alt+Shift+T) apply to the cursor's line (or to the selected lines). {{menu.edit.collapseSpaces}} (Alt+Shift+W) replaces two or more consecutive spaces with a single one in the whole document, without touching the indentation at the start of lines.
 
 ### MD5, SHA-1, SHA-256 and SHA-512
 
@@ -111,7 +115,7 @@ At the end of the **{{menu.tools}}** menu, each algorithm has two options:
 
 ### Terminal
 
-In **{{menu.tools}} → {{menu.tools.openTerminal}}**, a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
+In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
 
 - Each click opens another terminal in its own tab (Terminal 1, Terminal 2…). The tab's **×** closes the terminal; so does the `exit` command.
 - With text selected in the terminal, Ctrl+C copies it; with no selection, Ctrl+C interrupts the running command. Ctrl+V pastes.
@@ -301,9 +305,9 @@ The search does not enter folders such as `node_modules` and `.git`, nor binary 
 ![Language menu](img/s10-menu-language.png)
 
 - **{{menu.encoding}}:** convert the document to **UTF-8** or **UTF-8 with BOM**, and choose **Windows (CRLF)**, **Unix (LF)** or **Mac (CR)** line endings. A conversion marks the document as changed; just save for it to take effect.
-  - **{{menu.encoding.autoFormat}}** removes double spaces from the document (line indentation is kept) and formats it in the language's standard style: Python as Python (PEP 8), C and C++ in LLVM style, Java in Google style, C# in Microsoft style, Go with gofmt, and JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP and XML with Prettier; Lua, Shell and SQL too. It works offline. For languages without a formatter (Rust, PowerShell, Batch, LaTeX, INI, TOML and text), only the double spaces are removed, and the status bar says so. If the code has a syntax error, a window shows the line of the error.
+  - **{{menu.encoding.autoFormat}}** (Alt+Shift+F) removes double spaces from the document (line indentation is kept) and formats it in the language's standard style: Python as Python (PEP 8), C and C++ in LLVM style, Java in Google style, C# in Microsoft style, Go with gofmt, and JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP and XML with Prettier; Lua, Shell and SQL too. It works offline. For languages without a formatter (Rust, PowerShell, Batch, LaTeX, INI, TOML and text), only the double spaces are removed, and the status bar says so. If the code has a syntax error, a window shows the line of the error.
   - In Python, if the indentation is missing, it is guessed: after a line ending in `:` the block opens one level; `if`, `for`, `while`, `try` and `with` blocks take the next line; a `def` body runs until a blank line or a `return`. Check the result, because in Python indentation changes what the program does. Quotes stay as you wrote them. Note: double spaces inside quoted strings are removed too. Ctrl+Z undoes it all at once.
-  - **{{menu.encoding.url}}** encodes the selected text in web address (URL) format (`my page` becomes `my%20page`); if the text is already encoded, it decodes it. In a full address (`https://…`), the `: / ? & = #` separators are kept.
+  - **{{menu.encoding.url}}** (Alt+Shift+E) encodes the selected text in web address (URL) format (`my page` becomes `my%20page`); if the text is already encoded, it decodes it. In a full address (`https://…`), the `: / ? & = #` separators are kept.
 
 The current encoding and line ending appear in the status bar.
 
@@ -337,7 +341,7 @@ With an account you can keep files in the cloud and open them on other computers
 ![List of files in the cloud](img/s17-cloud-open.png)
 
 5. **Save to the cloud:** **{{menu.file}} → {{menu.file.saveCloud}}**. Pick the path, for example `work/minutes.md`.
-6. **Open from the cloud:** **{{menu.file}} → {{menu.file.openCloud}}**. The top shows how many files you store, their total size and your plan's limits. Files are organized by folder, as in the sidebar, with the version, size and last-modified date in grey. Double-click a file to open it; drag files and folders to another folder (or to **{{cloud.root}}**), as in the sidebar, and right-click to **{{sidebar.rename}}**, **{{sidebar.folderColor}}** or **{{common.delete}}**. In a document opened from the cloud, **Ctrl+S** saves back to the cloud.
+6. **Open from the cloud:** **{{menu.file}} → {{menu.file.openCloud}}** (Ctrl+Shift+O). The top shows how many files you store, their total size and your plan's limits. Files are organized by folder, as in the sidebar, with the version, size and last-modified date in grey. Double-click a file to open it; drag files and folders to another folder (or to **{{cloud.root}}**), as in the sidebar, and right-click to **{{sidebar.rename}}**, **{{sidebar.folderColor}}** or **{{common.delete}}**. In a document opened from the cloud, **Ctrl+S** saves back to the cloud.
 
 If the file has changed in the cloud since you last synced, the application warns you and asks whether to overwrite it. Each file can be up to 10 MB. If your system has no credential vault, the application warns you that you will need to sign in every time you open it.
 

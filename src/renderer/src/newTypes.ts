@@ -27,35 +27,61 @@ export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
   {
     titleKey: 'newGroup.code',
     types: [
-      { ext: 'py', name: 'Python', inMenu: true },
+      // Em ordem alfabética pela extensão.
       { ext: 'c', name: 'C' },
-      { ext: 'h', name: 'C' },
-      { ext: 'cpp', name: 'C++' },
       { ext: 'cc', name: 'C++' },
-      { ext: 'hpp', name: 'C++' },
-      { ext: 'cs', name: 'C#' },
-      { ext: 'java', name: 'Java' },
-      { ext: 'js', name: 'JavaScript' },
-      { ext: 'mjs', name: 'JavaScript' },
       { ext: 'cjs', name: 'JavaScript' },
+      { ext: 'clj', name: 'Clojure' },
+      { ext: 'cljc', name: 'Clojure' },
+      { ext: 'cpp', name: 'C++' },
+      { ext: 'cs', name: 'C#' },
+      { ext: 'dart', name: 'Dart' },
+      { ext: 'dfm', name: 'Delphi' },
+      { ext: 'dpr', name: 'Delphi' },
+      { ext: 'dproj', name: 'Delphi' },
+      { ext: 'ex', name: 'Elixir' },
+      { ext: 'fs', name: 'F#' },
+      { ext: 'go', name: 'Go' },
+      { ext: 'h', name: 'C' },
+      { ext: 'hlsl', name: 'HLSL (Shader)' },
+      { ext: 'hpp', name: 'C++' },
+      { ext: 'java', name: 'Java' },
+      { ext: 'jl', name: 'Julia' },
+      { ext: 'js', name: 'JavaScript' },
       { ext: 'jsx', name: 'JavaScript' },
+      { ext: 'kt', name: 'Kotlin' },
+      { ext: 'kts', name: 'Kotlin' },
+      { ext: 'm', name: 'Objective-C' },
+      { ext: 'mjs', name: 'JavaScript' },
+      { ext: 'pas', name: 'Pascal' },
+      { ext: 'php', name: 'PHP' },
+      { ext: 'pl', name: 'Perl' },
+      { ext: 'py', name: 'Python', inMenu: true },
+      { ext: 'r', name: 'R' },
+      { ext: 'rb', name: 'Ruby' },
+      { ext: 'rs', name: 'Rust' },
+      { ext: 'scala', name: 'Scala' },
+      { ext: 'sol', name: 'Solidity' },
+      { ext: 'swift', name: 'Swift' },
       { ext: 'ts', name: 'TypeScript' },
       { ext: 'tsx', name: 'TypeScript' },
-      { ext: 'php', name: 'PHP' },
-      { ext: 'go', name: 'Go' },
-      { ext: 'rs', name: 'Rust' }
+      { ext: 'vb', name: 'Visual Basic' },
+      { ext: 'vbs', name: 'Visual Basic' }
     ]
   },
   {
     titleKey: 'newGroup.scripts',
     types: [
-      { ext: 'ps1', name: 'PowerShell' },
-      { ext: 'psm1', name: 'PowerShell' },
-      { ext: 'sh', name: 'Shell' },
+      // Em ordem alfabética pela extensão.
       { ext: 'bash', name: 'Shell' },
       { ext: 'bat', name: 'Batch' },
       { ext: 'cmd', name: 'Batch' },
-      { ext: 'lua', name: 'Lua' }
+      { ext: 'cql', name: 'Cypher' },
+      { ext: 'cypher', name: 'Cypher' },
+      { ext: 'lua', name: 'Lua' },
+      { ext: 'ps1', name: 'PowerShell' },
+      { ext: 'psm1', name: 'PowerShell' },
+      { ext: 'sh', name: 'Shell' }
     ]
   },
   {
@@ -73,13 +99,26 @@ export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
   {
     titleKey: 'newGroup.data',
     types: [
+      // Em ordem alfabética pela extensão.
+      { ext: 'bicep', name: 'Bicep' },
+      { ext: 'conf', name: 'configuration', nameKey: 'newType.conf' },
+      { ext: 'cshtml', name: 'Razor' },
       { ext: 'csv', name: 'CSV' },
-      { ext: 'sql', name: 'SQL', inMenu: true },
-      { ext: 'yaml', name: 'YAML' },
-      { ext: 'yml', name: 'YAML' },
-      { ext: 'toml', name: 'TOML' },
+      { ext: 'gql', name: 'GraphQL' },
+      { ext: 'graphql', name: 'GraphQL' },
+      { ext: 'handlebars', name: 'Handlebars' },
+      { ext: 'hbs', name: 'Handlebars' },
+      { ext: 'hcl', name: 'HCL' },
       { ext: 'ini', name: 'INI' },
-      { ext: 'conf', name: 'configuration', nameKey: 'newType.conf' }
+      { ext: 'liquid', name: 'Liquid' },
+      { ext: 'proto', name: 'Protocol Buffers' },
+      { ext: 'pug', name: 'Pug' },
+      { ext: 'sql', name: 'SQL', inMenu: true },
+      { ext: 'tf', name: 'Terraform' },
+      { ext: 'toml', name: 'TOML' },
+      { ext: 'twig', name: 'Twig' },
+      { ext: 'yaml', name: 'YAML' },
+      { ext: 'yml', name: 'YAML' }
     ]
   }
 ]

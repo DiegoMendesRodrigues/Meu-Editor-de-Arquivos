@@ -1,29 +1,32 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 /** Transformações de texto do menu Editar (letras e espaços), sem dependência dos editores. */
 
-export type CaseMode = 'upper' | 'lower' | 'sentence'
+/** "Blend" (misturar): só a primeira letra muda para maiúscula; as outras ficam como estão. */
+export type CaseMode = 'upper' | 'lower' | 'title' | 'titleBlend' | 'sentence' | 'sentenceBlend'
 
 const LETTER = /\p{L}/u
 const SENTENCE_END = /[.!?…]/
 /** Fecham a frase junto com a pontuação: aspas, parênteses e colchetes ("Fim." ou (Fim.)). */
 const CLOSERS = /["'”’»)\]]/
 
+/** Maiúscula/minúscula de uma letra sem mudar o tamanho do texto (ß viraria "SS"). */
+const upper1 = (ch: string): string => (ch.toUpperCase().length === ch.length ? ch.toUpperCase() : ch)
+const lower1 = (ch: string): string => (ch.toLowerCase().length === ch.length ? ch.toLowerCase() : ch)
+
 /**
- * Modo Título (como em uma frase): tudo em minúsculas e só a primeira letra de cada frase em
- * maiúscula. Uma frase começa no início do texto, depois de uma quebra de linha ou depois de
+ * Modo frase: tudo em minúsculas e só a primeira letra de cada frase em maiúscula (com `blend`,
+ * as outras letras ficam como estão). Uma frase começa no início do texto, depois de uma quebra de linha ou depois de
  * ".", "!", "?" ou "…" seguido de espaço. Devolve uma função que pode receber o texto em partes
  * (os trechos da visualização formatada), mantendo o estado entre elas.
  */
-export function sentenceCaser(): (chunk: string) => string {
+export function sentenceCaser(blend = false): (chunk: string) => string {
   let atStart = true
   let afterEnd = false
   return (chunk) => {
     let out = ''
     for (const ch of chunk) {
       if (LETTER.test(ch)) {
-        const upper = ch.toUpperCase()
-        // Mantém o tamanho do texto (ß viraria "SS"), para não deslocar posições.
-        out += atStart && upper.length === ch.length ? upper : ch.toLowerCase().length === ch.length ? ch.toLowerCase() : ch
+        out += atStart ? upper1(ch) : blend ? ch : lower1(ch)
         atStart = false
         afterEnd = false
       } else {
@@ -39,10 +42,45 @@ export function sentenceCaser(): (chunk: string) => string {
   }
 }
 
+/**
+ * Modo Título: a primeira letra de cada palavra em maiúscula e as outras em minúsculas (com
+ * `blend`, as outras ficam como estão). O apóstrofo não separa palavras ("d'água" → "D'água").
+ */
+export function titleCaser(blend = false): (chunk: string) => string {
+  let inWord = false
+  return (chunk) => {
+    let out = ''
+    for (const ch of chunk) {
+      if (LETTER.test(ch)) {
+        out += inWord ? (blend ? ch : lower1(ch)) : upper1(ch)
+        inWord = true
+      } else {
+        out += ch
+        // Número faz parte da palavra ("2x"); o apóstrofo só dentro de uma palavra já começada.
+        inWord = /\p{N}/u.test(ch) || (/['’]/.test(ch) && inWord)
+      }
+    }
+    return out
+  }
+}
+
+/** Conversor com estado, para textos que chegam em partes (a visualização formatada). */
+export function caserFor(mode: CaseMode): (chunk: string) => string {
+  switch (mode) {
+    case 'upper':
+      return (text) => text.toUpperCase()
+    case 'lower':
+      return (text) => text.toLowerCase()
+    case 'title':
+    case 'titleBlend':
+      return titleCaser(mode === 'titleBlend')
+    default:
+      return sentenceCaser(mode === 'sentenceBlend')
+  }
+}
+
 export function convertCaseText(text: string, mode: CaseMode): string {
-  if (mode === 'upper') return text.toUpperCase()
-  if (mode === 'lower') return text.toLowerCase()
-  return sentenceCaser()(text)
+  return caserFor(mode)(text)
 }
 
 export type TrimMode = 'right' | 'left' | 'both'
@@ -78,4 +116,29 @@ export function toggleUrlEncoding(text: string): { text: string; mode: 'encoded'
   }
   const encoded = /^[a-z][a-z0-9+.-]*:\/\//i.test(text.trim()) ? encodeURI(text) : encodeURIComponent(text)
   return { text: encoded, mode: 'encoded' }
+}
+
+/**
+ * Dividir linhas: quebra a linha nos espaços para que nenhuma passe de `width` colunas. A indentação
+ * da linha se repete nas novas linhas; uma palavra maior que a largura fica inteira na sua linha.
+ */
+export function splitLine(line: string, width: number): string[] {
+  const indent = /^[ \t]*/.exec(line)![0]
+  const words = line.slice(indent.length).split(/ +/).filter((w) => w !== '')
+  if (line.length <= width || words.length < 2) return [line]
+  const out: string[] = []
+  let current = ''
+  for (const word of words) {
+    if (current && indent.length + current.length + 1 + word.length > width) {
+      out.push(indent + current)
+      current = word
+    } else current = current ? current + ' ' + word : word
+  }
+  out.push(indent + current)
+  return out
+}
+
+/** Remover linhas vazias: tira as linhas sem nada (com `blank`, também as que só têm espaços e tabulações). */
+export function removeEmptyLines(lines: string[], blank: boolean): string[] {
+  return lines.filter((l) => (blank ? l.trim() !== '' : l !== ''))
 }

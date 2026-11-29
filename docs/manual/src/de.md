@@ -23,7 +23,7 @@ Das bietet Ihnen das Programm:
 1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} und {{menu.help}}.
 2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts finden Sie die **Sprachflaggen** und die Schaltfläche zum Wechseln zwischen Vorschau und Bearbeitung.
 3. **Seitenleiste** (links): die geöffneten Dokumente, der Explorer für den geöffneten Ordner und Ihre zuletzt geöffneten Dateien. Mit **Ctrl+Shift+B** blenden Sie sie aus oder wieder ein.
-4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden.
+4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden. **Ctrl+Tab** wechselt zum nächsten Tab, **Ctrl+Shift+Tab** zurück zum vorherigen.
 5. **Bearbeitungsbereich**: Hier lesen und schreiben Sie.
 6. **Unterer Bereich**: zeigt die Ergebnisse der Suche in Dateien. Er öffnet sich von selbst, wenn Sie die Suche verwenden.
 7. **Statusleiste** (unten): Zeile und Spalte des Cursors, Dateigröße, Kodierung, Art der Zeilenenden und die Sprache des Dokuments.
@@ -58,8 +58,9 @@ Die Bereiche der Seitenleiste ({{sidebar.openDocs}}, {{sidebar.recent}}, die des
 ## 4. Speichern und temporäre Dokumente
 
 - **{{menu.file.save}}** (**Ctrl+S**) schreibt das Dokument in seine Datei. Bei einem neuen Dokument fragt die Anwendung nach Name und Speicherort.
-- **{{menu.file.saveAs}}** (**Ctrl+Shift+S**) schreibt eine Kopie unter einem anderen Namen oder an einem anderen Ort.
-- **{{menu.file.saveAll}}** schreibt alle Dokumente mit Änderungen.
+- **{{menu.file.saveAs}}** (**Ctrl+Alt+S**) schreibt eine Kopie unter einem anderen Namen oder an einem anderen Ort.
+- **{{menu.file.saveAll}}** (**Ctrl+Shift+S**) schreibt alle Dokumente mit Änderungen.
+- **{{menu.file.reopenClosed}}** (**Ctrl+Shift+T**) öffnet die zuletzt mit Ctrl+W geschlossene Datei wieder.
 
 **Von Ihnen Geschriebenes geht nicht verloren.** Wenige Sekunden nach jeder Änderung sichert die Anwendung automatisch alle geöffneten Dokumente, auch solche, die nie gespeichert wurden. Das geschieht unabhängig davon, ob Sie speichern oder nicht.
 
@@ -75,12 +76,15 @@ Die Bearbeitungsbefehle finden Sie unter **{{menu.edit}}**, die Anzeigeoptionen 
 
 - **Rückgängig und Wiederholen:** Ctrl+Z und Ctrl+Y.
 - **Suchen und Ersetzen** im Dokument: Ctrl+F und Ctrl+H. Zu einer Zeile springen Sie mit Ctrl+G.
-- **Mehrere Cursor:** Halten Sie Ctrl gedrückt und klicken Sie dorthin, wo ein weiterer Cursor stehen soll, oder wählen Sie mit Ctrl+D das nächste Vorkommen des Wortes aus.
+- **Mehrere Cursor:** Halten Sie Ctrl gedrückt und klicken Sie dorthin, wo ein weiterer Cursor stehen soll.
 - **{{menu.edit.columnSelection}}:** Halten Sie Shift+Ctrl gedrückt und ziehen Sie mit der Maus, um mehrere Zeilen in derselben Spalte zu bearbeiten.
-- **Zeilen:** Alt+↑ und Alt+↓ verschieben die Zeile; Shift+Alt+↑ und Shift+Alt+↓ duplizieren sie; Ctrl+/ kommentiert sie aus oder ein.
-- **Aufräumen:** {{menu.edit.sortAsc}}, {{menu.edit.sortDesc}}, {{menu.edit.removeDuplicates}} und {{menu.edit.trimWhitespace}}.
-- **{{menu.view.invisibles}}:** zeigt Leerzeichen (·), Tabulatoren (→) und das Ende jeder Zeile (¶). Damit finden Sie überflüssige Leerzeichen sofort.
-- **{{menu.view.wordWrap}}** und **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** helfen beim Lesen langer Dateien.
+- **Zeilen:** Ctrl+D dupliziert die Zeile (oder die Auswahl); Ctrl+L löscht die Zeile; Ctrl+Shift+↑ und Ctrl+Shift+↓ (oder Alt+↑ und Alt+↓) verschieben die Zeile; Ctrl+Q (oder Ctrl+/) kommentiert die Zeile oder den Block aus oder ein; Tab und Shift+Tab rücken ein und aus.
+- **Groß- und Kleinschreibung:** Ctrl+U wandelt die Auswahl in Kleinbuchstaben um, Ctrl+Shift+U in GROSSBUCHSTABEN.
+- **Textgröße:** Ctrl + Mausrad (oder Ctrl++ und Ctrl+-) vergrößert oder verkleinert den Text.
+- **{{menu.edit.lines}}:** {{menu.edit.splitLines}} (Ctrl+I, bricht lange Zeilen bei 80 Spalten um; in Markdown bleibt Ctrl+I kursiv), {{menu.edit.joinLines}} (Ctrl+J), {{menu.edit.moveLineUp}} (Ctrl+Shift+↑), {{menu.edit.moveLineDown}} (Ctrl+Shift+↓), {{menu.edit.insertLineAbove}} (Ctrl+Alt+Enter), {{menu.edit.insertLineBelow}} (Ctrl+Alt+Shift+Enter), {{menu.edit.sortAsc}} (F9), {{menu.edit.sortDesc}} (Shift+F9), {{menu.edit.removeDuplicates}} (Alt+Shift+D), {{menu.edit.removeEmpty}} (Alt+Shift+L), {{menu.edit.removeEmptyBlank}} und {{menu.edit.trimWhitespace}}. Ohne Auswahl gilt das Entfernen leerer Zeilen für das ganze Dokument.
+- **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} und die Tabulatorbreite (2, 4 oder 8 Spalten).
+- **{{menu.view.invisibles}} (Alt+Shift+V):** zeigt Leerzeichen (·), Tabulatoren (→) und das Ende jeder Zeile (¶). Damit finden Sie überflüssige Leerzeichen sofort.
+- **{{menu.view.wordWrap}}** (Alt+Z) und **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** helfen beim Lesen langer Dateien.
 - **Schriftgröße:** Ctrl++ vergrößert, Ctrl+- verkleinert und Ctrl+0 stellt die Standardgröße wieder her.
 - **Einrückung:** Wählen Sie unter **{{menu.edit}}** zwischen Leerzeichen und Tabulator sowie die Größe (2, 4 oder 8 Spalten).
 - **{{menu.view.fullScreen}}** (F11, unter **{{menu.view}}**): zeigt nur das Dokument, bildschirmfüllend. Drücken Sie erneut F11 oder klicken Sie auf die Schaltfläche oben rechts, um den Modus zu verlassen.
@@ -97,8 +101,8 @@ Ihre Anzeigeeinstellungen werden für das nächste Mal gespeichert. Die eigenen 
 Am Ende des Menüs **{{menu.edit}}** gibt es drei Untermenüs:
 
 - **{{menu.edit.eol}}:** wandelt die Zeilenenden des Dokuments in das Windows- (CRLF), Unix- (LF) oder Mac-Format (CR) um. Eine Umwandlung markiert das Dokument als geändert; zum Wirksamwerden genügt Speichern.
-- **{{menu.edit.case}}:** Wählen Sie bei markiertem Text {{menu.edit.caseUpper}}, {{menu.edit.caseLower}} oder {{menu.edit.caseSentence}} (nur der erste Buchstabe jedes Satzes wird großgeschrieben).
-- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} und {{menu.edit.trimBoth}} gelten für die Zeile des Cursors (oder die markierten Zeilen). {{menu.edit.collapseSpaces}} ersetzt im ganzen Dokument zwei oder mehr aufeinanderfolgende Leerzeichen durch eines, ohne die Einrückung am Zeilenanfang zu verändern.
+- **{{menu.edit.case}}:** Wählen Sie bei markiertem Text {{menu.edit.caseUpper}} (Ctrl+Shift+U), {{menu.edit.caseLower}} (Ctrl+U), {{menu.edit.caseTitle}} (Alt+U, jedes Wort mit großem Anfangsbuchstaben), {{menu.edit.caseSentence}} (Ctrl+Alt+U, nur der erste Buchstabe jedes Satzes groß) oder die „mischen“-Varianten {{menu.edit.caseTitleBlend}} (Alt+Shift+U) und {{menu.edit.caseSentenceBlend}} (Ctrl+Alt+Shift+U), die nur die Anfangsbuchstaben großschreiben und die übrigen Buchstaben unverändert lassen (Abkürzungen wie API bleiben groß).
+- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} und {{menu.edit.trimBoth}} (Alt+Shift+T) gelten für die Zeile des Cursors (oder die markierten Zeilen). {{menu.edit.collapseSpaces}} (Alt+Shift+W) ersetzt im ganzen Dokument zwei oder mehr aufeinanderfolgende Leerzeichen durch eines, ohne die Einrückung am Zeilenanfang zu verändern.
 
 ### MD5, SHA-1, SHA-256 und SHA-512
 
@@ -111,7 +115,7 @@ Am Ende des Menüs **{{menu.tools}}** bietet jeder Algorithmus zwei Optionen:
 
 ### Terminal
 
-Unter **{{menu.tools}} → {{menu.tools.openTerminal}}** öffnet sich direkt unter dem Dokument ein Terminal in Ihrem persönlichen Ordner: PowerShell unter Windows und Ihre Shell (meist bash) unter Linux. Geben Sie Befehle ein und sehen Sie die Ergebnisse gleich dort; das Dokument bleibt darüber geöffnet, und die Trennlinie zwischen beiden lässt sich verschieben.
+Unter **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`) öffnet sich direkt unter dem Dokument ein Terminal in Ihrem persönlichen Ordner: PowerShell unter Windows und Ihre Shell (meist bash) unter Linux. Geben Sie Befehle ein und sehen Sie die Ergebnisse gleich dort; das Dokument bleibt darüber geöffnet, und die Trennlinie zwischen beiden lässt sich verschieben.
 
 - Jeder Klick öffnet ein weiteres Terminal in einem eigenen Tab (Terminal 1, Terminal 2 …). Das **×** des Tabs schließt das Terminal, ebenso der Befehl `exit`.
 - Mit markiertem Text im Terminal kopiert Ctrl+C; ohne Markierung bricht Ctrl+C den laufenden Befehl ab. Ctrl+V fügt ein.
@@ -301,9 +305,9 @@ Die Suche durchsucht keine Ordner wie `node_modules` und `.git` und auch keine B
 ![Menü Sprache](img/s10-menu-language.png)
 
 - **{{menu.encoding}}:** Wandeln Sie das Dokument in **UTF-8** oder **UTF-8 mit BOM** um und wählen Sie Zeilenenden nach **Windows (CRLF)**, **Unix (LF)** oder **Mac (CR)**. Eine Umwandlung markiert das Dokument als geändert; zum Wirksamwerden genügt Speichern.
-  - **{{menu.encoding.autoFormat}}** entfernt doppelte Leerzeichen aus dem Dokument (die Einrückung der Zeilen bleibt) und formatiert es im Standardstil der Sprache: Python wie Python (PEP 8), C und C++ im LLVM-Stil, Java im Google-Stil, C# im Microsoft-Stil, Go mit gofmt sowie JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP und XML mit Prettier; außerdem Lua, Shell und SQL. Funktioniert ohne Internet. Bei Sprachen ohne Formatierer (Rust, PowerShell, Batch, LaTeX, INI, TOML und Text) werden nur die doppelten Leerzeichen entfernt; die Statusleiste weist darauf hin. Bei einem Syntaxfehler zeigt ein Fenster die betroffene Zeile.
+  - **{{menu.encoding.autoFormat}}** (Alt+Shift+F) entfernt doppelte Leerzeichen aus dem Dokument (die Einrückung der Zeilen bleibt) und formatiert es im Standardstil der Sprache: Python wie Python (PEP 8), C und C++ im LLVM-Stil, Java im Google-Stil, C# im Microsoft-Stil, Go mit gofmt sowie JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP und XML mit Prettier; außerdem Lua, Shell und SQL. Funktioniert ohne Internet. Bei Sprachen ohne Formatierer (Rust, PowerShell, Batch, LaTeX, INI, TOML und Text) werden nur die doppelten Leerzeichen entfernt; die Statusleiste weist darauf hin. Bei einem Syntaxfehler zeigt ein Fenster die betroffene Zeile.
   - Fehlt in Python die Einrückung, wird sie abgeleitet: Nach einer Zeile, die mit `:` endet, öffnet der Block eine Ebene; `if`-, `for`-, `while`-, `try`- und `with`-Blöcke umfassen die nächste Zeile; der Rumpf eines `def` reicht bis zu einer Leerzeile oder einem `return`. Prüfen Sie das Ergebnis, denn in Python ändert die Einrückung, was das Programm tut. Anführungszeichen bleiben, wie Sie sie geschrieben haben. Achtung: Auch doppelte Leerzeichen in Texten zwischen Anführungszeichen werden entfernt. Ctrl+Z macht alles auf einmal rückgängig.
-  - **{{menu.encoding.url}}** kodiert den markierten Text im Format von Webadressen (`meine Seite` wird zu `meine%20Seite`); ist der Text bereits kodiert, wird er dekodiert. Bei einer vollständigen Adresse (`https://…`) bleiben die Trennzeichen `: / ? & = #` erhalten.
+  - **{{menu.encoding.url}}** (Alt+Shift+E) kodiert den markierten Text im Format von Webadressen (`meine Seite` wird zu `meine%20Seite`); ist der Text bereits kodiert, wird er dekodiert. Bei einer vollständigen Adresse (`https://…`) bleiben die Trennzeichen `: / ? & = #` erhalten.
 
 Kodierung und Zeilenenden werden in der Statusleiste angezeigt.
 
@@ -337,7 +341,7 @@ Mit einem Konto speichern Sie Dateien in der Cloud und öffnen sie auf anderen C
 ![Liste der Dateien in der Cloud](img/s17-cloud-open.png)
 
 5. **In der Cloud speichern:** **{{menu.file}} → {{menu.file.saveCloud}}**. Wählen Sie den Pfad, zum Beispiel `arbeit/protokoll.md`.
-6. **Aus der Cloud öffnen:** **{{menu.file}} → {{menu.file.openCloud}}**. Oben stehen die Anzahl Ihrer Dateien, ihre Gesamtgröße und die Grenzen Ihres Tarifs. Die Dateien sind wie in der Seitenleiste nach Ordnern sortiert, mit Version, Größe und Datum der letzten Änderung in Grau. Doppelklicken Sie auf eine Datei, um sie zu öffnen; ziehen Sie Dateien und Ordner in einen anderen Ordner (oder nach **{{cloud.root}}**), wie in der Seitenleiste, und nutzen Sie den Rechtsklick für **{{sidebar.rename}}**, **{{sidebar.folderColor}}** und **{{common.delete}}**. In einem aus der Cloud geöffneten Dokument speichert **Ctrl+S** wieder in der Cloud.
+6. **Aus der Cloud öffnen:** **{{menu.file}} → {{menu.file.openCloud}}** (Ctrl+Shift+O). Oben stehen die Anzahl Ihrer Dateien, ihre Gesamtgröße und die Grenzen Ihres Tarifs. Die Dateien sind wie in der Seitenleiste nach Ordnern sortiert, mit Version, Größe und Datum der letzten Änderung in Grau. Doppelklicken Sie auf eine Datei, um sie zu öffnen; ziehen Sie Dateien und Ordner in einen anderen Ordner (oder nach **{{cloud.root}}**), wie in der Seitenleiste, und nutzen Sie den Rechtsklick für **{{sidebar.rename}}**, **{{sidebar.folderColor}}** und **{{common.delete}}**. In einem aus der Cloud geöffneten Dokument speichert **Ctrl+S** wieder in der Cloud.
 
 Hat sich die Datei seit der letzten Synchronisierung in der Cloud geändert, warnt die Anwendung und fragt, ob sie überschrieben werden soll. Jede Datei darf bis zu 10 MB groß sein. Hat Ihr System keinen Tresor für Anmeldedaten, weist die Anwendung darauf hin, dass Sie sich bei jedem Start neu anmelden müssen.
 

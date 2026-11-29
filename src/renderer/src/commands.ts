@@ -26,7 +26,7 @@ import { selectedText } from '@/textCommands'
 import { createTerminal } from '@/terminal/terminalBus'
 import { useApiStore } from '@/store/api'
 import { useAi } from '@/ai/store'
-export { autoFormat, collapseSpaces, convertCase, trimSpaces, urlEncodeDecode } from '@/textCommands'
+export { autoFormat, collapseSpaces, convertCase, removeEmpty, splitLines, trimSpaces, urlEncodeDecode } from '@/textCommands'
 
 const docs = () => useDocuments.getState()
 const active = (): EditorDocument | undefined => {
@@ -100,6 +100,14 @@ export function showApiHistory(): void {
   useApiStore.getState().setSidebarOn(true)
   useSidebarLayout.getState().setHidden('apiHistory', false)
   if (!useView.getState().sidebarVisible) useView.getState().toggle('sidebarVisible')
+}
+
+/** Ctrl+Tab / Ctrl+Shift+Tab: vai para a próxima (ou anterior) aba aberta, voltando ao início no fim. */
+export function switchTab(step: 1 | -1): void {
+  const { documents, activeId, setActive } = docs()
+  if (documents.length < 2) return
+  const i = documents.findIndex((d) => d.id === activeId)
+  setActive(documents[(i + step + documents.length) % documents.length]!.id)
 }
 
 export async function openFile(): Promise<void> {
@@ -206,9 +214,27 @@ async function resolveUnsaved(targets: EditorDocument[]): Promise<boolean> {
   return true
 }
 
+/** Arquivos do disco fechados nesta execução (o mais recente no fim), para Ctrl+Shift+T. */
+const closedPaths: string[] = []
+
 function discard(doc: EditorDocument): void {
-  if (doc.path) void window.api.unwatchFile(doc.path)
+  if (doc.path) {
+    void window.api.unwatchFile(doc.path)
+    const previous = closedPaths.indexOf(doc.path)
+    if (previous >= 0) closedPaths.splice(previous, 1)
+    closedPaths.push(doc.path)
+    if (closedPaths.length > 50) closedPaths.shift()
+  }
   docs().closeDocument(doc.id)
+}
+
+/** Ctrl+Shift+T: reabre o último arquivo fechado (pula os que já estão abertos de novo). */
+export async function reopenClosed(): Promise<void> {
+  while (closedPaths.length > 0) {
+    const path = closedPaths.pop()!
+    if (docs().documents.some((d) => d.path === path)) continue
+    return openPath(path)
+  }
 }
 
 export async function closeFile(id = docs().activeId): Promise<void> {
@@ -254,6 +280,11 @@ export const sortLinesAsc = (): void => runEditorAction('editor.action.sortLines
 export const sortLinesDesc = (): void => runEditorAction('editor.action.sortLinesDescending')
 export const removeDuplicateLines = (): void => runEditorAction('editor.action.removeDuplicateLines')
 export const trimWhitespace = (): void => runEditorAction('editor.action.trimTrailingWhitespace')
+export const joinLines = (): void => runEditorAction('editor.action.joinLines')
+export const moveLineUp = (): void => runEditorAction('editor.action.moveLinesUpAction')
+export const moveLineDown = (): void => runEditorAction('editor.action.moveLinesDownAction')
+export const insertLineAbove = (): void => runEditorAction('editor.action.insertLineBefore')
+export const insertLineBelow = (): void => runEditorAction('editor.action.insertLineAfter')
 export const toggleColumnSelection = (): void => runEditorAction('editor.action.toggleColumnSelection')
 export const foldAll = (): void => runEditorAction('editor.foldAll')
 export const unfoldAll = (): void => runEditorAction('editor.unfoldAll')
@@ -360,3 +391,16 @@ export const openManual = (): void => void window.api.openManual().catch((err) =
 export const openShortcuts = (): void => useDialogs.getState().show('shortcuts')
 export const openAbout = (): void => useDialogs.getState().show('about')
 export const checkUpdate = (): void => useDialogs.getState().show('update')
+
+// Marcadores (menu Pesquisar → Marcadores).
+export {
+  toggleBookmarkAtCursor,
+  goToBookmark,
+  clearBookmarks,
+  cutBookmarkedLines,
+  copyBookmarkedLines,
+  pasteToBookmarkedLines,
+  deleteBookmarkedLines,
+  deleteUnbookmarkedLines,
+  invertBookmarks
+} from '@/editor/bookmarks'
