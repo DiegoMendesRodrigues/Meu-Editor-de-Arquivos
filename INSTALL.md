@@ -105,7 +105,17 @@ Each of these runs `npm run build` first.
 
 On Debian/Ubuntu, building the `.deb` needs `sudo apt install fakeroot dpkg` (and `rpm` is optional). `node-pty` must be compiled for Electron first (`npx @electron/rebuild --force --only node-pty`), because `electron-builder.yml` turns off the automatic rebuild.
 
-The GitHub Actions workflow `.github/workflows/release-linux.yml` does all of this on Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, rebuild of `node-pty`, `electron-builder --linux --publish never`). It runs when a release is published, or manually from Actions → Run workflow, and attaches the `.deb`, the AppImage and `latest-linux.yml` to the release.
+The GitHub Actions workflow `.github/workflows/release-linux.yml` does all of this on Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, rebuild of `node-pty`, `electron-builder --linux --publish never`). It runs when a release is published, or manually from Actions → Run workflow, and attaches the `.deb`, the AppImage, `latest-linux.yml` and `SHA256SUMS-linux.txt` to the release.
+
+### Release workflows and installer regeneration
+
+`.github/workflows/release-windows.yml` (Windows Server 2022: NSIS installer, portable version, `latest.yml`, blockmaps and `SHA256SUMS-windows.txt`) and `release-linux.yml` run when a release is published or through `workflow_dispatch` with two inputs: `tag` (for example `v1.2.0`) and `replace_assets` (`true`/`false`). Each workflow checks the tag format and that it matches the `package.json` version, builds from the tag, checks that every expected file exists and is not empty, writes and verifies the SHA-256 checksums, keeps everything as a run artifact and only then, as the last step, uploads the files to the release (`gh release upload --clobber`). If any step fails, the files already in the release are kept. The workflows only need `contents: write`.
+
+In the app, **Tools → Use GitHub → Releases → Regenerate installers** (repository maintainers and administrators) dispatches these two known workflows for the chosen tag, after a native confirmation, follows the runs and checks that the release has the checksums file and every file listed in it.
+
+### GitHub integration (GitHub App)
+
+The GitHub integration uses a GitHub App with Device Flow enabled; the desktop app has no client secret. Create the app (GitHub → Settings → Developer settings → GitHub Apps), enable **Device Flow**, and give it the minimum permissions: Contents (read and write), Metadata (read), Pull requests, Issues and Actions (read and write), and Administration (write) only if repositories will be created from the app. Enter its **Client ID** in **Tools → Use GitHub → Integration settings** (saved in `github-settings.json` in the data folder), or set `DEFAULT_CLIENT_ID` in `src/main/providers/github/github-config.ts` for the official builds (it already holds the official app's Client ID, `Iv23liHb10YpTbcHM0LX`). A GitHub App token only works on repositories where the app is installed: each user installs the app (**Install App** on the app's page) on their account or organization and picks the repositories; to create repositories from the app, install it with **All repositories**. For tests, `MEA_TEST_GITHUB_URL` (only in development builds and only on loopback) points the app to a fake GitHub server.
 
 #### Installing a Linux package
 
@@ -132,7 +142,7 @@ The application does not have a built-in server address. In **Account → Sign I
 - Windows: `%APPDATA%\Meu Editor de Arquivos`
 - Linux: `~/.config/Meu Editor de Arquivos`
 
-It holds the session, preferences, logs, the secrets vault of the API client and the AI settings. Your documents are always saved where you choose. Everything works offline, including the spell checker and the local AI assistant (which needs [Ollama](https://ollama.com/), installable from the assistant panel).
+It holds the session, preferences, logs, the secrets vault of the API client, the AI settings, the Git settings (`git-settings.json`) and the GitHub connection (`github-settings.json`, and the token encrypted in `github-secrets.json`). Your documents are always saved where you choose. Everything works offline, including the spell checker and the local AI assistant (which needs [Ollama](https://ollama.com/), installable from the assistant panel).
 
 ---
 

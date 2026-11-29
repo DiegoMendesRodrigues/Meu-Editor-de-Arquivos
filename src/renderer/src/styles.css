@@ -129,3 +129,45 @@ body {
 .ProseMirror blockquote p::after {
   content: none;
 }
+
+/* Marcadores: bola azul na margem à direita do número da linha. */
+.mea-bookmark {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mea-bookmark::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+.dark .mea-bookmark::before {
+  background: #3b82f6;
+}
+
+/* Preferências → Coloração dos ícones (barra de ferramentas). */
+:root[data-icon-color] .mea-toolbar-icon:not(:disabled) {
+  color: var(--mea-icon-color);
+}
+
+/* Configurações de estilos no editor formatado do Markdown (o editor de código usa o tema do Monaco). */
+:root[data-editor-bg] .mea-wysiwyg {
+  background-color: var(--mea-editor-bg);
+}
+:root[data-editor-fg] .mea-wysiwyg .ProseMirror {
+  color: var(--mea-editor-fg);
+  --tw-prose-body: var(--mea-editor-fg);
+  --tw-prose-headings: var(--mea-editor-fg);
+  --tw-prose-bold: var(--mea-editor-fg);
+  --tw-prose-quotes: var(--mea-editor-fg);
+  --tw-prose-counters: var(--mea-editor-fg);
+  --tw-prose-bullets: var(--mea-editor-fg);
+  --tw-prose-code: var(--mea-editor-fg);
+  --tw-prose-th-borders: var(--mea-editor-fg);
+}
+:root[data-editor-font] .mea-wysiwyg .ProseMirror {
+  font-family: var(--mea-editor-font);
+}

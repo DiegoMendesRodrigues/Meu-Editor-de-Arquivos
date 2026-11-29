@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { readFile, stat, writeFile } from 'node:fs/promises'
-import { basename, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { BrowserWindow, dialog, type IpcMainInvokeEvent } from 'electron'
 import log from 'electron-log/main'
 import { z } from 'zod'
@@ -8,6 +8,7 @@ import { IpcChannels, type OpenedFile, type SavedFile, type UnsavedChoice } from
 import { decodeText, encodeText } from './textCodec'
 import { assertAuthorized, authorizeFile } from './access'
 import { addRecent } from './recent'
+import { dialogStartDir, rememberDialogDir } from './prefs'
 import { stopWatching, watchFile } from '../watcher'
 import { tm } from '../i18n'
 import { handle } from './secure'
@@ -18,7 +19,9 @@ const MAX_OPEN_BYTES = 50 * 1024 * 1024
 const encodingSchema = z.enum(['UTF-8', 'UTF-8 BOM'])
 const pathSchema = z.string().min(1)
 const saveSchema = z.object({ path: pathSchema, content: z.string(), encoding: encodingSchema })
-const saveAsSchema = z.object({ suggestedName: z.string().max(1024), content: z.string(), encoding: encodingSchema })
+const saveAsSchema = z.object({ suggestedName: z.string().max(1024), content: z.string(), encoding: encodingSchema, documentPath: z.string().max(4096).optional() })
+/** Arquivo do documento ativo: só serve de ponto de partida do diálogo (Preferências → Diretório padrão). */
+const documentPathSchema = z.string().max(4096).optional()
 
 const filters = (): Electron.FileFilter[] => [
   { name: tm('dlg.filter.all'), extensions: ['*'] },
@@ -61,15 +64,17 @@ async function messageBox(e: IpcMainInvokeEvent, options: Electron.MessageBoxOpt
 }
 
 export function registerFileHandlers(): void {
-  handle(IpcChannels.openFiles, async (e): Promise<OpenedFile[]> => {
+  handle(IpcChannels.openFiles, async (e, rawDocumentPath: unknown): Promise<OpenedFile[]> => {
     const win = ownerWindow(e)
     const options: Electron.OpenDialogOptions = {
       title: tm('dlg.openFiles'),
       properties: ['openFile', 'multiSelections'],
-      filters: filters()
+      filters: filters(),
+      defaultPath: await dialogStartDir(documentPathSchema.parse(rawDocumentPath ?? undefined))
     }
     const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
     if (result.canceled) return []
+    if (result.filePaths[0]) rememberDialogDir(result.filePaths[0])
     return Promise.all(result.filePaths.map(readOne))
   })
 
@@ -105,13 +110,16 @@ export function registerFileHandlers(): void {
   handle(IpcChannels.saveFileAs, async (e, raw: unknown): Promise<SavedFile | null> => {
     const req = saveAsSchema.parse(raw)
     const win = ownerWindow(e)
+    const name = req.suggestedName || 'untitled.md'
+    const startDir = await dialogStartDir(req.documentPath)
     const options: Electron.SaveDialogOptions = {
       title: tm('dlg.saveAs'),
-      defaultPath: req.suggestedName || 'untitled.md',
+      defaultPath: startDir ? join(startDir, basename(name)) : name,
       filters: filters()
     }
     const result = win ? await dialog.showSaveDialog(win, options) : await dialog.showSaveDialog(options)
     if (result.canceled || !result.filePath) return null
+    rememberDialogDir(result.filePath)
     authorizeFile(result.filePath)
     return writeOne(resolve(result.filePath), req.content, req.encoding)
   })

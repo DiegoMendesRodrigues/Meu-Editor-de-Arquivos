@@ -20,10 +20,10 @@ What you will find in it:
 
 ![Main screen with a folder open and a Markdown document](img/s01-main.png)
 
-1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} and {{menu.help}}.
-2. **Toolbar**: shortcuts for the most common commands. The formatting buttons appear when the document is Markdown. On the right you will find the **language flags** and the button that switches between preview and editing.
+1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} and {{menu.help}}.
+2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. On the right you will find the **language flags** and the button that switches between preview and editing.
 3. **Sidebar** (on the left): the open documents, the explorer for the open folder and your recent files. To hide or show it, use **Ctrl+Shift+B**.
-4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file.
+4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file. **Ctrl+Tab** moves to the next tab and **Ctrl+Shift+Tab** goes back to the previous one.
 5. **Editing area**: where you read and write.
 6. **Bottom panel**: shows the results of searching in files. It opens by itself when you use the search.
 7. **Status bar** (at the bottom): cursor line and column, file size, encoding, line ending type and the document's language.
@@ -32,7 +32,7 @@ What you will find in it:
 
 ![The New button with the arrow that lists the document types](img/s02-new-menu.png)
 
-- **New document:** click **{{toolbar.new}}** or press **Ctrl+N**. A new document is Markdown (.md). Click the **arrow next to the button** to create another type: .md (Markdown), .txt (text), .py (Python) or .sql (SQL).
+- **New document:** click **{{toolbar.new}}** or press **Ctrl+N**. A new document is Markdown (.md). Click the **arrow next to the button** to create another type: the most used ones are in the menu itself and the others in the {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} and {{newGroup.data}} sections. The **{{menu.file}}** menu has the same options: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** and the **New - {{newGroup.code}}**, **New - {{newGroup.scripts}}**, **New - {{newGroup.web}}**, **New - {{newGroup.data}}** and **New - {{newGroup.api}}** submenus.
 - **Open files:** **{{menu.file}} → {{menu.file.open}}** or **Ctrl+O**. You can pick several files at once. The limit is 50 MB per file.
 - **Open a folder:** **{{menu.file}} → {{menu.file.openFolder}}** or **Ctrl+Shift+K**. The folder appears in the explorer on the sidebar, and a click on a file opens it. Use **{{menu.file.closeFolder}}** to close it.
 - **Recent files:** the last files you used are listed under **Recent** on the sidebar. Click one to open it again.
@@ -58,14 +58,19 @@ The sidebar areas ({{sidebar.openDocs}}, {{sidebar.recent}}, the API client area
 ## 4. Saving and temporary documents
 
 - **{{menu.file.save}}** (**Ctrl+S**) writes the document to its file. For a new document, the application asks for a name and a location.
-- **{{menu.file.saveAs}}** (**Ctrl+Shift+S**) writes a copy under another name or in another place.
-- **{{menu.file.saveAll}}** writes every document that has changes.
+- **{{menu.file.saveAs}}** (**Ctrl+Alt+S**) writes a copy under another name or in another place.
+- **{{menu.file.saveAll}}** (**Ctrl+Shift+S**) writes every document that has changes.
+- **{{menu.file.reopenClosed}}** (**Ctrl+Shift+T**) opens again the last file you closed with Ctrl+W.
 
 **You do not lose what you typed.** A few seconds after each change, the application automatically keeps all open documents, including those that were never saved. This works whether or not you save.
 
 When you **close the application**, it asks nothing and discards nothing. The next time you open it, your tabs, the folder and the unsaved text come back as they were. Save whenever you want to write to the actual file.
 
 When you **close a tab** that has changes, the application asks whether to save, not save or cancel. Two notes: the undo history (Ctrl+Z) is not kept between sessions, and automatic recovery keeps up to 100 MB of unsaved text.
+
+### Printing
+
+**{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) opens the system print dialog, where you choose the printer (or a PDF), the pages, the orientation and the margins. A Markdown document in the formatted view prints formatted, as it appears on screen; other documents, and Markdown in text editing mode, print with syntax highlighting and line numbers. Printing always uses the light theme, with the file name at the top of the first page and the page number in the footer (for example, 2 / 5).
 
 ## 5. Editing text
 
@@ -75,12 +80,15 @@ Editing commands are in **{{menu.edit}}** and display options are in **{{menu.vi
 
 - **Undo and redo:** Ctrl+Z and Ctrl+Y.
 - **Find and replace** in the document: Ctrl+F and Ctrl+H. To jump to a line, use Ctrl+G.
-- **Multiple cursors:** hold Ctrl and click wherever you want another cursor, or press Ctrl+D to select the next occurrence of the word.
+- **Multiple cursors:** hold Ctrl and click wherever you want another cursor.
 - **{{menu.edit.columnSelection}}:** hold Shift+Ctrl and drag the mouse to edit several lines in the same column.
-- **Lines:** Alt+↑ and Alt+↓ move the line; Shift+Alt+↑ and Shift+Alt+↓ duplicate it; Ctrl+/ comments or uncomments it.
-- **Tidying up:** {{menu.edit.sortAsc}}, {{menu.edit.sortDesc}}, {{menu.edit.removeDuplicates}} and {{menu.edit.trimWhitespace}}.
-- **{{menu.view.invisibles}}:** shows spaces (·), tabs (→) and the end of each line (¶). It is great for finding stray spaces.
-- **{{menu.view.wordWrap}}** and **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** help you read long files.
+- **Lines:** Ctrl+D duplicates the line (or the selection); Ctrl+L deletes the line; Ctrl+Shift+↑ and Ctrl+Shift+↓ (or Alt+↑ and Alt+↓) move the line; Ctrl+Q (or Ctrl+/) comments or uncomments the line or block; Tab and Shift+Tab indent and outdent.
+- **Upper and lower case:** Ctrl+U converts the selection to lowercase and Ctrl+Shift+U to UPPERCASE.
+- **Text size:** Ctrl + mouse wheel (or Ctrl++ and Ctrl+-) zooms the text in or out.
+- **{{menu.edit.lines}}:** {{menu.edit.splitLines}} (Ctrl+I, wraps long lines at 80 columns; in Markdown, Ctrl+I is still italic), {{menu.edit.joinLines}} (Ctrl+J), {{menu.edit.moveLineUp}} (Ctrl+Shift+↑), {{menu.edit.moveLineDown}} (Ctrl+Shift+↓), {{menu.edit.insertLineAbove}} (Ctrl+Alt+Enter), {{menu.edit.insertLineBelow}} (Ctrl+Alt+Shift+Enter), {{menu.edit.sortAsc}} (F9), {{menu.edit.sortDesc}} (Shift+F9), {{menu.edit.removeDuplicates}} (Alt+Shift+D), {{menu.edit.removeEmpty}} (Alt+Shift+L), {{menu.edit.removeEmptyBlank}} and {{menu.edit.trimWhitespace}}. With nothing selected, removing empty lines applies to the whole document.
+- **{{menu.edit.indentation}}:** {{menu.edit.indentSpaces}} and the tab size (2, 4 or 8 columns).
+- **{{menu.view.invisibles}} (Alt+Shift+V):** shows spaces (·), tabs (→) and the end of each line (¶). It is great for finding stray spaces.
+- **{{menu.view.wordWrap}}** (Alt+Z) and **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** help you read long files.
 - **Font size:** Ctrl++ makes it larger, Ctrl+- makes it smaller and Ctrl+0 restores the default.
 - **Indentation:** in **{{menu.edit}}**, choose between spaces and tabs and the size (2, 4 or 8 columns).
 - **{{menu.view.fullScreen}}** (F11, in **{{menu.view}}**): shows only the document, filling the whole screen. Press F11 again, or click the button in the top right corner, to leave.
@@ -97,8 +105,8 @@ Your display preferences are remembered for next time. The editor's own texts, s
 At the end of the **{{menu.edit}}** menu there are three submenus:
 
 - **{{menu.edit.eol}}:** converts the document's line endings to Windows (CRLF), Unix (LF) or Mac (CR) format. A conversion marks the document as changed; just save for it to take effect.
-- **{{menu.edit.case}}:** with some text selected, choose {{menu.edit.caseUpper}}, {{menu.edit.caseLower}} or {{menu.edit.caseSentence}} (only the first letter of each sentence is capitalized).
-- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} and {{menu.edit.trimBoth}} apply to the cursor's line (or to the selected lines). {{menu.edit.collapseSpaces}} replaces two or more consecutive spaces with a single one in the whole document, without touching the indentation at the start of lines.
+- **{{menu.edit.case}}:** with some text selected, choose {{menu.edit.caseUpper}} (Ctrl+Shift+U), {{menu.edit.caseLower}} (Ctrl+U), {{menu.edit.caseTitle}} (Alt+U, a capital at the start of each word), {{menu.edit.caseSentence}} (Ctrl+Alt+U, only the first letter of each sentence is capitalized) or the "blend" versions, {{menu.edit.caseTitleBlend}} (Alt+Shift+U) and {{menu.edit.caseSentenceBlend}} (Ctrl+Alt+Shift+U), which only capitalize the initials and leave the other letters as they are (acronyms such as API stay in capitals).
+- **{{menu.edit.spaces}}:** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} and {{menu.edit.trimBoth}} (Alt+Shift+T) apply to the cursor's line (or to the selected lines). {{menu.edit.collapseSpaces}} (Alt+Shift+W) replaces two or more consecutive spaces with a single one in the whole document, without touching the indentation at the start of lines.
 
 ### MD5, SHA-1, SHA-256 and SHA-512
 
@@ -111,7 +119,7 @@ At the end of the **{{menu.tools}}** menu, each algorithm has two options:
 
 ### Terminal
 
-In **{{menu.tools}} → {{menu.tools.openTerminal}}**, a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
+In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
 
 - Each click opens another terminal in its own tab (Terminal 1, Terminal 2…). The tab's **×** closes the terminal; so does the `exit` command.
 - With text selected in the terminal, Ctrl+C copies it; with no selection, Ctrl+C interrupts the running command. Ctrl+V pastes.
@@ -171,7 +179,7 @@ The API Client lets you test web services (APIs): you build a request, send it a
 ### Opening it
 
 - Press **Ctrl+Shift+A**, or use **{{menu.tools}} → {{menu.tools.apiSubmenu}} → {{menu.tools.apiClient}}**.
-- Or use **{{menu.file}} → New API request (.apireq)**.
+- Or use **{{menu.file}} → New - {{newGroup.api}} → .apireq ({{newType.apireq}})**.
 
 The document opens in the **{{apiClient.builder}}**. To see and edit the file as text (JSON), click **{{toolbar.editText}}**.
 
@@ -301,9 +309,9 @@ The search does not enter folders such as `node_modules` and `.git`, nor binary 
 ![Language menu](img/s10-menu-language.png)
 
 - **{{menu.encoding}}:** convert the document to **UTF-8** or **UTF-8 with BOM**, and choose **Windows (CRLF)**, **Unix (LF)** or **Mac (CR)** line endings. A conversion marks the document as changed; just save for it to take effect.
-  - **{{menu.encoding.autoFormat}}** removes double spaces from the document (line indentation is kept) and formats it in the language's standard style: Python as Python (PEP 8), C and C++ in LLVM style, Java in Google style, C# in Microsoft style, Go with gofmt, and JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP and XML with Prettier; Lua, Shell and SQL too. It works offline. For languages without a formatter (Rust, PowerShell, Batch, LaTeX, INI, TOML and text), only the double spaces are removed, and the status bar says so. If the code has a syntax error, a window shows the line of the error.
+  - **{{menu.encoding.autoFormat}}** (Alt+Shift+F) removes double spaces from the document (line indentation is kept) and formats it in the language's standard style: Python as Python (PEP 8), C and C++ in LLVM style, Java in Google style, C# in Microsoft style, Go with gofmt, and JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP and XML with Prettier; Lua, Shell and SQL too. It works offline. For languages without a formatter (Rust, PowerShell, Batch, LaTeX, INI, TOML and text), only the double spaces are removed, and the status bar says so. If the code has a syntax error, a window shows the line of the error.
   - In Python, if the indentation is missing, it is guessed: after a line ending in `:` the block opens one level; `if`, `for`, `while`, `try` and `with` blocks take the next line; a `def` body runs until a blank line or a `return`. Check the result, because in Python indentation changes what the program does. Quotes stay as you wrote them. Note: double spaces inside quoted strings are removed too. Ctrl+Z undoes it all at once.
-  - **{{menu.encoding.url}}** encodes the selected text in web address (URL) format (`my page` becomes `my%20page`); if the text is already encoded, it decodes it. In a full address (`https://…`), the `: / ? & = #` separators are kept.
+  - **{{menu.encoding.url}}** (Alt+Shift+E) encodes the selected text in web address (URL) format (`my page` becomes `my%20page`); if the text is already encoded, it decodes it. In a full address (`https://…`), the `: / ? & = #` separators are kept.
 
 The current encoding and line ending appear in the status bar.
 
@@ -317,11 +325,47 @@ The current encoding and line ending appear in the status bar.
 
 **Macros** repeat a sequence you performed. Press **Ctrl+Shift+R** to start recording, type or edit whatever you like, and press **Ctrl+Shift+R** again to stop. After that, **Ctrl+Shift+M** runs the last recording. In **{{menu.tools.macros}}** you choose how many times to repeat it and can save the macro with a name. What gets recorded: typed text, pasted text, the arrow keys, Home, End, Backspace, Delete, Tab, Enter and menu commands. Mouse clicks and Ctrl+Z are not recorded.
 
-## 12. Account and cloud files
+## 12. Source control (Git and GitHub)
+
+![Source control area with a changed file and the commit message](img/s28-git-panel.png)
+
+The app works with the Git installed on your computer. Open the project folder (**{{menu.file}} → {{menu.file.openFolder}}**): if it is a Git repository, the **{{sidebar.git}}** area of the sidebar shows the current branch, the changed files and the commit message field, and the footer shows the branch and the number of changes (a click on it shows the area). Everything local works without internet, and the app does not keep polling the repository: the area refreshes after each operation, when you save a file of the repository, or with the **{{sidebar.refresh}}** button.
+
+![Tools → Use Git submenu](img/s29-git-menu.png)
+
+### Git
+
+The commands are under **{{menu.tools}} → {{menu.tools.git}}**:
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** and **{{menu.git.open}}** start a repository: in the open folder (or one you choose), from an HTTPS or SSH address, or in a folder that is already a repository.
+- In the **{{sidebar.git}}** area, files appear under **{{git.group.staged}}**, **{{git.group.changes}}** and **{{git.group.untracked}}**. The buttons on each row stage (+), unstage (−) or discard the changes; a click on the name shows the differences. Discarding always asks for confirmation, because it cannot be undone.
+- Write the message and click **{{git.action.commit}}** (or **Ctrl+Enter** in the field). **{{git.amend}}** replaces the last commit.
+- **{{menu.git.branches}}** creates, switches and deletes branches; **{{menu.git.history}}** shows the commits and the differences of each one; **{{menu.git.compare}}** compares two commits, branches or tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** and **{{menu.git.push}}** synchronize with the remote (also through the buttons in the area title). Long operations can be canceled.
+- **{{menu.git.stash}}** sets changes aside for later and **{{menu.git.tags}}** creates tags (with optional push to the remote).
+- In a merge conflict, the area lists the files: open them and resolve the marked sections, or keep **{{git.conflicts.ours}}** or **{{git.conflicts.theirs}}**, mark as resolved and commit; **{{git.conflicts.abort}}** undoes the merge.
+- **{{menu.git.settings}}** sets name, e-mail and other options for the repository or globally (the global configuration asks for confirmation), and lets you pick another Git executable.
+
+If Git is not installed, the area shows **{{git.install.title}}**: on Windows, the winget command is typed into the app's terminal (or the official download page opens); on Linux, the command of the distribution's package manager (apt, dnf, pacman or zypper). The command is not run on its own: check it, press Enter and then **{{git.install.recheck}}**.
+
+### GitHub
+
+Under **{{menu.tools}} → {{menu.tools.github}}**, **{{menu.github.connect}}** links the app to your account through the GitHub App: the app shows a code, you open github.com/login/device, sign in and type the code. Your password never goes through the app, and the access is kept in the system's password vault (without a vault, only until you close the app). **{{menu.github.disconnect}}** ends the connection. The GitHub App's Client ID is under **{{menu.github.settings}}**.
+
+Once connected, the same menu offers:
+
+- **{{menu.github.repositories}}**: your repositories, to clone or open in the browser. **{{menu.github.createRepository}}** creates a repository and, if the open folder is a repository without a remote, publishes the current branch to it.
+- **{{menu.github.pullRequests}}** and **{{menu.github.issues}}** of the open repository: list, create, comment, close and reopen.
+- **{{menu.github.releases}}**: the releases and the files of each one. Creating and deleting releases requires write permission on the repository.
+- **{{menu.github.actions}}**: the workflows and their runs; a manual workflow can be run (with confirmation).
+
+Repository maintainers and administrators can also, in the releases, use **{{github.installers.title}}**: the app triggers the Windows and Linux installer workflows for the chosen tag, follows the runs and checks the checksum files. The release files are only replaced if everything succeeds; on failure, the current ones stay in place.
+
+## 13. Account and cloud files
 
 ![First access: server address](img/s16a-account-server.png)
 
-With an account you can keep files in the cloud and open them on other computers. Open the **{{menu.account}}** menu.
+With an account you can keep files in the cloud and open them on other computers. Open the **{{menu.preferences}}** menu.
 
 1. **Server address:** the first time, enter the address given to you by your company or administrator. It starts with `https://`.
 2. **Create an account:** click **{{account.link.register}}**. The app opens the cloud plans page on the website, in the same language; choose a plan (Gratuito or paid) and enter your email, name and a password of at least 10 characters. Accounts are not created inside the app.
@@ -332,12 +376,12 @@ With an account you can keep files in the cloud and open them on other computers
 
 ![User profile](img/s18-account-profile.png)
 
-4. **Profile:** in **{{menu.account}}**, open your profile to change your name, change your password or sign out. When you change your password, your other computers have to sign in again.
+4. **Profile:** in **{{menu.preferences}}**, open your profile to change your name, change your password or sign out. When you change your password, your other computers have to sign in again.
 
 ![List of files in the cloud](img/s17-cloud-open.png)
 
 5. **Save to the cloud:** **{{menu.file}} → {{menu.file.saveCloud}}**. Pick the path, for example `work/minutes.md`.
-6. **Open from the cloud:** **{{menu.file}} → {{menu.file.openCloud}}**. The top shows how many files you store, their total size and your plan's limits. Files are organized by folder, as in the sidebar, with the version, size and last-modified date in grey. Double-click a file to open it; drag files and folders to another folder (or to **{{cloud.root}}**), as in the sidebar, and right-click to **{{sidebar.rename}}**, **{{sidebar.folderColor}}** or **{{common.delete}}**. In a document opened from the cloud, **Ctrl+S** saves back to the cloud.
+6. **Open from the cloud:** **{{menu.file}} → {{menu.file.openCloud}}** (Ctrl+Shift+O). The top shows how many files you store, their total size and your plan's limits. Files are organized by folder, as in the sidebar, with the version, size and last-modified date in grey. Double-click a file to open it; drag files and folders to another folder (or to **{{cloud.root}}**), as in the sidebar, and right-click to **{{sidebar.rename}}**, **{{sidebar.folderColor}}** or **{{common.delete}}**. In a document opened from the cloud, **Ctrl+S** saves back to the cloud.
 
 If the file has changed in the cloud since you last synced, the application warns you and asks whether to overwrite it. Each file can be up to 10 MB. If your system has no credential vault, the application warns you that you will need to sign in every time you open it.
 
@@ -345,21 +389,58 @@ While you are signed in, the status bar shows, to the left of the cloud icon, ho
 
 If the same document is changed on two computers before they sync, each computer keeps its own text, and the other version opens in a new tab with "(conflict – other computer)" in its name, so nothing is lost.
 
-## 13. Languages
+## 14. Languages
 
 ![Language flags next to the preview button](img/s08-flags.png)
 
 The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, click the flag of the language, to the left of the preview button. The change is immediate and remembered for next time. This manual opens in the language currently in use.
 
-## 14. Keyboard shortcuts
+## 15. Preferences
+
+![Preferences menu](img/s28-menu-preferences.png)
+
+The **{{menu.preferences}}** menu gathers the app settings and the cloud account. Every change takes effect at once and is kept for next time.
+
+### Preferences
+
+![Preferences window](img/s29-preferences.png)
+
+In **{{menu.preferences}} → {{menu.prefs.preferences}}**:
+
+- **{{prefs.language}}:** the app language (the same as the flags).
+- **{{prefs.statusBar}}:** check **{{prefs.statusBar.hide}}** to hide the status bar.
+- **{{prefs.iconColor}}:** the color of the toolbar icons.
+- **{{prefs.dir}}:** the folder where the Open and Save windows start. **{{prefs.dir.document}}** uses the folder of the current document; **{{prefs.dir.remember}}** goes back to the last folder used; **{{prefs.dir.custom}}** always uses the folder picked with **{{prefs.dir.choose}}**.
+- **{{prefs.recent}}:** how many files appear in Recent files (0 to 20).
+- **{{prefs.autocomplete}}:** uncheck it so the code editor neither suggests words nor completes what you type.
+
+### Style settings
+
+![Style settings window](img/s30-styles.png)
+
+In **{{menu.preferences}} → {{menu.prefs.styles}}** you choose the editor's font color and background color (48 colors, or **{{styles.default}}** to follow the light or dark theme), the font (the ones installed on the computer), the font size (8 to 28) and the tab colors: unselected and selected. The sample box shows the result. **{{styles.reset}}** puts everything back.
+
+### Keyboard shortcut mapper
+
+![Keyboard shortcut mapper window](img/s31-keymap.png)
+
+**{{menu.preferences}} → {{menu.prefs.keymap}}** lists every command that can have a shortcut, including the ones that have none yet.
+
+1. Find the command by name or by shortcut in the search box.
+2. Click the shortcut (or **{{keymap.none}}**) and press the new keys. **Esc** cancels.
+3. If the keys already belong to another command, the app warns you: **{{keymap.replace}}** moves the shortcut to this command.
+
+The **×** removes the shortcut and the circular arrow restores the default one. **{{keymap.resetAll}}** undoes every change. Menus, toolbar tips and the shortcuts window always show the shortcuts in use.
+
+## 16. Keyboard shortcuts
 
 ![Keyboard shortcuts window](img/s14-shortcuts.png)
 
-To see the list inside the application, open **{{menu.help}} → {{menu.help.shortcuts}}**. The available shortcuts:
+To see the list inside the application, open **{{menu.help}} → {{menu.help.shortcuts}}**; to change a shortcut, use **{{menu.preferences}} → {{menu.prefs.keymap}}**. The default shortcuts:
 
 {{shortcuts}}
 
-## 15. Frequently asked questions
+## 17. Frequently asked questions
 
 **I closed the application without saving. Did I lose my text?**
 No. Unsaved text is kept automatically and comes back when you open the application again.
@@ -379,7 +460,7 @@ Check the server address and your internet connection. If the message says the s
 **How do I see the application version?**
 In **{{menu.help}} → {{menu.help.about}}**.
 
-## 16. About and support
+## 18. About and support
 
 ![About window](img/s15-about.png)
 

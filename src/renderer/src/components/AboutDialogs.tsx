@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import icon from '@/assets/icon.svg'
 import { useLocale, useT } from '@/i18n'
 import { GITHUB_URL, siteUrl } from '@shared/support'
-import { shortcutGroups } from '@/shortcuts'
+import { currentShortcutGroups } from '@/keymap/groups'
+import { usePrefs } from '@/store/prefs'
 import { useDialogs } from '@/store/dialogs'
 import { Modal, buttonClass } from './Modal'
 
@@ -64,15 +65,16 @@ export function AboutDialog() {
 export function ShortcutsDialog() {
   const t = useT()
   const close = useDialogs((s) => s.close)
+  const overrides = usePrefs((s) => s.prefs.keybindings)
   return (
     <Modal title={t('menu.help.shortcuts')} description={t('sc.description')} onClose={close}>
       <div className="grid gap-5 text-sm md:grid-cols-2">
-        {shortcutGroups(t).map((group) => (
+        {currentShortcutGroups(t, overrides).map((group) => (
           <section key={group.title} aria-label={group.title}>
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500">{group.title}</h3>
             <dl className="divide-y divide-border rounded border border-border">
               {group.items.map((item) => (
-                <div key={item.keys} className="flex items-baseline gap-3 px-2 py-1">
+                <div key={`${item.action}|${item.keys}`} className="flex items-baseline gap-3 px-2 py-1">
                   <dt className="w-44 shrink-0 font-mono text-xs text-zinc-700">{item.keys}</dt>
                   <dd className="min-w-0 flex-1">{item.action}</dd>
                 </div>

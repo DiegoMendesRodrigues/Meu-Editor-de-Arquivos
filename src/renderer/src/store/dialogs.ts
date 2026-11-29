@@ -2,7 +2,7 @@
 import { create } from 'zustand'
 import type { HashAlgorithm } from '@shared/ipc'
 
-export type DialogName = 'snippets' | 'macros' | 'account' | 'cloudOpen' | 'cloudSave' | 'shortcuts' | 'about' | 'update' | 'hash'
+export type DialogName = 'snippets' | 'macros' | 'account' | 'cloudOpen' | 'cloudSave' | 'shortcuts' | 'about' | 'update' | 'hash' | 'preferences' | 'styles' | 'keymap'
 
 interface DialogsState {
   open: DialogName | null

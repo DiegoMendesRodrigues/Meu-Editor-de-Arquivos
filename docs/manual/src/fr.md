@@ -20,10 +20,10 @@ Ce que vous y trouverez :
 
 ![Écran principal avec un dossier ouvert et un document Markdown](img/s01-main.png)
 
-1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} et {{menu.help}}.
-2. **Barre d'outils** : raccourcis vers les commandes les plus courantes. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouvent les **drapeaux des langues** et le bouton qui alterne entre l'aperçu et la modification.
+1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} et {{menu.help}}.
+2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouvent les **drapeaux des langues** et le bouton qui alterne entre l'aperçu et la modification.
 3. **Barre latérale** (à gauche) : les documents ouverts, l'explorateur du dossier ouvert et vos fichiers récents. Pour la masquer ou l'afficher, utilisez **Ctrl+Shift+B**.
-4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier.
+4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier. **Ctrl+Tab** passe à l'onglet suivant et **Ctrl+Shift+Tab** revient au précédent.
 5. **Zone d'édition** : c'est là que vous lisez et écrivez.
 6. **Panneau inférieur** : affiche les résultats de la recherche dans les fichiers. Il s'ouvre tout seul quand vous utilisez la recherche.
 7. **Barre d'état** (en bas) : ligne et colonne du curseur, taille du fichier, encodage, type de fin de ligne et langage du document.
@@ -32,7 +32,7 @@ Ce que vous y trouverez :
 
 ![Le bouton Nouveau avec la flèche qui liste les types de document](img/s02-new-menu.png)
 
-- **Nouveau document :** cliquez sur **{{toolbar.new}}** ou appuyez sur **Ctrl+N**. Un nouveau document est en Markdown (.md). La **flèche à côté du bouton** permet de créer un autre type : .md (Markdown), .txt (texte), .py (Python) ou .sql (SQL).
+- **Nouveau document :** cliquez sur **{{toolbar.new}}** ou appuyez sur **Ctrl+N**. Un nouveau document est en Markdown (.md). La **flèche à côté du bouton** permet de créer un autre type : les plus utilisés sont dans le menu lui-même et les autres dans les sections {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} et {{newGroup.data}}. Le menu **{{menu.file}}** propose les mêmes options : **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** et les sous-menus **Nouveau - {{newGroup.code}}**, **Nouveau - {{newGroup.scripts}}**, **Nouveau - {{newGroup.web}}**, **Nouveau - {{newGroup.data}}** et **Nouveau - {{newGroup.api}}**.
 - **Ouvrir des fichiers :** **{{menu.file}} → {{menu.file.open}}** ou **Ctrl+O**. Vous pouvez en choisir plusieurs à la fois. La limite est de 50 Mo par fichier.
 - **Ouvrir un dossier :** **{{menu.file}} → {{menu.file.openFolder}}** ou **Ctrl+Shift+K**. Le dossier apparaît dans l'explorateur de la barre latérale, et un clic sur un fichier l'ouvre. Utilisez **{{menu.file.closeFolder}}** pour le fermer.
 - **Fichiers récents :** les derniers fichiers utilisés figurent dans la liste **Récents** de la barre latérale. Cliquez sur l'un d'eux pour le rouvrir.
@@ -58,14 +58,19 @@ Les zones de la barre latérale ({{sidebar.openDocs}}, {{sidebar.recent}}, celle
 ## 4. Enregistrer et documents temporaires
 
 - **{{menu.file.save}}** (**Ctrl+S**) écrit le document dans son fichier. Pour un nouveau document, l'application demande le nom et l'emplacement.
-- **{{menu.file.saveAs}}** (**Ctrl+Shift+S**) écrit une copie sous un autre nom ou à un autre endroit.
-- **{{menu.file.saveAll}}** écrit tous les documents qui ont des modifications.
+- **{{menu.file.saveAs}}** (**Ctrl+Alt+S**) écrit une copie sous un autre nom ou à un autre endroit.
+- **{{menu.file.saveAll}}** (**Ctrl+Shift+S**) écrit tous les documents qui ont des modifications.
+- **{{menu.file.reopenClosed}}** (**Ctrl+Shift+T**) rouvre le dernier fichier fermé avec Ctrl+W.
 
 **Vous ne perdez pas ce que vous avez saisi.** Quelques secondes après chaque modification, l'application conserve automatiquement tous les documents ouverts, y compris ceux qui n'ont jamais été enregistrés. Cela se fait que vous enregistriez ou non.
 
 Quand vous **fermez l'application**, elle ne pose aucune question et ne supprime rien. À la prochaine ouverture, les onglets, le dossier et le texte non enregistré reviennent tels quels. Enregistrez quand vous voulez écrire dans le véritable fichier.
 
 Quand vous **fermez un onglet** contenant des modifications, l'application demande s'il faut enregistrer, ne pas enregistrer ou annuler. Deux remarques : l'historique d'annulation (Ctrl+Z) n'est pas conservé d'une session à l'autre, et la récupération automatique conserve jusqu'à 100 Mo de texte non enregistré.
+
+### Imprimer
+
+**{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) ouvre la fenêtre d'impression du système, où vous choisissez l'imprimante (ou un PDF), les pages, l'orientation et les marges. Un document Markdown dans la vue mise en forme s'imprime mis en forme, comme à l'écran ; les autres documents, et le Markdown en mode d'édition du texte, s'impriment avec la coloration syntaxique et les numéros de ligne. L'impression utilise toujours le thème clair, avec le nom du fichier en haut de la première page et le numéro de page en pied de page (par exemple, 2 / 5).
 
 ## 5. Modifier du texte
 
@@ -77,10 +82,13 @@ Les commandes de modification se trouvent dans **{{menu.edit}}** et les options 
 - **Rechercher et remplacer** dans le document : Ctrl+F et Ctrl+H. Pour aller à une ligne, utilisez Ctrl+G.
 - **Plusieurs curseurs :** maintenez Ctrl et cliquez là où vous voulez un autre curseur, ou appuyez sur Ctrl+D pour sélectionner l'occurrence suivante du mot.
 - **{{menu.edit.columnSelection}} :** maintenez Maj+Ctrl et faites glisser la souris pour modifier plusieurs lignes dans la même colonne.
-- **Lignes :** Alt+↑ et Alt+↓ déplacent la ligne ; Shift+Alt+↑ et Shift+Alt+↓ la dupliquent ; Ctrl+/ la commente ou la décommente.
-- **Ranger :** {{menu.edit.sortAsc}}, {{menu.edit.sortDesc}}, {{menu.edit.removeDuplicates}} et {{menu.edit.trimWhitespace}}.
-- **{{menu.view.invisibles}} :** affiche les espaces (·), les tabulations (→) et la fin de chaque ligne (¶). Très pratique pour repérer les espaces en trop.
-- **{{menu.view.wordWrap}}** et **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** aident à lire les longs fichiers.
+- **Lignes :** Ctrl+D duplique la ligne (ou la sélection) ; Ctrl+L supprime la ligne ; Ctrl+Shift+↑ et Ctrl+Shift+↓ (ou Alt+↑ et Alt+↓) déplacent la ligne ; Ctrl+Q (ou Ctrl+/) commente ou décommente la ligne ou le bloc ; Tab et Shift+Tab indentent et désindentent.
+- **Majuscules et minuscules :** Ctrl+U met la sélection en minuscules et Ctrl+Shift+U en MAJUSCULES.
+- **Taille du texte :** Ctrl + molette de la souris (ou Ctrl++ et Ctrl+-) agrandit ou réduit le texte.
+- **{{menu.edit.lines}} :** {{menu.edit.splitLines}} (Ctrl+I, coupe les lignes longues à 80 colonnes ; en Markdown, Ctrl+I reste l'italique), {{menu.edit.joinLines}} (Ctrl+J), {{menu.edit.moveLineUp}} (Ctrl+Shift+↑), {{menu.edit.moveLineDown}} (Ctrl+Shift+↓), {{menu.edit.insertLineAbove}} (Ctrl+Alt+Enter), {{menu.edit.insertLineBelow}} (Ctrl+Alt+Shift+Enter), {{menu.edit.sortAsc}} (F9), {{menu.edit.sortDesc}} (Shift+F9), {{menu.edit.removeDuplicates}} (Alt+Shift+D), {{menu.edit.removeEmpty}} (Alt+Shift+L), {{menu.edit.removeEmptyBlank}} et {{menu.edit.trimWhitespace}}. Sans sélection, la suppression des lignes vides s'applique à tout le document.
+- **{{menu.edit.indentation}} :** {{menu.edit.indentSpaces}} et la taille de la tabulation (2, 4 ou 8 colonnes).
+- **{{menu.view.invisibles}} (Alt+Shift+V) :** affiche les espaces (·), les tabulations (→) et la fin de chaque ligne (¶). Très pratique pour repérer les espaces en trop.
+- **{{menu.view.wordWrap}}** (Alt+Z) et **{{menu.view.foldAll}} / {{menu.view.unfoldAll}}** aident à lire les longs fichiers.
 - **Taille de la police :** Ctrl++ l'agrandit, Ctrl+- la réduit et Ctrl+0 rétablit la taille par défaut.
 - **Indentation :** dans **{{menu.edit}}**, choisissez entre espaces et tabulation, ainsi que la taille (2, 4 ou 8 colonnes).
 - **{{menu.view.fullScreen}}** (F11, dans **{{menu.view}}**) : affiche uniquement le document, sur tout l’écran. Appuyez de nouveau sur F11, ou cliquez sur le bouton en haut à droite, pour en sortir.
@@ -97,8 +105,8 @@ Vos préférences d'affichage sont conservées pour la prochaine fois. Les texte
 À la fin du menu **{{menu.edit}}**, trois sous-menus sont proposés :
 
 - **{{menu.edit.eol}} :** convertit les fins de ligne du document au format Windows (CRLF), Unix (LF) ou Mac (CR). Une conversion marque le document comme modifié ; il suffit d’enregistrer pour qu’elle prenne effet.
-- **{{menu.edit.case}} :** avec du texte sélectionné, choisissez {{menu.edit.caseUpper}}, {{menu.edit.caseLower}} ou {{menu.edit.caseSentence}} (seule la première lettre de chaque phrase passe en majuscule).
-- **{{menu.edit.spaces}} :** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} et {{menu.edit.trimBoth}} s’appliquent à la ligne du curseur (ou aux lignes sélectionnées). {{menu.edit.collapseSpaces}} remplace deux espaces consécutifs ou plus par un seul dans tout le document, sans toucher à l’indentation en début de ligne.
+- **{{menu.edit.case}} :** avec du texte sélectionné, choisissez {{menu.edit.caseUpper}} (Ctrl+Shift+U), {{menu.edit.caseLower}} (Ctrl+U), {{menu.edit.caseTitle}} (Alt+U, une majuscule au début de chaque mot), {{menu.edit.caseSentence}} (Ctrl+Alt+U, seule la première lettre de chaque phrase en majuscule) ou les versions « mélanger », {{menu.edit.caseTitleBlend}} (Alt+Shift+U) et {{menu.edit.caseSentenceBlend}} (Ctrl+Alt+Shift+U), qui mettent seulement les initiales en majuscule et laissent les autres lettres telles quelles (les sigles comme API restent en majuscules).
+- **{{menu.edit.spaces}} :** {{menu.edit.trimRight}}, {{menu.edit.trimLeft}} et {{menu.edit.trimBoth}} (Alt+Shift+T) s’appliquent à la ligne du curseur (ou aux lignes sélectionnées). {{menu.edit.collapseSpaces}} (Alt+Shift+W) remplace deux espaces consécutifs ou plus par un seul dans tout le document, sans toucher à l’indentation en début de ligne.
 
 ### MD5, SHA-1, SHA-256 et SHA-512
 
@@ -111,7 +119,7 @@ Vos préférences d'affichage sont conservées pour la prochaine fois. Les texte
 
 ### Terminal
 
-Dans **{{menu.tools}} → {{menu.tools.openTerminal}}**, un terminal s’ouvre juste sous le document, dans votre dossier personnel : PowerShell sous Windows et votre shell (généralement bash) sous Linux. Saisissez les commandes et voyez les résultats sur place ; le document reste ouvert au-dessus, et le séparateur entre les deux peut être déplacé.
+Dans **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), un terminal s’ouvre juste sous le document, dans votre dossier personnel : PowerShell sous Windows et votre shell (généralement bash) sous Linux. Saisissez les commandes et voyez les résultats sur place ; le document reste ouvert au-dessus, et le séparateur entre les deux peut être déplacé.
 
 - Chaque clic ouvre un autre terminal, dans son propre onglet (Terminal 1, Terminal 2…). Le **×** de l’onglet ferme le terminal ; la commande `exit` aussi.
 - Avec du texte sélectionné dans le terminal, Ctrl+C le copie ; sans sélection, Ctrl+C interrompt la commande en cours. Ctrl+V colle.
@@ -171,7 +179,7 @@ Le Client d'API sert à tester des services sur internet (API) : vous construise
 ### Ouvrir
 
 - Appuyez sur **Ctrl+Shift+A**, ou utilisez **{{menu.tools}} → {{menu.tools.apiSubmenu}} → {{menu.tools.apiClient}}**.
-- Ou utilisez **{{menu.file}} → Nouveau fichier de requête API (.apireq)**.
+- Ou utilisez **{{menu.file}} → Nouveau - {{newGroup.api}} → .apireq ({{newType.apireq}})**.
 
 Le document s'ouvre dans le **{{apiClient.builder}}**. Pour voir et modifier le fichier sous forme de texte (JSON), cliquez sur **{{toolbar.editText}}**.
 
@@ -301,9 +309,9 @@ La recherche n'entre pas dans des dossiers comme `node_modules` et `.git`, ni da
 ![Menu Langage](img/s10-menu-language.png)
 
 - **{{menu.encoding}} :** convertissez le document en **UTF-8** ou en **UTF-8 avec BOM**, et choisissez les fins de ligne **Windows (CRLF)**, **Unix (LF)** ou **Mac (CR)**. Une conversion marque le document comme modifié ; il suffit d'enregistrer pour qu'elle soit effective.
-  - **{{menu.encoding.autoFormat}}** supprime les espaces doubles du document (l'indentation des lignes est conservée) et le met en forme selon le standard du langage : Python comme Python (PEP 8), C et C++ en style LLVM, Java en style Google, C# en style Microsoft, Go avec gofmt, et JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP et XML avec Prettier ; Lua, Shell et SQL aussi. Fonctionne sans internet. Pour les langages sans outil de mise en forme (Rust, PowerShell, Batch, LaTeX, INI, TOML et texte), seuls les espaces doubles sont supprimés, et la barre d'état l'indique. Si le code contient une erreur de syntaxe, une fenêtre indique la ligne de l'erreur.
+  - **{{menu.encoding.autoFormat}}** (Alt+Shift+F) supprime les espaces doubles du document (l'indentation des lignes est conservée) et le met en forme selon le standard du langage : Python comme Python (PEP 8), C et C++ en style LLVM, Java en style Google, C# en style Microsoft, Go avec gofmt, et JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML, PHP et XML avec Prettier ; Lua, Shell et SQL aussi. Fonctionne sans internet. Pour les langages sans outil de mise en forme (Rust, PowerShell, Batch, LaTeX, INI, TOML et texte), seuls les espaces doubles sont supprimés, et la barre d'état l'indique. Si le code contient une erreur de syntaxe, une fenêtre indique la ligne de l'erreur.
   - En Python, si l'indentation manque, elle est déduite : après une ligne terminée par `:` le bloc ouvre un niveau ; les blocs `if`, `for`, `while`, `try` et `with` prennent la ligne suivante ; le corps d'un `def` va jusqu'à une ligne vide ou un `return`. Vérifiez le résultat, car en Python l'indentation change ce que fait le programme. Les guillemets restent tels que vous les avez écrits. Attention : les espaces doubles à l'intérieur des textes entre guillemets sont aussi supprimés. Ctrl+Z annule tout d'un coup.
-  - **{{menu.encoding.url}}** encode le texte sélectionné au format des adresses web (`ma page` devient `ma%20page`) ; si le texte est déjà encodé, il le décode. Dans une adresse complète (`https://…`), les séparateurs `: / ? & = #` sont conservés.
+  - **{{menu.encoding.url}}** (Alt+Shift+E) encode le texte sélectionné au format des adresses web (`ma page` devient `ma%20page`) ; si le texte est déjà encodé, il le décode. Dans une adresse complète (`https://…`), les séparateurs `: / ? & = #` sont conservés.
 
 L'encodage et la fin de ligne actuels s'affichent dans la barre d'état.
 
@@ -317,11 +325,47 @@ Les **snippets** sont des extraits de texte tout prêts. Ouvrez **{{menu.tools}}
 
 Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **Ctrl+Shift+R** pour commencer l'enregistrement, saisissez ou modifiez ce que vous voulez, puis appuyez de nouveau sur **Ctrl+Shift+R** pour l'arrêter. Ensuite, **Ctrl+Shift+M** exécute le dernier enregistrement. Dans **{{menu.tools.macros}}**, vous choisissez le nombre de répétitions et pouvez enregistrer la macro sous un nom. Sont enregistrés : le texte saisi, le texte collé, les touches fléchées, Début, Fin, Retour arrière, Suppr, Tab, Entrée et les commandes des menus. Les clics de souris et Ctrl+Z ne sont pas enregistrés.
 
-## 12. Compte et fichiers dans le cloud
+## 12. Contrôle de version (Git et GitHub)
+
+![Zone Contrôle de version avec un fichier modifié et le message du commit](img/s28-git-panel.png)
+
+L'application utilise le Git installé sur l'ordinateur. Ouvrez le dossier du projet (**{{menu.file}} → {{menu.file.openFolder}}**) : s'il s'agit d'un dépôt Git, la zone **{{sidebar.git}}** de la barre latérale affiche le branch actuel, les fichiers modifiés et le champ du message du commit, et le pied de page affiche le branch et le nombre de modifications (un clic dessus affiche la zone). Tout ce qui est local fonctionne sans internet, et l'application n'interroge pas le dépôt en permanence : la zone se met à jour après chaque opération, à l'enregistrement d'un fichier du dépôt ou avec le bouton **{{sidebar.refresh}}**.
+
+![Sous-menu Outils → Utiliser Git](img/s29-git-menu.png)
+
+### Git
+
+Les commandes se trouvent dans **{{menu.tools}} → {{menu.tools.git}}** :
+
+- **{{menu.git.init}}**, **{{menu.git.clone}}** et **{{menu.git.open}}** démarrent un dépôt : dans le dossier ouvert (ou dans un dossier choisi), à partir d'une adresse HTTPS ou SSH, ou dans un dossier qui est déjà un dépôt.
+- Dans la zone **{{sidebar.git}}**, les fichiers apparaissent sous **{{git.group.staged}}**, **{{git.group.changes}}** et **{{git.group.untracked}}**. Les boutons de chaque ligne préparent (+), retirent de la préparation (−) ou abandonnent les modifications ; un clic sur le nom affiche les différences. Abandonner demande toujours une confirmation, car c'est irréversible.
+- Écrivez le message et cliquez sur **{{git.action.commit}}** (ou **Ctrl+Enter** dans le champ). **{{git.amend}}** remplace le dernier commit.
+- **{{menu.git.branches}}** crée, change et supprime des branches ; **{{menu.git.history}}** affiche les commits et les différences de chacun ; **{{menu.git.compare}}** compare deux commits, branches ou tags.
+- **{{menu.git.fetch}}**, **{{menu.git.pull}}** et **{{menu.git.push}}** synchronisent avec le dépôt distant (aussi avec les boutons du titre de la zone). Les opérations longues peuvent être annulées.
+- **{{menu.git.stash}}** met des modifications de côté pour plus tard et **{{menu.git.tags}}** crée des tags (avec envoi facultatif au dépôt distant).
+- En cas de conflit de merge, la zone liste les fichiers : ouvrez-les et résolvez les passages marqués, ou conservez **{{git.conflicts.ours}}** ou **{{git.conflicts.theirs}}**, marquez comme résolu et faites le commit ; **{{git.conflicts.abort}}** annule le merge.
+- **{{menu.git.settings}}** définit le nom, l'e-mail et d'autres options du dépôt ou globales (la configuration globale demande une confirmation), et permet de choisir un autre exécutable Git.
+
+Si Git n'est pas installé, la zone affiche **{{git.install.title}}** : sous Windows, la commande winget est saisie dans le terminal de l'application (ou la page officielle de téléchargement s'ouvre) ; sous Linux, la commande du gestionnaire de paquets de la distribution (apt, dnf, pacman ou zypper). La commande ne s'exécute pas toute seule : vérifiez-la, appuyez sur Enter, puis sur **{{git.install.recheck}}**.
+
+### GitHub
+
+Dans **{{menu.tools}} → {{menu.tools.github}}**, **{{menu.github.connect}}** relie l'application à votre compte via la GitHub App : l'application affiche un code, vous ouvrez github.com/login/device, vous vous connectez au compte et saisissez le code. Le mot de passe ne passe jamais par l'application, et l'accès est conservé dans le coffre de mots de passe du système (sans coffre, seulement jusqu'à la fermeture de l'application). **{{menu.github.disconnect}}** met fin à la connexion. Le Client ID de la GitHub App se trouve dans **{{menu.github.settings}}**.
+
+Une fois connecté, le même menu propose :
+
+- **{{menu.github.repositories}}** : vos dépôts, à cloner ou à ouvrir dans le navigateur. **{{menu.github.createRepository}}** crée un dépôt et, si le dossier ouvert est un dépôt sans dépôt distant, y publie le branch actuel.
+- **{{menu.github.pullRequests}}** et **{{menu.github.issues}}** du dépôt ouvert : lister, créer, commenter, fermer et rouvrir.
+- **{{menu.github.releases}}** : les releases et les fichiers de chacune. Créer et supprimer des releases exige une autorisation d'écriture sur le dépôt.
+- **{{menu.github.actions}}** : les workflows et leurs exécutions ; un workflow manuel peut être lancé (avec confirmation).
+
+Les mainteneurs et administrateurs du dépôt peuvent aussi, dans les releases, utiliser **{{github.installers.title}}** : l'application déclenche les workflows d'installateurs Windows et Linux pour le tag choisi, suit les exécutions et vérifie les fichiers de checksums. Les fichiers de la release ne sont remplacés que si tout réussit ; en cas d'échec, les fichiers actuels restent en place.
+
+## 13. Compte et fichiers dans le cloud
 
 ![Premier accès : adresse du serveur](img/s16a-account-server.png)
 
-Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'autres ordinateurs. Ouvrez le menu **{{menu.account}}**.
+Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'autres ordinateurs. Ouvrez le menu **{{menu.preferences}}**.
 
 1. **Adresse du serveur :** la première fois, saisissez l'adresse que votre entreprise ou votre administrateur vous a communiquée. Elle commence par `https://`.
 2. **Créer un compte :** cliquez sur **{{account.link.register}}**. L'application ouvre la page des offres cloud du site, dans la même langue ; choisissez l'offre (Gratuito ou payante) et renseignez votre e-mail, votre nom et un mot de passe d'au moins 10 caractères. Le compte n'est pas créé dans l'application.
@@ -332,12 +376,12 @@ Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'au
 
 ![Profil de l'utilisateur](img/s18-account-profile.png)
 
-4. **Profil :** dans **{{menu.account}}**, ouvrez votre profil pour changer le nom, changer le mot de passe ou vous déconnecter. Quand vous changez le mot de passe, vos autres ordinateurs doivent se reconnecter.
+4. **Profil :** dans **{{menu.preferences}}**, ouvrez votre profil pour changer le nom, changer le mot de passe ou vous déconnecter. Quand vous changez le mot de passe, vos autres ordinateurs doivent se reconnecter.
 
 ![Liste des fichiers dans le cloud](img/s17-cloud-open.png)
 
 5. **Enregistrer dans le cloud :** **{{menu.file}} → {{menu.file.saveCloud}}**. Choisissez le chemin, par exemple `travail/compte-rendu.md`.
-6. **Ouvrir depuis le cloud :** **{{menu.file}} → {{menu.file.openCloud}}**. En haut s'affichent le nombre de fichiers enregistrés, leur taille totale et les limites de votre forfait. Les fichiers sont classés par dossier, comme dans la barre latérale, avec la version, la taille et la date de dernière modification en gris. Double-cliquez sur un fichier pour l'ouvrir ; faites glisser fichiers et dossiers vers un autre dossier (ou vers **{{cloud.root}}**), comme dans la barre latérale, et utilisez le clic droit pour **{{sidebar.rename}}**, **{{sidebar.folderColor}}** et **{{common.delete}}**. Dans un document ouvert depuis le cloud, **Ctrl+S** enregistre de nouveau dans le cloud.
+6. **Ouvrir depuis le cloud :** **{{menu.file}} → {{menu.file.openCloud}}** (Ctrl+Shift+O). En haut s'affichent le nombre de fichiers enregistrés, leur taille totale et les limites de votre forfait. Les fichiers sont classés par dossier, comme dans la barre latérale, avec la version, la taille et la date de dernière modification en gris. Double-cliquez sur un fichier pour l'ouvrir ; faites glisser fichiers et dossiers vers un autre dossier (ou vers **{{cloud.root}}**), comme dans la barre latérale, et utilisez le clic droit pour **{{sidebar.rename}}**, **{{sidebar.folderColor}}** et **{{common.delete}}**. Dans un document ouvert depuis le cloud, **Ctrl+S** enregistre de nouveau dans le cloud.
 
 Si le fichier a changé dans le cloud depuis la dernière fois, l'application vous prévient et demande si vous voulez l'écraser. Chaque fichier peut peser jusqu'à 10 Mo. Si votre système n'a pas de coffre d'identifiants, l'application vous prévient que vous devrez vous reconnecter à chaque ouverture.
 
@@ -345,21 +389,58 @@ Lorsque vous êtes connecté, la barre d'état affiche, à gauche de l'icône du
 
 Si le même document est modifié sur deux ordinateurs avant la synchronisation, chaque ordinateur garde son texte, et la version de l'autre s'ouvre dans un nouvel onglet avec « (conflit – autre ordinateur) » dans le nom, pour que rien ne soit perdu.
 
-## 13. Langues
+## 14. Langues
 
 ![Drapeaux des langues à côté du bouton d'aperçu](img/s08-flags.png)
 
 L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour changer, cliquez sur le drapeau de la langue, à gauche du bouton d'aperçu. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
 
-## 14. Raccourcis clavier
+## 15. Préférences
+
+![Menu Préférences](img/s28-menu-preferences.png)
+
+Le menu **{{menu.preferences}}** regroupe les paramètres de l'application et le compte dans le cloud. Chaque changement s'applique tout de suite et est conservé pour la prochaine fois.
+
+### Préférences
+
+![Fenêtre Préférences](img/s29-preferences.png)
+
+Dans **{{menu.preferences}} → {{menu.prefs.preferences}}** :
+
+- **{{prefs.language}} :** la langue de l'application (la même que les drapeaux).
+- **{{prefs.statusBar}} :** cochez **{{prefs.statusBar.hide}}** pour cacher la barre d'état.
+- **{{prefs.iconColor}} :** la couleur des icônes de la barre d'outils.
+- **{{prefs.dir}} :** le dossier où s'ouvrent les fenêtres Ouvrir et Enregistrer. **{{prefs.dir.document}}** utilise le dossier du document en cours ; **{{prefs.dir.remember}}** revient au dernier dossier utilisé ; **{{prefs.dir.custom}}** utilise toujours le dossier choisi avec **{{prefs.dir.choose}}**.
+- **{{prefs.recent}} :** combien de fichiers apparaissent dans Fichiers récents (de 0 à 20).
+- **{{prefs.autocomplete}} :** décochez-la pour que l'éditeur de code ne propose plus de mots et ne complète plus ce que vous tapez.
+
+### Paramètres de style
+
+![Fenêtre Paramètres de style](img/s30-styles.png)
+
+Dans **{{menu.preferences}} → {{menu.prefs.styles}}**, vous choisissez la couleur du texte et la couleur de fond de l'éditeur (48 couleurs, ou **{{styles.default}}** pour suivre le thème clair ou sombre), la police (celles installées sur l'ordinateur), la taille de la police (de 8 à 28) et les couleurs des onglets : non sélectionné et sélectionné. Le cadre d'exemple montre le résultat. **{{styles.reset}}** remet tout comme avant.
+
+### Mappeur de raccourcis clavier
+
+![Fenêtre Mappeur de raccourcis clavier](img/s31-keymap.png)
+
+**{{menu.preferences}} → {{menu.prefs.keymap}}** liste toutes les commandes qui peuvent avoir un raccourci, y compris celles qui n'en ont pas encore.
+
+1. Cherchez la commande par son nom ou par son raccourci dans la zone de recherche.
+2. Cliquez sur le raccourci (ou sur **{{keymap.none}}**) et appuyez sur les nouvelles touches. **Échap** annule.
+3. Si les touches appartiennent déjà à une autre commande, l'application vous prévient : **{{keymap.replace}}** donne le raccourci à cette commande.
+
+Le **×** supprime le raccourci et la flèche circulaire rétablit celui par défaut. **{{keymap.resetAll}}** annule tous les changements. Les menus, les infobulles de la barre d'outils et la fenêtre des raccourcis affichent toujours les raccourcis en usage.
+
+## 16. Raccourcis clavier
 
 ![Fenêtre des raccourcis clavier](img/s14-shortcuts.png)
 
-Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.shortcuts}}**. Les raccourcis disponibles :
+Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.shortcuts}}** ; pour changer un raccourci, utilisez **{{menu.preferences}} → {{menu.prefs.keymap}}**. Les raccourcis par défaut :
 
 {{shortcuts}}
 
-## 15. Questions fréquentes
+## 17. Questions fréquentes
 
 **J'ai fermé l'application sans enregistrer. Ai-je perdu mon texte ?**
 Non. Le texte non enregistré est conservé automatiquement et revient quand vous rouvrez l'application.
@@ -379,7 +460,7 @@ Vérifiez l'adresse du serveur et la connexion internet. Si le message indique q
 **Comment voir la version de l'application ?**
 Dans **{{menu.help}} → {{menu.help.about}}**.
 
-## 16. À propos et assistance
+## 18. À propos et assistance
 
 ![Fenêtre À propos](img/s15-about.png)
 

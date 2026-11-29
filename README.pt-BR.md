@@ -24,7 +24,7 @@ O **Meu Editor de Arquivos** é um editor leve para desktop, feito para desenvol
 
 O Markdown é o formato padrão de documento. Os arquivos Markdown abrem formatados e continuam editáveis: a barra de ferramentas aplica títulos, listas, recuos, negrito, itálico, tachado, links e tabelas direto no texto formatado, e um clique alterna para o código Markdown. O aplicativo funciona sem internet (edição e assistente de IA local incluídos), consome poucos recursos em comparação com uma IDE completa e tem a interface em seis idiomas.
 
-Versão atual: **1.1.0**.
+Versão atual: **1.2.0**.
 
 ## Download
 
@@ -100,6 +100,14 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - Usa só um [Ollama](https://ollama.com/) local (loopback por padrão; outro computador exige uma opção explícita com aviso). A conversa fica só na memória
 - O painel instala o Ollama (Windows: instalador oficial, com a assinatura Authenticode conferida; Linux: digita o comando oficial no terminal, sem Enter), inicia o serviço e baixa ou exclui modelos
 
+### Git e GitHub
+
+- Ferramentas → Utilizar Git: inicializar, clonar ou abrir um repositório; a área **Controle de versão** da barra lateral mostra o branch e os arquivos preparados, alterados e novos, com preparar, tirar da preparação, descartar (com confirmação) e commit (Ctrl+Enter, corrigir o último)
+- Branches, histórico com diferenças, comparar versões, fetch/pull/push (canceláveis), stash, tags, resolução de conflitos de merge e configurações do Git (locais ou globais, com consentimento)
+- O rodapé mostra o branch e a quantidade de alterações. Usa o Git instalado no sistema, funciona sem internet e não fica consultando o repositório; sem Git, a instalação assistida (winget no Windows, gerenciador de pacotes da distribuição no Linux) digita o comando no terminal para você confirmar
+- Ferramentas → Utilizar GitHub: conexão por GitHub App com Device Flow (sem senha no aplicativo; o token fica no processo principal, protegido pelo cofre do sistema), repositórios, criar e publicar repositório, Pull Requests, Issues, Releases e GitHub Actions
+- Mantenedores podem regenerar os instaladores Windows e Linux de um release: o aplicativo dispara os workflows conhecidos, acompanha as execuções e confere os checksums; os arquivos do release só são substituídos se tudo der certo
+
 ### Conta e sincronização na nuvem (opcional)
 
 - Cadastro, perfil, troca e recuperação de senha
@@ -121,6 +129,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - Interface isolada: `contextIsolation`, `sandbox`, sem `nodeIntegration` e com Content Security Policy restrita; o sistema só é acessado por uma pequena API de preload
 - Arquivos só são lidos ou gravados depois que o usuário os escolhe ou abre a pasta deles; todo IPC valida o remetente e a entrada (Zod)
 - O Cliente de API mantém toda a rede no processo principal e nunca devolve segredos à interface
+- O Git roda sem shell, com opções seguras fixas e tempo limite; o token do GitHub vai ao Git só por variáveis de ambiente temporárias, nunca por argumentos, URLs, logs ou `.git/config`
 - O servidor de contas usa scrypt, guarda tokens só como hash, SQL parametrizado, limites por IP e cabeçalhos de segurança
 
 ## Tecnologias

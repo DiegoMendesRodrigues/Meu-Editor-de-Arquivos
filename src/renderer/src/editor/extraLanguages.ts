@@ -76,4 +76,54 @@ export function registerExtraLanguages(monaco: typeof Monaco): void {
       ]
     }
   })
+
+  // HLSL (shaders do DirectX): o Monaco não traz essa linguagem.
+  monaco.languages.register({ id: 'hlsl', extensions: ['.hlsl'], aliases: ['HLSL', 'Shader'] })
+  monaco.languages.setLanguageConfiguration('hlsl', {
+    comments: { lineComment: '//', blockComment: ['/*', '*/'] },
+    brackets: [
+      ['{', '}'],
+      ['[', ']'],
+      ['(', ')']
+    ],
+    autoClosingPairs: [
+      { open: '{', close: '}' },
+      { open: '[', close: ']' },
+      { open: '(', close: ')' },
+      { open: '"', close: '"' }
+    ]
+  })
+  monaco.languages.setMonarchTokensProvider('hlsl', {
+    keywords: [
+      'break', 'case', 'cbuffer', 'const', 'continue', 'default', 'discard', 'do', 'else', 'extern', 'for', 'groupshared',
+      'if', 'in', 'inline', 'inout', 'nointerpolation', 'out', 'packoffset', 'register', 'return', 'row_major', 'column_major',
+      'sampler', 'shared', 'static', 'struct', 'switch', 'tbuffer', 'technique', 'pass', 'typedef', 'uniform', 'volatile', 'while', 'true', 'false'
+    ],
+    types: [
+      'void', 'bool', 'int', 'uint', 'dword', 'half', 'float', 'double', 'min16float', 'min16int', 'min16uint',
+      'bool2', 'bool3', 'bool4', 'int2', 'int3', 'int4', 'uint2', 'uint3', 'uint4', 'half2', 'half3', 'half4',
+      'float2', 'float3', 'float4', 'float2x2', 'float3x3', 'float4x4', 'float3x4', 'float4x3', 'double2', 'double3', 'double4',
+      'matrix', 'vector', 'SamplerState', 'SamplerComparisonState', 'Texture1D', 'Texture2D', 'Texture3D', 'TextureCube',
+      'Texture2DArray', 'RWTexture2D', 'Buffer', 'RWBuffer', 'StructuredBuffer', 'RWStructuredBuffer', 'ByteAddressBuffer', 'RWByteAddressBuffer'
+    ],
+    tokenizer: {
+      root: [
+        [/\/\/.*$/, 'comment'],
+        [/\/\*/, { token: 'comment', next: '@comment' }],
+        [/^\s*#\s*\w+/, 'keyword.directive'],
+        [/\bSV_\w+\b|\b(POSITION|NORMAL|TEXCOORD|COLOR|TANGENT|BINORMAL)\d*\b/, 'annotation'],
+        [/[A-Za-z_]\w*/, { cases: { '@keywords': 'keyword', '@types': 'type', '@default': 'identifier' } }],
+        [/"([^"\\]|\\.)*"/, 'string'],
+        [/(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)?[fFhHlLuU]?/, 'number'],
+        [/0[xX][0-9a-fA-F]+[uUlL]?/, 'number'],
+        [/[{}()[\]]/, '@brackets'],
+        [/[;,.]/, 'delimiter']
+      ],
+      comment: [
+        [/[^/*]+/, 'comment'],
+        [/\*\//, { token: 'comment', next: '@pop' }],
+        [/[/*]/, 'comment']
+      ]
+    }
+  })
 }

@@ -14,8 +14,8 @@ async function signInToTestApi(page: import('@playwright/test').Page): Promise<{
   const { createMemoryStore } = await import('../server/src/db/memory')
   const api = buildApp({ store: createMemoryStore(), mailer: { async sendPasswordReset() {} } })
   const address = await api.listen({ port: 0, host: '127.0.0.1' })
-  await page.getByRole('button', { name: pt('menu.account'), exact: true }).click()
-  await page.getByRole('menuitem', { name: pt('menu.account.signIn') }).click()
+  await page.getByRole('button', { name: pt('menu.preferences'), exact: true }).click()
+  await page.getByRole('menuitem', { name: pt('menu.prefs.signIn') }).click()
   await page.getByLabel(pt('account.serverUrl'), { exact: true }).fill(address.replace('127.0.0.1', 'localhost'))
   await page.getByRole('dialog').getByRole('button', { name: pt('account.submit.server') }).click()
   // O aplicativo não cria contas (isso é feito no site): a conta de teste é criada direto na API.

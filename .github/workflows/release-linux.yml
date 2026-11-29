@@ -1,21 +1,67 @@
 # Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-# Gera os pacotes Linux (.deb e AppImage) num Ubuntu e os anexa ao release do GitHub.
-# Uso: crie um release (Releases → Draft a new release → Publish) ou rode manualmente em Actions → Run workflow.
+# Gera os pacotes Linux (.deb e AppImage) num Ubuntu e os anexa ao release do GitHub, com SHA256SUMS-linux.txt.
+# Uso: publicar um release (Releases → Draft a new release → Publish) ou rodar manualmente em Actions → Run workflow
+# (ou pelo app: Ferramentas → Utilizar GitHub → Releases → Regenerar instaladores).
+# Os arquivos do release só são substituídos no último passo, depois de o build, a conferência dos arquivos e dos
+# checksums darem certo: se algo falhar, os arquivos que já estão no release ficam como estavam.
 name: Pacotes Linux
 
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag do release a gerar (ex. v1.2.0). Vazio = só gera os arquivos como artefato.
+        required: false
+        type: string
+      replace_assets:
+        description: Substituir os arquivos do release por estes (true/false)
+        required: false
+        default: 'false'
+        type: string
 
 permissions:
-  contents: write # necessário para anexar os arquivos ao release
+  contents: write # necessário só para anexar os arquivos ao release
+
+concurrency:
+  group: installers-linux-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   linux:
     runs-on: ubuntu-22.04 # base mais antiga = melhor compatibilidade com Debian 12/13 e Ubuntu 22.04+
     steps:
+      # A tag entra só por variável de ambiente (nunca direto no script) e é conferida antes de qualquer uso.
+      - name: Definir a tag
+        id: tag
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          TAG="${INPUT_TAG:-$RELEASE_TAG}"
+          if [ -n "$TAG" ] && ! [[ "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag inválida: $TAG"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag || github.ref }}
+
+      - name: Conferir a versão do package.json com a tag
+        if: steps.tag.outputs.tag != ''
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "${TAG#v}" != "$VERSION" ]; then
+            echo "::error::A tag $TAG não corresponde à versão $VERSION do package.json"
+            exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -32,15 +78,27 @@ jobs:
       - name: Compilar o node-pty para o Electron
         run: npx --yes @electron/rebuild --force --only node-pty
 
-      # --publish never: em build de tag o electron-builder tenta publicar sozinho e falha sem GH_TOKEN;
-      # quem anexa os arquivos ao release é o passo "Anexar ao release", mais abaixo.
+      # --publish never: quem anexa os arquivos ao release é o último passo, depois das conferências.
       - name: Gerar .deb e AppImage
         run: npm run build && npx electron-builder --linux --publish never
         env:
           CI: true
 
-      - name: Listar os arquivos gerados
-        run: ls -lh dist/*.deb dist/*.AppImage dist/latest-linux.yml
+      - name: Conferir os arquivos gerados e gerar os checksums
+        shell: bash
+        run: |
+          cd dist
+          shopt -s nullglob
+          files=(*.deb *.AppImage latest-linux.yml)
+          for pattern in '*.deb' '*.AppImage'; do
+            if ! compgen -G "$pattern" > /dev/null; then echo "::error::Nenhum arquivo $pattern gerado"; exit 1; fi
+          done
+          for f in "${files[@]}"; do
+            if [ ! -s "$f" ]; then echo "::error::Arquivo vazio ou ausente: $f"; exit 1; fi
+          done
+          sha256sum "${files[@]}" > SHA256SUMS-linux.txt
+          sha256sum -c SHA256SUMS-linux.txt
+          ls -lh "${files[@]}" SHA256SUMS-linux.txt
 
       - name: Guardar como artefato (download pela aba Actions)
         uses: actions/upload-artifact@v4
@@ -50,12 +108,15 @@ jobs:
             dist/*.deb
             dist/*.AppImage
             dist/latest-linux.yml
+            dist/SHA256SUMS-linux.txt
 
       - name: Anexar ao release
-        if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/*.deb
-            dist/*.AppImage
-            dist/latest-linux.yml
+        if: steps.tag.outputs.tag != '' && (github.event_name == 'release' || inputs.replace_assets == 'true')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS-linux.txt
+          gh release upload "$TAG" *.deb *.AppImage latest-linux.yml SHA256SUMS-linux.txt --clobber --repo "$GITHUB_REPOSITORY"

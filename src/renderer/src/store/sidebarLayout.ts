@@ -2,7 +2,7 @@
 import { create } from 'zustand'
 
 /** Áreas da barra lateral. A ordem aqui é a padrão; áreas novas entram no fim da ordem guardada. */
-export const SIDEBAR_SECTIONS = ['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'cloud', 'explorer', 'recent'] as const
+export const SIDEBAR_SECTIONS = ['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'cloud', 'explorer', 'git', 'recent'] as const
 export type SidebarSectionId = (typeof SIDEBAR_SECTIONS)[number]
 
 const STORAGE_KEY = 'sidebar.layout'
@@ -15,7 +15,7 @@ interface StoredLayout {
 }
 
 /** Áreas que podem ser ocultadas pelo usuário. */
-export const HIDEABLE_SECTIONS = ['openDocs', 'cloud', 'apiEnv', 'apiCollections', 'apiHistory'] as const satisfies readonly SidebarSectionId[]
+export const HIDEABLE_SECTIONS = ['openDocs', 'cloud', 'apiEnv', 'apiCollections', 'apiHistory', 'git'] as const satisfies readonly SidebarSectionId[]
 
 const isSection = (v: unknown): v is SidebarSectionId => typeof v === 'string' && (SIDEBAR_SECTIONS as readonly string[]).includes(v)
 
@@ -60,7 +60,9 @@ export function isSectionVisible(id: SidebarSectionId, ctx: SidebarContext, hidd
     case 'cloud':
       return ctx.cloudMode
     case 'explorer':
+    case 'git':
     case 'recent':
+      // O controle de versão trabalha na pasta do disco, como o explorador.
       return !ctx.cloudMode
   }
 }

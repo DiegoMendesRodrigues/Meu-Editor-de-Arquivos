@@ -5,7 +5,7 @@ import * as cmd from '@/commands'
 import { languageLabel, languageMenu } from '@/editor/languages'
 import { useT } from '@/i18n'
 import { useActiveDocument } from '@/store/documents'
-import { MENU_NEW_TYPES } from '@/newTypes'
+import { API_NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel } from '@/newTypes'
 import { useAccount } from '@/store/account'
 import { useLibrary } from '@/store/library'
 import { useView } from '@/store/view'
@@ -15,6 +15,10 @@ import { toggleSectionVisible, useCanShowSection, useSectionVisible } from '@/si
 import { LOCALES } from '@shared/i18n'
 import { HASH_ALGORITHMS } from '@shared/ipc'
 import { useWorkspace } from '@/store/workspace'
+import { useShortcutText } from '@/keymap/dispatch'
+import { useGitHub } from '@/store/github'
+import { GIT_COMMANDS } from '@/git/commands'
+import { GITHUB_COMMANDS } from '@/github/commands'
 
 interface Item {
   label: string
@@ -35,7 +39,8 @@ const SECTION_MENU_KEYS = {
   cloud: 'menu.view.showCloud',
   apiEnv: 'menu.view.showApiEnv',
   apiCollections: 'menu.view.showApiCollections',
-  apiHistory: 'menu.view.showApiHistory'
+  apiHistory: 'menu.view.showApiHistory',
+  git: 'menu.view.showGit'
 } as const satisfies Partial<Record<SidebarSectionId, string>>
 
 const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
@@ -101,72 +106,104 @@ export function MenuBar() {
   const account = useAccount((s) => s.status.user)
   const hasRecording = useLibrary((s) => s.steps.length > 0)
   const withDoc = (fn: () => void): (() => void) | undefined => (doc ? fn : undefined)
+  // Atalho atual de cada comando (Preferências → Mapeador de atalhos do teclado).
+  const k = useShortcutText()
+  const githubAccount = useGitHub((s) => !!s.status?.account)
 
   const menus: { title: string; items: Entry[] }[] = [
     {
       title: t('menu.file'),
       items: [
-        { label: t('menu.file.newMd'), shortcut: 'Ctrl+N', action: () => cmd.newFile() },
-        ...MENU_NEW_TYPES.map((type) => ({ label: t('menu.file.newOfType', { label: type.nameKey ? t(type.nameKey) : type.name, ext: type.ext }), action: () => cmd.newFile(type.ext) })),
-        { label: t('menu.file.open'), shortcut: 'Ctrl+O', action: () => void cmd.openFile() },
-        { label: t('menu.file.openFolder'), shortcut: 'Ctrl+Shift+K', action: () => void cmd.openFolder() },
-        { label: t('menu.file.closeFolder'), action: folderOpen ? cmd.closeFolder : undefined },
+        { label: t('menu.file.newMd'), shortcut: k('file.new'), action: () => cmd.newFile() },
+        { label: t('menu.file.newTxt'), shortcut: k('file.newTxt'), action: () => cmd.newFile('txt') },
+        // Os mesmos submenus do botão "Novo" da barra de ferramentas, mais o Cliente de API.
+        ...[...NEW_TYPE_GROUPS, { titleKey: 'newGroup.api' as const, types: API_NEW_TYPES }].map((group) => ({
+          label: t('menu.file.newGroup', { group: t(group.titleKey) }),
+          items: group.types.map((type) => ({ label: newTypeLabel(type, t), action: () => cmd.newFile(type.ext) }))
+        })),
         'separator',
-        { label: t('menu.file.save'), shortcut: 'Ctrl+S', action: () => void cmd.save() },
-        { label: t('menu.file.saveAs'), shortcut: 'Ctrl+Shift+S', action: () => void cmd.saveAs() },
-        { label: t('menu.file.saveAll'), action: () => void cmd.saveAll() },
+        { label: t('menu.file.open'), shortcut: k('file.open'), action: () => void cmd.openFile() },
+        { label: t('menu.file.openFolder'), shortcut: k('file.openFolder'), action: () => void cmd.openFolder() },
+        { label: t('menu.file.closeFolder'), shortcut: k('file.closeFolder'), action: folderOpen ? cmd.closeFolder : undefined },
         'separator',
-        { label: t('menu.file.openCloud'), action: cmd.openCloudFiles },
-        { label: t('menu.file.saveCloud'), action: withDoc(cmd.saveToCloudDialog) },
+        { label: t('menu.file.save'), shortcut: k('file.save'), action: () => void cmd.save() },
+        { label: t('menu.file.saveAs'), shortcut: k('file.saveAs'), action: () => void cmd.saveAs() },
+        { label: t('menu.file.saveAll'), shortcut: k('file.saveAll'), action: () => void cmd.saveAll() },
         'separator',
-        { label: t('menu.file.print') },
+        { label: t('menu.file.openCloud'), shortcut: k('file.openCloud'), action: cmd.openCloudFiles },
+        { label: t('menu.file.saveCloud'), shortcut: k('file.saveCloud'), action: withDoc(cmd.saveToCloudDialog) },
         'separator',
-        { label: t('menu.file.closeTab'), shortcut: 'Ctrl+W', action: () => void cmd.closeFile() },
-        { label: t('menu.file.closeAllTabs'), action: () => void cmd.closeAll() },
+        { label: t('menu.file.print'), shortcut: k('file.print'), action: withDoc(() => void cmd.printDocument()) },
         'separator',
-        { label: t('menu.file.exit'), shortcut: 'Alt+F4', action: () => void cmd.requestQuit() }
+        { label: t('menu.file.closeTab'), shortcut: k('file.close'), action: () => void cmd.closeFile() },
+        { label: t('menu.file.closeAllTabs'), shortcut: k('file.closeAll'), action: () => void cmd.closeAll() },
+        { label: t('menu.file.reopenClosed'), shortcut: k('file.reopenClosed'), action: () => void cmd.reopenClosed() },
+        'separator',
+        { label: t('menu.file.exit'), shortcut: k('file.exit'), action: () => void cmd.requestQuit() }
       ]
     },
     {
       title: t('menu.edit'),
       items: [
-        { label: t('menu.edit.undo'), shortcut: 'Ctrl+Z', action: cmd.undo },
-        { label: t('menu.edit.redo'), shortcut: 'Ctrl+Y', action: cmd.redo },
+        { label: t('menu.edit.undo'), shortcut: k('edit.undo'), action: cmd.undo },
+        { label: t('menu.edit.redo'), shortcut: k('edit.redo'), action: cmd.redo },
         'separator',
-        { label: t('menu.edit.selectAll'), shortcut: 'Ctrl+A', action: cmd.selectAll },
-        { label: t('menu.edit.columnSelection'), shortcut: t('menu.edit.columnSelectionKeys'), action: cmd.toggleColumnSelection },
-        'separator',
-        { label: t('menu.edit.sortAsc'), action: cmd.sortLinesAsc },
-        { label: t('menu.edit.sortDesc'), action: cmd.sortLinesDesc },
-        { label: t('menu.edit.removeDuplicates'), action: cmd.removeDuplicateLines },
-        { label: t('menu.edit.trimWhitespace'), action: cmd.trimWhitespace },
-        'separator',
-        { label: t('menu.edit.indentSpaces'), checked: view.insertSpaces, action: () => view.toggle('insertSpaces') },
-        ...[2, 4, 8].map((n) => ({ label: t('menu.edit.tabSize', { n }), checked: view.tabSize === n, action: () => view.setTabSize(n) })),
+        { label: t('menu.edit.selectAll'), shortcut: k('edit.selectAll'), action: cmd.selectAll },
+        { label: t('menu.edit.columnSelection'), shortcut: k('edit.columnSelection') ?? t('menu.edit.columnSelectionKeys'), action: cmd.toggleColumnSelection },
         'separator',
         {
           label: t('menu.edit.eol'),
           items: [
-            { label: t('menu.edit.eolWindows'), checked: doc?.eol === 'CRLF', action: withDoc(() => cmd.convertEol('CRLF')) },
-            { label: t('menu.edit.eolUnix'), checked: doc?.eol === 'LF', action: withDoc(() => cmd.convertEol('LF')) },
-            { label: t('menu.edit.eolMac'), checked: doc?.eol === 'CR', action: withDoc(() => cmd.convertEol('CR')) }
+            { label: t('menu.edit.eolWindows'), shortcut: k('edit.eolWindows'), checked: doc?.eol === 'CRLF', action: withDoc(() => cmd.convertEol('CRLF')) },
+            { label: t('menu.edit.eolUnix'), shortcut: k('edit.eolUnix'), checked: doc?.eol === 'LF', action: withDoc(() => cmd.convertEol('LF')) },
+            { label: t('menu.edit.eolMac'), shortcut: k('edit.eolMac'), checked: doc?.eol === 'CR', action: withDoc(() => cmd.convertEol('CR')) }
           ]
         },
         {
           label: t('menu.edit.case'),
           items: [
-            { label: t('menu.edit.caseUpper'), action: withDoc(() => cmd.convertCase('upper')) },
-            { label: t('menu.edit.caseLower'), action: withDoc(() => cmd.convertCase('lower')) },
-            { label: t('menu.edit.caseSentence'), action: withDoc(() => cmd.convertCase('sentence')) }
+            { label: t('menu.edit.caseUpper'), shortcut: k('edit.caseUpper'), action: withDoc(() => cmd.convertCase('upper')) },
+            { label: t('menu.edit.caseLower'), shortcut: k('edit.caseLower'), action: withDoc(() => cmd.convertCase('lower')) },
+            { label: t('menu.edit.caseTitle'), shortcut: k('edit.caseTitle'), action: withDoc(() => cmd.convertCase('title')) },
+            { label: t('menu.edit.caseTitleBlend'), shortcut: k('edit.caseTitleBlend'), action: withDoc(() => cmd.convertCase('titleBlend')) },
+            { label: t('menu.edit.caseSentence'), shortcut: k('edit.caseSentence'), action: withDoc(() => cmd.convertCase('sentence')) },
+            { label: t('menu.edit.caseSentenceBlend'), shortcut: k('edit.caseSentenceBlend'), action: withDoc(() => cmd.convertCase('sentenceBlend')) }
           ]
         },
         {
           label: t('menu.edit.spaces'),
           items: [
-            { label: t('menu.edit.trimRight'), action: withDoc(() => cmd.trimSpaces('right')) },
-            { label: t('menu.edit.trimLeft'), action: withDoc(() => cmd.trimSpaces('left')) },
-            { label: t('menu.edit.trimBoth'), action: withDoc(() => cmd.trimSpaces('both')) },
-            { label: t('menu.edit.collapseSpaces'), action: withDoc(cmd.collapseSpaces) }
+            { label: t('menu.edit.trimRight'), shortcut: k('edit.trimRight'), action: withDoc(() => cmd.trimSpaces('right')) },
+            { label: t('menu.edit.trimLeft'), shortcut: k('edit.trimLeft'), action: withDoc(() => cmd.trimSpaces('left')) },
+            { label: t('menu.edit.trimBoth'), shortcut: k('edit.trimBoth'), action: withDoc(() => cmd.trimSpaces('both')) },
+            { label: t('menu.edit.collapseSpaces'), shortcut: k('edit.collapseSpaces'), action: withDoc(cmd.collapseSpaces) }
+          ]
+        },
+        {
+          label: t('menu.edit.lines'),
+          items: [
+            { label: t('menu.edit.splitLines'), shortcut: k('edit.splitLines'), action: withDoc(cmd.splitLines) },
+            { label: t('menu.edit.joinLines'), shortcut: k('edit.joinLines'), action: withDoc(cmd.joinLines) },
+            { label: t('menu.edit.moveLineUp'), shortcut: k('edit.moveLineUp'), action: withDoc(cmd.moveLineUp) },
+            { label: t('menu.edit.moveLineDown'), shortcut: k('edit.moveLineDown'), action: withDoc(cmd.moveLineDown) },
+            { label: t('menu.edit.insertLineAbove'), shortcut: k('edit.insertLineAbove'), action: withDoc(cmd.insertLineAbove) },
+            { label: t('menu.edit.insertLineBelow'), shortcut: k('edit.insertLineBelow'), action: withDoc(cmd.insertLineBelow) },
+            'separator',
+            { label: t('menu.edit.sortAsc'), shortcut: k('edit.sortAsc'), action: cmd.sortLinesAsc },
+            { label: t('menu.edit.sortDesc'), shortcut: k('edit.sortDesc'), action: cmd.sortLinesDesc },
+            'separator',
+            { label: t('menu.edit.removeDuplicates'), shortcut: k('edit.removeDuplicates'), action: cmd.removeDuplicateLines },
+            { label: t('menu.edit.removeEmpty'), shortcut: k('edit.removeEmpty'), action: withDoc(() => cmd.removeEmpty(false)) },
+            { label: t('menu.edit.removeEmptyBlank'), shortcut: k('edit.removeEmptyBlank'), action: withDoc(() => cmd.removeEmpty(true)) },
+            { label: t('menu.edit.trimWhitespace'), shortcut: k('edit.trimWhitespace'), action: cmd.trimWhitespace }
+          ]
+        },
+        'separator',
+        {
+          label: t('menu.edit.indentation'),
+          items: [
+            { label: t('menu.edit.indentSpaces'), shortcut: k('edit.indentSpaces'), checked: view.insertSpaces, action: () => view.toggle('insertSpaces') },
+            ...[2, 4, 8].map((n) => ({ label: t('menu.edit.tabSize', { n }), shortcut: k(`edit.tabSize${n}`), checked: view.tabSize === n, action: () => view.setTabSize(n) }))
           ]
         }
       ]
@@ -174,19 +211,37 @@ export function MenuBar() {
     {
       title: t('menu.search'),
       items: [
-        { label: t('menu.search.find'), shortcut: 'Ctrl+F', action: cmd.find },
-        { label: t('menu.search.replace'), shortcut: 'Ctrl+H', action: cmd.replace },
-        { label: t('menu.search.findInFiles'), shortcut: 'Ctrl+Shift+F', action: () => cmd.openSearch() },
+        { label: t('menu.search.find'), shortcut: k('search.find'), action: cmd.find },
+        { label: t('menu.search.replace'), shortcut: k('search.replace'), action: cmd.replace },
+        { label: t('menu.search.findInFiles'), shortcut: k('search.findInFiles'), action: () => cmd.openSearch() },
         'separator',
-        { label: t('menu.search.goToLine'), shortcut: 'Ctrl+G', action: cmd.goToLine }
+        { label: t('menu.search.goToLine'), shortcut: k('search.goToLine'), action: cmd.goToLine },
+        'separator',
+        {
+          label: t('menu.search.bookmarks'),
+          items: [
+            { label: t('menu.bookmarks.toggle'), shortcut: k('bookmarks.toggle'), action: cmd.toggleBookmarkAtCursor },
+            { label: t('menu.bookmarks.next'), shortcut: k('bookmarks.next'), action: () => cmd.goToBookmark(true) },
+            { label: t('menu.bookmarks.previous'), shortcut: k('bookmarks.previous'), action: () => cmd.goToBookmark(false) },
+            { label: t('menu.bookmarks.clear'), shortcut: k('bookmarks.clear'), action: cmd.clearBookmarks },
+            'separator',
+            { label: t('menu.bookmarks.cut'), shortcut: k('bookmarks.cut'), action: () => void cmd.cutBookmarkedLines() },
+            { label: t('menu.bookmarks.copy'), shortcut: k('bookmarks.copy'), action: () => void cmd.copyBookmarkedLines() },
+            { label: t('menu.bookmarks.paste'), shortcut: k('bookmarks.paste'), action: () => void cmd.pasteToBookmarkedLines() },
+            { label: t('menu.bookmarks.delete'), shortcut: k('bookmarks.delete'), action: cmd.deleteBookmarkedLines },
+            { label: t('menu.bookmarks.deleteOthers'), shortcut: k('bookmarks.deleteOthers'), action: cmd.deleteUnbookmarkedLines },
+            'separator',
+            { label: t('menu.bookmarks.invert'), shortcut: k('bookmarks.invert'), action: cmd.invertBookmarks }
+          ]
+        }
       ]
     },
     {
       title: t('menu.view'),
       items: [
-        { label: t('menu.view.togglePreview'), shortcut: 'Ctrl+Shift+E', action: cmd.togglePreview },
+        { label: t('menu.view.togglePreview'), shortcut: k('view.togglePreview'), action: cmd.togglePreview },
         'separator',
-        { label: t('menu.view.sidebar'), shortcut: 'Ctrl+Shift+B', checked: view.sidebarVisible, action: () => view.toggle('sidebarVisible') },
+        { label: t('menu.view.sidebar'), shortcut: k('view.sidebar'), checked: view.sidebarVisible, action: () => view.toggle('sidebarVisible') },
         {
           label: t('menu.view.sidebarAreas'),
           items: HIDEABLE_SECTIONS.map((id) => ({
@@ -196,34 +251,34 @@ export function MenuBar() {
             action: sectionVisible(id) || canShowSection(id) ? () => toggleSectionVisible(id, sectionVisible(id)) : undefined
           }))
         },
-        { label: t('menu.view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
-        { label: t('menu.view.fullScreen'), shortcut: 'F11', checked: view.fullScreen, action: cmd.toggleFullScreen },
+        { label: t('menu.view.bottomPanel'), shortcut: k('view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
+        { label: t('menu.view.fullScreen'), shortcut: k('view.fullScreen'), checked: view.fullScreen, action: cmd.toggleFullScreen },
         'separator',
-        { label: t('menu.view.wordWrap'), checked: view.wordWrap, action: () => view.toggle('wordWrap') },
-        { label: t('menu.view.invisibles'), checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
+        { label: t('menu.view.wordWrap'), shortcut: k('view.wordWrap'), checked: view.wordWrap, action: () => view.toggle('wordWrap') },
+        { label: t('menu.view.invisibles'), shortcut: k('view.invisibles'), checked: view.showInvisibles, action: () => view.toggle('showInvisibles') },
         'separator',
-        { label: t('menu.view.fontIncrease'), shortcut: 'Ctrl++', action: cmd.zoomIn },
-        { label: t('menu.view.fontDecrease'), shortcut: 'Ctrl+-', action: cmd.zoomOut },
-        { label: t('menu.view.fontReset'), shortcut: 'Ctrl+0', action: cmd.zoomReset },
+        { label: t('menu.view.fontIncrease'), shortcut: k('view.fontIncrease'), action: cmd.zoomIn },
+        { label: t('menu.view.fontDecrease'), shortcut: k('view.fontDecrease'), action: cmd.zoomOut },
+        { label: t('menu.view.fontReset'), shortcut: k('view.fontReset'), action: cmd.zoomReset },
         'separator',
-        { label: t('menu.view.foldAll'), action: cmd.foldAll },
-        { label: t('menu.view.unfoldAll'), action: cmd.unfoldAll },
+        { label: t('menu.view.foldAll'), shortcut: k('view.foldAll'), action: cmd.foldAll },
+        { label: t('menu.view.unfoldAll'), shortcut: k('view.unfoldAll'), action: cmd.unfoldAll },
         'separator',
-        { label: t('menu.view.toggleTheme'), action: cmd.toggleTheme }
+        { label: t('menu.view.toggleTheme'), shortcut: k('view.toggleTheme'), action: cmd.toggleTheme }
       ]
     },
     {
       title: t('menu.encoding'),
       items: [
-        { label: 'UTF-8', checked: doc?.encoding === 'UTF-8', action: withDoc(() => cmd.convertEncoding('UTF-8')) },
-        { label: t('menu.encoding.utf8bom'), checked: doc?.encoding === 'UTF-8 BOM', action: withDoc(() => cmd.convertEncoding('UTF-8 BOM')) },
+        { label: 'UTF-8', shortcut: k('encoding.utf8'), checked: doc?.encoding === 'UTF-8', action: withDoc(() => cmd.convertEncoding('UTF-8')) },
+        { label: t('menu.encoding.utf8bom'), shortcut: k('encoding.utf8bom'), checked: doc?.encoding === 'UTF-8 BOM', action: withDoc(() => cmd.convertEncoding('UTF-8 BOM')) },
         'separator',
         { label: t('menu.encoding.crlf'), checked: doc?.eol === 'CRLF', action: withDoc(() => cmd.convertEol('CRLF')) },
         { label: t('menu.encoding.lf'), checked: doc?.eol === 'LF', action: withDoc(() => cmd.convertEol('LF')) },
         { label: t('menu.encoding.cr'), checked: doc?.eol === 'CR', action: withDoc(() => cmd.convertEol('CR')) },
         'separator',
-        { label: t('menu.encoding.autoFormat'), action: withDoc(() => void cmd.autoFormat()) },
-        { label: t('menu.encoding.url'), action: withDoc(cmd.urlEncodeDecode) }
+        { label: t('menu.encoding.autoFormat'), shortcut: k('encoding.autoFormat'), action: withDoc(() => void cmd.autoFormat()) },
+        { label: t('menu.encoding.url'), shortcut: k('encoding.url'), action: withDoc(cmd.urlEncodeDecode) }
       ]
     },
     {
@@ -237,31 +292,40 @@ export function MenuBar() {
     {
       title: t('menu.tools'),
       items: [
-        { label: t('menu.tools.commandPalette'), shortcut: 'F1', action: cmd.commandPalette },
+        { label: t('menu.tools.commandPalette'), shortcut: k('tools.commandPalette'), action: cmd.commandPalette },
         'separator',
-        { label: t('menu.tools.snippets'), action: cmd.openSnippets },
-        { label: recording ? t('menu.tools.macroStop') : t('menu.tools.macroRecord'), shortcut: 'Ctrl+Shift+R', action: cmd.toggleMacroRecording },
-        { label: t('menu.tools.macroRunLast'), shortcut: 'Ctrl+Shift+M', action: hasRecording && !recording ? cmd.playLastMacro : undefined },
-        { label: t('menu.tools.macros'), action: cmd.openMacros },
-        { label: t('menu.tools.openTerminal'), action: cmd.openTerminal },
-        { label: t('menu.tools.ai'), shortcut: 'Ctrl+Shift+I', action: cmd.toggleAssistant },
+        { label: t('menu.tools.snippets'), shortcut: k('tools.snippets'), action: cmd.openSnippets },
+        { label: recording ? t('menu.tools.macroStop') : t('menu.tools.macroRecord'), shortcut: k('tools.macroRecord'), action: cmd.toggleMacroRecording },
+        { label: t('menu.tools.macroRunLast'), shortcut: k('tools.macroRunLast'), action: hasRecording && !recording ? cmd.playLastMacro : undefined },
+        { label: t('menu.tools.macros'), shortcut: k('tools.macros'), action: cmd.openMacros },
+        { label: t('menu.tools.openTerminal'), shortcut: k('tools.terminal'), action: cmd.openTerminal },
+        { label: t('menu.tools.ai'), shortcut: k('tools.ai'), action: cmd.toggleAssistant },
         'separator',
         {
           label: t('menu.tools.apiSubmenu'),
           items: [
-            { label: t('menu.tools.apiClient'), shortcut: 'Ctrl+Shift+A', action: cmd.openApiClient },
-            { label: t('menu.tools.apiWebSocket'), action: cmd.newWebSocketDocument },
-            { label: t('menu.tools.apiGrpc'), action: cmd.newGrpcDocument },
-            { label: t('menu.tools.apiImport'), action: cmd.openApiImport },
-            { label: t('menu.tools.apiEnvironments'), action: cmd.newEnvironmentDocument },
-            { label: t('menu.tools.apiCookies'), action: cmd.openApiCookies },
-            { label: t('menu.tools.apiMock'), action: cmd.openApiMock },
-            { label: t('menu.tools.apiMonitor'), action: cmd.openApiMonitor },
-            { label: t('menu.tools.apiHistory'), action: cmd.showApiHistory }
+            { label: t('menu.tools.apiClient'), shortcut: k('tools.apiClient'), action: cmd.openApiClient },
+            { label: t('menu.tools.apiWebSocket'), shortcut: k('tools.apiWebSocket'), action: cmd.newWebSocketDocument },
+            { label: t('menu.tools.apiGrpc'), shortcut: k('tools.apiGrpc'), action: cmd.newGrpcDocument },
+            { label: t('menu.tools.apiImport'), shortcut: k('tools.apiImport'), action: cmd.openApiImport },
+            { label: t('menu.tools.apiEnvironments'), shortcut: k('tools.apiEnvironments'), action: cmd.newEnvironmentDocument },
+            { label: t('menu.tools.apiCookies'), shortcut: k('tools.apiCookies'), action: cmd.openApiCookies },
+            { label: t('menu.tools.apiMock'), shortcut: k('tools.apiMock'), action: cmd.openApiMock },
+            { label: t('menu.tools.apiMonitor'), shortcut: k('tools.apiMonitor'), action: cmd.openApiMonitor },
+            { label: t('menu.tools.apiHistory'), shortcut: k('tools.apiHistory'), action: cmd.showApiHistory }
           ]
         },
         'separator',
-        { label: t('menu.tools.spellCheck'), shortcut: 'F7', checked: spelling.enabled, action: spelling.toggle },
+        { label: t('menu.tools.git'), items: GIT_COMMANDS.map((c) => ({ label: t(c.label), shortcut: k(c.id), action: () => void c.run() })) },
+        {
+          label: t('menu.tools.github'),
+          items: GITHUB_COMMANDS.flatMap((c): Entry[] => [
+            ...(c.separatorBefore ? (['separator'] as const) : []),
+            { label: t(c.label), shortcut: k(c.id), action: c.id === 'github.disconnect' && !githubAccount ? undefined : () => void c.run() }
+          ])
+        },
+        'separator',
+        { label: t('menu.tools.spellCheck'), shortcut: k('tools.spellCheck'), checked: spelling.enabled, action: spelling.toggle },
         {
           label: t('menu.tools.spellSubmenu'),
           items: [
@@ -275,29 +339,35 @@ export function MenuBar() {
         ...HASH_ALGORITHMS.map((algorithm) => ({
           label: algorithm,
           items: [
-            { label: t('menu.tools.hashGenerate'), action: () => cmd.openHash(algorithm) },
+            { label: t('menu.tools.hashGenerate'), shortcut: k(`tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`), action: () => cmd.openHash(algorithm) },
             { label: t('menu.tools.hashSelection'), action: withDoc(() => void cmd.hashSelection(algorithm)) }
           ]
         }))
       ]
     },
     {
-      title: t('menu.account'),
+      title: t('menu.preferences'),
       items: [
-        account ? { label: t('menu.account.profile', { name: account.name }), action: cmd.openAccount } : { label: t('menu.account.signIn'), action: cmd.openAccount },
-        { label: t('menu.account.cloudFiles'), action: cmd.openCloudFiles },
-        { label: t('menu.account.manage'), action: account ? cmd.manageSubscription : undefined }
+        { label: t('menu.prefs.preferences'), shortcut: k('prefs.preferences'), action: cmd.openPreferences },
+        { label: t('menu.prefs.styles'), shortcut: k('prefs.styles'), action: cmd.openStyles },
+        { label: t('menu.prefs.keymap'), shortcut: k('prefs.keymap'), action: cmd.openKeymap },
+        'separator',
+        account
+          ? { label: t('menu.account.profile', { name: account.name }), shortcut: k('prefs.account'), action: cmd.openAccount }
+          : { label: t('menu.prefs.signIn'), shortcut: k('prefs.account'), action: cmd.openAccount },
+        { label: t('menu.prefs.cloudFiles'), shortcut: k('file.openCloud'), action: cmd.openCloudFiles },
+        { label: t('menu.account.manage'), shortcut: k('prefs.manageSubscription'), action: account ? cmd.manageSubscription : undefined }
       ]
     },
     {
       title: t('menu.help'),
       items: [
-        { label: t('menu.help.manual'), action: cmd.openManual },
-        { label: t('menu.help.shortcuts'), action: cmd.openShortcuts },
+        { label: t('menu.help.manual'), shortcut: k('help.manual'), action: cmd.openManual },
+        { label: t('menu.help.shortcuts'), shortcut: k('help.shortcuts'), action: cmd.openShortcuts },
         'separator',
-        { label: t('menu.help.about'), action: cmd.openAbout },
-        { label: t('menu.help.support'), action: cmd.openSupport },
-        { label: t('menu.help.checkUpdate'), action: cmd.checkUpdate }
+        { label: t('menu.help.about'), shortcut: k('help.about'), action: cmd.openAbout },
+        { label: t('menu.help.support'), shortcut: k('help.support'), action: cmd.openSupport },
+        { label: t('menu.help.checkUpdate'), shortcut: k('help.checkUpdate'), action: cmd.checkUpdate }
       ]
     }
   ]

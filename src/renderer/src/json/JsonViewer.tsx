@@ -150,7 +150,7 @@ export function JsonViewer({ content, onEdit }: { content: string; onEdit: (line
   }
 
   const copy = (label: 'path' | 'value', text: string) => {
-    void navigator.clipboard.writeText(text).then(() => {
+    void window.api.copyText(text).then(() => {
       setCopied(label)
       setTimeout(() => setCopied(null), 1500)
     })

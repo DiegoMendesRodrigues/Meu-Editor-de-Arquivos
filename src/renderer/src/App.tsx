@@ -10,7 +10,6 @@ import { EditorPane } from '@/components/EditorPane'
 import { BottomPanel } from '@/components/BottomPanel'
 import { StatusBar } from '@/components/StatusBar'
 import { useDocuments } from '@/store/documents'
-import { useSpelling } from '@/store/spelling'
 import { useView } from '@/store/view'
 import { useWorkspace } from '@/store/workspace'
 import { startFileSync } from '@/fileSync'
@@ -24,6 +23,11 @@ import { SidebarDialogs } from '@/components/SidebarMenus'
 import { MacrosDialog } from '@/components/MacrosDialog'
 import { SnippetsDialog } from '@/components/SnippetsDialog'
 import { HashDialog } from '@/components/HashDialog'
+import { KeymapDialog } from '@/keymap/KeymapDialog'
+import { PreferencesDialog, StylesDialog } from '@/components/PreferencesDialogs'
+import { useKeymap } from '@/keymap/dispatch'
+import { usePrefs } from '@/store/prefs'
+import { useApplyStyles } from '@/applyStyles'
 import { useDialogs } from '@/store/dialogs'
 import { applyLocale, useLocale, useT } from '@/i18n'
 import { useAccount } from '@/store/account'
@@ -34,50 +38,22 @@ import { useTerminals } from '@/store/terminals'
 import { ApiDialogs } from '@/api/ApiDialogs'
 import { AssistantPanel } from '@/ai/AssistantPanel'
 import { startAiBridge, useAi } from '@/ai/store'
+import { GitDialogs } from '@/git/GitDialogs'
+import { GitHubDialogs } from '@/github/GitHubDialogs'
+import { useGitHub } from '@/store/github'
+import { startVersionControl } from '@/git/actions'
 
-/** Atalhos globais da aplicação (os de edição ficam com o próprio Monaco). */
-function useGlobalShortcuts(): void {
+/** Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-). Os atalhos de teclado ficam em `keymap/`. */
+function useWheelZoom(): void {
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'F11' && !e.ctrlKey && !e.altKey && !e.shiftKey) {
-        e.preventDefault()
-        e.stopPropagation()
-        cmd.toggleFullScreen()
-        return
-      }
-      // No terminal, as teclas vão para o shell (Ctrl+W apaga palavra, Ctrl+R busca no histórico...).
-      if (e.target instanceof Element && e.target.closest('[data-terminal]')) return
-      if (e.key === 'F7' && !e.ctrlKey && !e.altKey && !e.shiftKey) {
-        e.preventDefault()
-        useSpelling.getState().toggle()
-        return
-      }
-      if (!e.ctrlKey || e.altKey) return
-      const key = e.key.toLowerCase()
-      const run = (fn: () => unknown) => {
-        e.preventDefault()
-        e.stopPropagation()
-        void fn()
-      }
-      if (key === 'n' && !e.shiftKey) run(() => cmd.newFile())
-      else if (key === 'b' && e.shiftKey) run(() => useView.getState().toggle('sidebarVisible'))
-      else if (key === 'f' && e.shiftKey) run(() => cmd.openSearch())
-      else if (key === 'r' && e.shiftKey) run(cmd.toggleMacroRecording)
-      else if (key === 'm' && e.shiftKey) run(cmd.playLastMacro)
-      else if (key === 'k' && e.shiftKey) run(cmd.openFolder)
-      else if (key === 'a' && e.shiftKey) run(cmd.openApiClient)
-      else if (key === 'i' && e.shiftKey) run(cmd.toggleAssistant)
-      else if (key === 'o' && !e.shiftKey) run(cmd.openFile)
-      else if (key === 's' && e.shiftKey) run(cmd.saveAs)
-      else if (key === 's') run(cmd.save)
-      else if (key === 'w' && !e.shiftKey) run(cmd.closeFile)
-      else if (key === 'e' && e.shiftKey) run(cmd.togglePreview)
-      else if (key === '=' || key === '+') run(cmd.zoomIn)
-      else if (key === '-') run(cmd.zoomOut)
-      else if (key === '0') run(cmd.zoomReset)
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey || e.deltaY === 0) return
+      e.preventDefault()
+      if (e.deltaY < 0) cmd.zoomIn()
+      else cmd.zoomOut()
     }
-    window.addEventListener('keydown', onKeyDown, true)
-    return () => window.removeEventListener('keydown', onKeyDown, true)
+    window.addEventListener('wheel', onWheel, { capture: true, passive: false })
+    return () => window.removeEventListener('wheel', onWheel, { capture: true })
   }, [])
 }
 
@@ -91,8 +67,14 @@ export function App() {
   const hasTerminals = useTerminals((s) => s.tabs.length > 0)
   const assistantOpen = useAi((s) => s.open)
   const dialog = useDialogs((s) => s.open)
-  useGlobalShortcuts()
+  const statusBarHidden = usePrefs((s) => s.prefs.statusBarHidden)
+  useKeymap()
+  useWheelZoom()
   useApplyTheme()
+  useApplyStyles()
+
+  // Preferências do usuário (guardadas pelo Main).
+  useEffect(() => void usePrefs.getState().load(), [])
 
   // A janela também pode sair da tela inteira por fora do app; o estado acompanha.
   useEffect(() => window.api.onFullScreenChanged((on) => useView.getState().setFullScreen(on)), [])
@@ -150,6 +132,10 @@ export function App() {
   useEffect(() => window.api.onBeforeClose(() => void cmd.requestQuit()), [])
   // Os pedaços das respostas do assistente de IA chegam mesmo com o painel fechado.
   useEffect(() => startAiBridge(), [])
+  // Controle de versão: detecta o Git uma vez e acompanha a pasta aberta (sem consultas periódicas).
+  useEffect(() => startVersionControl(), [])
+  // Conexão com o GitHub: só lê o estado guardado no Main (sem rede).
+  useEffect(() => void useGitHub.getState().loadStatus(), [])
 
   const dialogs = (
     <>
@@ -166,7 +152,12 @@ export function App() {
       {dialog === 'about' && <AboutDialog />}
       {dialog === 'update' && <UpdateDialog />}
       {dialog === 'hash' && <HashDialog />}
+      {dialog === 'preferences' && <PreferencesDialog />}
+      {dialog === 'styles' && <StylesDialog />}
+      {dialog === 'keymap' && <KeymapDialog />}
       <ApiDialogs />
+      <GitDialogs />
+      <GitHubDialogs />
     </>
   )
 
@@ -224,7 +215,7 @@ export function App() {
           </>
         )}
       </Group>
-      {!fullScreen && <StatusBar />}
+      {!fullScreen && !statusBarHidden && <StatusBar />}
       {fullScreen && (
         <button
           type="button"

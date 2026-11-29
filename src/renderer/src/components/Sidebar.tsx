@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { Fragment, useCallback, useEffect, useState } from 'react'
-import { ChevronRight, FolderPlus, RefreshCw, Trash2, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpFromLine, ChevronRight, CloudDownload, FolderPlus, RefreshCw, Trash2, X } from 'lucide-react'
 import type { FolderEntry } from '@shared/ipc'
 import { closeFolder, openFolder, openPath } from '@/commands'
 import { useT } from '@/i18n'
@@ -15,6 +15,9 @@ import { IconButton, Section, VisibleSectionsContext } from './SidebarSection'
 import { ApiCollectionsSection, ApiEnvironmentSection, ApiHistorySection } from '@/api/ApiSidebar'
 import { useSectionVisible } from '@/sidebarVisibility'
 import { useSidebarLayout, type SidebarSectionId } from '@/store/sidebarLayout'
+import { useVersionControl } from '@/store/versionControl'
+import { GitPanel } from '@/git/GitPanel'
+import { fetchRepo, pullRepo, pushRepo } from '@/git/actions'
 
 const fileName = (path: string): string => path.split(/[\\/]/).pop() ?? path
 const parentDir = (path: string): string => path.split(/[\\/]/).slice(0, -1).join('/')
@@ -112,6 +115,8 @@ export function Sidebar() {
   const activePath = documents.find((d) => d.id === activeId)?.path ?? null
   const isVisible = useSectionVisible()
   const order = useSidebarLayout((s) => s.order)
+  const hasRepo = useVersionControl((s) => !!s.repo)
+  const hasRemote = useVersionControl((s) => (s.repo?.remotes.length ?? 0) > 0)
 
   // Cada área visível agora; a ordem vem do usuário (arrastar o título), guardada neste computador.
   const sections: Partial<Record<SidebarSectionId, React.ReactNode>> = {
@@ -143,6 +148,28 @@ export function Sidebar() {
             ))}
           </ul>
         </Section>
+    ),
+    git: (
+      <Section
+        id="git"
+        title={t('sidebar.git')}
+        actions={
+          hasRepo ? (
+            <>
+              <IconButton icon={RefreshCw} label={t('sidebar.refresh')} onClick={() => void useVersionControl.getState().refresh()} />
+              {hasRemote && (
+                <>
+                  <IconButton icon={CloudDownload} label={t('git.action.fetch')} onClick={() => void fetchRepo()} />
+                  <IconButton icon={ArrowDownToLine} label={t('git.action.pull')} onClick={() => void pullRepo()} />
+                  <IconButton icon={ArrowUpFromLine} label={t('git.action.push')} onClick={() => void pushRepo()} />
+                </>
+              )}
+            </>
+          ) : undefined
+        }
+      >
+        <GitPanel />
+      </Section>
     ),
     apiEnv: <ApiEnvironmentSection />,
     apiCollections: <ApiCollectionsSection />,

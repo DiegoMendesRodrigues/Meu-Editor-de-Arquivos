@@ -24,7 +24,7 @@
 
 Markdown is the default document format. Markdown files open formatted and remain editable: the toolbar applies headings, lists, indentation, bold, italic, strikethrough, links and tables directly to the formatted text, and one click switches to the plain Markdown source. The application works offline (editing and the local AI assistant included), uses few resources compared with a full IDE, and its interface is available in six languages.
 
-Current version: **1.1.0**.
+Current version: **1.2.0**.
 
 ## Download
 
@@ -100,6 +100,14 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - Uses only a local [Ollama](https://ollama.com/) (loopback by default; another computer requires an explicit option with a warning). Conversations stay in memory only
 - The panel can install Ollama (Windows: official installer, with its Authenticode signature checked; Linux: types the official command in the terminal, without Enter), start it, and download or delete models
 
+### Git and GitHub
+
+- Tools → Use Git: initialize, clone or open a repository; the **Source Control** sidebar area shows the branch, staged, changed and new files, with stage, unstage, discard (with confirmation) and commit (Ctrl+Enter, amend)
+- Branches, history with diffs, compare versions, fetch/pull/push (cancellable), stash, tags, merge conflict resolution and Git settings (local or global, with consent)
+- The status bar shows the branch and the number of changes. Uses the Git installed on the system, works offline and never polls the repository; when Git is missing, an assisted install (winget on Windows, the distribution's package manager on Linux) types the command in the terminal for you to confirm
+- Tools → Use GitHub: connects through a GitHub App with Device Flow (no password in the app; the token stays in the main process, protected by the system vault), repositories, create and publish a repository, Pull Requests, Issues, Releases and GitHub Actions
+- Maintainers can regenerate the Windows and Linux installers of a release: the app dispatches the known workflows, follows the runs and checks the checksums; the release files are replaced only when everything succeeds
+
 ### Account and cloud sync (optional)
 
 - Sign-up, profile, password change and password recovery
@@ -121,6 +129,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - Isolated interface: `contextIsolation`, `sandbox`, no `nodeIntegration` and a strict Content Security Policy; the system is reached only through a small preload API
 - Files can only be read or written after the user picks them or opens their folder; every IPC call validates its sender and input (Zod)
 - The API client keeps all network traffic in the main process and never returns secrets to the interface
+- Git runs without a shell, with fixed safe options and timeouts; the GitHub token goes to Git only through temporary environment variables, never in arguments, URLs, logs or `.git/config`
 - The account server uses scrypt, stores tokens only as hashes, uses parameterized SQL, per-IP rate limits and security headers
 
 ## Technologies

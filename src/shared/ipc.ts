@@ -1,5 +1,8 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import type { FolderColor } from './folderColors'
+import type { Prefs } from './prefs'
+import type { GitApi } from './git'
+import type { GitHubApi } from './github'
 import type { Locale } from './i18n'
 import type { SearchMatch, SearchOptions } from './search'
 import type { AiChatInput, AiChatResult, AiChunk, AiInstallInfo, AiInstallProgress, AiOpResult, AiSetSettingsResult, AiSettings, AiStatus } from './ai'
@@ -103,6 +106,13 @@ export const IpcChannels = {
   fullScreenChanged: 'app:full-screen-changed',
   hashText: 'tools:hash-text',
   copyText: 'tools:copy-text',
+  readClipboardText: 'tools:read-clipboard-text',
+  printHtml: 'tools:print-html',
+  editCommand: 'tools:edit-command',
+  prefsGet: 'prefs:get',
+  prefsSet: 'prefs:set',
+  prefsPickDir: 'prefs:pick-dir',
+  listFonts: 'prefs:list-fonts',
   formatCode: 'tools:format-code',
   setTheme: 'app:set-theme',
   terminalCreate: 'terminal:create',
@@ -178,6 +188,12 @@ export interface ApiSecretsInfo {
 export const HASH_ALGORITHMS = ['MD5', 'SHA-1', 'SHA-256', 'SHA-512'] as const
 export type HashAlgorithm = (typeof HASH_ALGORITHMS)[number]
 
+/** Resultado da impressão: impresso (ou enviado à impressora), cancelado na janela do sistema ou com erro. */
+export type PrintResult = 'printed' | 'cancelled' | 'failed'
+
+export const EDIT_COMMANDS = ['cut', 'copy', 'paste'] as const
+export type EditCommand = (typeof EDIT_COMMANDS)[number]
+
 /**
  * Resultado da auto formatação: texto formatado (guessedIndent: a indentação do Python faltava e foi
  * deduzida), linguagem sem formatador ou código que o formatador não entendeu (com a linha, se souber).
@@ -219,6 +235,8 @@ interface SaveAsRequest {
   suggestedName: string
   content: string
   encoding: Encoding
+  /** Arquivo do documento ativo: ponto de partida do diálogo (Preferências → Diretório padrão). */
+  documentPath?: string
 }
 
 export interface SavedFile {
@@ -427,7 +445,11 @@ export interface AppInfo {
 
 /** API exposta ao Renderer via contextBridge (window.api). */
 export interface EditorApi {
-  openFiles(): Promise<OpenedFile[]>
+  /** Controle de versão (Git do sistema, no Main). */
+  git: GitApi
+  github: GitHubApi
+  /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
+  openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**
    * Abre arquivos arrastados do explorador do sistema para a janela. Recebe os File do evento de soltar;
    * o caminho é obtido no preload (o Renderer não o vê). Pastas e arquivos ilegíveis vêm em failed.
@@ -544,6 +566,19 @@ export interface EditorApi {
   hashText(algorithm: HashAlgorithm, text: string): Promise<string>
   /** Copia o texto para a área de transferência do sistema. */
   copyText(text: string): Promise<void>
+  /** Texto da área de transferência do sistema (o Renderer não tem permissão de leitura pelo navegador). */
+  readClipboardText(): Promise<string>
+  /** Abre a janela de impressão do sistema para a página (HTML estático, sem scripts) do documento. */
+  printHtml(html: string): Promise<PrintResult>
+  /** Recortar, copiar ou colar no elemento com foco (o Main usa a área de transferência do sistema). */
+  editCommand(command: EditCommand): Promise<void>
+  prefsGet(): Promise<Prefs>
+  /** Grava as preferências (o Main confere tudo) e devolve o que ficou guardado. */
+  prefsSet(prefs: Prefs): Promise<Prefs>
+  /** Diálogo de pasta para Preferências → Diretório padrão → Definido pelo usuário. */
+  prefsPickDir(): Promise<string | null>
+  /** Famílias de fontes instaladas no sistema. */
+  listFonts(): Promise<string[]>
   /** Formata o código no padrão da linguagem (id do Monaco); a extensão distingue casos como .tsx. */
   formatCode(language: string, extension: string, text: string): Promise<FormatResult>
   /**

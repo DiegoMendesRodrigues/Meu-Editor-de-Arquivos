@@ -22,7 +22,7 @@ Beim Schließen der Anwendung geht nichts verloren: Die Dokumente sind beim näc
 
 ## Neuerungen in dieser Version
 
-Version 1.1.0: Umwandlung der Zeilenenden (Windows, Unix und Mac), Groß-/Kleinschreibung und Satzanfang, Leerzeichen-Bereinigung, Vollbildmodus (F11), dunkler Modus, integriertes Terminal, automatische Formatierung im Stil jeder Sprache, URL-Kodierung sowie MD5-, SHA-1-, SHA-256- und SHA-512-Hashes.
+Version 1.2.0: Drucken von Dokumenten (Strg+P), mit formatiertem Markdown und Code mit Syntaxhervorhebung und Zeilennummern; Zeilen-Lesezeichen (Strg+F2, F2 und Umschalt+F2) zum Ausschneiden, Kopieren, Einfügen, Löschen oder Umkehren der markierten Zeilen; Syntaxhervorhebung für 26 weitere Sprachen, etwa Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL und Protocol Buffers; Menü Datei mit neuen Dokumenten nach Typ gruppiert; Tabwechsel mit Strg+Tab und erneutes Öffnen der zuletzt geschlossenen Datei mit Strg+Umschalt+T; neue Befehle zum Verbinden, Verschieben, Einfügen und Teilen von Zeilen.
 
 ## Produktfunktionen
 
@@ -37,6 +37,8 @@ Version 1.1.0: Umwandlung der Zeilenenden (Windows, Unix und Mac), Groß-/Kleins
 - Sitzung wird beim Öffnen wiederhergestellt, auch nicht gespeicherter Text
 - Umwandlung von Codierung und Zeilenumbrüchen (Windows, Unix und Mac)
 - Oberfläche in sechs Sprachen und Offline-Betrieb
+- Lokaler KI-Assistent (Ollama), der Ihre Texte nicht ins Internet sendet
+- API-Client: REST, GraphQL, SOAP, WebSocket und gRPC, mit Sammlungen und Tests
 
 ## Suchbegriffe
 
@@ -52,6 +54,8 @@ Texteditor; Code-Editor; Markdown; JSON; Notepad; Log-Editor; Programmierung
 6. Rechtschreibprüfung offline in sechs Sprachen.
 7. Snippets zur Wiederverwendung von Texten und Code.
 8. Tastenkombinationen für schnelleres Arbeiten.
+9. Lokaler KI-Assistent (Ollama): Chat, Schnellaktionen und Einfügen am Cursor.
+10. API-Client: Anfragen, Umgebungen, Sammlungen und Tests.
 
 ## Zusätzliche Informationen
 

@@ -1,0 +1,75 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/**
+ * Nomes dos canais IPC do Git e do GitHub, sem dependências (o preload roda em sandbox e não carrega o zod).
+ */
+import type { GitApi } from './git'
+import type { GitHubApi } from './github'
+
+export const GitChannels = {
+  detect: 'git:detect',
+  installPlan: 'git:install',
+  openDownloadPage: 'git:install:download',
+  getSettings: 'git:settings:get',
+  pickExecutable: 'git:settings:pick-executable',
+  resetExecutable: 'git:settings:reset-executable',
+  open: 'git:open',
+  pickRepository: 'git:pick-repository',
+  status: 'git:status',
+  init: 'git:init',
+  clone: 'git:clone',
+  cancel: 'git:cancel',
+  stage: 'git:stage',
+  unstage: 'git:unstage',
+  discard: 'git:discard',
+  commit: 'git:commit',
+  branches: 'git:branches:list',
+  createBranch: 'git:branches:create',
+  checkoutBranch: 'git:branches:checkout',
+  deleteBranch: 'git:branches:delete',
+  log: 'git:log',
+  diff: 'git:diff',
+  fetch: 'git:fetch',
+  pull: 'git:pull',
+  push: 'git:push',
+  stashList: 'git:stash:list',
+  stashSave: 'git:stash:save',
+  stashApply: 'git:stash:apply',
+  stashDrop: 'git:stash:drop',
+  tags: 'git:tags:list',
+  createTag: 'git:tags:create',
+  getConfig: 'git:config:get',
+  setConfig: 'git:config:set',
+  resolveConflict: 'git:conflicts:resolve',
+  abortMerge: 'git:conflicts:abort',
+  addRemote: 'git:remotes:add'
+} as const satisfies Record<keyof GitApi, string>
+
+export const GitHubChannels = {
+  getSettings: 'github:settings:get',
+  setSettings: 'github:settings:set',
+  status: 'github:auth:status',
+  startAuth: 'github:auth:start',
+  pollAuth: 'github:auth:poll',
+  cancelAuth: 'github:auth:cancel',
+  openVerification: 'github:auth:open',
+  disconnect: 'github:auth:disconnect',
+  openPage: 'github:open',
+  repositories: 'github:repositories:list',
+  createRepository: 'github:repositories:create',
+  publishRepository: 'github:repositories:publish',
+  context: 'github:context',
+  pulls: 'github:pulls:list',
+  createPull: 'github:pulls:create',
+  issues: 'github:issues:list',
+  createIssue: 'github:issues:create',
+  setIssueState: 'github:issues:state',
+  commentIssue: 'github:issues:comment',
+  releases: 'github:releases:list',
+  createRelease: 'github:releases:create',
+  deleteRelease: 'github:releases:delete',
+  workflows: 'github:actions:list',
+  runs: 'github:actions:runs',
+  dispatchWorkflow: 'github:actions:dispatch',
+  regenerateInstallers: 'github:installers:regenerate',
+  validateInstallers: 'github:installers:validate'
+} as const satisfies Record<keyof GitHubApi, string>

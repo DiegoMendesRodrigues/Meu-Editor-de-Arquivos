@@ -22,7 +22,7 @@ Ao fechar o aplicativo, nada se perde: os documentos voltam como estavam na pró
 
 ## Novidades desta versão
 
-Versão 1.1.0: conversão de final de linha (Windows, Unix e Mac), conversão para maiúsculas, minúsculas e modo Título, limpeza de espaços, tela inteira (F11), modo escuro, terminal integrado, auto formatação no padrão de cada linguagem, codificação de URL e geração de MD5, SHA-1, SHA-256 e SHA-512.
+Versão 1.2.0: impressão de documentos (Ctrl+P), com o Markdown formatado e o código com realce de sintaxe e números de linha; marcadores de linha (Ctrl+F2, F2 e Shift+F2) para recortar, copiar, colar, apagar ou inverter as linhas marcadas; realce de sintaxe para mais 26 linguagens, como Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL e Protocol Buffers; menu Arquivo com os novos documentos organizados por tipo; troca de abas com Ctrl+Tab e reabertura do último arquivo fechado com Ctrl+Shift+T; novos comandos para juntar, mover, inserir e dividir linhas.
 
 ## Recursos do produto
 
@@ -37,6 +37,8 @@ Versão 1.1.0: conversão de final de linha (Windows, Unix e Mac), conversão pa
 - Sessão recuperada ao reabrir, inclusive o texto não salvo
 - Conversão de codificação e de quebras de linha (Windows, Unix e Mac)
 - Interface em seis idiomas e funcionamento offline
+- Assistente de IA local (Ollama), sem enviar seus textos para a internet
+- Cliente de API: REST, GraphQL, SOAP, WebSocket e gRPC, com coleções e testes
 
 ## Termos de pesquisa
 
@@ -52,6 +54,8 @@ editor de texto; editor de código; markdown; json; notepad; editor de logs; pro
 6. Corretor ortográfico offline em seis idiomas.
 7. Snippets para reutilizar textos e códigos.
 8. Atalhos de teclado para trabalhar mais rápido.
+9. Assistente de IA local (Ollama): conversa, ações rápidas e inserção no cursor.
+10. Cliente de API: requisições, ambientes, coleções e testes.
 
 ## Informações adicionais
 

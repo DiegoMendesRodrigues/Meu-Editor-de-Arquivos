@@ -231,3 +231,13 @@ describe('máscara de segredos', () => {
     expect(maskOutput({ ...raw, secretsRead: [] }, ['S3GR3D0-LONGO']).logs[0]!.text).toBe('token=••••••')
   })
 })
+
+describe('sandbox QuickJS: ea', () => {
+  it('ea é o mesmo objeto que pm', async () => {
+    const out = await runScriptCore(base('ea.test("status", function () { ea.response.to.have.status(200); ea.expect(ea.response.json().nome).to.eql("Ana") }); ea.environment.set("id", String(ea.response.json().id)); console.log(ea === pm)'))
+    expect(out.ok).toBe(true)
+    expect(out.tests).toEqual([expect.objectContaining({ name: 'status', passed: true })])
+    expect(out.envSets).toEqual([expect.objectContaining({ name: 'id', value: '7' })])
+    expect(out.logs.map((l) => l.text)).toContain('true')
+  })
+})

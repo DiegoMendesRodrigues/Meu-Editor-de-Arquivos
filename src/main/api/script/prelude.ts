@@ -385,6 +385,8 @@ export const PRELUDE = String.raw`(function (stateJson) {
     };
   }
   g.pm = pm;
+  // ea (Editor de Arquivos): o mesmo objeto, como nome próprio do aplicativo; pm fica para a compatibilidade com o Postman.
+  g.ea = pm;
 
   /* ---------------------------------------------------------------- coleta */
   return function () {

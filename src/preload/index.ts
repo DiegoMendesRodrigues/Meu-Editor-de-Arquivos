@@ -1,13 +1,27 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
 import { IpcChannels, type CloudUsageChange, type EditorApi, type FileChange } from '@shared/ipc'
+import type { GitApi } from '@shared/git'
+import type { GitHubApi } from '@shared/github'
+import { GitChannels, GitHubChannels } from '@shared/vcsChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
  * Apenas estas funções ficam disponíveis em window.api; o Renderer não acessa Node.js.
  */
+/** Git: cada método vira uma chamada ao canal do mesmo nome (o Main valida tudo). */
+const git = Object.fromEntries(
+  Object.entries(GitChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
+) as unknown as GitApi
+/** GitHub: idem; o token nunca passa por aqui. */
+const github = Object.fromEntries(
+  Object.entries(GitHubChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
+) as unknown as GitHubApi
+
 const api: EditorApi = {
-  openFiles: () => ipcRenderer.invoke(IpcChannels.openFiles),
+  git,
+  github,
+  openFiles: (documentPath) => ipcRenderer.invoke(IpcChannels.openFiles, documentPath),
   // Só arquivos reais do disco têm caminho (um File criado pela página devolve ''), então a página
   // não consegue pedir um caminho qualquer por aqui.
   openDroppedFiles: (files) =>
@@ -110,6 +124,13 @@ const api: EditorApi = {
   hashText: (algorithm, text) => ipcRenderer.invoke(IpcChannels.hashText, algorithm, text),
   formatCode: (language, extension, text) => ipcRenderer.invoke(IpcChannels.formatCode, language, extension, text),
   copyText: (text) => ipcRenderer.invoke(IpcChannels.copyText, text),
+  readClipboardText: () => ipcRenderer.invoke(IpcChannels.readClipboardText),
+  printHtml: (html) => ipcRenderer.invoke(IpcChannels.printHtml, html),
+  editCommand: (command) => ipcRenderer.invoke(IpcChannels.editCommand, command),
+  prefsGet: () => ipcRenderer.invoke(IpcChannels.prefsGet),
+  prefsSet: (prefs) => ipcRenderer.invoke(IpcChannels.prefsSet, prefs),
+  prefsPickDir: () => ipcRenderer.invoke(IpcChannels.prefsPickDir),
+  listFonts: () => ipcRenderer.invoke(IpcChannels.listFonts),
   apiSecretsInfo: () => ipcRenderer.invoke(IpcChannels.apiSecretsInfo),
   apiSecretSet: (scope, name, value) => ipcRenderer.invoke(IpcChannels.apiSecretSet, scope, name, value),
   apiSecretHas: (scope, name) => ipcRenderer.invoke(IpcChannels.apiSecretHas, scope, name),

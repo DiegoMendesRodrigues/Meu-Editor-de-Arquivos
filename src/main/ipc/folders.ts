@@ -8,6 +8,7 @@ import { checkName } from '@shared/fileName'
 import { IpcChannels, type FolderEntry, type FolderInfo } from '@shared/ipc'
 import { assertAuthorized, authorizeRoot, isAuthorizedRoot, isInside } from './access'
 import { renameRecent } from './recent'
+import { dialogStartDir, rememberDialogDir } from './prefs'
 import { releaseInside, watchFile } from '../watcher'
 import { tm } from '../i18n'
 import { handle } from './secure'
@@ -23,10 +24,11 @@ const collator = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base'
 export function registerFolderHandlers(): void {
   handle(IpcChannels.openFolder, async (e): Promise<FolderInfo | null> => {
     const win = BrowserWindow.fromWebContents(e.sender)
-    const options: Electron.OpenDialogOptions = { title: tm('dlg.openFolder'), properties: ['openDirectory'] }
+    const options: Electron.OpenDialogOptions = { title: tm('dlg.openFolder'), properties: ['openDirectory'], defaultPath: await dialogStartDir() }
     const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
     if (result.canceled || result.filePaths.length === 0) return null
     const path = result.filePaths[0]
+    rememberDialogDir(path)
     authorizeRoot(path)
     return { path, name: basename(path) || path }
   })

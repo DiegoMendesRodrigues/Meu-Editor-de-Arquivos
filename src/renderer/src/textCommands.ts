@@ -8,7 +8,7 @@ import type { editor, Selection } from 'monaco-editor'
 import type { Editor } from '@tiptap/react'
 import { getActiveEditor } from '@/editor/editorRef'
 import { getActiveWysiwyg } from '@/markdown/wysiwygRef'
-import { collapseDoubleSpaces, convertCaseText, sentenceCaser, toggleUrlEncoding, trimLine, type CaseMode, type TrimMode } from '@/editor/textOps'
+import { caserFor, collapseDoubleSpaces, convertCaseText, removeEmptyLines, splitLine, toggleUrlEncoding, trimLine, type CaseMode, type TrimMode } from '@/editor/textOps'
 import { languageLabel, monacoLanguage } from '@/editor/languages'
 import { t } from '@/i18n'
 import { useDocuments } from '@/store/documents'
@@ -63,12 +63,12 @@ export function convertCase(mode: CaseMode): void {
 function convertCaseWysiwyg(ed: Editor, mode: CaseMode): void {
   const { from, to, empty } = ed.state.selection
   if (empty) return
-  const caser = mode === 'sentence' ? sentenceCaser() : (text: string) => convertCaseText(text, mode)
+  const caser = caserFor(mode)
   const changes: { from: number; to: number; text: string }[] = []
   let blocks = 0
   ed.state.doc.nodesBetween(from, to, (node, pos) => {
     if (node.isTextblock) {
-      // Cada parágrafo, título ou item começa uma frase nova.
+      // Cada parágrafo, título ou item começa uma frase (e uma palavra) nova.
       if (blocks++ > 0) caser('\n')
       return true
     }
@@ -276,3 +276,43 @@ function urlEncodeDecodeWysiwyg(ed: Editor): void {
   applyWysiwyg(ed, changes)
   useNotice.getState().show(t(mode === 'encoded' ? 'url.encoded' : 'url.decoded'))
 }
+
+// ---------------------------------------------------------------- Linhas
+
+/** Largura usada por "Dividir linhas". */
+const SPLIT_WIDTH = 80
+
+/**
+ * Troca as linhas selecionadas (ou, sem seleção, a linha do cursor; com `wholeDocument`, todo o
+ * documento) pelo resultado de `fn`.
+ */
+function replaceLines(source: string, fn: (lines: string[]) => string[], wholeDocument = false): void {
+  const ed = getActiveEditor()
+  const model = ed?.getModel()
+  if (!ed || !model) return
+  const sel = ed.getSelection()
+  const empty = !sel || sel.isEmpty()
+  let first = empty ? (wholeDocument ? 1 : sel?.startLineNumber ?? 1) : sel.startLineNumber
+  let last = empty ? (wholeDocument ? model.getLineCount() : sel?.startLineNumber ?? 1) : sel.endLineNumber
+  // Seleção que termina no começo de uma linha não inclui essa linha.
+  if (!empty && sel.endColumn === 1 && last > first) last--
+  if (first > last) first = last
+  const eol = model.getEOL()
+  const lines: string[] = []
+  for (let n = first; n <= last; n++) lines.push(model.getLineContent(n))
+  const result = fn(lines)
+  if (result.join(eol) === lines.join(eol)) return
+  const range = { startLineNumber: first, startColumn: 1, endLineNumber: last, endColumn: model.getLineMaxColumn(last) }
+  applyMonaco(ed, source, [{ range, text: result.join(eol) }])
+}
+
+/** Editar → Operações com linhas → Dividir linhas (Ctrl+I): quebra as linhas longas em até 80 colunas. */
+export function splitLines(): void {
+  replaceLines('splitLines', (lines) => lines.flatMap((l) => splitLine(l, SPLIT_WIDTH)))
+}
+
+/** Remover linhas vazias (na seleção ou, sem seleção, em todo o documento). */
+export function removeEmpty(blank: boolean): void {
+  replaceLines('removeEmptyLines', (lines) => removeEmptyLines(lines, blank), true)
+}
+
