@@ -12,28 +12,10 @@
  */
 import { useEffect, useRef } from 'react'
 import { EditorContent, useEditor, type Editor } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import { Markdown } from '@tiptap/markdown'
-import { TaskItem, TaskList } from '@tiptap/extension-list'
-import { TableKit } from '@tiptap/extension-table'
-import Image from '@tiptap/extension-image'
 import { setActiveWysiwyg } from './wysiwygRef'
 import { finishMarkdown, hasHtml, splitFrontMatter } from './wysiwygText'
+import { EXTERNAL, markdownExtensions } from './extensions'
 import { useT } from '@/i18n'
-
-const EXTERNAL = /^(https?:|mailto:)/i
-
-/**
- * Imagens aparecem como uma etiqueta com o texto alternativo (o arquivo não é carregado: o app não lê
- * arquivos que o usuário não abriu). O endereço é preservado no Markdown.
- */
-const ImagePlaceholder = Image.extend({
-  renderHTML({ HTMLAttributes }) {
-    const src = String(HTMLAttributes.src ?? '')
-    const alt = String(HTMLAttributes.alt ?? '')
-    return ['span', { class: 'md-image', title: src, 'data-src': src }, `🖼 ${alt || src}`]
-  }
-})
 
 export function MarkdownWysiwyg({ content, onChange }: { content: string; onChange: (markdown: string) => void }) {
   const t = useT()
@@ -44,16 +26,7 @@ export function MarkdownWysiwyg({ content, onChange }: { content: string; onChan
   const frontMatter = useRef(splitFrontMatter(content).frontMatter)
 
   const editor = useEditor({
-    extensions: [
-      StarterKit.configure({
-        link: { openOnClick: false, autolink: true, protocols: ['mailto'], isAllowedUri: (url) => EXTERNAL.test(url) || !/^[a-z][a-z0-9+.-]*:/i.test(url) }
-      }),
-      TaskList,
-      TaskItem.configure({ nested: true }),
-      TableKit.configure({ table: { resizable: false } }),
-      ImagePlaceholder.configure({ allowBase64: false }),
-      Markdown.configure({ indentation: { style: 'space', size: 2 } })
-    ],
+    extensions: markdownExtensions(),
     content: splitFrontMatter(content).body,
     editable: !readOnly,
     contentType: 'markdown',
@@ -102,7 +75,7 @@ export function MarkdownWysiwyg({ content, onChange }: { content: string; onChan
   }, [editor, readOnly])
 
   return (
-    <div className="flex h-full flex-col bg-surface">
+    <div className="mea-wysiwyg flex h-full flex-col bg-surface">
       {readOnly && (
         <div role="note" className="shrink-0 border-b border-border bg-zinc-50 px-3 py-1.5 text-zinc-600">
           {t('md.htmlReadOnly', { label: t('toolbar.editText') })}

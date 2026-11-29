@@ -1,11 +1,17 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import {
+  AArrowDown,
+  AArrowUp,
+  ALargeSmall,
   Bold,
   Braces,
   ListTree,
   ChevronDown,
   ChevronRight,
+  ClipboardPaste,
+  Copy,
+  CopyX,
   Eye,
   FilePlus,
   FolderOpen,
@@ -17,24 +23,42 @@ import {
   ListIndentIncrease,
   ListOrdered,
   Pencil,
+  Printer,
   Redo2,
   RemoveFormatting,
   Replace,
   Save,
+  SaveAll,
+  Scissors,
   Search,
   Send,
   Strikethrough,
   Table,
   Undo2,
+  X,
   type LucideIcon
 } from 'lucide-react'
 import * as cmd from '@/commands'
 import { LOCALES } from '@shared/i18n'
 import { applyLocale, useLocale, useT } from '@/i18n'
-import { NEW_TYPES, NEW_TYPE_GROUPS, type NewType } from '@/newTypes'
+import { NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel, type NewType } from '@/newTypes'
 import { Flag } from './Flags'
 import * as md from '@/markdown/editorFormatting'
 import { canPreview, useActiveDocument } from '@/store/documents'
+import { useShortcutText } from '@/keymap/dispatch'
+import { KEY_COMMAND_BY_ID } from '@/keymap/registry'
+import type { MessageKey } from '@shared/i18n'
+
+/** Dica do botão: o texto e, se houver, o atalho atual do comando (Mapeador de atalhos do teclado). */
+function useTip(): (id: string, text?: MessageKey) => string {
+  const t = useT()
+  const k = useShortcutText()
+  return (id, text) => {
+    const label = text ? t(text) : (KEY_COMMAND_BY_ID.get(id)?.label(t) ?? id)
+    const keys = k(id)
+    return keys ? `${label} (${keys})` : label
+  }
+}
 
 function ToolButton({
   icon: Icon,
@@ -56,7 +80,7 @@ function ToolButton({
       // Evita tirar o foco (e a seleção) do editor ao clicar no botão.
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className="rounded p-1.5 text-zinc-700 hover:bg-zinc-200 active:bg-zinc-300 disabled:pointer-events-none disabled:text-zinc-300"
+      className="mea-toolbar-icon rounded p-1.5 text-zinc-700 hover:bg-zinc-200 active:bg-zinc-300 disabled:pointer-events-none disabled:text-zinc-300"
     >
       <Icon size={17} strokeWidth={1.75} />
     </button>
@@ -78,23 +102,24 @@ const HEADINGS = [
 /** Botão "Novo" (Markdown) com seta para escolher o tipo do documento. */
 function NewMenu() {
   const t = useT()
+  const tip = useTip()
   const item = (type: NewType) => (
     <DropdownMenu.Item
       key={type.ext}
       onSelect={() => cmd.newFile(type.ext)}
       className="cursor-default px-3 py-1 text-[13px] outline-none data-[highlighted]:bg-accent data-[highlighted]:text-white"
     >
-      {`.${type.ext} (${type.nameKey ? t(type.nameKey) : type.name})`}
+      {newTypeLabel(type, t)}
     </DropdownMenu.Item>
   )
   return (
     <div className="flex items-center">
-      <ToolButton icon={FilePlus} label={`${t('toolbar.new')} (Ctrl+N)`} onClick={() => cmd.newFile()} />
+      <ToolButton icon={FilePlus} label={tip('file.new', 'toolbar.new')} onClick={() => cmd.newFile()} />
       <DropdownMenu.Root modal={false}>
         <DropdownMenu.Trigger
           title={t('toolbar.newOtherType')}
           aria-label={t('toolbar.newTypeChoose')}
-          className="-ml-1 flex items-center rounded p-1 text-zinc-700 outline-none hover:bg-zinc-200 data-[state=open]:bg-zinc-200"
+          className="mea-toolbar-icon -ml-1 flex items-center rounded p-1 text-zinc-700 outline-none hover:bg-zinc-200 data-[state=open]:bg-zinc-200"
         >
           <ChevronDown size={12} />
         </DropdownMenu.Trigger>
@@ -138,7 +163,7 @@ function HeadingMenu({ disabled }: { disabled: boolean }) {
         title={t('toolbar.headings')}
         aria-label={t('toolbar.headings')}
         onMouseDown={(e) => e.preventDefault()}
-        className="flex items-center rounded p-1.5 text-zinc-700 outline-none hover:bg-zinc-200 disabled:pointer-events-none disabled:text-zinc-300 data-[state=open]:bg-zinc-200"
+        className="mea-toolbar-icon flex items-center rounded p-1.5 text-zinc-700 outline-none hover:bg-zinc-200 disabled:pointer-events-none disabled:text-zinc-300 data-[state=open]:bg-zinc-200"
       >
         <Heading size={17} strokeWidth={1.75} />
         <ChevronDown size={12} />
@@ -190,6 +215,7 @@ function LanguageSwitcher() {
 
 export function Toolbar() {
   const t = useT()
+  const tip = useTip()
   const doc = useActiveDocument()
   const hasPreview = canPreview(doc)
   const isMarkdown = doc?.language === 'markdown'
@@ -203,30 +229,42 @@ export function Toolbar() {
   return (
     <div className="flex h-9 shrink-0 items-center gap-0.5 border-b border-border bg-surface px-2">
       <NewMenu />
-      <ToolButton icon={FolderOpen} label={`${t('toolbar.open')} (Ctrl+O)`} onClick={() => void cmd.openFile()} />
-      <ToolButton icon={Save} label={`${t('toolbar.save')} (Ctrl+S)`} onClick={() => void cmd.save()} />
+      <ToolButton icon={FolderOpen} label={tip('file.open', 'toolbar.open')} onClick={() => void cmd.openFile()} />
+      <ToolButton icon={Save} label={tip('file.save', 'toolbar.save')} onClick={() => void cmd.save()} />
+      <ToolButton icon={SaveAll} label={tip('file.saveAll', 'toolbar.saveAll')} onClick={() => void cmd.saveAll()} disabled={!doc} />
+      <ToolButton icon={X} label={tip('file.close', 'toolbar.close')} onClick={() => void cmd.closeFile()} disabled={!doc} />
+      <ToolButton icon={CopyX} label={tip('file.closeAll', 'toolbar.closeAll')} onClick={() => void cmd.closeAll()} disabled={!doc} />
+      <ToolButton icon={Printer} label={tip('file.print', 'toolbar.print')} onClick={() => void cmd.printDocument()} disabled={!doc} />
       <Divider />
-      <ToolButton icon={Undo2} label={`${t('toolbar.undo')} (Ctrl+Z)`} onClick={cmd.undo} disabled={historyOff} />
-      <ToolButton icon={Redo2} label={`${t('toolbar.redo')} (Ctrl+Y)`} onClick={cmd.redo} disabled={historyOff} />
+      <ToolButton icon={Scissors} label={tip('edit.cut', 'toolbar.cut')} onClick={() => void cmd.editCommand('cut')} />
+      <ToolButton icon={Copy} label={tip('edit.copy', 'toolbar.copy')} onClick={() => void cmd.editCommand('copy')} />
+      <ToolButton icon={ClipboardPaste} label={tip('edit.paste', 'toolbar.paste')} onClick={() => void cmd.editCommand('paste')} />
       <Divider />
-      <ToolButton icon={Search} label={`${t('toolbar.find')} (Ctrl+F)`} onClick={cmd.find} disabled={previewing} />
-      <ToolButton icon={Replace} label={`${t('toolbar.replace')} (Ctrl+H)`} onClick={cmd.replace} disabled={previewing} />
+      <ToolButton icon={AArrowUp} label={tip('view.fontIncrease', 'toolbar.fontIncrease')} onClick={cmd.zoomIn} />
+      <ToolButton icon={AArrowDown} label={tip('view.fontDecrease', 'toolbar.fontDecrease')} onClick={cmd.zoomOut} />
+      <ToolButton icon={ALargeSmall} label={tip('view.fontReset', 'toolbar.fontReset')} onClick={cmd.zoomReset} />
+      <Divider />
+      <ToolButton icon={Undo2} label={tip('edit.undo', 'toolbar.undo')} onClick={cmd.undo} disabled={historyOff} />
+      <ToolButton icon={Redo2} label={tip('edit.redo', 'toolbar.redo')} onClick={cmd.redo} disabled={historyOff} />
+      <Divider />
+      <ToolButton icon={Search} label={tip('search.find', 'toolbar.find')} onClick={cmd.find} disabled={previewing} />
+      <ToolButton icon={Replace} label={tip('search.replace', 'toolbar.replace')} onClick={cmd.replace} disabled={previewing} />
 
       {isMarkdown && (
         <>
           <Divider />
           <HeadingMenu disabled={formatOff} />
-          <ToolButton icon={List} label={t('toolbar.bulletList')} onClick={md.bulletList} disabled={formatOff} />
-          <ToolButton icon={ListOrdered} label={t('toolbar.numberedList')} onClick={md.numberedList} disabled={formatOff} />
+          <ToolButton icon={List} label={tip('md.bulletList', 'toolbar.bulletList')} onClick={md.bulletList} disabled={formatOff} />
+          <ToolButton icon={ListOrdered} label={tip('md.numberedList', 'toolbar.numberedList')} onClick={md.numberedList} disabled={formatOff} />
           <ToolButton icon={ListIndentDecrease} label={`${t('toolbar.outdent')} (Shift+Tab)`} onClick={md.outdent} disabled={formatOff} />
           <ToolButton icon={ListIndentIncrease} label={`${t('toolbar.indent')} (Tab)`} onClick={md.indent} disabled={formatOff} />
           <Divider />
-          <ToolButton icon={Bold} label={`${t('toolbar.bold')} (Ctrl+B)`} onClick={md.bold} disabled={formatOff} />
-          <ToolButton icon={Italic} label={`${t('toolbar.italic')} (Ctrl+I)`} onClick={md.italic} disabled={formatOff} />
-          <ToolButton icon={Strikethrough} label={`${t('toolbar.strike')} (Ctrl+Shift+X)`} onClick={md.strikethrough} disabled={formatOff} />
-          <ToolButton icon={Link} label={t('toolbar.link')} onClick={md.link} disabled={formatOff} />
-          <ToolButton icon={Table} label={t('toolbar.table')} onClick={md.table} disabled={formatOff} />
-          <ToolButton icon={RemoveFormatting} label={t('toolbar.clearFormat')} onClick={md.removeFormatting} disabled={formatOff} />
+          <ToolButton icon={Bold} label={tip('md.bold', 'toolbar.bold')} onClick={md.bold} disabled={formatOff} />
+          <ToolButton icon={Italic} label={tip('md.italic', 'toolbar.italic')} onClick={md.italic} disabled={formatOff} />
+          <ToolButton icon={Strikethrough} label={tip('md.strike', 'toolbar.strike')} onClick={md.strikethrough} disabled={formatOff} />
+          <ToolButton icon={Link} label={tip('md.link', 'toolbar.link')} onClick={md.link} disabled={formatOff} />
+          <ToolButton icon={Table} label={tip('md.table', 'toolbar.table')} onClick={md.table} disabled={formatOff} />
+          <ToolButton icon={RemoveFormatting} label={tip('md.clearFormat', 'toolbar.clearFormat')} onClick={md.removeFormatting} disabled={formatOff} />
         </>
       )}
 
@@ -243,7 +281,7 @@ export function Toolbar() {
           <button
             type="button"
             onClick={cmd.togglePreview}
-            title={`${t('toolbar.togglePreview')} (Ctrl+Shift+E)`}
+            title={tip('view.togglePreview', 'toolbar.togglePreview')}
             className="flex items-center gap-1.5 rounded border border-border px-2.5 py-1 text-zinc-700 hover:bg-zinc-100"
           >
             {previewing ? <Pencil size={14} /> : isMarkdown ? <Eye size={14} /> : isApi ? <Send size={14} /> : <ListTree size={14} />}

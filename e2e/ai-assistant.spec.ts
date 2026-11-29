@@ -110,7 +110,18 @@ test.describe('Assistente de IA (Ollama)', () => {
     await expect(page.getByTestId('ai-panel')).toHaveCount(0)
   })
 
-  test('endereço remoto só com a opção marcada, e com aviso', async ({ page }) => {
+  test('endereço remoto só com a opção marcada, com aviso e confirmação na janela do sistema', async ({ app, page }) => {
+    // A confirmação é uma janela nativa do Main: o teste responde por ela (primeiro "Cancelar", depois "Permitir").
+    await app.evaluate(({ dialog }) => {
+      const answers = [0, 1]
+      const g = globalThis as unknown as { remoteAiAsks: string[] }
+      g.remoteAiAsks = []
+      dialog.showMessageBox = (async (...args: unknown[]) => {
+        const options = args[args.length - 1] as Electron.MessageBoxOptions
+        g.remoteAiAsks.push(options.detail ?? '')
+        return { response: answers.shift() ?? 0, checkboxChecked: false }
+      }) as typeof dialog.showMessageBox
+    })
     await page.keyboard.press('Control+Shift+I')
     await page.getByRole('button', { name: 'Configurações do assistente' }).click()
     const form = page.getByTestId('ai-settings')
@@ -119,8 +130,16 @@ test.describe('Assistente de IA (Ollama)', () => {
     await form.getByRole('button', { name: 'Salvar' }).click()
     await expect(form.getByRole('alert')).toContainText('não é permitido')
     await form.getByLabel('Permitir servidor Ollama em outro computador').check()
+    // Cancelado na janela do sistema: nada é gravado.
+    await form.getByRole('button', { name: 'Salvar' }).click()
+    await expect(form.getByRole('alert')).toContainText('não é permitido')
+    await expect(form.getByText('Configurações salvas.')).toHaveCount(0)
+    // Permitido: grava.
     await form.getByRole('button', { name: 'Salvar' }).click()
     await expect(form.getByText('Configurações salvas.')).toBeVisible()
+    const asks = await app.evaluate(() => (globalThis as unknown as { remoteAiAsks: string[] }).remoteAiAsks)
+    expect(asks).toHaveLength(2)
+    expect(asks[0]).toContain('192.0.2.10')
   })
 
   test('Explicar com IA e Sugerir testes na resposta de uma requisição', async ({ page }) => {

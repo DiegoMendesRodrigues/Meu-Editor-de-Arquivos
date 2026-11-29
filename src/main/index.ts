@@ -14,6 +14,8 @@ import { registerLibraryHandlers } from './ipc/library'
 import { registerSessionHandlers } from './ipc/session'
 import { killAllTerminals, registerTerminalHandlers } from './ipc/terminal'
 import { registerFormatHandlers } from './ipc/format'
+import { registerPrintHandlers } from './ipc/print'
+import { loadPrefs, registerPrefsHandlers } from './ipc/prefs'
 import { registerApiHandlers } from './api/ipc'
 import { registerAiHandlers } from './ai/aiIpc'
 
@@ -107,6 +109,8 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
   await loadRecent()
+  // Depois dos recentes: o limite de Preferências corta a lista.
+  await loadPrefs()
   await loadAccount()
   registerFileHandlers()
   registerFolderHandlers()
@@ -118,6 +122,8 @@ app.whenReady().then(async () => {
   registerAppHandlers()
   registerTerminalHandlers()
   registerFormatHandlers()
+  registerPrintHandlers()
+  registerPrefsHandlers()
   registerApiHandlers()
   registerAiHandlers()
   createWindow()

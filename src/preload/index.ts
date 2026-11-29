@@ -7,7 +7,7 @@ import { IpcChannels, type CloudUsageChange, type EditorApi, type FileChange } f
  * Apenas estas funções ficam disponíveis em window.api; o Renderer não acessa Node.js.
  */
 const api: EditorApi = {
-  openFiles: () => ipcRenderer.invoke(IpcChannels.openFiles),
+  openFiles: (documentPath) => ipcRenderer.invoke(IpcChannels.openFiles, documentPath),
   // Só arquivos reais do disco têm caminho (um File criado pela página devolve ''), então a página
   // não consegue pedir um caminho qualquer por aqui.
   openDroppedFiles: (files) =>
@@ -111,6 +111,12 @@ const api: EditorApi = {
   formatCode: (language, extension, text) => ipcRenderer.invoke(IpcChannels.formatCode, language, extension, text),
   copyText: (text) => ipcRenderer.invoke(IpcChannels.copyText, text),
   readClipboardText: () => ipcRenderer.invoke(IpcChannels.readClipboardText),
+  printHtml: (html) => ipcRenderer.invoke(IpcChannels.printHtml, html),
+  editCommand: (command) => ipcRenderer.invoke(IpcChannels.editCommand, command),
+  prefsGet: () => ipcRenderer.invoke(IpcChannels.prefsGet),
+  prefsSet: (prefs) => ipcRenderer.invoke(IpcChannels.prefsSet, prefs),
+  prefsPickDir: () => ipcRenderer.invoke(IpcChannels.prefsPickDir),
+  listFonts: () => ipcRenderer.invoke(IpcChannels.listFonts),
   apiSecretsInfo: () => ipcRenderer.invoke(IpcChannels.apiSecretsInfo),
   apiSecretSet: (scope, name, value) => ipcRenderer.invoke(IpcChannels.apiSecretSet, scope, name, value),
   apiSecretHas: (scope, name) => ipcRenderer.invoke(IpcChannels.apiSecretHas, scope, name),

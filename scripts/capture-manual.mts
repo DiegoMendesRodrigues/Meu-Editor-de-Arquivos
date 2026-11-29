@@ -199,7 +199,7 @@ function startFakeOllama(answer: string): Promise<{ port: number; close(): void 
 
 const OUT = resolve('docs/manual')
 let API_PORT = 0
-const MENU = { file: 0, edit: 1, search: 2, view: 3, encoding: 4, language: 5, tools: 6, account: 7, help: 8 }
+const MENU = { file: 0, edit: 1, search: 2, view: 3, encoding: 4, language: 5, tools: 6, preferences: 7, help: 8 }
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
 
@@ -455,6 +455,19 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.getByRole('menuitem', { name: t('menu.help.about') }).click()
     await shotDialog(page, img('s15-about'))
 
+    // --- Preferências: menu, Preferências, Configurações de estilos e Mapeador de atalhos do teclado
+    await shotMenu(page, img('s28-menu-preferences'), MENU.preferences)
+    await page.locator('nav button').nth(MENU.preferences).click()
+    await page.getByRole('menuitem', { name: t('menu.prefs.preferences'), exact: true }).click()
+    await shotDialog(page, img('s29-preferences'))
+    await page.locator('nav button').nth(MENU.preferences).click()
+    await page.getByRole('menuitem', { name: t('menu.prefs.styles') }).click()
+    await page.getByRole('dialog').getByRole('option').nth(1).waitFor({ state: 'attached' })
+    await shotDialog(page, img('s30-styles'))
+    await page.locator('nav button').nth(MENU.preferences).click()
+    await page.getByRole('menuitem', { name: t('menu.prefs.keymap') }).click()
+    await shotDialog(page, img('s31-keymap'))
+
     // --- Cliente de API: requisição enviada a um servidor HTTP local (respostas fixas, sem internet) e um ambiente
     // O painel inferior (da captura da busca) cobriria a resposta.
     const closePanel = page.getByRole('button', { name: t('bottom.close'), exact: true })
@@ -495,8 +508,8 @@ async function captureLocale(locale: Locale): Promise<void> {
 
     // --- Conta e nuvem (API de teste em memória)
     // Primeiro acesso: o aplicativo pede o endereço do servidor; depois mostra a tela de entrada.
-    await page.locator('nav button').nth(MENU.account).click()
-    await page.getByRole('menuitem', { name: t('menu.account.signIn') }).click()
+    await page.locator('nav button').nth(MENU.preferences).click()
+    await page.getByRole('menuitem', { name: t('menu.prefs.signIn') }).click()
     await page.getByRole('dialog').getByLabel(t('account.serverUrl'), { exact: true }).fill(`http://localhost:${API_PORT}`)
     await shot(page, img('s16a-account-server'), page.getByRole('dialog'))
     await page.getByRole('dialog').getByRole('button', { name: t('account.submit.server') }).click()
@@ -523,7 +536,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.getByRole('menuitem', { name: t('menu.file.openCloud') }).click()
     await page.getByRole('tree', { name: t('cloud.list') }).getByRole('treeitem').first().waitFor()
     await shotDialog(page, img('s17-cloud-open'))
-    await page.locator('nav button').nth(MENU.account).click()
+    await page.locator('nav button').nth(MENU.preferences).click()
     await page.getByRole('menuitem', { name: new RegExp(demo.user.name) }).click()
     await shotDialog(page, img('s18-account-profile'))
 

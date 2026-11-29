@@ -6,21 +6,19 @@ export type NewType = {
   name: string
   /** Nome traduzível (quando existe, substitui `name`). */
   nameKey?: MessageKey
-  /** Também aparece em Arquivo → Novo (o botão "Novo" mostra todos). */
-  inMenu?: boolean
 }
 
 /** Tipos de documento oferecidos no botão "Novo": primeiro os sem seção, depois as seções. */
 export const NEW_TYPES: NewType[] = [
   { ext: 'md', name: 'Markdown' },
   { ext: 'markdown', name: 'Markdown' },
-  { ext: 'txt', name: 'text', nameKey: 'newType.txt', inMenu: true },
+  { ext: 'txt', name: 'text', nameKey: 'newType.txt' },
   { ext: 'log', name: 'log', nameKey: 'newType.log' },
   { ext: 'tex', name: 'LaTeX' },
-  { ext: 'apireq', name: 'API', nameKey: 'newType.apireq', inMenu: true },
-  { ext: 'apienv', name: 'API environment', nameKey: 'newType.apienv', inMenu: true },
-  { ext: 'apiws', name: 'WebSocket', nameKey: 'newType.apiws', inMenu: true },
-  { ext: 'apigrpc', name: 'gRPC', nameKey: 'newType.apigrpc', inMenu: true }
+  { ext: 'apireq', name: 'API', nameKey: 'newType.apireq' },
+  { ext: 'apienv', name: 'API environment', nameKey: 'newType.apienv' },
+  { ext: 'apiws', name: 'WebSocket', nameKey: 'newType.apiws' },
+  { ext: 'apigrpc', name: 'gRPC', nameKey: 'newType.apigrpc' }
 ]
 
 export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
@@ -56,7 +54,7 @@ export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
       { ext: 'pas', name: 'Pascal' },
       { ext: 'php', name: 'PHP' },
       { ext: 'pl', name: 'Perl' },
-      { ext: 'py', name: 'Python', inMenu: true },
+      { ext: 'py', name: 'Python' },
       { ext: 'r', name: 'R' },
       { ext: 'rb', name: 'Ruby' },
       { ext: 'rs', name: 'Rust' },
@@ -113,7 +111,7 @@ export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
       { ext: 'liquid', name: 'Liquid' },
       { ext: 'proto', name: 'Protocol Buffers' },
       { ext: 'pug', name: 'Pug' },
-      { ext: 'sql', name: 'SQL', inMenu: true },
+      { ext: 'sql', name: 'SQL' },
       { ext: 'tf', name: 'Terraform' },
       { ext: 'toml', name: 'TOML' },
       { ext: 'twig', name: 'Twig' },
@@ -123,5 +121,9 @@ export const NEW_TYPE_GROUPS: { titleKey: MessageKey; types: NewType[] }[] = [
   }
 ]
 
-/** Tipos de Arquivo → Novo (além do Markdown, que é o "Novo" padrão). */
-export const MENU_NEW_TYPES: NewType[] = [...NEW_TYPES, ...NEW_TYPE_GROUPS.flatMap((g) => g.types)].filter((type) => type.inMenu)
+/** Tipos do Cliente de API (submenu Arquivo → Novo - Cliente de API). */
+export const API_NEW_TYPES: NewType[] = NEW_TYPES.filter((type) => type.ext.startsWith('api'))
+
+/** Texto do tipo no botão "Novo" e nos submenus de Arquivo: ".py (Python)". */
+export const newTypeLabel = (type: NewType, t: (key: MessageKey) => string): string =>
+  `.${type.ext} (${type.nameKey ? t(type.nameKey) : type.name})`

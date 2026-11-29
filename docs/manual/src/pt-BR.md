@@ -20,8 +20,8 @@ O que você encontra nele:
 
 ![Tela principal do aplicativo com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
-1. **Barra de menus** (no alto): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados. Os botões de formatação aparecem quando o documento é Markdown. No lado direito ficam as **bandeiras dos idiomas** e o botão que alterna entre visualizar e editar.
+1. **Barra de menus** (no alto): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
+2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. No lado direito ficam as **bandeiras dos idiomas** e o botão que alterna entre visualizar e editar.
 3. **Barra lateral** (à esquerda): os documentos abertos, o explorador da pasta aberta e os arquivos recentes. Para ocultá-la ou exibi-la, use **Ctrl+Shift+B**.
 4. **Abas**: cada documento tem uma aba. Um ponto (●) ao lado do nome indica que há alterações ainda não gravadas no arquivo. **Ctrl+Tab** passa para a próxima aba e **Ctrl+Shift+Tab** volta para a anterior.
 5. **Área de edição**: onde você lê e escreve.
@@ -32,7 +32,7 @@ O que você encontra nele:
 
 ![Botão Novo com a seta que lista os tipos de documento](img/s02-new-menu.png)
 
-- **Novo documento:** clique em **{{toolbar.new}}** ou use **Ctrl+N**. O documento novo é Markdown (.md). Clique na **seta ao lado do botão** para criar um documento de outro tipo: .md (Markdown), .txt (texto), .py (Python) ou .sql (SQL).
+- **Novo documento:** clique em **{{toolbar.new}}** ou use **Ctrl+N**. O documento novo é Markdown (.md). Clique na **seta ao lado do botão** para criar um documento de outro tipo: os mais usados ficam no próprio menu e os demais nas seções {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} e {{newGroup.data}}. O menu **{{menu.file}}** traz as mesmas opções: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** e os submenus **Novo - {{newGroup.code}}**, **Novo - {{newGroup.scripts}}**, **Novo - {{newGroup.web}}**, **Novo - {{newGroup.data}}** e **Novo - {{newGroup.api}}**.
 - **Abrir arquivos:** **{{menu.file}} → {{menu.file.open}}** ou **Ctrl+O**. Você pode escolher vários arquivos de uma vez. O limite é de 50 MB por arquivo.
 - **Abrir uma pasta:** **{{menu.file}} → {{menu.file.openFolder}}** ou **Ctrl+Shift+K**. A pasta aparece no explorador, na barra lateral, e um clique em um arquivo o abre. Use **{{menu.file.closeFolder}}** para fechá-la.
 - **Arquivos recentes:** os últimos arquivos que você usou ficam na lista **Recentes**, na barra lateral. Clique em um deles para abri-lo de novo.
@@ -67,6 +67,10 @@ As áreas da barra lateral ({{sidebar.openDocs}}, {{sidebar.recent}}, as do Clie
 Ao **fechar o aplicativo**, nada é perguntado e nada é descartado. Quando você abrir de novo, as abas, a pasta e o texto ainda não salvo voltam como estavam. Salve quando quiser gravar no arquivo de verdade.
 
 Ao **fechar uma aba** que tem alterações, o aplicativo pergunta se você quer salvar, não salvar ou cancelar. Duas observações: o histórico de desfazer (Ctrl+Z) não é guardado entre uma abertura e outra, e a recuperação automática guarda até 100 MB de texto não salvo.
+
+### Imprimir
+
+**{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) abre a janela de impressão do sistema, onde você escolhe a impressora (ou um PDF), as páginas, a orientação e as margens. Um documento Markdown na visualização formatada sai formatado, como aparece na tela; os demais documentos, e o Markdown no modo de edição do texto, saem com o realce de sintaxe e os números de linha. A impressão é sempre no tema claro, com o nome do arquivo no alto da primeira página e o número da página no rodapé (por exemplo, 2 / 5).
 
 ## 5. Editando texto
 
@@ -175,7 +179,7 @@ O Cliente de API serve para testar serviços na internet (APIs): você monta uma
 ### Abrir
 
 - Aperte **Ctrl+Shift+A**, ou use **{{menu.tools}} → {{menu.tools.apiSubmenu}} → {{menu.tools.apiClient}}**.
-- Ou use **{{menu.file}} → Novo arquivo de requisição de API (.apireq)**.
+- Ou use **{{menu.file}} → Novo - {{newGroup.api}} → .apireq ({{newType.apireq}})**.
 
 O documento abre no **{{apiClient.builder}}**. Para ver e editar o arquivo como texto (JSON), clique em **{{toolbar.editText}}**.
 
@@ -325,7 +329,7 @@ A codificação e a quebra de linha atuais aparecem na barra de status.
 
 ![Primeiro acesso: endereço do servidor](img/s16a-account-server.png)
 
-Com uma conta, você guarda arquivos na nuvem e os abre em outros computadores. Abra o menu **{{menu.account}}**.
+Com uma conta, você guarda arquivos na nuvem e os abre em outros computadores. Abra o menu **{{menu.preferences}}**.
 
 1. **Endereço do servidor:** na primeira vez, informe o endereço que sua empresa ou o administrador passou. Ele começa com `https://`.
 2. **Criar conta:** clique em **{{account.link.register}}**. O aplicativo abre a página de planos da nuvem no site, no mesmo idioma; escolha o plano (Gratuito ou pago) e cadastre e-mail, nome e uma senha com pelo menos 10 caracteres. A conta não é criada dentro do aplicativo.
@@ -336,7 +340,7 @@ Com uma conta, você guarda arquivos na nuvem e os abre em outros computadores. 
 
 ![Perfil do usuário](img/s18-account-profile.png)
 
-4. **Perfil:** em **{{menu.account}}**, abra o seu perfil para mudar o nome, trocar a senha ou sair da conta. Ao trocar a senha, os outros computadores precisam entrar de novo.
+4. **Perfil:** em **{{menu.preferences}}**, abra o seu perfil para mudar o nome, trocar a senha ou sair da conta. Ao trocar a senha, os outros computadores precisam entrar de novo.
 
 ![Lista de arquivos na nuvem](img/s17-cloud-open.png)
 
@@ -355,15 +359,52 @@ Se o mesmo documento for alterado em dois computadores antes de sincronizar, cad
 
 O aplicativo está disponível em **alemão, espanhol, francês, inglês, português (Brasil) e português (Portugal)**. Ele abre no idioma do seu sistema; se não houver tradução, abre em inglês. Para trocar, clique na bandeira do idioma, à esquerda do botão de visualização. A escolha vale na hora e fica guardada para a próxima vez. Este manual abre no idioma que estiver em uso.
 
-## 14. Atalhos de teclado
+## 14. Preferências
+
+![Menu Preferências](img/s28-menu-preferences.png)
+
+O menu **{{menu.preferences}}** reúne as configurações do aplicativo e a conta na nuvem. Tudo o que você muda vale na hora e fica guardado para a próxima vez.
+
+### Preferências
+
+![Janela Preferências](img/s29-preferences.png)
+
+Em **{{menu.preferences}} → {{menu.prefs.preferences}}**:
+
+- **{{prefs.language}}:** o idioma do aplicativo (o mesmo das bandeiras).
+- **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de status.
+- **{{prefs.iconColor}}:** a cor dos ícones da barra de ferramentas.
+- **{{prefs.dir}}:** a pasta em que as janelas Abrir e Salvar começam. **{{prefs.dir.document}}** usa a pasta do documento em uso; **{{prefs.dir.remember}}** volta à última pasta usada; **{{prefs.dir.custom}}** usa sempre a pasta escolhida em **{{prefs.dir.choose}}**.
+- **{{prefs.recent}}:** quantos arquivos aparecem em Arquivos recentes (de 0 a 20).
+- **{{prefs.autocomplete}}:** desmarque para o editor de código não sugerir palavras nem completar o que você digita.
+
+### Configurações de estilos
+
+![Janela Configurações de estilos](img/s30-styles.png)
+
+Em **{{menu.preferences}} → {{menu.prefs.styles}}** você escolhe a cor da fonte e a cor de fundo do editor (48 cores, ou **{{styles.default}}** para seguir o tema claro ou escuro), a fonte (as instaladas no computador), o tamanho da fonte (de 8 a 28) e as cores das abas: a não selecionada e a selecionada. O quadro de exemplo mostra o resultado. **{{styles.reset}}** volta tudo ao original.
+
+### Mapeador de atalhos do teclado
+
+![Janela Mapeador de atalhos do teclado](img/s31-keymap.png)
+
+Em **{{menu.preferences}} → {{menu.prefs.keymap}}** estão todos os comandos que podem ter atalho, inclusive os que ainda não têm.
+
+1. Procure o comando pelo nome ou pelo atalho na caixa de pesquisa.
+2. Clique no atalho (ou em **{{keymap.none}}**) e pressione as novas teclas. **Esc** cancela.
+3. Se as teclas já forem de outro comando, o aplicativo avisa: **{{keymap.replace}}** passa o atalho para este comando.
+
+O **×** remove o atalho e a seta circular volta ao atalho padrão. **{{keymap.resetAll}}** desfaz todas as trocas. Os menus, as dicas da barra de ferramentas e a janela de atalhos mostram sempre os atalhos em uso.
+
+## 15. Atalhos de teclado
 
 ![Janela de atalhos de teclado](img/s14-shortcuts.png)
 
-Para ver a lista dentro do aplicativo, abra **{{menu.help}} → {{menu.help.shortcuts}}**. Os atalhos disponíveis:
+Para ver a lista dentro do aplicativo, abra **{{menu.help}} → {{menu.help.shortcuts}}**; para trocar um atalho, use **{{menu.preferences}} → {{menu.prefs.keymap}}**. Os atalhos padrão:
 
 {{shortcuts}}
 
-## 15. Perguntas frequentes
+## 16. Perguntas frequentes
 
 **Fechei o aplicativo sem salvar. Perdi meu texto?**
 Não. O texto não salvo é guardado automaticamente e volta quando você abre o aplicativo de novo.
@@ -383,7 +424,7 @@ Confira o endereço do servidor e a conexão com a internet. Se a mensagem disse
 **Como vejo a versão do aplicativo?**
 Em **{{menu.help}} → {{menu.help.about}}**.
 
-## 16. Sobre e suporte
+## 17. Sobre e suporte
 
 ![Janela Sobre](img/s15-about.png)
 

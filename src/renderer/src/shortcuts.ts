@@ -1,7 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import type { MessageKey, Params } from '../../shared/i18n/index'
 
-/** Atalhos de teclado do aplicativo, agrupados, para a janela "Atalhos de teclado". */
+/** Atalhos padrão do aplicativo, agrupados, para o manual do usuário (a janela "Atalhos de teclado" usa os atuais, `keymap/`). */
 interface ShortcutGroup {
   title: string
   items: { keys: string; action: string }[]
@@ -17,10 +17,11 @@ export function shortcutGroups(t: Translate): ShortcutGroup[] {
         { keys: 'Ctrl+N', action: t('sc.newMd') },
         { keys: 'Ctrl+O', action: t('sc.openFiles') },
         { keys: 'Ctrl+Shift+K', action: t('sc.openFolder') },
-        { keys: 'Ctrl+Shift+O', action: t('menu.account.cloudFiles') },
+        { keys: 'Ctrl+Shift+O', action: t('menu.prefs.cloudFiles').replace('...', '') },
         { keys: 'Ctrl+S', action: t('toolbar.save') },
         { keys: 'Ctrl+Alt+S', action: t('menu.file.saveAs').replace('...', '') },
         { keys: 'Ctrl+Shift+S', action: t('menu.file.saveAll') },
+        { keys: 'Ctrl+P', action: t('menu.file.print').replace('...', '') },
         { keys: 'Ctrl+W', action: t('menu.file.closeTab') },
         { keys: 'Ctrl+Shift+T', action: t('menu.file.reopenClosed') },
         { keys: 'Ctrl+Tab', action: t('sc.nextTab') },
@@ -50,7 +51,7 @@ export function shortcutGroups(t: Translate): ShortcutGroup[] {
         { keys: 'Alt+Shift+L', action: t('menu.edit.removeEmpty') },
         { keys: 'Alt+Shift+T', action: t('menu.edit.trimBoth') },
         { keys: 'Alt+Shift+W', action: t('menu.edit.collapseSpaces') },
-        { keys: 'Shift+Alt+↑ / Shift+Alt+↓', action: t('sc.copyLine') },
+        { keys: 'Alt+Shift+↑ / Alt+Shift+↓', action: t('sc.copyLine') },
         { keys: 'Ctrl+Q', action: t('sc.comment') },
         { keys: 'Ctrl+U', action: t('menu.edit.caseLower') },
         { keys: 'Ctrl+Shift+U', action: t('menu.edit.caseUpper') },

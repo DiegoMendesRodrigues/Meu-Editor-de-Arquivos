@@ -8,15 +8,17 @@ import { IpcChannels } from '@shared/ipc'
 import { authorizeFile, isInside } from './access'
 import { handle } from './secure'
 
-/** Arquivos recentes, guardados em JSON na pasta de dados do usuário. */
-const MAX_RECENT = 15
+/** Arquivos recentes, guardados em JSON na pasta de dados do usuário (até 20; Preferências define o número). */
+const MAX_STORED = 20
+let maxRecent = 15
 let recent: string[] = []
 
 const storePath = (): string => join(app.getPath('userData'), 'recent-files.json')
 
 export async function loadRecent(): Promise<void> {
   try {
-    recent = z.array(z.string()).parse(JSON.parse(await readFile(storePath(), 'utf8'))).slice(0, MAX_RECENT)
+    recent = z.array(z.string()).parse(JSON.parse(await readFile(storePath(), 'utf8')))
+      .slice(0, MAX_STORED)
   } catch {
     recent = []
   }
@@ -36,7 +38,7 @@ const same = (a: string, b: string): boolean =>
   process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b
 
 export function addRecent(path: string): void {
-  recent = [path, ...recent.filter((p) => !same(p, path))].slice(0, MAX_RECENT)
+  recent = [path, ...recent.filter((p) => !same(p, path))].slice(0, Math.max(maxRecent, 1))
   void persist()
 }
 
@@ -53,8 +55,18 @@ export function renameRecent(oldPath: string, newPath: string): void {
   if (changed) void persist()
 }
 
+/** Preferências → Histórico de arquivos recentes (0 a 20). Com menos entradas, as mais antigas saem. */
+export function setRecentLimit(max: number): void {
+  maxRecent = max
+  if (recent.length > Math.max(max, 1)) {
+    recent = recent.slice(0, Math.max(max, 1))
+    void persist()
+  }
+}
+
 export function registerRecentHandlers(): void {
-  handle(IpcChannels.recentList, () => recent)
+  // Com 0, a lista não aparece (o último arquivo continua guardado só para a sessão e o Ctrl+Shift+T).
+  handle(IpcChannels.recentList, () => recent.slice(0, maxRecent))
   handle(IpcChannels.recentClear, async () => {
     recent = []
     await persist()

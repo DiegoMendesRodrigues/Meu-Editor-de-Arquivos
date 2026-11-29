@@ -22,7 +22,7 @@ When you close the app, nothing is lost: your documents come back just as you le
 
 ## What's new in this version
 
-Version 1.1.0: line ending conversion (Windows, Unix and Mac), uppercase, lowercase and sentence case, whitespace cleanup, full screen mode (F11), dark mode, an integrated terminal, auto format in each language's standard style, URL encoding, and MD5, SHA-1, SHA-256 and SHA-512 hashes. It also brings the local AI Assistant (Ollama), which chats, explains and writes code without sending anything to the internet, and the API Client, to test REST, GraphQL, SOAP, WebSocket and gRPC requests with environments, collections and tests.
+Version 1.2.0: document printing (Ctrl+P), with formatted Markdown and code with syntax highlighting and line numbers; line bookmarks (Ctrl+F2, F2 and Shift+F2) to cut, copy, paste, delete or invert the bookmarked lines; syntax highlighting for 26 more languages, such as Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL and Protocol Buffers; a File menu with new documents grouped by type; tab switching with Ctrl+Tab and reopening the last closed file with Ctrl+Shift+T; new commands to join, move, insert and split lines.
 
 ## Product features
 

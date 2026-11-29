@@ -127,7 +127,7 @@ test.describe('menu Ajuda', () => {
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('img')).toBeVisible()
     await expect(dialog.getByRole('heading', { name: 'Meu Editor de Arquivos', exact: true })).toBeVisible()
-    await expect(dialog).toContainText('Versão 1.1.0')
+    await expect(dialog).toContainText('Versão 1.2.0')
     await expect(dialog).not.toContainText('Informações sobre o aplicativo')
     const link = dialog.getByRole('link', { name: 'Diego Mendes Rodrigues' })
     await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/diegomendesrodrigues/')
@@ -140,7 +140,7 @@ test.describe('menu Ajuda', () => {
     await page.getByRole('menuitem', { name: 'Atalhos de teclado' }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toContainText('Ctrl+Shift+B')
-    await expect(dialog).toContainText('Mostrar ou ocultar a barra lateral')
+    await expect(dialog).toContainText('Barra lateral')
     await expect(dialog).toContainText('Ctrl+S')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
@@ -562,8 +562,8 @@ async function signInToTestApi(
   const store = createMemoryStore()
   const api = buildApp({ store, mailer: { async sendPasswordReset() {} } })
   const address = await api.listen({ port: 0, host: '127.0.0.1' })
-  await page.getByRole('button', { name: pt('menu.account'), exact: true }).click()
-  await page.getByRole('menuitem', { name: pt('menu.account.signIn') }).click()
+  await page.getByRole('button', { name: pt('menu.preferences'), exact: true }).click()
+  await page.getByRole('menuitem', { name: pt('menu.prefs.signIn') }).click()
   await page.getByLabel(pt('account.serverUrl'), { exact: true }).fill(address.replace('127.0.0.1', 'localhost'))
   await page.getByRole('dialog').getByRole('button', { name: pt('account.submit.server') }).click()
   // O aplicativo não cria contas (isso é feito no site): a conta de teste é criada direto na API.
@@ -972,7 +972,8 @@ test.describe('Cliente de API (fase 0)', () => {
     await page.getByRole('menuitem', { name: /Cliente de API/ }).click()
     await expect(page.getByTestId('api-request')).toBeVisible()
     await page.getByRole('button', { name: 'Arquivo' }).click()
-    await page.getByRole('menuitem', { name: 'Novo arquivo de requisição de API (.apireq)' }).click()
+    await page.getByRole('menuitem', { name: 'Novo - Cliente de API' }).hover()
+    await page.getByRole('menuitem', { name: '.apireq (arquivo de requisição de API)' }).click()
     await expect(docTab(page)).toContainText('Sem título 3.apireq')
   })
 
@@ -1085,5 +1086,161 @@ test.describe('marcadores', () => {
     await expect(page.locator('.view-lines')).toContainText('primeira laranja')
     await expect(page.locator('.mea-bookmark')).toHaveCount(0)
     await expect.poll(lerArea).toBe('banana')
+  })
+})
+
+test.describe('menu Arquivo', () => {
+  test('os itens de Novo vêm antes de Abrir, com os submenus do botão Novo', async ({ page }) => {
+    await page.getByRole('button', { name: 'Arquivo' }).click()
+    const items = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
+    // O texto de cada item traz o atalho no fim: compara só o nome.
+    const labels = ['Novo (.md)', 'Novo (.txt)', 'Novo - Programação', 'Novo - Scripts', 'Novo - Web', 'Novo - Dados e configuração', 'Novo - Cliente de API', 'Abrir...']
+    expect(items.slice(0, 8).map((text, i) => text.startsWith(labels[i]!))).toEqual(labels.map(() => true))
+    // Um espaçador separa os itens de Novo de "Abrir...".
+    const separatorBeforeOpen = await page
+      .getByRole('menuitem', { name: /^Abrir\.\.\./ })
+      .evaluate((el) => el.previousElementSibling?.getAttribute('role'))
+    expect(separatorBeforeOpen).toBe('separator')
+    await expect(page.getByRole('menuitem', { name: /^Imprimir/ })).not.toHaveAttribute('data-disabled', '')
+
+    for (const [submenu, item, tab] of <[string, string, string][]>[
+      ['Novo - Programação', '.py (Python)', 'Sem título 2.py'],
+      ['Novo - Scripts', '.ps1 (PowerShell)', 'Sem título 3.ps1'],
+      ['Novo - Web', '.html (HTML)', 'Sem título 4.html'],
+      ['Novo - Dados e configuração', '.yaml (YAML)', 'Sem título 5.yaml'],
+      ['Novo - Cliente de API', '.apienv (ambiente de API)', 'Sem título 6.apienv']
+    ]) {
+      if (submenu !== 'Novo - Programação') await page.getByRole('button', { name: 'Arquivo' }).click()
+      await page.getByRole('menuitem', { name: submenu }).hover()
+      await page.getByRole('menuitem', { name: item, exact: true }).click()
+      await expect(page.getByRole('tab', { selected: true })).toContainText(tab)
+    }
+    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('menuitem', { name: /^Novo \(\.txt\)/ }).click()
+    await expect(page.getByRole('tab', { selected: true })).toContainText('Sem título 7.txt')
+  })
+
+  test('Imprimir (Ctrl+P e menu) manda o documento para a janela de impressão: Markdown formatado e código numerado', async ({ app, page, workspace }) => {
+    // Troca a janela de impressão do sistema por uma que guarda a página impressa e responde "impresso".
+    await app.evaluate(({ webContents }) => {
+      const g = globalThis as unknown as { printed: string[] }
+      g.printed = []
+      const proto = Object.getPrototypeOf(webContents.getAllWebContents()[0]) as { print: unknown }
+      proto.print = function (this: Electron.WebContents, _opts: unknown, cb: (ok: boolean, reason: string) => void) {
+        const fs = process.getBuiltinModule('node:fs')
+        const { fileURLToPath } = process.getBuiltinModule('node:url')
+        g.printed.push(fs.readFileSync(fileURLToPath(this.getURL()), 'utf8'))
+        cb(true, '')
+      }
+    })
+    const printed = (): Promise<string[]> => app.evaluate(() => (globalThis as unknown as { printed: string[] }).printed)
+
+    // Markdown na visualização formatada (Ctrl+Shift+E alterna) sai formatado.
+    await page.locator('.monaco-editor').click()
+    await page.keyboard.type('# Título impresso')
+    await page.keyboard.press('Control+Shift+E')
+    await expect(page.locator('.ProseMirror h1')).toContainText('Título impresso')
+    await page.keyboard.press('Control+P')
+    await expect.poll(async () => (await printed()).length).toBe(1)
+    const md = (await printed())[0]!
+    expect(md).toContain('<h1>Título impresso</h1>')
+    expect(md).toContain("default-src 'none'")
+    expect(md).not.toMatch(/<script/i)
+
+    await stubOpenDialog(app, [workspace.file('notas.txt')])
+    await page.keyboard.press('Control+O')
+    await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+    await page.getByRole('button', { name: 'Arquivo' }).click()
+    await page.getByRole('menuitem', { name: /^Imprimir/ }).click()
+    await expect.poll(async () => (await printed()).length).toBe(2)
+    const txt = (await printed())[1]!
+    expect(txt).toContain('<title>notas.txt</title>')
+    expect(txt).toMatch(/<span class="n">1<\/span><span class="c">.*primeira.*laranja/)
+    expect(txt).toContain('<span class="n">2</span>')
+  })
+})
+
+test.describe('menu Preferências', () => {
+  test('o menu tem os itens pedidos e a barra de ferramentas os botões novos', async ({ page }) => {
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
+    const items = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
+    const labels = ['Preferências...', 'Configurações de estilos...', 'Mapeador de atalhos do teclado...', 'Entrar ou criar conta...', 'Arquivos armazenados na nuvem...', 'Gerenciar assinatura...']
+    expect(items.map((text, i) => text.startsWith(labels[i]!))).toEqual(labels.map(() => true))
+    await page.keyboard.press('Escape')
+
+    const names = await page.locator('.mea-toolbar-icon').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''))
+    const start = names.findIndex((n) => n.startsWith('Salvar ('))
+    expect(names.slice(start, start + 12)).toEqual([
+      'Salvar (Ctrl+S)',
+      'Salvar todos (Ctrl+Shift+S)',
+      'Fechar (Ctrl+W)',
+      'Fechar todos',
+      'Imprimir (Ctrl+P)',
+      'Recortar (Ctrl+X)',
+      'Copiar (Ctrl+C)',
+      'Colar (Ctrl+V)',
+      'Aumentar fonte (Ctrl++)',
+      'Diminuir fonte (Ctrl+-)',
+      'Tamanho padrão da fonte (Ctrl+0)',
+      'Desfazer (Ctrl+Z)'
+    ])
+  })
+
+  test('Preferências: oculta a barra de status, guarda o número de recentes e o autocompletar', async ({ page }) => {
+    await expect(page.locator('footer')).toBeVisible()
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
+    await page.getByRole('menuitem', { name: /^Preferências\.\.\./ }).click()
+    const dialog = page.getByRole('dialog', { name: 'Preferências' })
+    await dialog.getByLabel('Ocultar').check()
+    await expect(page.locator('footer')).toHaveCount(0)
+    await dialog.getByLabel('Número máximo de entradas').selectOption('5')
+    await dialog.getByLabel(/^Habilitar que seja executada a função de autocompletar/).uncheck()
+    await dialog.getByLabel('Azul').check()
+    await expect(page.locator('html')).toHaveAttribute('data-icon-color', '')
+    await dialog.getByRole('button', { name: 'Fechar' }).last().click()
+
+    const saved = await page.evaluate(() => (window as unknown as { api: { prefsGet(): Promise<Record<string, unknown>> } }).api.prefsGet())
+    expect(saved).toMatchObject({ statusBarHidden: true, recentMax: 5, autocomplete: false, iconColor: 'blue' })
+  })
+
+  test('Configurações de estilos: cores do editor e das abas', async ({ page }) => {
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
+    await page.getByRole('menuitem', { name: /^Configurações de estilos/ }).click()
+    const dialog = page.getByRole('dialog', { name: 'Configurações de estilos' })
+    await dialog.getByRole('radiogroup', { name: 'Cor de fundo' }).getByRole('radio', { name: '#000000' }).click()
+    await dialog.getByRole('radiogroup', { name: 'Cor da fonte' }).getByRole('radio', { name: '#ffffff' }).click()
+    await dialog.getByRole('radiogroup', { name: 'Aba selecionada' }).getByRole('radio').nth(20).click()
+    await dialog.getByLabel('Tamanho da fonte').selectOption('20')
+    await dialog.getByRole('button', { name: 'Fechar' }).last().click()
+    await expect(page.locator('html')).toHaveAttribute('data-editor-bg', '')
+    const bg = await page.locator('.monaco-editor .monaco-editor-background').first().evaluate((el) => getComputedStyle(el).backgroundColor)
+    expect(bg).toBe('rgb(0, 0, 0)')
+    const tabBg = await page.locator('[role=tab][aria-selected=true]').first().evaluate((el) => (el as HTMLElement).style.backgroundColor)
+    expect(tabBg).not.toBe('')
+  })
+
+  test('Mapeador de atalhos: define um atalho novo e avisa quando já é usado', async ({ page }) => {
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
+    await page.getByRole('menuitem', { name: /^Mapeador de atalhos do teclado/ }).click()
+    const dialog = page.getByRole('dialog', { name: 'Mapeador de atalhos do teclado' })
+    await dialog.getByRole('searchbox').fill('Novo (.txt)')
+    const row = dialog.locator('[data-command="file.newTxt"]')
+    await expect(row.getByRole('button').first()).toHaveText('Clique para definir')
+    await row.getByRole('button').first().click()
+    await page.keyboard.press('Control+Alt+N')
+    await expect(row.getByRole('button').first()).toHaveText('Ctrl+Alt+N')
+
+    // Atalho de outro comando: pergunta antes de substituir.
+    await row.getByRole('button').first().click()
+    await page.keyboard.press('Control+O')
+    await expect(dialog.getByRole('alert')).toContainText('Ctrl+O já é usado por: Abrir')
+    await dialog.getByRole('button', { name: 'Cancelar' }).click()
+    await expect(row.getByRole('button').first()).toHaveText('Ctrl+Alt+N')
+    await dialog.getByRole('button', { name: 'Fechar' }).last().click()
+
+    await page.keyboard.press('Control+Alt+N')
+    await expect(page.getByRole('tab', { name: /Sem título 2\.txt/ })).toBeVisible()
+    await page.getByRole('button', { name: 'Arquivo', exact: true }).click()
+    await expect(page.getByRole('menuitem', { name: /^Novo \(\.txt\)/ })).toContainText('Ctrl+Alt+N')
   })
 })

@@ -20,8 +20,8 @@ Ce que vous y trouverez :
 
 ![Écran principal avec un dossier ouvert et un document Markdown](img/s01-main.png)
 
-1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} et {{menu.help}}.
-2. **Barre d'outils** : raccourcis vers les commandes les plus courantes. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouvent les **drapeaux des langues** et le bouton qui alterne entre l'aperçu et la modification.
+1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} et {{menu.help}}.
+2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouvent les **drapeaux des langues** et le bouton qui alterne entre l'aperçu et la modification.
 3. **Barre latérale** (à gauche) : les documents ouverts, l'explorateur du dossier ouvert et vos fichiers récents. Pour la masquer ou l'afficher, utilisez **Ctrl+Shift+B**.
 4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier. **Ctrl+Tab** passe à l'onglet suivant et **Ctrl+Shift+Tab** revient au précédent.
 5. **Zone d'édition** : c'est là que vous lisez et écrivez.
@@ -32,7 +32,7 @@ Ce que vous y trouverez :
 
 ![Le bouton Nouveau avec la flèche qui liste les types de document](img/s02-new-menu.png)
 
-- **Nouveau document :** cliquez sur **{{toolbar.new}}** ou appuyez sur **Ctrl+N**. Un nouveau document est en Markdown (.md). La **flèche à côté du bouton** permet de créer un autre type : .md (Markdown), .txt (texte), .py (Python) ou .sql (SQL).
+- **Nouveau document :** cliquez sur **{{toolbar.new}}** ou appuyez sur **Ctrl+N**. Un nouveau document est en Markdown (.md). La **flèche à côté du bouton** permet de créer un autre type : les plus utilisés sont dans le menu lui-même et les autres dans les sections {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} et {{newGroup.data}}. Le menu **{{menu.file}}** propose les mêmes options : **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** et les sous-menus **Nouveau - {{newGroup.code}}**, **Nouveau - {{newGroup.scripts}}**, **Nouveau - {{newGroup.web}}**, **Nouveau - {{newGroup.data}}** et **Nouveau - {{newGroup.api}}**.
 - **Ouvrir des fichiers :** **{{menu.file}} → {{menu.file.open}}** ou **Ctrl+O**. Vous pouvez en choisir plusieurs à la fois. La limite est de 50 Mo par fichier.
 - **Ouvrir un dossier :** **{{menu.file}} → {{menu.file.openFolder}}** ou **Ctrl+Shift+K**. Le dossier apparaît dans l'explorateur de la barre latérale, et un clic sur un fichier l'ouvre. Utilisez **{{menu.file.closeFolder}}** pour le fermer.
 - **Fichiers récents :** les derniers fichiers utilisés figurent dans la liste **Récents** de la barre latérale. Cliquez sur l'un d'eux pour le rouvrir.
@@ -67,6 +67,10 @@ Les zones de la barre latérale ({{sidebar.openDocs}}, {{sidebar.recent}}, celle
 Quand vous **fermez l'application**, elle ne pose aucune question et ne supprime rien. À la prochaine ouverture, les onglets, le dossier et le texte non enregistré reviennent tels quels. Enregistrez quand vous voulez écrire dans le véritable fichier.
 
 Quand vous **fermez un onglet** contenant des modifications, l'application demande s'il faut enregistrer, ne pas enregistrer ou annuler. Deux remarques : l'historique d'annulation (Ctrl+Z) n'est pas conservé d'une session à l'autre, et la récupération automatique conserve jusqu'à 100 Mo de texte non enregistré.
+
+### Imprimer
+
+**{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) ouvre la fenêtre d'impression du système, où vous choisissez l'imprimante (ou un PDF), les pages, l'orientation et les marges. Un document Markdown dans la vue mise en forme s'imprime mis en forme, comme à l'écran ; les autres documents, et le Markdown en mode d'édition du texte, s'impriment avec la coloration syntaxique et les numéros de ligne. L'impression utilise toujours le thème clair, avec le nom du fichier en haut de la première page et le numéro de page en pied de page (par exemple, 2 / 5).
 
 ## 5. Modifier du texte
 
@@ -175,7 +179,7 @@ Le Client d'API sert à tester des services sur internet (API) : vous construise
 ### Ouvrir
 
 - Appuyez sur **Ctrl+Shift+A**, ou utilisez **{{menu.tools}} → {{menu.tools.apiSubmenu}} → {{menu.tools.apiClient}}**.
-- Ou utilisez **{{menu.file}} → Nouveau fichier de requête API (.apireq)**.
+- Ou utilisez **{{menu.file}} → Nouveau - {{newGroup.api}} → .apireq ({{newType.apireq}})**.
 
 Le document s'ouvre dans le **{{apiClient.builder}}**. Pour voir et modifier le fichier sous forme de texte (JSON), cliquez sur **{{toolbar.editText}}**.
 
@@ -325,7 +329,7 @@ Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **
 
 ![Premier accès : adresse du serveur](img/s16a-account-server.png)
 
-Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'autres ordinateurs. Ouvrez le menu **{{menu.account}}**.
+Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'autres ordinateurs. Ouvrez le menu **{{menu.preferences}}**.
 
 1. **Adresse du serveur :** la première fois, saisissez l'adresse que votre entreprise ou votre administrateur vous a communiquée. Elle commence par `https://`.
 2. **Créer un compte :** cliquez sur **{{account.link.register}}**. L'application ouvre la page des offres cloud du site, dans la même langue ; choisissez l'offre (Gratuito ou payante) et renseignez votre e-mail, votre nom et un mot de passe d'au moins 10 caractères. Le compte n'est pas créé dans l'application.
@@ -336,7 +340,7 @@ Avec un compte, vous conservez des fichiers dans le cloud et les ouvrez sur d'au
 
 ![Profil de l'utilisateur](img/s18-account-profile.png)
 
-4. **Profil :** dans **{{menu.account}}**, ouvrez votre profil pour changer le nom, changer le mot de passe ou vous déconnecter. Quand vous changez le mot de passe, vos autres ordinateurs doivent se reconnecter.
+4. **Profil :** dans **{{menu.preferences}}**, ouvrez votre profil pour changer le nom, changer le mot de passe ou vous déconnecter. Quand vous changez le mot de passe, vos autres ordinateurs doivent se reconnecter.
 
 ![Liste des fichiers dans le cloud](img/s17-cloud-open.png)
 
@@ -355,15 +359,52 @@ Si le même document est modifié sur deux ordinateurs avant la synchronisation,
 
 L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour changer, cliquez sur le drapeau de la langue, à gauche du bouton d'aperçu. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
 
-## 14. Raccourcis clavier
+## 14. Préférences
+
+![Menu Préférences](img/s28-menu-preferences.png)
+
+Le menu **{{menu.preferences}}** regroupe les paramètres de l'application et le compte dans le cloud. Chaque changement s'applique tout de suite et est conservé pour la prochaine fois.
+
+### Préférences
+
+![Fenêtre Préférences](img/s29-preferences.png)
+
+Dans **{{menu.preferences}} → {{menu.prefs.preferences}}** :
+
+- **{{prefs.language}} :** la langue de l'application (la même que les drapeaux).
+- **{{prefs.statusBar}} :** cochez **{{prefs.statusBar.hide}}** pour cacher la barre d'état.
+- **{{prefs.iconColor}} :** la couleur des icônes de la barre d'outils.
+- **{{prefs.dir}} :** le dossier où s'ouvrent les fenêtres Ouvrir et Enregistrer. **{{prefs.dir.document}}** utilise le dossier du document en cours ; **{{prefs.dir.remember}}** revient au dernier dossier utilisé ; **{{prefs.dir.custom}}** utilise toujours le dossier choisi avec **{{prefs.dir.choose}}**.
+- **{{prefs.recent}} :** combien de fichiers apparaissent dans Fichiers récents (de 0 à 20).
+- **{{prefs.autocomplete}} :** décochez-la pour que l'éditeur de code ne propose plus de mots et ne complète plus ce que vous tapez.
+
+### Paramètres de style
+
+![Fenêtre Paramètres de style](img/s30-styles.png)
+
+Dans **{{menu.preferences}} → {{menu.prefs.styles}}**, vous choisissez la couleur du texte et la couleur de fond de l'éditeur (48 couleurs, ou **{{styles.default}}** pour suivre le thème clair ou sombre), la police (celles installées sur l'ordinateur), la taille de la police (de 8 à 28) et les couleurs des onglets : non sélectionné et sélectionné. Le cadre d'exemple montre le résultat. **{{styles.reset}}** remet tout comme avant.
+
+### Mappeur de raccourcis clavier
+
+![Fenêtre Mappeur de raccourcis clavier](img/s31-keymap.png)
+
+**{{menu.preferences}} → {{menu.prefs.keymap}}** liste toutes les commandes qui peuvent avoir un raccourci, y compris celles qui n'en ont pas encore.
+
+1. Cherchez la commande par son nom ou par son raccourci dans la zone de recherche.
+2. Cliquez sur le raccourci (ou sur **{{keymap.none}}**) et appuyez sur les nouvelles touches. **Échap** annule.
+3. Si les touches appartiennent déjà à une autre commande, l'application vous prévient : **{{keymap.replace}}** donne le raccourci à cette commande.
+
+Le **×** supprime le raccourci et la flèche circulaire rétablit celui par défaut. **{{keymap.resetAll}}** annule tous les changements. Les menus, les infobulles de la barre d'outils et la fenêtre des raccourcis affichent toujours les raccourcis en usage.
+
+## 15. Raccourcis clavier
 
 ![Fenêtre des raccourcis clavier](img/s14-shortcuts.png)
 
-Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.shortcuts}}**. Les raccourcis disponibles :
+Pour voir la liste dans l'application, ouvrez **{{menu.help}} → {{menu.help.shortcuts}}** ; pour changer un raccourci, utilisez **{{menu.preferences}} → {{menu.prefs.keymap}}**. Les raccourcis par défaut :
 
 {{shortcuts}}
 
-## 15. Questions fréquentes
+## 16. Questions fréquentes
 
 **J'ai fermé l'application sans enregistrer. Ai-je perdu mon texte ?**
 Non. Le texte non enregistré est conservé automatiquement et revient quand vous rouvrez l'application.
@@ -383,7 +424,7 @@ Vérifiez l'adresse du serveur et la connexion internet. Si le message indique q
 **Comment voir la version de l'application ?**
 Dans **{{menu.help}} → {{menu.help.about}}**.
 
-## 16. À propos et assistance
+## 17. À propos et assistance
 
 ![Fenêtre À propos](img/s15-about.png)
 

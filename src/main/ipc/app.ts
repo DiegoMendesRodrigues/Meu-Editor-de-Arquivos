@@ -1,7 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { createHash } from 'node:crypto'
 import { BrowserWindow, clipboard, nativeTheme, shell } from 'electron'
-import { HASH_ALGORITHMS, IpcChannels, type AppInfo, type UpdateInfo } from '@shared/ipc'
+import { EDIT_COMMANDS, HASH_ALGORITHMS, IpcChannels, type AppInfo, type UpdateInfo } from '@shared/ipc'
 import { z } from 'zod'
 import { LOCALES, type Locale } from '@shared/i18n'
 import { currentLocale, setMainLocale } from '../i18n'
@@ -102,6 +102,13 @@ export function registerAppHandlers(): void {
 
   handle(IpcChannels.copyText, (_e, text: unknown) => clipboard.writeText(textSchema.parse(text)))
   handle(IpcChannels.readClipboardText, () => clipboard.readText())
+  // Recortar/copiar/colar da barra de ferramentas: o próprio Chromium age no elemento com foco.
+  handle(IpcChannels.editCommand, (e, raw: unknown) => {
+    const command = z.enum(EDIT_COMMANDS).parse(raw)
+    if (command === 'cut') e.sender.cut()
+    else if (command === 'copy') e.sender.copy()
+    else e.sender.paste()
+  })
 
   handle(IpcChannels.closeWindow, (e) => {
     const win = BrowserWindow.fromWebContents(e.sender)

@@ -22,7 +22,7 @@ Beim Schließen der Anwendung geht nichts verloren: Die Dokumente sind beim näc
 
 ## Neuerungen in dieser Version
 
-Version 1.1.0: Umwandlung der Zeilenenden (Windows, Unix und Mac), Groß-/Kleinschreibung und Satzanfang, Leerzeichen-Bereinigung, Vollbildmodus (F11), dunkler Modus, integriertes Terminal, automatische Formatierung im Stil jeder Sprache, URL-Kodierung sowie MD5-, SHA-1-, SHA-256- und SHA-512-Hashes. Neu sind außerdem der lokale KI-Assistent (Ollama), der chattet, erklärt und Code schreibt, ohne etwas ins Internet zu senden, und der API-Client zum Testen von REST-, GraphQL-, SOAP-, WebSocket- und gRPC-Anfragen mit Umgebungen, Sammlungen und Tests.
+Version 1.2.0: Drucken von Dokumenten (Strg+P), mit formatiertem Markdown und Code mit Syntaxhervorhebung und Zeilennummern; Zeilen-Lesezeichen (Strg+F2, F2 und Umschalt+F2) zum Ausschneiden, Kopieren, Einfügen, Löschen oder Umkehren der markierten Zeilen; Syntaxhervorhebung für 26 weitere Sprachen, etwa Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL und Protocol Buffers; Menü Datei mit neuen Dokumenten nach Typ gruppiert; Tabwechsel mit Strg+Tab und erneutes Öffnen der zuletzt geschlossenen Datei mit Strg+Umschalt+T; neue Befehle zum Verbinden, Verschieben, Einfügen und Teilen von Zeilen.
 
 ## Produktfunktionen
 

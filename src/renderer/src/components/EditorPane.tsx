@@ -25,6 +25,8 @@ import { useLocale, useT } from '@/i18n'
 import { monacoSpeaks } from '@/editor/monacoNls'
 import { attachSpellcheck, registerSpellcheck } from '@/spell/spellcheck'
 import { useTheme } from '@/theme'
+import { usePrefs } from '@/store/prefs'
+import { editorFontFamily } from '@/applyStyles'
 
 registerSpellcheck()
 
@@ -36,6 +38,8 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     useShallow((s) => ({ fontSize: s.fontSize, wordWrap: s.wordWrap, showInvisibles: s.showInvisibles, tabSize: s.tabSize, insertSpaces: s.insertSpaces }))
   )
   const locale = useLocale((s) => s.locale)
+  const fontFamily = usePrefs((s) => s.prefs.editorFontFamily)
+  const autocomplete = usePrefs((s) => s.prefs.autocomplete)
   const theme = useTheme()
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
   const spellRef = useRef<IDisposable | null>(null)
@@ -134,7 +138,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
       options={{
         automaticLayout: true,
         fontSize: view.fontSize,
-        fontFamily: "'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace",
+        fontFamily: editorFontFamily(fontFamily),
         minimap: { enabled: false },
         wordWrap: view.wordWrap ? 'on' : 'off',
         renderWhitespace: view.showInvisibles ? 'all' : 'selection',
@@ -149,6 +153,11 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
         insertSpaces: view.insertSpaces,
         detectIndentation: false,
         unicodeHighlight: { ambiguousCharacters: false },
+        // Preferências → Autocompletar: desligado, o editor não sugere nem completa código.
+        ...(autocomplete
+          ? // Os padrões do Monaco (explícitos, para voltarem ao religar).
+            { quickSuggestions: { other: 'on' as const, comments: 'off' as const, strings: 'off' as const }, suggestOnTriggerCharacters: true, wordBasedSuggestions: 'matchingDocuments' as const, parameterHints: { enabled: true }, inlineSuggest: { enabled: true }, snippetSuggestions: 'inline' as const, tabCompletion: 'off' as const }
+          : { quickSuggestions: false, suggestOnTriggerCharacters: false, wordBasedSuggestions: 'off' as const, parameterHints: { enabled: false }, inlineSuggest: { enabled: false }, snippetSuggestions: 'none' as const, tabCompletion: 'off' as const }),
         // Títulos da janela de correções ("Correção Rápida"): só quando já estão no idioma do app.
         ...({ 'codeActionWidget.showHeaders': monacoSpeaks(locale) } as object)
       }}

@@ -20,8 +20,8 @@ Das bietet Ihnen das Programm:
 
 ![Hauptfenster mit geöffnetem Ordner und einem Markdown-Dokument](img/s01-main.png)
 
-1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.account}} und {{menu.help}}.
-2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts finden Sie die **Sprachflaggen** und die Schaltfläche zum Wechseln zwischen Vorschau und Bearbeitung.
+1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} und {{menu.help}}.
+2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts finden Sie die **Sprachflaggen** und die Schaltfläche zum Wechseln zwischen Vorschau und Bearbeitung.
 3. **Seitenleiste** (links): die geöffneten Dokumente, der Explorer für den geöffneten Ordner und Ihre zuletzt geöffneten Dateien. Mit **Ctrl+Shift+B** blenden Sie sie aus oder wieder ein.
 4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden. **Ctrl+Tab** wechselt zum nächsten Tab, **Ctrl+Shift+Tab** zurück zum vorherigen.
 5. **Bearbeitungsbereich**: Hier lesen und schreiben Sie.
@@ -32,7 +32,7 @@ Das bietet Ihnen das Programm:
 
 ![Die Schaltfläche „Neu“ mit dem Pfeil, der die Dokumenttypen auflistet](img/s02-new-menu.png)
 
-- **Neues Dokument:** Klicken Sie auf **{{toolbar.new}}** oder drücken Sie **Ctrl+N**. Ein neues Dokument ist Markdown (.md). Mit dem **Pfeil neben der Schaltfläche** erstellen Sie einen anderen Typ: .md (Markdown), .txt (Text), .py (Python) oder .sql (SQL).
+- **Neues Dokument:** Klicken Sie auf **{{toolbar.new}}** oder drücken Sie **Ctrl+N**. Ein neues Dokument ist Markdown (.md). Mit dem **Pfeil neben der Schaltfläche** erstellen Sie einen anderen Typ: Die häufigsten stehen direkt im Menü, die übrigen in den Abschnitten {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} und {{newGroup.data}}. Das Menü **{{menu.file}}** bietet dieselben Optionen: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** und die Untermenüs **Neu - {{newGroup.code}}**, **Neu - {{newGroup.scripts}}**, **Neu - {{newGroup.web}}**, **Neu - {{newGroup.data}}** und **Neu - {{newGroup.api}}**.
 - **Dateien öffnen:** **{{menu.file}} → {{menu.file.open}}** oder **Ctrl+O**. Sie können mehrere Dateien auf einmal auswählen. Die Grenze liegt bei 50 MB pro Datei.
 - **Einen Ordner öffnen:** **{{menu.file}} → {{menu.file.openFolder}}** oder **Ctrl+Shift+K**. Der Ordner erscheint im Explorer der Seitenleiste; ein Klick auf eine Datei öffnet sie. Mit **{{menu.file.closeFolder}}** schließen Sie ihn.
 - **Zuletzt geöffnete Dateien:** Die zuletzt verwendeten Dateien stehen in der Liste **Zuletzt geöffnet** in der Seitenleiste. Klicken Sie auf eine Datei, um sie erneut zu öffnen.
@@ -67,6 +67,10 @@ Die Bereiche der Seitenleiste ({{sidebar.openDocs}}, {{sidebar.recent}}, die des
 Beim **Beenden der Anwendung** wird nichts gefragt und nichts verworfen. Beim nächsten Start kommen Registerkarten, Ordner und der nicht gespeicherte Text so zurück, wie sie waren. Speichern Sie, wenn Sie in die eigentliche Datei schreiben möchten.
 
 Beim **Schließen einer Registerkarte** mit Änderungen fragt die Anwendung, ob Sie speichern, nicht speichern oder abbrechen möchten. Zwei Hinweise: Der Rückgängig-Verlauf (Ctrl+Z) wird nicht von einer Sitzung zur nächsten aufbewahrt, und die automatische Wiederherstellung sichert bis zu 100 MB nicht gespeicherten Text.
+
+### Drucken
+
+**{{menu.file}} → {{menu.file.print}}** (**Ctrl+P**) öffnet das Druckfenster des Systems, in dem Sie Drucker (oder PDF), Seiten, Ausrichtung und Ränder wählen. Ein Markdown-Dokument in der formatierten Ansicht wird formatiert gedruckt, wie auf dem Bildschirm; andere Dokumente und Markdown im Textbearbeitungsmodus werden mit Syntaxhervorhebung und Zeilennummern gedruckt. Gedruckt wird immer im hellen Design, mit dem Dateinamen oben auf der ersten Seite und der Seitenzahl in der Fußzeile (zum Beispiel 2 / 5).
 
 ## 5. Text bearbeiten
 
@@ -175,7 +179,7 @@ Mit dem API-Client testen Sie Webdienste (APIs): Sie stellen eine Anfrage zusamm
 ### Öffnen
 
 - Drücken Sie **Ctrl+Shift+A** oder wählen Sie **{{menu.tools}} → {{menu.tools.apiSubmenu}} → {{menu.tools.apiClient}}**.
-- Oder wählen Sie **{{menu.file}} → Neu: API-Anfrage (.apireq)**.
+- Oder wählen Sie **{{menu.file}} → Neu - {{newGroup.api}} → .apireq ({{newType.apireq}})**.
 
 Das Dokument öffnet sich im **{{apiClient.builder}}**. Um die Datei als Text (JSON) anzusehen und zu bearbeiten, klicken Sie auf **{{toolbar.editText}}**.
 
@@ -325,7 +329,7 @@ Kodierung und Zeilenenden werden in der Statusleiste angezeigt.
 
 ![Erster Zugriff: Serveradresse](img/s16a-account-server.png)
 
-Mit einem Konto speichern Sie Dateien in der Cloud und öffnen sie auf anderen Computern. Öffnen Sie das Menü **{{menu.account}}**.
+Mit einem Konto speichern Sie Dateien in der Cloud und öffnen sie auf anderen Computern. Öffnen Sie das Menü **{{menu.preferences}}**.
 
 1. **Serveradresse:** Geben Sie beim ersten Mal die Adresse ein, die Ihnen Ihr Unternehmen oder Ihr Administrator mitgeteilt hat. Sie beginnt mit `https://`.
 2. **Konto erstellen:** Klicken Sie auf **{{account.link.register}}**. Die App öffnet die Seite mit den Cloud-Tarifen auf der Website in derselben Sprache; wählen Sie einen Tarif (Gratuito oder kostenpflichtig) und tragen Sie E-Mail-Adresse, Namen und ein Passwort mit mindestens 10 Zeichen ein. Konten werden nicht in der App erstellt.
@@ -336,7 +340,7 @@ Mit einem Konto speichern Sie Dateien in der Cloud und öffnen sie auf anderen C
 
 ![Benutzerprofil](img/s18-account-profile.png)
 
-4. **Profil:** Öffnen Sie unter **{{menu.account}}** Ihr Profil, um den Namen oder das Passwort zu ändern oder sich abzumelden. Wenn Sie das Passwort ändern, müssen sich Ihre anderen Computer neu anmelden.
+4. **Profil:** Öffnen Sie unter **{{menu.preferences}}** Ihr Profil, um den Namen oder das Passwort zu ändern oder sich abzumelden. Wenn Sie das Passwort ändern, müssen sich Ihre anderen Computer neu anmelden.
 
 ![Liste der Dateien in der Cloud](img/s17-cloud-open.png)
 
@@ -355,15 +359,52 @@ Wird dasselbe Dokument vor der Synchronisierung an zwei Computern geändert, beh
 
 Die Anwendung gibt es auf **Deutsch, Spanisch, Französisch, Englisch, Portugiesisch (Brasilien) und Portugiesisch (Portugal)**. Sie startet in der Sprache Ihres Systems; gibt es dafür keine Übersetzung, startet sie auf Englisch. Zum Wechseln klicken Sie auf die Flagge der gewünschten Sprache links neben der Schaltfläche für die Vorschau. Der Wechsel wirkt sofort und wird für das nächste Mal gespeichert. Dieses Handbuch öffnet sich in der gerade verwendeten Sprache.
 
-## 14. Tastenkürzel
+## 14. Einstellungen
+
+![Menü Einstellungen](img/s28-menu-preferences.png)
+
+Das Menü **{{menu.preferences}}** fasst die Einstellungen der App und das Cloud-Konto zusammen. Jede Änderung gilt sofort und bleibt für das nächste Mal gespeichert.
+
+### Einstellungen
+
+![Fenster Einstellungen](img/s29-preferences.png)
+
+Unter **{{menu.preferences}} → {{menu.prefs.preferences}}**:
+
+- **{{prefs.language}}:** die Sprache der App (dieselbe wie bei den Flaggen).
+- **{{prefs.statusBar}}:** Aktivieren Sie **{{prefs.statusBar.hide}}**, um die Statusleiste auszublenden.
+- **{{prefs.iconColor}}:** die Farbe der Symbole in der Symbolleiste.
+- **{{prefs.dir}}:** der Ordner, in dem die Fenster Öffnen und Speichern beginnen. **{{prefs.dir.document}}** nutzt den Ordner des aktuellen Dokuments; **{{prefs.dir.remember}}** kehrt zum zuletzt genutzten Ordner zurück; **{{prefs.dir.custom}}** nutzt immer den mit **{{prefs.dir.choose}}** gewählten Ordner.
+- **{{prefs.recent}}:** wie viele Dateien unter Zuletzt geöffnet erscheinen (0 bis 20).
+- **{{prefs.autocomplete}}:** Deaktivieren Sie sie, damit der Code-Editor weder Wörter vorschlägt noch Ihre Eingabe vervollständigt.
+
+### Stileinstellungen
+
+![Fenster Stileinstellungen](img/s30-styles.png)
+
+Unter **{{menu.preferences}} → {{menu.prefs.styles}}** wählen Sie die Schrift- und Hintergrundfarbe des Editors (48 Farben, oder **{{styles.default}}**, um dem hellen oder dunklen Design zu folgen), die Schriftart (die auf dem Computer installierten), die Schriftgröße (8 bis 28) und die Farben der Tabs: nicht ausgewählt und ausgewählt. Das Beispielfeld zeigt das Ergebnis. **{{styles.reset}}** stellt alles wieder her.
+
+### Tastenkürzel zuordnen
+
+![Fenster Tastenkürzel zuordnen](img/s31-keymap.png)
+
+**{{menu.preferences}} → {{menu.prefs.keymap}}** listet alle Befehle, die ein Tastenkürzel haben können, auch die, die noch keines haben.
+
+1. Suchen Sie den Befehl im Suchfeld nach Name oder Tastenkürzel.
+2. Klicken Sie auf das Tastenkürzel (oder auf **{{keymap.none}}**) und drücken Sie die neuen Tasten. **Esc** bricht ab.
+3. Gehören die Tasten schon einem anderen Befehl, warnt die App: **{{keymap.replace}}** gibt das Tastenkürzel diesem Befehl.
+
+Das **×** entfernt das Tastenkürzel, der Kreispfeil stellt das Standardkürzel wieder her. **{{keymap.resetAll}}** macht alle Änderungen rückgängig. Menüs, Hinweise der Symbolleiste und das Fenster der Tastenkürzel zeigen immer die aktuellen Tastenkürzel.
+
+## 15. Tastenkürzel
 
 ![Fenster „Tastenkürzel“](img/s14-shortcuts.png)
 
-Die Liste sehen Sie auch in der Anwendung unter **{{menu.help}} → {{menu.help.shortcuts}}**. Die verfügbaren Tastenkürzel:
+Die Liste sehen Sie auch in der Anwendung unter **{{menu.help}} → {{menu.help.shortcuts}}**; ein Tastenkürzel ändern Sie unter **{{menu.preferences}} → {{menu.prefs.keymap}}**. Die Standard-Tastenkürzel:
 
 {{shortcuts}}
 
-## 15. Häufige Fragen
+## 16. Häufige Fragen
 
 **Ich habe die Anwendung ohne Speichern geschlossen. Ist mein Text weg?**
 Nein. Nicht gespeicherter Text wird automatisch gesichert und kommt zurück, wenn Sie die Anwendung wieder öffnen.
@@ -383,7 +424,7 @@ Prüfen Sie die Serveradresse und Ihre Internetverbindung. Wenn die Meldung besa
 **Wie sehe ich die Version der Anwendung?**
 Unter **{{menu.help}} → {{menu.help.about}}**.
 
-## 16. Über das Programm und Support
+## 17. Über das Programm und Support
 
 ![Fenster „Über“](img/s15-about.png)
 

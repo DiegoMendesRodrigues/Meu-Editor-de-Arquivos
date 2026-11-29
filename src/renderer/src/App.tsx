@@ -10,14 +10,12 @@ import { EditorPane } from '@/components/EditorPane'
 import { BottomPanel } from '@/components/BottomPanel'
 import { StatusBar } from '@/components/StatusBar'
 import { useDocuments } from '@/store/documents'
-import { useSpelling } from '@/store/spelling'
 import { useView } from '@/store/view'
 import { useWorkspace } from '@/store/workspace'
 import { startFileSync } from '@/fileSync'
 import { restoreSession, startSessionAutosave } from '@/session'
 import { startWorkspaceSync } from '@/workspaceSync'
 import * as cmd from '@/commands'
-import { getActiveEditor } from '@/editor/editorRef'
 import { AboutDialog, ShortcutsDialog, UpdateDialog } from '@/components/AboutDialogs'
 import { AccountDialog } from '@/components/AccountDialog'
 import { AccountNoticesDialog, CloudLimitAlert, CloudOpenDialog, CloudSaveDialog } from '@/components/CloudDialogs'
@@ -25,6 +23,11 @@ import { SidebarDialogs } from '@/components/SidebarMenus'
 import { MacrosDialog } from '@/components/MacrosDialog'
 import { SnippetsDialog } from '@/components/SnippetsDialog'
 import { HashDialog } from '@/components/HashDialog'
+import { KeymapDialog } from '@/keymap/KeymapDialog'
+import { PreferencesDialog, StylesDialog } from '@/components/PreferencesDialogs'
+import { useKeymap } from '@/keymap/dispatch'
+import { usePrefs } from '@/store/prefs'
+import { useApplyStyles } from '@/applyStyles'
 import { useDialogs } from '@/store/dialogs'
 import { applyLocale, useLocale, useT } from '@/i18n'
 import { useAccount } from '@/store/account'
@@ -36,96 +39,17 @@ import { ApiDialogs } from '@/api/ApiDialogs'
 import { AssistantPanel } from '@/ai/AssistantPanel'
 import { startAiBridge, useAi } from '@/ai/store'
 
-/** Atalhos globais da aplicação (os de edição ficam com o próprio Monaco). */
-function useGlobalShortcuts(): void {
+/** Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-). Os atalhos de teclado ficam em `keymap/`. */
+function useWheelZoom(): void {
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'F11' && !e.ctrlKey && !e.altKey && !e.shiftKey) {
-        e.preventDefault()
-        e.stopPropagation()
-        cmd.toggleFullScreen()
-        return
-      }
-      // No terminal, as teclas vão para o shell (Ctrl+W apaga palavra, Ctrl+R busca no histórico...).
-      if (e.target instanceof Element && e.target.closest('[data-terminal]')) return
-      if (e.key === 'F7' && !e.ctrlKey && !e.altKey && !e.shiftKey) {
-        e.preventDefault()
-        useSpelling.getState().toggle()
-        return
-      }
-      const run = (fn: () => unknown) => {
-        e.preventDefault()
-        e.stopPropagation()
-        void fn()
-      }
-      // Ctrl+Alt+S: Salvar como (o código da tecla, para não depender do AltGr do teclado).
-      if (e.ctrlKey && e.altKey && !e.shiftKey && e.code === 'KeyS') return run(cmd.saveAs)
-      // Alt+U / Alt+Shift+U: modo Título (misturar); Ctrl+Alt+U / Ctrl+Alt+Shift+U: modo frase (misturar).
-      if (e.altKey && e.code === 'KeyU') {
-        const mode = e.ctrlKey ? (e.shiftKey ? 'sentenceBlend' : 'sentence') : e.shiftKey ? 'titleBlend' : 'title'
-        return run(() => cmd.convertCase(mode))
-      }
-      // F2 / Shift+F2: próximo / marcador anterior; Ctrl+F2: alternar marcador (só com o editor de código aberto).
-      if (e.key === 'F2' && !e.altKey && getActiveEditor()) {
-        if (e.ctrlKey) return e.shiftKey ? undefined : run(cmd.toggleBookmarkAtCursor)
-        return run(() => cmd.goToBookmark(!e.shiftKey))
-      }
-      // F9 / Shift+F9: ordenar as linhas (A-Z / Z-A).
-      if (e.key === 'F9' && !e.ctrlKey && !e.altKey) return run(e.shiftKey ? cmd.sortLinesDesc : cmd.sortLinesAsc)
-      // Alt+Z e Alt+Shift+letra (pelo código da tecla: não dependem do idioma do teclado nem do AltGr).
-      if (e.altKey && !e.ctrlKey) {
-        if (!e.shiftKey && e.code === 'KeyZ') return run(() => useView.getState().toggle('wordWrap'))
-        if (e.shiftKey) {
-          const byCode: Record<string, () => unknown> = {
-            KeyD: cmd.removeDuplicateLines,
-            KeyL: () => cmd.removeEmpty(false),
-            KeyT: () => cmd.trimSpaces('both'),
-            KeyW: cmd.collapseSpaces,
-            KeyV: () => useView.getState().toggle('showInvisibles'),
-            KeyF: cmd.autoFormat,
-            KeyE: cmd.urlEncodeDecode
-          }
-          if (byCode[e.code]) return run(byCode[e.code]!)
-        }
-      }
-      // Ctrl+` abre um terminal.
-      if (e.ctrlKey && !e.altKey && !e.shiftKey && e.code === 'Backquote') return run(cmd.openTerminal)
-      if (!e.ctrlKey || e.altKey) return
-      const key = e.key.toLowerCase()
-      if (e.key === 'Tab') run(() => cmd.switchTab(e.shiftKey ? -1 : 1))
-      else if (key === 'n' && !e.shiftKey) run(() => cmd.newFile())
-      else if (key === 'b' && e.shiftKey) run(() => useView.getState().toggle('sidebarVisible'))
-      else if (key === 'f' && e.shiftKey) run(() => cmd.openSearch())
-      else if (key === 'r' && e.shiftKey) run(cmd.toggleMacroRecording)
-      else if (key === 'm' && e.shiftKey) run(cmd.playLastMacro)
-      else if (key === 'k' && e.shiftKey) run(cmd.openFolder)
-      else if (key === 'a' && e.shiftKey) run(cmd.openApiClient)
-      else if (key === 'i' && e.shiftKey) run(cmd.toggleAssistant)
-      else if (key === 'o' && !e.shiftKey) run(cmd.openFile)
-      else if (key === 'o') run(cmd.openCloudFiles)
-      else if (key === 's' && e.shiftKey) run(cmd.saveAll)
-      else if (key === 't' && e.shiftKey) run(cmd.reopenClosed)
-      else if (key === 'u') run(() => cmd.convertCase(e.shiftKey ? 'upper' : 'lower'))
-      else if (key === 's') run(cmd.save)
-      else if (key === 'w' && !e.shiftKey) run(cmd.closeFile)
-      else if (key === 'e' && e.shiftKey) run(cmd.togglePreview)
-      else if (key === '=' || key === '+') run(cmd.zoomIn)
-      else if (key === '-') run(cmd.zoomOut)
-      else if (key === '0') run(cmd.zoomReset)
-    }
-    // Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-).
     const onWheel = (e: WheelEvent) => {
       if (!e.ctrlKey || e.deltaY === 0) return
       e.preventDefault()
       if (e.deltaY < 0) cmd.zoomIn()
       else cmd.zoomOut()
     }
-    window.addEventListener('keydown', onKeyDown, true)
     window.addEventListener('wheel', onWheel, { capture: true, passive: false })
-    return () => {
-      window.removeEventListener('keydown', onKeyDown, true)
-      window.removeEventListener('wheel', onWheel, { capture: true })
-    }
+    return () => window.removeEventListener('wheel', onWheel, { capture: true })
   }, [])
 }
 
@@ -139,8 +63,14 @@ export function App() {
   const hasTerminals = useTerminals((s) => s.tabs.length > 0)
   const assistantOpen = useAi((s) => s.open)
   const dialog = useDialogs((s) => s.open)
-  useGlobalShortcuts()
+  const statusBarHidden = usePrefs((s) => s.prefs.statusBarHidden)
+  useKeymap()
+  useWheelZoom()
   useApplyTheme()
+  useApplyStyles()
+
+  // Preferências do usuário (guardadas pelo Main).
+  useEffect(() => void usePrefs.getState().load(), [])
 
   // A janela também pode sair da tela inteira por fora do app; o estado acompanha.
   useEffect(() => window.api.onFullScreenChanged((on) => useView.getState().setFullScreen(on)), [])
@@ -214,6 +144,9 @@ export function App() {
       {dialog === 'about' && <AboutDialog />}
       {dialog === 'update' && <UpdateDialog />}
       {dialog === 'hash' && <HashDialog />}
+      {dialog === 'preferences' && <PreferencesDialog />}
+      {dialog === 'styles' && <StylesDialog />}
+      {dialog === 'keymap' && <KeymapDialog />}
       <ApiDialogs />
     </>
   )
@@ -272,7 +205,7 @@ export function App() {
           </>
         )}
       </Group>
-      {!fullScreen && <StatusBar />}
+      {!fullScreen && !statusBarHidden && <StatusBar />}
       {fullScreen && (
         <button
           type="button"

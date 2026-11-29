@@ -20,7 +20,7 @@ import { playMacro, startRecording, stopRecording } from '@/editor/macros'
 import { flushWorkspace } from '@/workspaceSync'
 import { flushSession, hasUnsavedText, unsavedFitsInSession } from '@/session'
 import { toStoredText } from '@shared/eol'
-import type { Eol, HashAlgorithm } from '@shared/ipc'
+import type { EditCommand, Eol, HashAlgorithm } from '@shared/ipc'
 import { useNotice } from '@/store/notice'
 import { selectedText } from '@/textCommands'
 import { createTerminal } from '@/terminal/terminalBus'
@@ -114,7 +114,7 @@ export async function openFile(): Promise<void> {
   // Com a conta conectada (e a nuvem escolhida no rodapé), abrir usa a nuvem.
   if (storageMode() === 'cloud') return useDialogs.getState().show('cloudOpen')
   try {
-    docs().addOpenedFiles(await window.api.openFiles())
+    docs().addOpenedFiles(await window.api.openFiles(active()?.path ?? undefined))
     refreshRecent()
   } catch (err) {
     reportError('err.openFile', err)
@@ -162,7 +162,12 @@ export async function saveAs(doc = active()): Promise<boolean> {
   if (storageMode() === 'cloud') return requestCloudSave(doc)
   try {
     const content = doc.content
-    const saved = await window.api.saveFileAs({ suggestedName: doc.path ?? doc.name, content: toStoredText(content, doc.eol), encoding: doc.encoding })
+    const saved = await window.api.saveFileAs({
+      suggestedName: doc.path ?? doc.name,
+      content: toStoredText(content, doc.eol),
+      encoding: doc.encoding,
+      ...(doc.path ? { documentPath: doc.path } : {})
+    })
     if (!saved) return false
     if (doc.path && doc.path !== saved.path) void window.api.unwatchFile(doc.path)
     docs().markSaved(doc.id, saved, content)
@@ -388,7 +393,25 @@ export const saveToCloudDialog = (): void => {
 export const manageSubscription = (): void => void window.api.accountManageSubscription().catch((err) => reportError('err.manageSubscription', err))
 export const openSupport = (): void => void window.api.openSupport().catch((err) => reportError('err.openSupport', err))
 export const openManual = (): void => void window.api.openManual().catch((err) => reportError('err.openManual', err))
+/** Arquivo → Imprimir (Ctrl+P): abre a janela de impressão do sistema para o documento ativo. */
+export async function printDocument(): Promise<void> {
+  const doc = active()
+  if (!doc) return
+  try {
+    const { documentPrintHtml } = await import('@/print')
+    if ((await window.api.printHtml(await documentPrintHtml(doc))) === 'failed') window.alert(t('err.print'))
+  } catch (err) {
+    reportError('err.print', err)
+  }
+}
+
 export const openShortcuts = (): void => useDialogs.getState().show('shortcuts')
+export const openPreferences = (): void => useDialogs.getState().show('preferences')
+export const openStyles = (): void => useDialogs.getState().show('styles')
+export const openKeymap = (): void => useDialogs.getState().show('keymap')
+
+/** Recortar, copiar e colar (barra de ferramentas): age no elemento com foco, com a área de transferência do sistema. */
+export const editCommand = (command: EditCommand): void => void window.api.editCommand(command)
 export const openAbout = (): void => useDialogs.getState().show('about')
 export const checkUpdate = (): void => useDialogs.getState().show('update')
 

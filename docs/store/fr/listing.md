@@ -22,7 +22,7 @@ Quand vous fermez l’application, rien n’est perdu : vos documents reviennent
 
 ## Nouveautés de cette version
 
-Version 1.1.0 : conversion des fins de ligne (Windows, Unix et Mac), majuscules, minuscules et casse de phrase, nettoyage des espaces, plein écran (F11), mode sombre, terminal intégré, mise en forme automatique selon le standard de chaque langage, encodage d'URL et empreintes MD5, SHA-1, SHA-256 et SHA-512. Elle apporte aussi l'Assistant IA local (Ollama), qui discute, explique et écrit du code sans rien envoyer sur internet, et le Client d'API, pour tester des requêtes REST, GraphQL, SOAP, WebSocket et gRPC avec environnements, collections et tests.
+Version 1.2.0 : impression des documents (Ctrl+P), avec le Markdown mis en forme et le code avec coloration syntaxique et numéros de ligne ; signets de ligne (Ctrl+F2, F2 et Shift+F2) pour couper, copier, coller, supprimer ou inverser les lignes marquées ; coloration syntaxique pour 26 langages de plus, comme Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL et Protocol Buffers ; menu Fichier avec les nouveaux documents regroupés par type ; changement d'onglet avec Ctrl+Tab et réouverture du dernier fichier fermé avec Ctrl+Shift+T ; nouvelles commandes pour joindre, déplacer, insérer et scinder des lignes.
 
 ## Fonctionnalités du produit
 

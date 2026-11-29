@@ -62,35 +62,38 @@ monaco.editor.registerCommand('mea.splitLines', () => void import('@/textCommand
   ])
 }
 
-// Tema claro do app: o "vs" com espaços e tabulações visíveis o bastante para serem notados.
-monaco.editor.defineTheme('meu-claro', {
-  base: 'vs',
-  inherit: true,
-  rules: [],
-  colors: {
-    // Coluna dos números de linha (e da dobra): fundo cinza bem claro e números em cinza médio.
-    'editorGutter.background': '#f1f1f4',
-    'editorLineNumber.foreground': '#71717a',
-    'editorLineNumber.activeForeground': '#18181b',
-    'editorWhitespace.foreground': '#7c8591',
-    // Sublinhado do corretor ortográfico (marcadores "info"): vermelho, como nos processadores de texto.
-    'editorInfo.foreground': '#d32f2f'
+// Temas do app: "vs" e "vs-dark" com espaços e tabulações visíveis o bastante, a coluna dos números de linha
+// em cinza e o sublinhado do corretor em vermelho. A cor da fonte e do fundo vêm das Configurações de estilos.
+const THEME_BASES = {
+  'meu-claro': {
+    base: 'vs',
+    colors: { 'editorGutter.background': '#f1f1f4', 'editorLineNumber.foreground': '#71717a', 'editorLineNumber.activeForeground': '#18181b', 'editorWhitespace.foreground': '#7c8591', 'editorInfo.foreground': '#d32f2f' }
+  },
+  'meu-escuro': {
+    base: 'vs-dark',
+    colors: { 'editorGutter.background': '#2d2d31', 'editorLineNumber.foreground': '#d4d4d8', 'editorLineNumber.activeForeground': '#ffffff', 'editorWhitespace.foreground': '#6b7280', 'editorInfo.foreground': '#f14c4c' }
   }
-})
-// Tema escuro do app: o "vs-dark" com os mesmos ajustes do claro.
-monaco.editor.defineTheme('meu-escuro', {
-  base: 'vs-dark',
-  inherit: true,
-  rules: [],
-  colors: {
-    // Coluna dos números de linha: fundo cinza um pouco mais claro que o texto e números em cinza claro (contraste alto).
-    'editorGutter.background': '#2d2d31',
-    'editorLineNumber.foreground': '#d4d4d8',
-    'editorLineNumber.activeForeground': '#ffffff',
-    'editorWhitespace.foreground': '#6b7280',
-    'editorInfo.foreground': '#f14c4c'
+} as const
+
+/** Redefine os temas com a cor da fonte e do fundo escolhidas (null = a do tema). */
+export function defineEditorThemes(foreground: string | null, background: string | null): void {
+  for (const [name, theme] of Object.entries(THEME_BASES)) {
+    monaco.editor.defineTheme(name, {
+      base: theme.base,
+      inherit: true,
+      // A cor da fonte vale para o texto sem realce (texto puro, Markdown); o realce das linguagens continua.
+      rules: foreground ? [{ token: '', foreground: foreground.slice(1) }] : [],
+      colors: {
+        ...theme.colors,
+        ...(foreground ? { 'editor.foreground': foreground } : {}),
+        ...(background ? { 'editor.background': background, 'editorGutter.background': background } : {})
+      }
+    })
   }
-})
+}
+defineEditorThemes(null, null)
+// Impressão: sempre o tema claro padrão (uma fonte branca escolhida pelo usuário sumiria no papel).
+monaco.editor.defineTheme('meu-impressao', { base: 'vs', inherit: true, rules: [], colors: {} })
 loader.config({ monaco })
 
 export { monaco }
