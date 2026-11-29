@@ -3,6 +3,7 @@ import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
 import type { GitHubApi } from './github'
+import type { TransferApi } from './transfer'
 import type { Locale } from './i18n'
 import type { SearchMatch, SearchOptions } from './search'
 import type { AiChatInput, AiChatResult, AiChunk, AiInstallInfo, AiInstallProgress, AiOpResult, AiSetSettingsResult, AiSettings, AiStatus } from './ai'
@@ -448,6 +449,8 @@ export interface EditorApi {
   /** Controle de versão (Git do sistema, no Main). */
   git: GitApi
   github: GitHubApi
+  /** Transferência de Arquivos (FTP, FTPS, SFTP): rede e segredos só no Main. */
+  transfer: TransferApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

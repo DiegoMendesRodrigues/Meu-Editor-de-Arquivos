@@ -4,6 +4,8 @@ import { IpcChannels, type CloudUsageChange, type EditorApi, type FileChange } f
 import type { GitApi } from '@shared/git'
 import type { GitHubApi } from '@shared/github'
 import { GitChannels, GitHubChannels } from '@shared/vcsChannels'
+import type { TransferApi, TransferEvent } from '@shared/transfer'
+import { TransferChannels, TransferEventChannels } from '@shared/transferChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
@@ -18,9 +20,23 @@ const github = Object.fromEntries(
   Object.entries(GitHubChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
 ) as unknown as GitHubApi
 
+/** Transferência de Arquivos: um método por canal de chamada e a assinatura de eventos (sem expor o evento do Electron). */
+const transferInvoke = Object.fromEntries(
+  Object.entries(TransferChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
+) as unknown as Omit<TransferApi, 'onEvent'>
+const transfer: TransferApi = {
+  ...transferInvoke,
+  onEvent: (listener) => {
+    const handler = (_e: IpcRendererEvent, event: TransferEvent): void => listener(event)
+    ipcRenderer.on(TransferEventChannels.event, handler)
+    return () => void ipcRenderer.off(TransferEventChannels.event, handler)
+  }
+}
+
 const api: EditorApi = {
   git,
   github,
+  transfer,
   openFiles: (documentPath) => ipcRenderer.invoke(IpcChannels.openFiles, documentPath),
   // Só arquivos reais do disco têm caminho (um File criado pela página devolve ''), então a página
   // não consegue pedir um caminho qualquer por aqui.

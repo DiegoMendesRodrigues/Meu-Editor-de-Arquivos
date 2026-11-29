@@ -46,9 +46,14 @@ export function CompareDialog() {
   const ids = { left: useId(), right: useId() }
 
   // Por padrão: o documento ativo à esquerda e o próximo documento aberto à direita.
-  const [files, setFiles] = useState<Extract<CompareSource, { kind: 'file' }>[]>([])
-  const [left, setLeft] = useState<CompareSource | null>(() => (activeId ? { kind: 'doc', id: activeId } : null))
+  // "Comparar com versão remota" já chega com os dois lados escolhidos (o documento e o texto do servidor).
+  const preset = useDialogs((s) => s.comparePreset)
+  const [files, setFiles] = useState<Extract<CompareSource, { kind: 'file' }>[]>(() =>
+    preset ? [preset.left, preset.right].filter((s): s is Extract<CompareSource, { kind: 'file' }> => s.kind === 'file') : []
+  )
+  const [left, setLeft] = useState<CompareSource | null>(() => preset?.left ?? (activeId ? { kind: 'doc', id: activeId } : null))
   const [right, setRight] = useState<CompareSource | null>(() => {
+    if (preset) return preset.right
     const other = documents.find((d) => d.id !== activeId)
     return other ? { kind: 'doc', id: other.id } : null
   })

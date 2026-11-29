@@ -5,6 +5,7 @@
  */
 import { getActiveWysiwyg } from '@/markdown/wysiwygRef'
 import { refreshAfterSave } from '@/git/actions'
+import { transferAfterSave } from '@/transfer/hooks'
 import type { MessageKey } from '@shared/i18n'
 import { t } from '@/i18n'
 import { useDocuments, isDirty, canPreview, type EditorDocument } from '@/store/documents'
@@ -174,6 +175,7 @@ export async function saveAs(doc = active()): Promise<boolean> {
     docs().markSaved(doc.id, saved, content)
     refreshRecent()
     refreshAfterSave(saved.path)
+    transferAfterSave(saved.path)
     return true
   } catch (err) {
     reportError('err.saveFile', err)
@@ -191,6 +193,7 @@ export async function save(doc = active()): Promise<boolean> {
     const saved = await window.api.saveFile({ path: doc.path, content: toStoredText(content, doc.eol), encoding: doc.encoding })
     docs().markSaved(doc.id, saved, content)
     refreshAfterSave(saved.path)
+    transferAfterSave(saved.path)
     return true
   } catch (err) {
     reportError('err.saveFile', err)

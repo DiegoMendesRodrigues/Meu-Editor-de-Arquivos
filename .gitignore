@@ -25,6 +25,8 @@ logs/
 !.env.example
 *.pem
 *.key
+# Chaves só de teste dos servidores locais da Transferência (127.0.0.1), usadas pelos testes
+!src/main/transfer/testing/certs/*.key
 
 # Servidor (API)
 server/dist/

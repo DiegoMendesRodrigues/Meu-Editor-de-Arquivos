@@ -43,6 +43,8 @@ import { GitDialogs } from '@/git/GitDialogs'
 import { GitHubDialogs } from '@/github/GitHubDialogs'
 import { useGitHub } from '@/store/github'
 import { startVersionControl } from '@/git/actions'
+import { TransferDialogs } from '@/transfer/TransferDialogs'
+import { startTransferBridge } from '@/store/transfer'
 
 /** Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-). Os atalhos de teclado ficam em `keymap/`. */
 function useWheelZoom(): void {
@@ -137,6 +139,8 @@ export function App() {
   useEffect(() => startVersionControl(), [])
   // Conexão com o GitHub: só lê o estado guardado no Main (sem rede).
   useEffect(() => void useGitHub.getState().loadStatus(), [])
+  // Transferência de Arquivos: eventos do Main (progresso e estado das conexões) e perfis guardados, sem rede.
+  useEffect(() => startTransferBridge(), [])
 
   const dialogs = (
     <>
@@ -160,6 +164,7 @@ export function App() {
       <ApiDialogs />
       <GitDialogs />
       <GitHubDialogs />
+      <TransferDialogs />
     </>
   )
 

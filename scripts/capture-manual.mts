@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os'
 import { join, parse, resolve } from 'node:path'
 import { _electron as electron, expect, type ElectronApplication, type Locator, type Page } from '@playwright/test'
 import { translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
+import { startSftpServer } from '../src/main/transfer/testing/sftpServer.ts'
 
 interface Demo {
   /** Idioma do sistema passado ao Chromium. */
@@ -301,6 +302,16 @@ async function shotDialog(page: Page, file: string): Promise<void> {
   await dialog.waitFor({ state: 'hidden' })
 }
 
+/** Nome da conexão de exemplo da Transferência de Arquivos. */
+const TRANSFER_DEMO: Record<Locale, string> = {
+  'pt-BR': 'Site da empresa',
+  'pt-PT': 'Site da empresa',
+  en: 'Company website',
+  es: 'Sitio de la empresa',
+  fr: 'Site de l’entreprise',
+  de: 'Firmenwebsite'
+}
+
 async function captureLocale(locale: Locale): Promise<void> {
   const demo = DEMOS[locale]
   const t = (key: MessageKey, params?: Record<string, string | number>): string => translate(locale, key, params)
@@ -501,6 +512,74 @@ async function captureLocale(locale: Locale): Promise<void> {
     await sleep(400)
     await shotDialog(page, img('s32-compare'))
     rmSync(compareDir, { recursive: true, force: true })
+
+    // --- Transferência de Arquivos: servidor SFTP local de teste (127.0.0.1), área da barra lateral com um
+    // arquivo remoto aberto para editar, e o gerenciador com a fila
+    const remoteRoot = join(work, 'servidor')
+    mkdirSync(join(remoteRoot, 'www', 'css'), { recursive: true })
+    mkdirSync(join(remoteRoot, 'backup'), { recursive: true })
+    writeFileSync(join(remoteRoot, 'www', 'index.html'), `<!doctype html>
+<html lang="${locale}">
+  <head>
+    <title>${demo.user.name}</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <h1>${demo.user.name}</h1>
+  </body>
+</html>
+`)
+    writeFileSync(join(remoteRoot, 'www', 'css', 'style.css'), 'body {\n  font-family: sans-serif;\n}\n')
+    writeFileSync(join(remoteRoot, 'www', 'robots.txt'), 'User-agent: *\nAllow: /\n')
+    writeFileSync(join(remoteRoot, 'www', demo.txt.name), demo.txt.text)
+    const sftp = await startSftpServer({ root: remoteRoot, user: 'deploy', password: 'senha-de-exemplo' })
+    try {
+      await stubMessageBox(app) // confiar na chave do servidor (confirmação nativa)
+      await page.locator('nav button').nth(MENU.tools).click()
+      await page.getByRole('menuitem', { name: t('menu.tools.transfer'), exact: true }).hover()
+      await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.transfer.connections') }).click()
+      await page.getByTestId('transfer-connections').getByRole('button', { name: t('transfer.connections.new') }).click()
+      const form = page.getByTestId('transfer-form')
+      await form.getByLabel(t('transfer.form.name')).fill(TRANSFER_DEMO[locale])
+      await form.getByLabel(t('transfer.form.host')).fill('127.0.0.1')
+      await form.getByLabel(t('transfer.form.port')).fill(String(sftp.port))
+      await form.getByLabel(t('transfer.form.username')).fill('deploy')
+      await form.getByLabel(t('transfer.form.password')).fill('senha-de-exemplo')
+      await form.getByLabel(t('transfer.form.remoteDirectory')).fill('/www')
+      await form.getByRole('button', { name: t('common.save') }).click()
+      const row = page.getByTestId('transfer-connection').filter({ hasText: TRANSFER_DEMO[locale] })
+      await row.getByRole('button', { name: t('transfer.action.connect') }).click()
+      await row.getByRole('button', { name: t('transfer.action.disconnect') }).waitFor()
+      await page.keyboard.press('Escape')
+      const panel = page.getByTestId('transfer-panel')
+      await panel.getByRole('option', { name: /index\.html/ }).dblclick()
+      await page.getByTestId('status-transfer').waitFor()
+      await page.locator('aside section[data-section="transfer"]').scrollIntoViewIfNeeded()
+      await sleep(400)
+      await shot(page, img('s33-transfer-panel'))
+
+      await page.locator('nav button').nth(MENU.tools).click()
+      await page.getByRole('menuitem', { name: t('menu.tools.transfer'), exact: true }).hover()
+      await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.transfer.manager') }).click()
+      const manager = page.getByTestId('transfer-manager')
+      await manager.getByTestId('transfer-remote').getByRole('option', { name: /robots\.txt/ }).click()
+      await manager.getByTestId('transfer-local').getByRole('option').first().waitFor()
+      await manager.getByTestId('transfer-local').getByRole('option', { name: demo.txt.name }).click()
+      await manager.getByRole('button', { name: t('transfer.manager.send'), exact: true }).click()
+      await manager.getByTestId('transfer-task').filter({ hasText: demo.txt.name }).and(page.locator('[data-status=completed]')).first().waitFor()
+      await sleep(300)
+      await shotDialog(page, img('s34-transfer-manager'))
+
+      // Volta ao estado anterior: desconecta, fecha o arquivo remoto e tira a área da barra lateral.
+      await page.getByRole('tab').filter({ hasText: 'index.html' }).getByRole('button').click()
+      await panel.getByRole('button', { name: t('transfer.action.disconnect') }).click()
+      const transferSection = page.locator('aside section[data-section="transfer"]')
+      await transferSection.hover()
+      await transferSection.getByRole('button', { name: t('sidebar.removeArea', { name: t('sidebar.transfer') }) }).click()
+    } finally {
+      await sftp.close()
+      rmSync(remoteRoot, { recursive: true, force: true })
+    }
 
     // --- Modo escuro: a janela inteira, e depois volta ao claro
     await page.locator('nav button').nth(MENU.view).click()

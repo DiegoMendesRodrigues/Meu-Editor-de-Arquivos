@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { useEffect, useMemo } from 'react'
-import { Cloud, GitBranch, HardDrive } from 'lucide-react'
+import { Cloud, GitBranch, HardDrive, Server } from 'lucide-react'
 import { useAccount } from '@/store/account'
 import { formatStorage, useCloud, useStorageMode, usageLevel, type UsageLevel } from '@/store/cloud'
 import { isApiLanguage, languageLabel } from '@/editor/languages'
@@ -11,6 +11,9 @@ import { useLibrary } from '@/store/library'
 import { useNotice } from '@/store/notice'
 import { useVersionControl } from '@/store/versionControl'
 import { revealPanel } from '@/git/actions'
+import { pathKey, useTransfer } from '@/store/transfer'
+import { workCopyFor } from '@/transfer/hooks'
+import { TRANSFER_DOC_COMMANDS } from '@/transfer/commands'
 
 const formatSize = (bytes: number): string =>
   bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
@@ -30,6 +33,11 @@ export function StatusBar() {
   const content = doc?.content
   const mode = useStorageMode()
   const repo = useVersionControl((s) => s.repo)
+  // Cópia de trabalho de um arquivo remoto: servidor e caminho, e "Publicar" quando há alterações não publicadas.
+  const docPath = doc?.path ?? null
+  const workCopy = useTransfer((s) => (docPath ? s.workCopies[pathKey(docPath)] : undefined))
+  const unpublished = useTransfer((s) => (docPath ? !!s.unpublished[pathKey(docPath)] : false))
+  useEffect(() => void workCopyFor(docPath), [docPath])
   const user = useAccount((s) => s.status.user)
   const size = useMemo(() => (content === undefined ? 0 : encoder.encode(content).length), [content])
   const storageBytes = useCloud((s) => s.storageBytes)
@@ -82,6 +90,18 @@ export function StatusBar() {
         </>
       ) : (
         <span>{t('status.ready')}</span>
+      )}
+      {workCopy && (
+        <span data-testid="status-transfer" data-unpublished={unpublished ? '' : undefined} className={`${doc ? '' : 'ml-auto '}flex items-center gap-1 border-l border-zinc-400 pl-3`} title={`${workCopy.connectionName}: ${workCopy.remotePath}`}>
+          <Server size={13} />
+          <span className="max-w-64 truncate">
+            {workCopy.connectionName}: {workCopy.remotePath}
+          </span>
+          {unpublished && <span className="font-semibold text-amber-700">{t('transfer.remoteEdit.unpublished')}</span>}
+          <button type="button" onClick={() => void TRANSFER_DOC_COMMANDS.publish()} className="rounded px-1 hover:bg-zinc-300">
+            {t('transfer.doc.publishShort')}
+          </button>
+        </span>
       )}
       {/* Branch atual e quantidade de alterações; o clique mostra a área Controle de versão. */}
       {repo && (

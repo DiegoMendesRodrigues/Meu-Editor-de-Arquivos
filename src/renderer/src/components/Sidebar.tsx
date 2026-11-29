@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { Fragment, useCallback, useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowUpFromLine, ChevronRight, CloudDownload, FolderPlus, RefreshCw, Trash2, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpFromLine, ArrowRightLeft, ChevronRight, CloudDownload, FolderPlus, Plus, RefreshCw, Trash2, X } from 'lucide-react'
 import type { FolderEntry } from '@shared/ipc'
 import { closeFolder, openFolder, openPath } from '@/commands'
 import { useT } from '@/i18n'
@@ -17,6 +17,9 @@ import { useSectionVisible } from '@/sidebarVisibility'
 import { useSidebarLayout, type SidebarSectionId } from '@/store/sidebarLayout'
 import { useVersionControl } from '@/store/versionControl'
 import { GitPanel } from '@/git/GitPanel'
+import { TransferPanel } from '@/transfer/TransferPanel'
+import { useTransfer } from '@/store/transfer'
+import { openManager } from '@/transfer/actions'
 import { fetchRepo, pullRepo, pushRepo } from '@/git/actions'
 
 const fileName = (path: string): string => path.split(/[\\/]/).pop() ?? path
@@ -169,6 +172,20 @@ export function Sidebar() {
         }
       >
         <GitPanel />
+      </Section>
+    ),
+    transfer: (
+      <Section
+        id="transfer"
+        title={t('sidebar.transfer')}
+        actions={
+          <>
+            <IconButton icon={Plus} label={t('transfer.connections.new')} onClick={() => useTransfer.getState().show('form', { editingId: null })} />
+            <IconButton icon={ArrowRightLeft} label={t('menu.transfer.manager')} onClick={openManager} />
+          </>
+        }
+      >
+        <TransferPanel />
       </Section>
     ),
     apiEnv: <ApiEnvironmentSection />,

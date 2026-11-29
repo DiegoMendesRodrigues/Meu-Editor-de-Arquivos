@@ -24,6 +24,7 @@ import { newFile, openFile } from '@/commands'
 import { useLocale, useT } from '@/i18n'
 import { monacoSpeaks } from '@/editor/monacoNls'
 import { attachSpellcheck, registerSpellcheck } from '@/spell/spellcheck'
+import { attachTransferActions } from '@/transfer/editorActions'
 import { useTheme } from '@/theme'
 import { usePrefs } from '@/store/prefs'
 import { editorFontFamily } from '@/applyStyles'
@@ -43,6 +44,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   const theme = useTheme()
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
   const spellRef = useRef<IDisposable | null>(null)
+  const transferRef = useRef<IDisposable | null>(null)
 
   const handleMount: OnMount = (ed) => {
     editorRef.current = ed
@@ -56,6 +58,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     registerMarkdownKeybindings(ed)
     attachRecorder(ed)
     spellRef.current = attachSpellcheck(ed)
+    transferRef.current = attachTransferActions(ed)
     attachBookmarks(ed)
 
     const reportCursor = () => {
@@ -78,6 +81,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   useEffect(
     () => () => {
       spellRef.current?.dispose()
+      transferRef.current?.dispose()
       setActiveEditor(null)
     },
     []

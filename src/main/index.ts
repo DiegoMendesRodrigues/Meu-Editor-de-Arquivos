@@ -22,6 +22,8 @@ import { registerGitHubHandlers } from './ipc/github'
 import { initGitHub } from './providers/github'
 import { registerApiHandlers } from './api/ipc'
 import { registerAiHandlers } from './ai/aiIpc'
+import { registerTransferHandlers } from './ipc/transfer'
+import { initTransfer, shutdownTransfers } from './transfer'
 
 log.initialize()
 
@@ -118,6 +120,7 @@ app.whenReady().then(async () => {
   await loadGitSettings()
   await initGitHub()
   await loadAccount()
+  await initTransfer()
   registerFileHandlers()
   registerFolderHandlers()
   registerSearchHandlers()
@@ -134,6 +137,7 @@ app.whenReady().then(async () => {
   registerGitHubHandlers()
   registerApiHandlers()
   registerAiHandlers()
+  registerTransferHandlers()
   createWindow()
 
   app.on('activate', () => {
@@ -143,6 +147,15 @@ app.whenReady().then(async () => {
 
 // Nenhum shell do terminal integrado fica rodando depois que o app fecha.
 app.on('will-quit', killAllTerminals)
+
+// Transferências em andamento são canceladas e as conexões FTP/SFTP fechadas antes de sair.
+let transfersClosed = false
+app.on('before-quit', (event) => {
+  if (transfersClosed) return
+  event.preventDefault()
+  transfersClosed = true
+  void shutdownTransfers().finally(() => app.quit())
+})
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit()

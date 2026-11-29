@@ -4,13 +4,15 @@ import { useAccount } from '@/store/account'
 import { useApiStore } from '@/store/api'
 import { useCloud, useStorageMode } from '@/store/cloud'
 import { isSectionVisible, useSidebarLayout, type SidebarContext, type SidebarSectionId } from '@/store/sidebarLayout'
+import { useTransfer } from '@/store/transfer'
 import { useView } from '@/store/view'
 
 /** Contexto atual da barra lateral (API ligada? nuvem em uso?). */
 export function useSidebarContext(): SidebarContext {
   const apiOn = useApiSidebarVisible()
   const cloudMode = useStorageMode() === 'cloud'
-  return { apiOn, cloudMode }
+  const transferOn = useTransfer((s) => s.sidebarOn)
+  return { apiOn, cloudMode, transferOn }
 }
 
 /** Diz se cada área está de fato na barra lateral agora; é a mesma regra do `Sidebar` e do menu Exibir. */
@@ -31,6 +33,7 @@ export function showSection(id: SidebarSectionId): void {
   useSidebarLayout.getState().setHidden(id, false)
   if (!useView.getState().sidebarVisible) useView.getState().toggle('sidebarVisible')
   if (id === 'apiEnv' || id === 'apiCollections' || id === 'apiHistory') useApiStore.getState().setSidebarOn(true)
+  if (id === 'transfer') useTransfer.getState().setSidebarOn(true)
   if (id === 'cloud') useCloud.getState().setPreferCloud(true)
 }
 

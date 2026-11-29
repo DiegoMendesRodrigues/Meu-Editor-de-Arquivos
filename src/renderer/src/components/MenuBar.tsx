@@ -19,6 +19,8 @@ import { useShortcutText } from '@/keymap/dispatch'
 import { useGitHub } from '@/store/github'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
+import { TRANSFER_COMMANDS } from '@/transfer/commands'
+import { useTransfer } from '@/store/transfer'
 
 interface Item {
   label: string
@@ -40,7 +42,8 @@ const SECTION_MENU_KEYS = {
   apiEnv: 'menu.view.showApiEnv',
   apiCollections: 'menu.view.showApiCollections',
   apiHistory: 'menu.view.showApiHistory',
-  git: 'menu.view.showGit'
+  git: 'menu.view.showGit',
+  transfer: 'menu.view.showTransfer'
 } as const satisfies Partial<Record<SidebarSectionId, string>>
 
 const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
@@ -109,6 +112,7 @@ export function MenuBar() {
   // Atalho atual de cada comando (Preferências → Mapeador de atalhos do teclado).
   const k = useShortcutText()
   const githubAccount = useGitHub((s) => !!s.status?.account)
+  const transferConnected = useTransfer((s) => Object.values(s.statuses).some((x) => x.state === 'connected'))
 
   const menus: { title: string; items: Entry[] }[] = [
     {
@@ -327,6 +331,13 @@ export function MenuBar() {
           items: GITHUB_COMMANDS.flatMap((c): Entry[] => [
             ...(c.separatorBefore ? (['separator'] as const) : []),
             { label: t(c.label), shortcut: k(c.id), action: c.id === 'github.disconnect' && !githubAccount ? undefined : () => void c.run() }
+          ])
+        },
+        {
+          label: t('menu.tools.transfer'),
+          items: TRANSFER_COMMANDS.flatMap((c): Entry[] => [
+            ...(c.separatorBefore ? (['separator'] as const) : []),
+            { label: t(c.label), shortcut: k(c.id), action: c.id === 'transfer.disconnect' && !transferConnected ? undefined : () => void c.run() }
           ])
         },
         'separator',
