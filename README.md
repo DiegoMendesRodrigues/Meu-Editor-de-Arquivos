@@ -29,7 +29,11 @@ Current version: **1.2.0**.
 ## Download
 
 - **Windows 11 (64-bit):** [Microsoft Store](https://apps.microsoft.com/detail/9P9LZ413B1XL).
-- **Debian 12 and 13, Ubuntu 22.04 and later, and derivatives:** `.deb` package and AppImage on the [GitHub Releases page](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases).
+- **Linux** ([GitHub Releases page](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases)):
+  - Debian 12 and 13, MX Linux, Ubuntu 22.04 and later, Linux Mint, Pop!_OS and Zorin OS: `.deb` package
+  - Fedora: `.rpm` package
+  - Arch Linux, Manjaro and EndeavourOS: `.pacman` package
+  - Any distribution: AppImage
 
 Building the Windows installer or portable version yourself is described in [INSTALL.md](INSTALL.md).
 
@@ -49,8 +53,9 @@ Building the Windows installer or portable version yourself is described in [INS
 
 ### Documents and sidebar
 
-- Sidebar with explorer, recent files and search
-- Sidebar areas collapse with the triangle and can be reordered by dragging their names
+- Sidebar organized by app area, chosen in a list at the top (Files, Test Requests and APIs, Version control, Transfers), with an arrow to hide it (and one to show it again, like Ctrl+Shift+B)
+- File → Recent files lists the last files opened (how many is set in Preferences, 0 to 20)
+- Sidebar sections collapse with the triangle and can be reordered by dragging their names; View → Sidebar areas shows or hides them, one submenu per area
 - Right-click in the sidebar to rename, color and delete folders and files; file icons by type
 - Files dragged from the system file explorer open in the window
 - Status bar with line, column, encoding, language, size, line ending and selected characters
@@ -127,8 +132,8 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 
 ### Interface
 
-- Six languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; the flags next to "View" switch it)
-- Light and dark modes (follows the system until the user chooses)
+- Six languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; Preferences → Meu Editor de Arquivos language switches it)
+- Light and dark modes (follows the system until the user chooses in Preferences)
 - Resizable, hideable sidebar and bottom panel
 - Built-in user manual in each language, with screenshots of the application (Help → User manual), and Help → Technical Support
 
@@ -158,7 +163,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 | State and panels | [Zustand](https://zustand.docs.pmnd.rs/), [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) |
 | Validation | [Zod](https://zod.dev/) |
 | Build | [Vite](https://vite.dev/) with [electron-vite](https://electron-vite.org/) |
-| Packaging | [electron-builder](https://www.electron.build/) (NSIS, portable, AppX for the Microsoft Store, DEB, AppImage) |
+| Packaging | [electron-builder](https://www.electron.build/) (NSIS, portable, AppX for the Microsoft Store, DEB, RPM, pacman, AppImage) |
 | Logs | [electron-log](https://github.com/megahertz/electron-log) |
 | Tests | [Vitest](https://vitest.dev/) (unit) and [Playwright](https://playwright.dev/) (interface) |
 | Account API | [Fastify](https://fastify.dev/) with [MySQL](https://www.mysql.com/) / [MariaDB](https://mariadb.org/) |

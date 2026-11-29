@@ -5,10 +5,10 @@
 Este guia tem três partes:
 
 1. [Ambiente de desenvolvimento](#1-ambiente-de-desenvolvimento): preparar uma máquina para trabalhar no código-fonte.
-2. [Geração e distribuição do aplicativo desktop](#2-geração-e-distribuição-do-aplicativo-desktop): instaladores, versão portátil, Microsoft Store, `.deb` e AppImage.
+2. [Geração e distribuição do aplicativo desktop](#2-geração-e-distribuição-do-aplicativo-desktop): instaladores, versão portátil, Microsoft Store, `.deb`, `.rpm`, `.pacman` e AppImage.
 3. [Servidor de contas](#3-servidor-de-contas): a API opcional de cadastro, sincronização na nuvem e planos.
 
-Se você só quer usar o aplicativo, baixe-o: Windows 11 pela [Microsoft Store](https://apps.microsoft.com/detail/9P9LZ413B1XL); Debian, Ubuntu e derivadas pela [página de Releases](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases) (veja [Instalar um pacote Linux](#instalar-um-pacote-linux)).
+Se você só quer usar o aplicativo, baixe-o: Windows 11 pela [Microsoft Store](https://apps.microsoft.com/detail/9P9LZ413B1XL); Linux (Debian, MX Linux, Ubuntu, Linux Mint, Pop!_OS, Zorin OS, Fedora, Arch Linux, Manjaro, EndeavourOS ou qualquer distribuição com o AppImage) pela [página de Releases](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases) (veja [Instalar um pacote Linux](#instalar-um-pacote-linux)).
 
 Sistemas compatíveis: Windows 11 (64 bits), Debian 12 e 13, Ubuntu 22.04, 24.04 e versões posteriores compatíveis, e distribuições derivadas do Debian e do Ubuntu.
 
@@ -86,7 +86,7 @@ O empacotamento usa o [electron-builder](https://www.electron.build/) (configura
 | --- | --- |
 | `npm run dist:win` | Instalador do Windows (NSIS, `meu-editor-de-arquivos-setup-<versão>-x64.exe`) e versão portátil (`meu-editor-de-arquivos-portable-<versão>-x64.exe`) |
 | `npm run dist:store` | Pacote da Microsoft Store (`appx`, x64 e arm64) |
-| `npm run dist:linux` | Pacote `.deb` e AppImage (rode no Linux) |
+| `npm run dist:linux` | Pacotes `.deb`, `.rpm` e `.pacman` e AppImage (rode no Linux) |
 
 Todos eles rodam `npm run build` antes.
 
@@ -103,9 +103,9 @@ Todos eles rodam `npm run build` antes.
 
 ### Linux
 
-No Debian/Ubuntu, gerar o `.deb` exige `sudo apt install fakeroot dpkg` (e `rpm` é opcional). O `node-pty` precisa ser compilado antes para o Electron (`npx @electron/rebuild --force --only node-pty`), porque o `electron-builder.yml` desliga a recompilação automática.
+No Debian/Ubuntu, gerar os pacotes exige `sudo apt install fakeroot dpkg rpm libarchive-tools zstd` (o `rpm` traz o `rpmbuild` para o `.rpm` do Fedora; o `libarchive-tools` traz o `bsdtar` para o `.pacman` do Arch). O `node-pty` precisa ser compilado antes para o Electron (`npx @electron/rebuild --force --only node-pty`), porque o `electron-builder.yml` desliga a recompilação automática.
 
-O fluxo do GitHub Actions `.github/workflows/release-linux.yml` faz tudo isso num Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, recompilação do `node-pty`, `electron-builder --linux --publish never`). Ele roda quando um release é publicado, ou manualmente em Actions → Run workflow, e anexa ao release o `.deb`, o AppImage, o `latest-linux.yml` e o `SHA256SUMS-linux.txt`.
+O fluxo do GitHub Actions `.github/workflows/release-linux.yml` faz tudo isso num Ubuntu 22.04 (Node 22, `npm ci`, `npm test`, recompilação do `node-pty`, `electron-builder --linux --publish never`, com `rpm`, `libarchive-tools` e `zstd` instalados). Ele roda quando um release é publicado, ou manualmente em Actions → Run workflow, e anexa ao release o `.deb`, o `.rpm`, o `.pacman`, o AppImage, o `latest-linux.yml` e o `SHA256SUMS-linux.txt`.
 
 ### Fluxos de release e regeneração dos instaladores
 
@@ -123,9 +123,32 @@ Os comandos ficam em **Ferramentas → Transferências (SFTP, FTPS ou FTP)**. O 
 
 #### Instalar um pacote Linux
 
+| Distribuição | Pacote |
+| --- | --- |
+| Debian 12 e 13, MX Linux, Ubuntu 22.04 e posteriores, Linux Mint, Pop!_OS, Zorin OS | `.deb` |
+| Fedora | `.rpm` |
+| Arch Linux, Manjaro, EndeavourOS | `.pacman` |
+| Qualquer outra (sem instalação) | AppImage |
+
+Debian, MX Linux, Ubuntu, Linux Mint, Pop!_OS e Zorin OS:
+
 ```bash
 sudo apt install ./meu-editor-de-arquivos_<versão>_amd64.deb
 sudo apt remove meu-editor-de-arquivos      # para desinstalar
+```
+
+Fedora:
+
+```bash
+sudo dnf install ./meu-editor-de-arquivos-<versão>.x86_64.rpm
+sudo dnf remove meu-editor-de-arquivos      # para desinstalar
+```
+
+Arch Linux, Manjaro e EndeavourOS:
+
+```bash
+sudo pacman -U ./meu-editor-de-arquivos-<versão>.pacman
+sudo pacman -R meu-editor-de-arquivos       # para desinstalar
 ```
 
 AppImage (sem instalação):

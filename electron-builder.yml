@@ -76,9 +76,34 @@ nsis:
     - es_ES
     - fr_FR
     - de_DE
+# Linux: .deb (Debian, MX Linux, Ubuntu, Mint, Pop!_OS, Zorin), .rpm (Fedora), .pacman (Arch, Manjaro,
+# EndeavourOS) e AppImage (qualquer distribuição). O .rpm precisa do rpmbuild e o .pacman do bsdtar no build.
 linux:
   target:
     - deb
+    - rpm
+    - pacman
     - AppImage
   category: Development
   maintainer: Diego Mendes Rodrigues
+  # Fedora: o rpm não roda o script de dependências do .deb; o Electron precisa destas bibliotecas.
+rpm:
+  depends:
+    - gtk3
+    - libnotify
+    - nss
+    - libXScrnSaver
+    - libXtst
+    - xdg-utils
+    - at-spi2-core
+    - libuuid
+pacman:
+  depends:
+    - gtk3
+    - libnotify
+    - nss
+    - libxss
+    - libxtst
+    - xdg-utils
+    - at-spi2-core
+    - util-linux-libs

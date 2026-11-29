@@ -1,5 +1,5 @@
 # Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-# Gera os pacotes Linux (.deb e AppImage) num Ubuntu e os anexa ao release do GitHub, com SHA256SUMS-linux.txt.
+# Gera os pacotes Linux (.deb, .rpm, .pacman e AppImage) num Ubuntu e os anexa ao release do GitHub, com SHA256SUMS-linux.txt.
 # Uso: publicar um release (Releases → Draft a new release → Publish) ou rodar manualmente em Actions → Run workflow
 # (ou pelo app: Ferramentas → Utilizar GitHub → Releases → Regenerar instaladores).
 # Os arquivos do release só são substituídos no último passo, depois de o build, a conferência dos arquivos e dos
@@ -68,6 +68,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # rpmbuild (Fedora, .rpm) e bsdtar/zstd (Arch, Manjaro, EndeavourOS, .pacman).
+      - name: Ferramentas de empacotamento (.rpm e .pacman)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rpm libarchive-tools zstd
+
       - run: npm ci
 
       - name: Testes
@@ -79,7 +83,7 @@ jobs:
         run: npx --yes @electron/rebuild --force --only node-pty
 
       # --publish never: quem anexa os arquivos ao release é o último passo, depois das conferências.
-      - name: Gerar .deb e AppImage
+      - name: Gerar .deb, .rpm, .pacman e AppImage
         run: npm run build && npx electron-builder --linux --publish never
         env:
           CI: true
@@ -89,8 +93,8 @@ jobs:
         run: |
           cd dist
           shopt -s nullglob
-          files=(*.deb *.AppImage latest-linux.yml)
-          for pattern in '*.deb' '*.AppImage'; do
+          files=(*.deb *.rpm *.pacman *.AppImage latest-linux.yml)
+          for pattern in '*.deb' '*.rpm' '*.pacman' '*.AppImage'; do
             if ! compgen -G "$pattern" > /dev/null; then echo "::error::Nenhum arquivo $pattern gerado"; exit 1; fi
           done
           for f in "${files[@]}"; do
@@ -106,6 +110,8 @@ jobs:
           name: meu-editor-de-arquivos-linux
           path: |
             dist/*.deb
+            dist/*.rpm
+            dist/*.pacman
             dist/*.AppImage
             dist/latest-linux.yml
             dist/SHA256SUMS-linux.txt
@@ -119,4 +125,4 @@ jobs:
         run: |
           cd dist
           sha256sum -c SHA256SUMS-linux.txt
-          gh release upload "$TAG" *.deb *.AppImage latest-linux.yml SHA256SUMS-linux.txt --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" *.deb *.rpm *.pacman *.AppImage latest-linux.yml SHA256SUMS-linux.txt --clobber --repo "$GITHUB_REPOSITORY"

@@ -17,6 +17,8 @@ test.describe('controle de versão (Git local)', () => {
   test('inicializa, prepara, faz commit, mostra o branch no rodapé e descarta com confirmação', async ({ app, page, workspace }) => {
     await stubOpenDialog(app, [workspace.dir])
     await page.keyboard.press('Control+Shift+K')
+    // O controle de versão fica na sua própria área da barra lateral.
+    await page.getByRole('combobox', { name: 'Área da barra lateral' }).selectOption({ label: 'Controle de versão' })
     const panel = page.locator('section[data-section="git"]')
     await expect(panel.getByTestId('git-no-repo')).toBeVisible()
 
@@ -63,6 +65,7 @@ test.describe('controle de versão (Git local)', () => {
     git(workspace.dir, 'commit', '-m', 'inicial')
     await stubOpenDialog(app, [workspace.dir])
     await page.keyboard.press('Control+Shift+K')
+    await page.getByRole('combobox', { name: 'Área da barra lateral' }).selectOption({ label: 'Controle de versão' })
     await expect(page.getByTestId('git-panel')).toBeVisible()
 
     await page.getByRole('button', { name: 'Ferramentas', exact: true }).click()

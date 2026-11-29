@@ -16,6 +16,7 @@ import type {
   TransferWorkCopy
 } from '@shared/transfer'
 import type { MessageKey } from '@shared/i18n'
+import { useSidebarLayout } from './sidebarLayout'
 
 export type TransferView = 'manager' | 'connections' | 'form' | 'settings' | 'credentials' | 'pickTarget' | 'conflict'
 
@@ -131,6 +132,8 @@ export const useTransfer = create<TransferState>((set, get) => ({
   localFolder: null,
 
   setSidebarOn: (on) => {
+    // Primeiro uso: a área Transferências aparece no seletor e fica escolhida.
+    if (on && !get().sidebarOn) useSidebarLayout.getState().setArea('transfer')
     writeFlag(SIDEBAR_KEY, on ? '1' : null)
     set({ sidebarOn: on })
   },

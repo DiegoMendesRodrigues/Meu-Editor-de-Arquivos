@@ -21,8 +21,8 @@ O que você encontra nele:
 ![Tela principal do aplicativo com uma pasta aberta e um documento Markdown](img/s01-main.png)
 
 1. **Barra de menus** (no alto): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} e {{menu.help}}.
-2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. No lado direito ficam as **bandeiras dos idiomas** e o botão que alterna entre visualizar e editar.
-3. **Barra lateral** (à esquerda): os documentos abertos, o explorador da pasta aberta e os arquivos recentes. Para ocultá-la ou exibi-la, use **Ctrl+Shift+B**.
+2. **Barra de ferramentas**: atalhos para os comandos mais usados: novo, abrir, salvar, salvar todos, fechar, fechar todos, imprimir, recortar, copiar, colar, aumentar, diminuir e restaurar o tamanho da fonte, desfazer, refazer, buscar e substituir. Os botões de formatação aparecem quando o documento é Markdown. No lado direito fica o botão que alterna entre visualizar e editar.
+3. **Barra lateral** (à esquerda): no topo, uma lista escolhe a área do aplicativo exibida — **{{sidebar.area.files}}** (documentos abertos, explorador da pasta aberta e, com a conta, a nuvem), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e **{{sidebar.area.transfer}}** — e a seta ao lado oculta a barra. Com a barra oculta, a seta na borda esquerda a exibe de novo; **Ctrl+Shift+B** faz o mesmo.
 4. **Abas**: cada documento tem uma aba. Um ponto (●) ao lado do nome indica que há alterações ainda não gravadas no arquivo. **Ctrl+Tab** passa para a próxima aba e **Ctrl+Shift+Tab** volta para a anterior.
 5. **Área de edição**: onde você lê e escreve.
 6. **Painel inferior**: mostra os resultados da busca em arquivos. Ele se abre sozinho quando você usa a busca.
@@ -35,7 +35,9 @@ O que você encontra nele:
 - **Novo documento:** clique em **{{toolbar.new}}** ou use **Ctrl+N**. O documento novo é Markdown (.md). Clique na **seta ao lado do botão** para criar um documento de outro tipo: os mais usados ficam no próprio menu e os demais nas seções {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} e {{newGroup.data}}. O menu **{{menu.file}}** traz as mesmas opções: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** e os submenus **Novo - {{newGroup.code}}**, **Novo - {{newGroup.scripts}}**, **Novo - {{newGroup.web}}**, **Novo - {{newGroup.data}}** e **Novo - {{newGroup.api}}**.
 - **Abrir arquivos:** **{{menu.file}} → {{menu.file.open}}** ou **Ctrl+O**. Você pode escolher vários arquivos de uma vez. O limite é de 50 MB por arquivo.
 - **Abrir uma pasta:** **{{menu.file}} → {{menu.file.openFolder}}** ou **Ctrl+Shift+K**. A pasta aparece no explorador, na barra lateral, e um clique em um arquivo o abre. Use **{{menu.file.closeFolder}}** para fechá-la.
-- **Arquivos recentes:** os últimos arquivos que você usou ficam na lista **Recentes**, na barra lateral. Clique em um deles para abri-lo de novo.
+- **Arquivos recentes:** em **{{menu.file}} → {{menu.file.recent}}**, logo abaixo de **{{menu.file.open}}**, ficam os últimos arquivos que você usou (a quantidade é definida em **{{menu.preferences}} → {{menu.prefs.preferences}}**). Clique em um deles para abri-lo de novo; **{{sidebar.clearList}}** esvazia a lista.
+
+![Submenu Arquivo → Arquivos recentes](img/s36-menu-recent.png)
 
 Se outro programa alterar um arquivo que você tem aberto, o aplicativo o recarrega sozinho. Se você tiver alterações suas ainda não gravadas naquele documento, ele pergunta antes. Se o arquivo for apagado ou movido, o nome da aba fica em vermelho e riscado.
 
@@ -53,7 +55,9 @@ A pasta aberta no explorador não pode ser renomeada nem excluída por aqui.
 
 Cada arquivo tem um ícone conforme o tipo: documentos (.md, .txt, .tex), logs, programação, scripts, web, dados e configuração (as mesmas seções do botão **+**) e um ícone genérico para os demais.
 
-As áreas da barra lateral ({{sidebar.openDocs}}, {{sidebar.recent}}, as do Cliente de API e as outras) têm um triângulo à esquerda do nome: clique nele, ou no nome, para abrir ou fechar a área. Para mudar a ordem, arraste o nome da área para cima ou para baixo (pelo teclado, Alt+↑ e Alt+↓ com o nome selecionado). A ordem e as áreas fechadas ficam guardadas neste computador. Para tirar uma área da barra lateral, clique no X à direita do nome dela, ou desmarque-a em **{{menu.view.sidebarAreas}}**, no menu **{{menu.view}}**; marque-a de novo para ela voltar ao lugar de antes.
+A barra lateral mostra uma área do aplicativo por vez: escolha a área na lista do topo (**{{sidebar.area.files}}**, **{{sidebar.area.api}}**, **{{sidebar.area.git}}** e, depois do primeiro uso, **{{sidebar.area.transfer}}**). A escolha fica guardada neste computador, e os comandos do menu **{{menu.tools}}** (Cliente de API, Git, Transferências) trocam a área sozinhos. As seções de cada área ({{sidebar.openDocs}}, {{sidebar.explorer}}, as do Cliente de API e as outras) têm um triângulo à esquerda do nome: clique nele, ou no nome, para abrir ou fechar a seção. Para mudar a ordem, arraste o nome da seção para cima ou para baixo (pelo teclado, Alt+↑ e Alt+↓ com o nome selecionado). A ordem e as seções fechadas ficam guardadas neste computador. Para tirar uma seção da barra lateral, clique no X à direita do nome dela, ou desmarque-a em **{{menu.view}} → {{menu.view.sidebarAreas}}**, no submenu da área; marque-a de novo para ela voltar ao lugar de antes.
+
+![Submenu Exibir → Áreas da barra lateral, com as seções da área Arquivos](img/s35-sidebar-areas.png)
 
 ## 4. Salvar e documentos temporários
 
@@ -92,7 +96,7 @@ Os comandos de edição ficam em **{{menu.edit}}**, e os de exibição em **{{me
 - **Tamanho da letra:** Ctrl++ aumenta, Ctrl+- diminui e Ctrl+0 volta ao tamanho padrão.
 - **Indentação:** em **{{menu.edit}}**, escolha entre espaços ou tabulação e o tamanho (2, 4 ou 8 colunas).
 - **{{menu.view.fullScreen}}** (F11, em **{{menu.view}}**): mostra só o documento, ocupando a tela toda. Pressione F11 de novo, ou clique no botão do canto superior direito, para sair.
-- **{{menu.view.toggleTheme}}** (em **{{menu.view}}**): alterna entre o modo claro e o escuro. Enquanto você não escolhe, o aplicativo segue o tema do sistema operacional; a escolha fica guardada para as próximas vezes.
+- **{{menu.view.toggleTheme}}** (em **{{menu.preferences}}**, logo abaixo de **{{menu.prefs.styles}}**): alterna entre o modo claro e o escuro. Enquanto você não escolhe, o aplicativo segue o tema do sistema operacional; a escolha fica guardada para as próximas vezes.
 
 As suas preferências de exibição ficam guardadas para a próxima vez. Os textos internos do editor, como a caixa de busca (Ctrl+F) e a paleta de comandos (F1), aparecem em inglês.
 
@@ -373,7 +377,7 @@ Os mantenedores e administradores do repositório também podem, nos releases, *
 
 ![Área Transferência de Arquivos conectada a um servidor SFTP, com um arquivo remoto aberto para editar](img/s33-transfer-panel.png)
 
-O aplicativo envia e baixa arquivos de servidores **SFTP** (SSH), **FTPS** (FTP com TLS, explícito ou implícito) e **FTP**. Os comandos ficam em **{{menu.tools}} → {{menu.tools.transfer}}**; no primeiro uso, a área **{{sidebar.transfer}}** aparece na barra lateral (ela pode ser tirada pelo X e voltar por **{{menu.view}} → {{menu.view.sidebarAreas}}**). O aplicativo só se conecta quando você pede e não fica consultando o servidor.
+O aplicativo envia e baixa arquivos de servidores **SFTP** (SSH), **FTPS** (FTP com TLS, explícito ou implícito) e **FTP**. Os comandos ficam em **{{menu.tools}} → {{menu.tools.transfer}}**; no primeiro uso, a área **{{sidebar.transfer}}** aparece na lista do topo da barra lateral (a seção pode ser tirada pelo X e voltar por **{{menu.view}} → {{menu.view.sidebarAreas}}**). O aplicativo só se conecta quando você pede e não fica consultando o servidor.
 
 ### Conexões
 
@@ -430,9 +434,9 @@ Se o mesmo documento for alterado em dois computadores antes de sincronizar, cad
 
 ## 15. Idiomas
 
-![Bandeiras dos idiomas ao lado do botão de visualização](img/s08-flags.png)
+![Submenu Preferências → Idioma do Meu Editor de Arquivos](img/s08-language-menu.png)
 
-O aplicativo está disponível em **alemão, espanhol, francês, inglês, português (Brasil) e português (Portugal)**. Ele abre no idioma do seu sistema; se não houver tradução, abre em inglês. Para trocar, clique na bandeira do idioma, à esquerda do botão de visualização. A escolha vale na hora e fica guardada para a próxima vez. Este manual abre no idioma que estiver em uso.
+O aplicativo está disponível em **alemão, espanhol, francês, inglês, português (Brasil) e português (Portugal)**. Ele abre no idioma do seu sistema; se não houver tradução, abre em inglês. Para trocar, use **{{menu.preferences}} → {{menu.prefs.language}}**: os idiomas aparecem em ordem alfabética e o atual fica marcado. A escolha vale na hora e fica guardada para a próxima vez. Este manual abre no idioma que estiver em uso.
 
 ## 16. Preferências
 
@@ -446,7 +450,7 @@ O menu **{{menu.preferences}}** reúne as configurações do aplicativo e a cont
 
 Em **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
-- **{{prefs.language}}:** o idioma do aplicativo (o mesmo das bandeiras).
+- **{{prefs.language}}:** o idioma do aplicativo (o mesmo de **{{menu.preferences}} → {{menu.prefs.language}}**).
 - **{{prefs.statusBar}}:** marque **{{prefs.statusBar.hide}}** para esconder a barra de status.
 - **{{prefs.iconColor}}:** a cor dos ícones da barra de ferramentas.
 - **{{prefs.dir}}:** a pasta em que as janelas Abrir e Salvar começam. **{{prefs.dir.document}}** usa a pasta do documento em uso; **{{prefs.dir.remember}}** volta à última pasta usada; **{{prefs.dir.custom}}** usa sempre a pasta escolhida em **{{prefs.dir.choose}}**.

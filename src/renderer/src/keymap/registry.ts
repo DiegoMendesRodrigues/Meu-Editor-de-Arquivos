@@ -131,7 +131,6 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'view.fontReset', group: 'menu.view', label: label('menu.view.fontReset'), keys: ['Ctrl+0', 'Ctrl+Num0'], run: cmd.zoomReset },
   { id: 'view.foldAll', group: 'menu.view', label: label('menu.view.foldAll'), run: cmd.foldAll },
   { id: 'view.unfoldAll', group: 'menu.view', label: label('menu.view.unfoldAll'), run: cmd.unfoldAll },
-  { id: 'view.toggleTheme', group: 'menu.view', label: label('menu.view.toggleTheme'), run: cmd.toggleTheme },
 
   // Codificação
   { id: 'encoding.utf8', group: 'menu.encoding', label: () => 'UTF-8', run: () => cmd.convertEncoding('UTF-8') },
@@ -181,6 +180,8 @@ export const KEY_COMMANDS: KeyCommand[] = [
   // Preferências e Ajuda
   { id: 'prefs.preferences', group: 'menu.preferences', label: plain('menu.prefs.preferences'), run: cmd.openPreferences },
   { id: 'prefs.styles', group: 'menu.preferences', label: plain('menu.prefs.styles'), run: cmd.openStyles },
+  // Fica em Preferências (logo abaixo de Configurações de estilos); o id continua o mesmo para guardar as trocas do usuário.
+  { id: 'view.toggleTheme', group: 'menu.preferences', label: label('menu.view.toggleTheme'), run: cmd.toggleTheme },
   { id: 'prefs.keymap', group: 'menu.preferences', label: plain('menu.prefs.keymap'), run: cmd.openKeymap },
   { id: 'prefs.account', group: 'menu.preferences', label: plain('menu.prefs.signIn'), run: cmd.openAccount },
   { id: 'prefs.manageSubscription', group: 'menu.preferences', label: plain('menu.account.manage'), run: cmd.manageSubscription },

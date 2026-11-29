@@ -2,10 +2,23 @@
 import { create } from 'zustand'
 
 /** Áreas da barra lateral. A ordem aqui é a padrão; áreas novas entram no fim da ordem guardada. */
-export const SIDEBAR_SECTIONS = ['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'cloud', 'explorer', 'git', 'transfer', 'recent'] as const
+export const SIDEBAR_SECTIONS = ['openDocs', 'apiEnv', 'apiCollections', 'apiHistory', 'cloud', 'explorer', 'git', 'transfer'] as const
 export type SidebarSectionId = (typeof SIDEBAR_SECTIONS)[number]
 
+/**
+ * Áreas do app na barra lateral (o seletor do topo e Exibir → Áreas da barra lateral).
+ * Cada seção pertence a uma única área; a barra mostra só as seções da área escolhida.
+ */
+export const SIDEBAR_AREAS = [
+  { id: 'files', sections: ['openDocs', 'explorer', 'cloud'] },
+  { id: 'api', sections: ['apiEnv', 'apiCollections', 'apiHistory'] },
+  { id: 'git', sections: ['git'] },
+  { id: 'transfer', sections: ['transfer'] }
+] as const satisfies readonly { id: string; sections: readonly SidebarSectionId[] }[]
+export type SidebarAreaId = (typeof SIDEBAR_AREAS)[number]['id']
+
 const STORAGE_KEY = 'sidebar.layout'
+const AREA_KEY = 'sidebar.area'
 
 interface StoredLayout {
   order: SidebarSectionId[]
@@ -65,9 +78,35 @@ export function isSectionVisible(id: SidebarSectionId, ctx: SidebarContext, hidd
       return ctx.transferOn === true
     case 'explorer':
     case 'git':
-    case 'recent':
       // O controle de versão trabalha na pasta do disco, como o explorador.
       return !ctx.cloudMode
+  }
+}
+
+/** Área a que a seção pertence. */
+export function areaOf(id: SidebarSectionId): SidebarAreaId {
+  return SIDEBAR_AREAS.find((a) => (a.sections as readonly SidebarSectionId[]).includes(id))?.id ?? 'files'
+}
+
+export const isArea = (v: unknown): v is SidebarAreaId => SIDEBAR_AREAS.some((a) => a.id === v)
+
+/**
+ * A área entra no seletor quando alguma seção dela pode existir agora (sem contar as que o usuário ocultou).
+ * A de API está sempre disponível (escolher liga a parte do Cliente de API); a de Transferências só
+ * depois do primeiro uso; o Controle de versão não existe com a nuvem em uso.
+ */
+export function isAreaAvailable(area: SidebarAreaId, ctx: SidebarContext): boolean {
+  const def = SIDEBAR_AREAS.find((a) => a.id === area)
+  if (!def) return false
+  return def.sections.some((id) => isSectionVisible(id, { ...ctx, apiOn: true }, []))
+}
+
+function loadArea(): SidebarAreaId {
+  try {
+    const raw = localStorage.getItem(AREA_KEY)
+    return isArea(raw) ? raw : 'files'
+  } catch {
+    return 'files'
   }
 }
 
@@ -94,6 +133,9 @@ function save(layout: StoredLayout): void {
 }
 
 interface SidebarLayoutState extends StoredLayout {
+  /** Área escolhida no seletor do topo da barra lateral (guardada neste computador). */
+  area: SidebarAreaId
+  setArea: (area: SidebarAreaId) => void
   toggle: (id: SidebarSectionId) => void
   setHidden: (id: SidebarSectionId, hidden: boolean) => void
   toggleHidden: (id: SidebarSectionId) => void
@@ -111,6 +153,16 @@ export const useSidebarLayout = create<SidebarLayoutState>((set, get) => {
   }
   return {
     ...load(),
+    area: loadArea(),
+    setArea: (area) => {
+      if (get().area === area) return
+      set({ area })
+      try {
+        localStorage.setItem(AREA_KEY, area)
+      } catch {
+        // Sem armazenamento: a escolha vale só até fechar o app.
+      }
+    },
     toggle: (id) => {
       const { collapsed } = get()
       commit({ collapsed: collapsed.includes(id) ? collapsed.filter((x) => x !== id) : [...collapsed, id] })

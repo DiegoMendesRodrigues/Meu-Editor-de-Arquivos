@@ -21,8 +21,8 @@ What you will find in it:
 ![Main screen with a folder open and a Markdown document](img/s01-main.png)
 
 1. **Menu bar** (at the top): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} and {{menu.help}}.
-2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. On the right you will find the **language flags** and the button that switches between preview and editing.
-3. **Sidebar** (on the left): the open documents, the explorer for the open folder and your recent files. To hide or show it, use **Ctrl+Shift+B**.
+2. **Toolbar**: shortcuts for the most common commands: new, open, save, save all, close, close all, print, cut, copy, paste, increase, decrease and reset the font size, undo, redo, find and replace. The formatting buttons appear when the document is Markdown. On the right is the button that switches between preview and editing.
+3. **Sidebar** (on the left): at the top, a list chooses the app area shown — **{{sidebar.area.files}}** (open documents, the explorer for the open folder and, with an account, the cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** and **{{sidebar.area.transfer}}** — and the arrow next to it hides the sidebar. With the sidebar hidden, the arrow on the left edge shows it again; **Ctrl+Shift+B** does the same.
 4. **Tabs**: each document has its own tab. A dot (●) next to the name means there are changes not yet written to the file. **Ctrl+Tab** moves to the next tab and **Ctrl+Shift+Tab** goes back to the previous one.
 5. **Editing area**: where you read and write.
 6. **Bottom panel**: shows the results of searching in files. It opens by itself when you use the search.
@@ -35,7 +35,9 @@ What you will find in it:
 - **New document:** click **{{toolbar.new}}** or press **Ctrl+N**. A new document is Markdown (.md). Click the **arrow next to the button** to create another type: the most used ones are in the menu itself and the others in the {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} and {{newGroup.data}} sections. The **{{menu.file}}** menu has the same options: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** and the **New - {{newGroup.code}}**, **New - {{newGroup.scripts}}**, **New - {{newGroup.web}}**, **New - {{newGroup.data}}** and **New - {{newGroup.api}}** submenus.
 - **Open files:** **{{menu.file}} → {{menu.file.open}}** or **Ctrl+O**. You can pick several files at once. The limit is 50 MB per file.
 - **Open a folder:** **{{menu.file}} → {{menu.file.openFolder}}** or **Ctrl+Shift+K**. The folder appears in the explorer on the sidebar, and a click on a file opens it. Use **{{menu.file.closeFolder}}** to close it.
-- **Recent files:** the last files you used are listed under **Recent** on the sidebar. Click one to open it again.
+- **Recent files:** **{{menu.file}} → {{menu.file.recent}}**, right below **{{menu.file.open}}**, lists the last files you used (how many is set in **{{menu.preferences}} → {{menu.prefs.preferences}}**). Click one to open it again; **{{sidebar.clearList}}** empties the list.
+
+![File → Recent files submenu](img/s36-menu-recent.png)
 
 If another program changes a file you have open, the application reloads it by itself. If you have changes of your own in that document that are not yet saved, it asks you first. If the file is deleted or moved, the tab name turns red and struck through.
 
@@ -53,7 +55,9 @@ The folder open in the explorer cannot be renamed or deleted from here.
 
 Each file has an icon for its type: documents (.md, .txt, .tex), logs, programming, scripts, web, data and configuration (the same sections as the **+** button) and a generic icon for the rest.
 
-The sidebar areas ({{sidebar.openDocs}}, {{sidebar.recent}}, the API client areas and the others) have a triangle to the left of the name: click it, or the name, to expand or collapse the area. To change the order, drag the area name up or down (with the keyboard, Alt+↑ and Alt+↓ with the name focused). The order and the collapsed areas are saved on this computer. To remove an area from the sidebar, click the X to the right of its name, or clear it under **{{menu.view.sidebarAreas}}** in the **{{menu.view}}** menu; select it again to bring it back where it was.
+The sidebar shows one app area at a time: choose it in the list at the top (**{{sidebar.area.files}}**, **{{sidebar.area.api}}**, **{{sidebar.area.git}}** and, after first use, **{{sidebar.area.transfer}}**). Your choice is saved on this computer, and the **{{menu.tools}}** commands (API client, Git, Transfers) switch the area for you. The sections of each area ({{sidebar.openDocs}}, {{sidebar.explorer}}, the API client sections and the others) have a triangle to the left of the name: click it, or the name, to expand or collapse the section. To change the order, drag the section name up or down (with the keyboard, Alt+↑ and Alt+↓ with the name focused). The order and the collapsed sections are saved on this computer. To remove a section from the sidebar, click the X to the right of its name, or clear it under **{{menu.view}} → {{menu.view.sidebarAreas}}**, in the area's submenu; select it again to bring it back where it was.
+
+![View → Sidebar areas submenu, with the sections of the Files area](img/s35-sidebar-areas.png)
 
 ## 4. Saving and temporary documents
 
@@ -92,7 +96,7 @@ Editing commands are in **{{menu.edit}}** and display options are in **{{menu.vi
 - **Font size:** Ctrl++ makes it larger, Ctrl+- makes it smaller and Ctrl+0 restores the default.
 - **Indentation:** in **{{menu.edit}}**, choose between spaces and tabs and the size (2, 4 or 8 columns).
 - **{{menu.view.fullScreen}}** (F11, in **{{menu.view}}**): shows only the document, filling the whole screen. Press F11 again, or click the button in the top right corner, to leave.
-- **{{menu.view.toggleTheme}}** (in **{{menu.view}}**): switches between light and dark mode. Until you choose, the app follows the operating system theme; your choice is remembered for next time.
+- **{{menu.view.toggleTheme}}** (in **{{menu.preferences}}**, right below **{{menu.prefs.styles}}**): switches between light and dark mode. Until you choose, the app follows the operating system theme; your choice is remembered for next time.
 
 Your display preferences are remembered for next time. The editor's own texts, such as the find box (Ctrl+F) and the command palette (F1), appear in English.
 
@@ -373,7 +377,7 @@ Repository maintainers and administrators can also, in the releases, use **{{git
 
 ![File Transfer area connected to an SFTP server, with a remote file open for editing](img/s33-transfer-panel.png)
 
-The app uploads and downloads files on **SFTP** (SSH), **FTPS** (FTP over TLS, explicit or implicit) and **FTP** servers. The commands are in **{{menu.tools}} → {{menu.tools.transfer}}**; on first use, the **{{sidebar.transfer}}** area appears in the sidebar (remove it with the X and bring it back from **{{menu.view}} → {{menu.view.sidebarAreas}}**). The app only connects when you ask and never polls the server.
+The app uploads and downloads files on **SFTP** (SSH), **FTPS** (FTP over TLS, explicit or implicit) and **FTP** servers. The commands are in **{{menu.tools}} → {{menu.tools.transfer}}**; on first use, the **{{sidebar.transfer}}** area appears in the list at the top of the sidebar (remove the section with the X and bring it back from **{{menu.view}} → {{menu.view.sidebarAreas}}**). The app only connects when you ask and never polls the server.
 
 ### Connections
 
@@ -430,9 +434,9 @@ If the same document is changed on two computers before they sync, each computer
 
 ## 15. Languages
 
-![Language flags next to the preview button](img/s08-flags.png)
+![Preferences → Meu Editor de Arquivos language submenu](img/s08-language-menu.png)
 
-The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, click the flag of the language, to the left of the preview button. The change is immediate and remembered for next time. This manual opens in the language currently in use.
+The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, use **{{menu.preferences}} → {{menu.prefs.language}}**: the languages are listed in alphabetical order and the current one is checked. The change is immediate and remembered for next time. This manual opens in the language currently in use.
 
 ## 16. Preferences
 
@@ -446,7 +450,7 @@ The **{{menu.preferences}}** menu gathers the app settings and the cloud account
 
 In **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
-- **{{prefs.language}}:** the app language (the same as the flags).
+- **{{prefs.language}}:** the app language (the same as **{{menu.preferences}} → {{menu.prefs.language}}**).
 - **{{prefs.statusBar}}:** check **{{prefs.statusBar.hide}}** to hide the status bar.
 - **{{prefs.iconColor}}:** the color of the toolbar icons.
 - **{{prefs.dir}}:** the folder where the Open and Save windows start. **{{prefs.dir.document}}** uses the folder of the current document; **{{prefs.dir.remember}}** goes back to the last folder used; **{{prefs.dir.custom}}** always uses the folder picked with **{{prefs.dir.choose}}**.

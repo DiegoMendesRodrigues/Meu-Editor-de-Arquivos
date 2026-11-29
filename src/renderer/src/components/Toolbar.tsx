@@ -39,10 +39,8 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import * as cmd from '@/commands'
-import { LOCALES } from '@shared/i18n'
-import { applyLocale, useLocale, useT } from '@/i18n'
+import { useT } from '@/i18n'
 import { NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel, type NewType } from '@/newTypes'
-import { Flag } from './Flags'
 import * as md from '@/markdown/editorFormatting'
 import { canPreview, useActiveDocument } from '@/store/documents'
 import { useShortcutText } from '@/keymap/dispatch'
@@ -190,29 +188,6 @@ function HeadingMenu({ disabled }: { disabled: boolean }) {
   )
 }
 
-/** Bandeiras dos idiomas disponíveis: clicar em uma troca o idioma do aplicativo. */
-function LanguageSwitcher() {
-  const t = useT()
-  const current = useLocale((s) => s.locale)
-  return (
-    <div role="group" aria-label={t('toolbar.language')} className="flex items-center gap-1">
-      {LOCALES.map((l) => (
-        <button
-          key={l.code}
-          type="button"
-          title={l.name}
-          aria-label={l.name}
-          aria-pressed={current === l.code}
-          onClick={() => applyLocale(l.code)}
-          className={`rounded p-1 hover:bg-zinc-200 ${current === l.code ? 'bg-blue-100 ring-1 ring-accent' : 'opacity-80'}`}
-        >
-          <Flag locale={l.code} />
-        </button>
-      ))}
-    </div>
-  )
-}
-
 export function Toolbar() {
   const t = useT()
   const tip = useTip()
@@ -276,7 +251,6 @@ export function Toolbar() {
       )}
 
       <div className="ml-auto flex items-center gap-2">
-        <LanguageSwitcher />
         {hasPreview && (
           <button
             type="button"

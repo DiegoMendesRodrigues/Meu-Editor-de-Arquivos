@@ -21,8 +21,8 @@ Ce que vous y trouverez :
 ![Écran principal avec un dossier ouvert et un document Markdown](img/s01-main.png)
 
 1. **Barre de menus** (en haut) : {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} et {{menu.help}}.
-2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouvent les **drapeaux des langues** et le bouton qui alterne entre l'aperçu et la modification.
-3. **Barre latérale** (à gauche) : les documents ouverts, l'explorateur du dossier ouvert et vos fichiers récents. Pour la masquer ou l'afficher, utilisez **Ctrl+Shift+B**.
+2. **Barre d'outils** : raccourcis vers les commandes les plus courantes : nouveau, ouvrir, enregistrer, tout enregistrer, fermer, tout fermer, imprimer, couper, copier, coller, agrandir, réduire et rétablir la taille de la police, annuler, rétablir, rechercher et remplacer. Les boutons de mise en forme apparaissent quand le document est en Markdown. À droite se trouve le bouton qui bascule entre l'aperçu et la modification.
+3. **Barre latérale** (à gauche) : en haut, une liste choisit la zone de l'application affichée — **{{sidebar.area.files}}** (documents ouverts, explorateur du dossier ouvert et, avec un compte, le cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** et **{{sidebar.area.transfer}}** — et la flèche à côté masque la barre. Barre masquée, la flèche du bord gauche la réaffiche ; **Ctrl+Shift+B** fait de même.
 4. **Onglets** : chaque document a le sien. Un point (●) à côté du nom indique des modifications pas encore écrites dans le fichier. **Ctrl+Tab** passe à l'onglet suivant et **Ctrl+Shift+Tab** revient au précédent.
 5. **Zone d'édition** : c'est là que vous lisez et écrivez.
 6. **Panneau inférieur** : affiche les résultats de la recherche dans les fichiers. Il s'ouvre tout seul quand vous utilisez la recherche.
@@ -35,7 +35,9 @@ Ce que vous y trouverez :
 - **Nouveau document :** cliquez sur **{{toolbar.new}}** ou appuyez sur **Ctrl+N**. Un nouveau document est en Markdown (.md). La **flèche à côté du bouton** permet de créer un autre type : les plus utilisés sont dans le menu lui-même et les autres dans les sections {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} et {{newGroup.data}}. Le menu **{{menu.file}}** propose les mêmes options : **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** et les sous-menus **Nouveau - {{newGroup.code}}**, **Nouveau - {{newGroup.scripts}}**, **Nouveau - {{newGroup.web}}**, **Nouveau - {{newGroup.data}}** et **Nouveau - {{newGroup.api}}**.
 - **Ouvrir des fichiers :** **{{menu.file}} → {{menu.file.open}}** ou **Ctrl+O**. Vous pouvez en choisir plusieurs à la fois. La limite est de 50 Mo par fichier.
 - **Ouvrir un dossier :** **{{menu.file}} → {{menu.file.openFolder}}** ou **Ctrl+Shift+K**. Le dossier apparaît dans l'explorateur de la barre latérale, et un clic sur un fichier l'ouvre. Utilisez **{{menu.file.closeFolder}}** pour le fermer.
-- **Fichiers récents :** les derniers fichiers utilisés figurent dans la liste **Récents** de la barre latérale. Cliquez sur l'un d'eux pour le rouvrir.
+- **Fichiers récents :** **{{menu.file}} → {{menu.file.recent}}**, juste sous **{{menu.file.open}}**, liste les derniers fichiers utilisés (le nombre se règle dans **{{menu.preferences}} → {{menu.prefs.preferences}}**). Cliquez sur l'un d'eux pour le rouvrir ; **{{sidebar.clearList}}** vide la liste.
+
+![Sous-menu Fichier → Fichiers récents](img/s36-menu-recent.png)
 
 Si un autre programme modifie un fichier que vous avez ouvert, l'application le recharge toute seule. Si ce document contient des modifications de votre part non enregistrées, elle vous demande d'abord. Si le fichier est supprimé ou déplacé, le nom de l'onglet devient rouge et barré.
 
@@ -53,7 +55,9 @@ Le dossier ouvert dans l'explorateur ne peut être ni renommé ni supprimé d'ic
 
 Chaque fichier a une icône selon son type : documents (.md, .txt, .tex), journaux, programmation, scripts, web, données et configuration (les mêmes sections que le bouton **+**) et une icône générique pour les autres.
 
-Les zones de la barre latérale ({{sidebar.openDocs}}, {{sidebar.recent}}, celles du client d'API et les autres) ont un triangle à gauche du nom : cliquez dessus, ou sur le nom, pour ouvrir ou fermer la zone. Pour changer l'ordre, faites glisser le nom de la zone vers le haut ou vers le bas (au clavier, Alt+↑ et Alt+↓ avec le nom sélectionné). L'ordre et les zones fermées sont enregistrés sur cet ordinateur. Pour retirer une zone de la barre latérale, cliquez sur le X à droite de son nom, ou décochez-la dans **{{menu.view.sidebarAreas}}**, du menu **{{menu.view}}** ; cochez-la de nouveau pour qu'elle retrouve sa place.
+La barre latérale affiche une zone de l'application à la fois : choisissez-la dans la liste du haut (**{{sidebar.area.files}}**, **{{sidebar.area.api}}**, **{{sidebar.area.git}}** et, après la première utilisation, **{{sidebar.area.transfer}}**). Le choix est enregistré sur cet ordinateur, et les commandes du menu **{{menu.tools}}** (client d'API, Git, transferts) changent la zone d'elles-mêmes. Les sections de chaque zone ({{sidebar.openDocs}}, {{sidebar.explorer}}, celles du client d'API et les autres) ont un triangle à gauche du nom : cliquez dessus, ou sur le nom, pour ouvrir ou fermer la section. Pour changer l'ordre, faites glisser le nom de la section vers le haut ou vers le bas (au clavier, Alt+↑ et Alt+↓ avec le nom sélectionné). L'ordre et les sections fermées sont enregistrés sur cet ordinateur. Pour retirer une section de la barre latérale, cliquez sur le X à droite de son nom, ou décochez-la dans **{{menu.view}} → {{menu.view.sidebarAreas}}**, dans le sous-menu de la zone ; cochez-la de nouveau pour qu'elle retrouve sa place.
+
+![Sous-menu Affichage → Zones de la barre latérale, avec les sections de la zone Fichiers](img/s35-sidebar-areas.png)
 
 ## 4. Enregistrer et documents temporaires
 
@@ -92,7 +96,7 @@ Les commandes de modification se trouvent dans **{{menu.edit}}** et les options 
 - **Taille de la police :** Ctrl++ l'agrandit, Ctrl+- la réduit et Ctrl+0 rétablit la taille par défaut.
 - **Indentation :** dans **{{menu.edit}}**, choisissez entre espaces et tabulation, ainsi que la taille (2, 4 ou 8 colonnes).
 - **{{menu.view.fullScreen}}** (F11, dans **{{menu.view}}**) : affiche uniquement le document, sur tout l’écran. Appuyez de nouveau sur F11, ou cliquez sur le bouton en haut à droite, pour en sortir.
-- **{{menu.view.toggleTheme}}** (dans **{{menu.view}}**) : passe du mode clair au mode sombre et inversement. Tant que vous n’avez pas choisi, l’application suit le thème du système d’exploitation ; votre choix est conservé pour la prochaine fois.
+- **{{menu.view.toggleTheme}}** (dans **{{menu.preferences}}**, juste sous **{{menu.prefs.styles}}**) : passe du mode clair au mode sombre et inversement. Tant que vous n’avez pas choisi, l’application suit le thème du système d’exploitation ; votre choix est conservé pour la prochaine fois.
 
 Vos préférences d'affichage sont conservées pour la prochaine fois. Les textes propres à l'éditeur, comme la zone de recherche (Ctrl+F) et la palette de commandes (F1), apparaissent en anglais.
 
@@ -430,9 +434,9 @@ Si le même document est modifié sur deux ordinateurs avant la synchronisation,
 
 ## 15. Langues
 
-![Drapeaux des langues à côté du bouton d'aperçu](img/s08-flags.png)
+![Sous-menu Préférences → Langue de Meu Editor de Arquivos](img/s08-language-menu.png)
 
-L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour changer, cliquez sur le drapeau de la langue, à gauche du bouton d'aperçu. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
+L'application est disponible en **allemand, espagnol, français, anglais, portugais (Brésil) et portugais (Portugal)**. Elle s'ouvre dans la langue de votre système ; s'il n'y a pas de traduction, elle s'ouvre en anglais. Pour en changer, utilisez **{{menu.preferences}} → {{menu.prefs.language}}** : les langues sont classées par ordre alphabétique et la langue actuelle est cochée. Le changement est immédiat et conservé pour la prochaine fois. Ce manuel s'ouvre dans la langue utilisée.
 
 ## 16. Préférences
 
@@ -446,7 +450,7 @@ Le menu **{{menu.preferences}}** regroupe les paramètres de l'application et le
 
 Dans **{{menu.preferences}} → {{menu.prefs.preferences}}** :
 
-- **{{prefs.language}} :** la langue de l'application (la même que les drapeaux).
+- **{{prefs.language}} :** la langue de l'application (la même que **{{menu.preferences}} → {{menu.prefs.language}}**).
 - **{{prefs.statusBar}} :** cochez **{{prefs.statusBar.hide}}** pour cacher la barre d'état.
 - **{{prefs.iconColor}} :** la couleur des icônes de la barre d'outils.
 - **{{prefs.dir}} :** le dossier où s'ouvrent les fenêtres Ouvrir et Enregistrer. **{{prefs.dir.document}}** utilise le dossier du document en cours ; **{{prefs.dir.remember}}** revient au dernier dossier utilisé ; **{{prefs.dir.custom}}** utilise toujours le dossier choisi avec **{{prefs.dir.choose}}**.

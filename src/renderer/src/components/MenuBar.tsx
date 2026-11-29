@@ -3,15 +3,15 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { Check, ChevronRight } from 'lucide-react'
 import * as cmd from '@/commands'
 import { languageLabel, languageMenu } from '@/editor/languages'
-import { useT } from '@/i18n'
+import { applyLocale, useLocale, useT } from '@/i18n'
 import { useActiveDocument } from '@/store/documents'
 import { API_NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel } from '@/newTypes'
 import { useAccount } from '@/store/account'
 import { useLibrary } from '@/store/library'
 import { useView } from '@/store/view'
 import { useSpelling } from '@/store/spelling'
-import { HIDEABLE_SECTIONS, type SidebarSectionId } from '@/store/sidebarLayout'
-import { toggleSectionVisible, useCanShowSection, useSectionVisible } from '@/sidebarVisibility'
+import { HIDEABLE_SECTIONS, SIDEBAR_AREAS, type SidebarSectionId } from '@/store/sidebarLayout'
+import { SIDEBAR_AREA_LABELS, toggleSectionVisible, useCanShowSection, useSectionVisible } from '@/sidebarVisibility'
 import { LOCALES } from '@shared/i18n'
 import { HASH_ALGORITHMS } from '@shared/ipc'
 import { useWorkspace } from '@/store/workspace'
@@ -25,6 +25,10 @@ import { useTransfer } from '@/store/transfer'
 interface Item {
   label: string
   shortcut?: string
+  /** Texto auxiliar à direita, mais claro (ex.: a pasta de um arquivo recente). */
+  detail?: string
+  /** Dica ao passar o mouse (ex.: o caminho completo). */
+  title?: string
   action?: () => void
   checked?: boolean
 }
@@ -46,6 +50,22 @@ const SECTION_MENU_KEYS = {
   transfer: 'menu.view.showTransfer'
 } as const satisfies Partial<Record<SidebarSectionId, string>>
 
+const fileName = (path: string): string => path.split(/[\\/]/).pop() ?? path
+const parentDir = (path: string): string => path.split(/[\\/]/).slice(0, -1).join('/')
+
+/** Idiomas do app em ordem alfabética crescente pelo nome (Preferências → Idioma do Meu Editor de Arquivos). */
+export const sortedLocales = (): (typeof LOCALES)[number][] => [...LOCALES].sort((a, b) => a.name.localeCompare(b.name))
+
+/** Arquivo → Arquivos recentes: um item por arquivo; sem recentes, um item desabilitado. */
+function recentMenu(recentFiles: string[], t: ReturnType<typeof useT>): Entry[] {
+  if (recentFiles.length === 0) return [{ label: t('sidebar.noRecent') }]
+  return [
+    ...recentFiles.map((path) => ({ label: fileName(path), detail: parentDir(path), title: path, action: () => void cmd.openPath(path) })),
+    'separator',
+    { label: t('sidebar.clearList'), action: () => void useWorkspace.getState().clearRecent() }
+  ]
+}
+
 const contentClass = 'z-50 max-h-[75vh] min-w-60 overflow-y-auto rounded-md border border-border bg-surface py-1 text-[13px] shadow-lg'
 const itemClass =
   'flex cursor-default items-center gap-2 px-3 py-1.5 outline-none data-[disabled]:text-zinc-400 data-[highlighted]:bg-accent data-[highlighted]:text-white'
@@ -55,10 +75,10 @@ function Entries({ items }: { items: Entry[] }) {
     <>
       {items.map((item, i) =>
         item === 'separator' ? (
-          <DropdownMenu.Separator key={i} className="my-1 h-px bg-zinc-200" />
+          <DropdownMenu.Separator key={`sep-${i}`} className="my-1 h-px bg-zinc-200" />
         ) : 'items' in item ? (
-          <DropdownMenu.Sub key={item.label}>
-            <DropdownMenu.SubTrigger className={`${itemClass} data-[state=open]:bg-zinc-200`}>
+          <DropdownMenu.Sub key={`${i}-${item.label}`}>
+            <DropdownMenu.SubTrigger className={`${itemClass} data-[state=open]:bg-zinc-200 data-[state=open]:data-[highlighted]:bg-accent`}>
               <span className="w-4" />
               <span className="flex-1">{item.label}</span>
               <ChevronRight size={14} className="opacity-60" />
@@ -70,9 +90,10 @@ function Entries({ items }: { items: Entry[] }) {
             </DropdownMenu.Portal>
           </DropdownMenu.Sub>
         ) : (
-          <DropdownMenu.Item key={item.label} disabled={!item.action} onSelect={() => item.action?.()} className={itemClass}>
+          <DropdownMenu.Item key={`${i}-${item.label}`} title={item.title} disabled={!item.action} onSelect={() => item.action?.()} className={itemClass}>
             <span className="w-4">{item.checked && <Check size={14} />}</span>
             <span className="flex-1">{item.label}</span>
+            {item.detail && <span className="max-w-72 truncate text-xs opacity-60">{item.detail}</span>}
             {item.shortcut && <span className="text-xs opacity-60">{item.shortcut}</span>}
           </DropdownMenu.Item>
         )
@@ -113,6 +134,8 @@ export function MenuBar() {
   const k = useShortcutText()
   const githubAccount = useGitHub((s) => !!s.status?.account)
   const transferConnected = useTransfer((s) => Object.values(s.statuses).some((x) => x.state === 'connected'))
+  const recentFiles = useWorkspace((s) => s.recentFiles)
+  const locale = useLocale((s) => s.locale)
 
   const menus: { title: string; items: Entry[] }[] = [
     {
@@ -127,6 +150,8 @@ export function MenuBar() {
         })),
         'separator',
         { label: t('menu.file.open'), shortcut: k('file.open'), action: () => void cmd.openFile() },
+        // Abre pelo mesmo caminho dos recentes (autorizado no Main); a quantidade vem de Preferências.
+        { label: t('menu.file.recent'), items: recentMenu(recentFiles, t) },
         { label: t('menu.file.openFolder'), shortcut: k('file.openFolder'), action: () => void cmd.openFolder() },
         { label: t('menu.file.closeFolder'), shortcut: k('file.closeFolder'), action: folderOpen ? cmd.closeFolder : undefined },
         'separator',
@@ -248,11 +273,15 @@ export function MenuBar() {
         { label: t('menu.view.sidebar'), shortcut: k('view.sidebar'), checked: view.sidebarVisible, action: () => view.toggle('sidebarVisible') },
         {
           label: t('menu.view.sidebarAreas'),
-          items: HIDEABLE_SECTIONS.map((id) => ({
-            label: t(SECTION_MENU_KEYS[id]),
-            checked: sectionVisible(id),
-            // Sem conta conectada a Nuvem não tem como aparecer: o item fica desabilitado.
-            action: sectionVisible(id) || canShowSection(id) ? () => toggleSectionVisible(id, sectionVisible(id)) : undefined
+          // Um submenu por área (os mesmos grupos do seletor no topo da barra lateral).
+          items: SIDEBAR_AREAS.map((area) => ({
+            label: t(SIDEBAR_AREA_LABELS[area.id]),
+            items: HIDEABLE_SECTIONS.filter((id) => (area.sections as readonly SidebarSectionId[]).includes(id)).map((id) => ({
+              label: t(SECTION_MENU_KEYS[id]),
+              checked: sectionVisible(id),
+              // Sem conta conectada a Nuvem não tem como aparecer: o item fica desabilitado.
+              action: sectionVisible(id) || canShowSection(id) ? () => toggleSectionVisible(id, sectionVisible(id)) : undefined
+            }))
           }))
         },
         { label: t('menu.view.bottomPanel'), shortcut: k('view.bottomPanel'), checked: view.bottomPanelVisible, action: () => view.toggle('bottomPanelVisible') },
@@ -266,9 +295,7 @@ export function MenuBar() {
         { label: t('menu.view.fontReset'), shortcut: k('view.fontReset'), action: cmd.zoomReset },
         'separator',
         { label: t('menu.view.foldAll'), shortcut: k('view.foldAll'), action: cmd.foldAll },
-        { label: t('menu.view.unfoldAll'), shortcut: k('view.unfoldAll'), action: cmd.unfoldAll },
-        'separator',
-        { label: t('menu.view.toggleTheme'), shortcut: k('view.toggleTheme'), action: cmd.toggleTheme }
+        { label: t('menu.view.unfoldAll'), shortcut: k('view.unfoldAll'), action: cmd.unfoldAll }
       ]
     },
     {
@@ -369,6 +396,11 @@ export function MenuBar() {
       items: [
         { label: t('menu.prefs.preferences'), shortcut: k('prefs.preferences'), action: cmd.openPreferences },
         { label: t('menu.prefs.styles'), shortcut: k('prefs.styles'), action: cmd.openStyles },
+        { label: t('menu.view.toggleTheme'), shortcut: k('view.toggleTheme'), action: cmd.toggleTheme },
+        {
+          label: t('menu.prefs.language'),
+          items: sortedLocales().map((l) => ({ label: l.name, checked: locale === l.code, action: () => applyLocale(l.code) }))
+        },
         { label: t('menu.prefs.keymap'), shortcut: k('prefs.keymap'), action: cmd.openKeymap },
         'separator',
         account

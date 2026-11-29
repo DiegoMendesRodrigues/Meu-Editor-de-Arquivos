@@ -21,8 +21,8 @@ Das bietet Ihnen das Programm:
 ![Hauptfenster mit geöffnetem Ordner und einem Markdown-Dokument](img/s01-main.png)
 
 1. **Menüleiste** (oben): {{menu.file}}, {{menu.edit}}, {{menu.search}}, {{menu.view}}, {{menu.encoding}}, {{menu.language}}, {{menu.tools}}, {{menu.preferences}} und {{menu.help}}.
-2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts finden Sie die **Sprachflaggen** und die Schaltfläche zum Wechseln zwischen Vorschau und Bearbeitung.
-3. **Seitenleiste** (links): die geöffneten Dokumente, der Explorer für den geöffneten Ordner und Ihre zuletzt geöffneten Dateien. Mit **Ctrl+Shift+B** blenden Sie sie aus oder wieder ein.
+2. **Symbolleiste**: Schnellzugriff auf die häufigsten Befehle: Neu, Öffnen, Speichern, Alle speichern, Schließen, Alle schließen, Drucken, Ausschneiden, Kopieren, Einfügen, Schrift vergrößern, verkleinern und zurücksetzen, Rückgängig, Wiederholen, Suchen und Ersetzen. Die Formatierungsschaltflächen erscheinen, wenn das Dokument Markdown ist. Rechts befindet sich die Schaltfläche, die zwischen Vorschau und Bearbeiten wechselt.
+3. **Seitenleiste** (links): Oben wählt eine Liste den angezeigten Bereich der App — **{{sidebar.area.files}}** (geöffnete Dokumente, Explorer des geöffneten Ordners und, mit einem Konto, die Cloud), **{{sidebar.area.api}}**, **{{sidebar.area.git}}** und **{{sidebar.area.transfer}}** — und der Pfeil daneben blendet die Leiste aus. Bei ausgeblendeter Leiste blendet der Pfeil am linken Rand sie wieder ein; **Ctrl+Shift+B** bewirkt dasselbe.
 4. **Registerkarten**: Jedes Dokument hat eine eigene Registerkarte. Ein Punkt (●) neben dem Namen zeigt Änderungen an, die noch nicht in die Datei geschrieben wurden. **Ctrl+Tab** wechselt zum nächsten Tab, **Ctrl+Shift+Tab** zurück zum vorherigen.
 5. **Bearbeitungsbereich**: Hier lesen und schreiben Sie.
 6. **Unterer Bereich**: zeigt die Ergebnisse der Suche in Dateien. Er öffnet sich von selbst, wenn Sie die Suche verwenden.
@@ -35,7 +35,9 @@ Das bietet Ihnen das Programm:
 - **Neues Dokument:** Klicken Sie auf **{{toolbar.new}}** oder drücken Sie **Ctrl+N**. Ein neues Dokument ist Markdown (.md). Mit dem **Pfeil neben der Schaltfläche** erstellen Sie einen anderen Typ: Die häufigsten stehen direkt im Menü, die übrigen in den Abschnitten {{newGroup.code}}, {{newGroup.scripts}}, {{newGroup.web}} und {{newGroup.data}}. Das Menü **{{menu.file}}** bietet dieselben Optionen: **{{menu.file.newMd}}**, **{{menu.file.newTxt}}** und die Untermenüs **Neu - {{newGroup.code}}**, **Neu - {{newGroup.scripts}}**, **Neu - {{newGroup.web}}**, **Neu - {{newGroup.data}}** und **Neu - {{newGroup.api}}**.
 - **Dateien öffnen:** **{{menu.file}} → {{menu.file.open}}** oder **Ctrl+O**. Sie können mehrere Dateien auf einmal auswählen. Die Grenze liegt bei 50 MB pro Datei.
 - **Einen Ordner öffnen:** **{{menu.file}} → {{menu.file.openFolder}}** oder **Ctrl+Shift+K**. Der Ordner erscheint im Explorer der Seitenleiste; ein Klick auf eine Datei öffnet sie. Mit **{{menu.file.closeFolder}}** schließen Sie ihn.
-- **Zuletzt geöffnete Dateien:** Die zuletzt verwendeten Dateien stehen in der Liste **Zuletzt geöffnet** in der Seitenleiste. Klicken Sie auf eine Datei, um sie erneut zu öffnen.
+- **Zuletzt geöffnete Dateien:** **{{menu.file}} → {{menu.file.recent}}**, direkt unter **{{menu.file.open}}**, listet die zuletzt verwendeten Dateien (die Anzahl legen Sie unter **{{menu.preferences}} → {{menu.prefs.preferences}}** fest). Klicken Sie auf eine, um sie erneut zu öffnen; **{{sidebar.clearList}}** leert die Liste.
+
+![Untermenü Datei → Zuletzt geöffnete Dateien](img/s36-menu-recent.png)
 
 Wenn ein anderes Programm eine geöffnete Datei ändert, lädt die Anwendung sie selbstständig neu. Haben Sie in diesem Dokument eigene, noch nicht gespeicherte Änderungen, fragt sie vorher nach. Wird die Datei gelöscht oder verschoben, wird der Name der Registerkarte rot und durchgestrichen.
 
@@ -53,7 +55,9 @@ Der im Explorer geöffnete Ordner kann hier weder umbenannt noch gelöscht werde
 
 Jede Datei hat ein Symbol nach ihrem Typ: Dokumente (.md, .txt, .tex), Logs, Programmierung, Skripte, Web, Daten und Konfiguration (dieselben Bereiche wie die Schaltfläche **+**) und ein allgemeines Symbol für alle anderen.
 
-Die Bereiche der Seitenleiste ({{sidebar.openDocs}}, {{sidebar.recent}}, die des API-Clients und die übrigen) haben links vom Namen ein Dreieck: Klicken Sie darauf oder auf den Namen, um den Bereich auf- oder zuzuklappen. Um die Reihenfolge zu ändern, ziehen Sie den Namen des Bereichs nach oben oder unten (per Tastatur Alt+↑ und Alt+↓ bei ausgewähltem Namen). Die Reihenfolge und die zugeklappten Bereiche werden auf diesem Computer gespeichert. Um einen Bereich aus der Seitenleiste zu entfernen, klicken Sie auf das X rechts neben seinem Namen oder entfernen Sie das Häkchen unter **{{menu.view.sidebarAreas}}** im Menü **{{menu.view}}**; setzen Sie es erneut, damit der Bereich an seinen alten Platz zurückkehrt.
+Die Seitenleiste zeigt jeweils einen Bereich der App: Wählen Sie ihn in der Liste oben (**{{sidebar.area.files}}**, **{{sidebar.area.api}}**, **{{sidebar.area.git}}** und nach der ersten Verwendung **{{sidebar.area.transfer}}**). Die Auswahl wird auf diesem Computer gespeichert, und die Befehle im Menü **{{menu.tools}}** (API-Client, Git, Übertragungen) wechseln den Bereich selbst. Die Abschnitte jedes Bereichs ({{sidebar.openDocs}}, {{sidebar.explorer}}, die des API-Clients und die übrigen) haben links vom Namen ein Dreieck: Klicken Sie darauf oder auf den Namen, um den Abschnitt auf- oder zuzuklappen. Um die Reihenfolge zu ändern, ziehen Sie den Namen des Abschnitts nach oben oder unten (per Tastatur Alt+↑ und Alt+↓ bei ausgewähltem Namen). Die Reihenfolge und die zugeklappten Abschnitte werden auf diesem Computer gespeichert. Um einen Abschnitt aus der Seitenleiste zu entfernen, klicken Sie auf das X rechts neben seinem Namen oder entfernen Sie das Häkchen unter **{{menu.view}} → {{menu.view.sidebarAreas}}** im Untermenü des Bereichs; setzen Sie es erneut, damit der Abschnitt an seinen alten Platz zurückkehrt.
+
+![Untermenü Ansicht → Bereiche der Seitenleiste mit den Abschnitten des Bereichs Dateien](img/s35-sidebar-areas.png)
 
 ## 4. Speichern und temporäre Dokumente
 
@@ -92,7 +96,7 @@ Die Bearbeitungsbefehle finden Sie unter **{{menu.edit}}**, die Anzeigeoptionen 
 - **Schriftgröße:** Ctrl++ vergrößert, Ctrl+- verkleinert und Ctrl+0 stellt die Standardgröße wieder her.
 - **Einrückung:** Wählen Sie unter **{{menu.edit}}** zwischen Leerzeichen und Tabulator sowie die Größe (2, 4 oder 8 Spalten).
 - **{{menu.view.fullScreen}}** (F11, unter **{{menu.view}}**): zeigt nur das Dokument, bildschirmfüllend. Drücken Sie erneut F11 oder klicken Sie auf die Schaltfläche oben rechts, um den Modus zu verlassen.
-- **{{menu.view.toggleTheme}}** (unter **{{menu.view}}**): wechselt zwischen hellem und dunklem Modus. Solange Sie nichts wählen, folgt die Anwendung dem Design des Betriebssystems; Ihre Wahl wird für das nächste Mal gespeichert.
+- **{{menu.view.toggleTheme}}** (unter **{{menu.preferences}}**, direkt unter **{{menu.prefs.styles}}**): wechselt zwischen hellem und dunklem Modus. Solange Sie nichts wählen, folgt die Anwendung dem Design des Betriebssystems; Ihre Wahl wird für das nächste Mal gespeichert.
 
 Ihre Anzeigeeinstellungen werden für das nächste Mal gespeichert. Die eigenen Texte des Editors, etwa das Suchfeld (Ctrl+F) und die Befehlspalette (F1), erscheinen auf Englisch.
 
@@ -430,9 +434,9 @@ Wird dasselbe Dokument vor der Synchronisierung an zwei Computern geändert, beh
 
 ## 15. Sprachen
 
-![Sprachflaggen neben der Schaltfläche für die Vorschau](img/s08-flags.png)
+![Untermenü Einstellungen → Sprache von Meu Editor de Arquivos](img/s08-language-menu.png)
 
-Die Anwendung gibt es auf **Deutsch, Spanisch, Französisch, Englisch, Portugiesisch (Brasilien) und Portugiesisch (Portugal)**. Sie startet in der Sprache Ihres Systems; gibt es dafür keine Übersetzung, startet sie auf Englisch. Zum Wechseln klicken Sie auf die Flagge der gewünschten Sprache links neben der Schaltfläche für die Vorschau. Der Wechsel wirkt sofort und wird für das nächste Mal gespeichert. Dieses Handbuch öffnet sich in der gerade verwendeten Sprache.
+Die Anwendung gibt es auf **Deutsch, Spanisch, Französisch, Englisch, Portugiesisch (Brasilien) und Portugiesisch (Portugal)**. Sie startet in der Sprache Ihres Systems; gibt es dafür keine Übersetzung, startet sie auf Englisch. Zum Wechseln verwenden Sie **{{menu.preferences}} → {{menu.prefs.language}}**: Die Sprachen stehen in alphabetischer Reihenfolge, die aktuelle ist markiert. Der Wechsel wirkt sofort und wird für das nächste Mal gespeichert. Dieses Handbuch öffnet sich in der gerade verwendeten Sprache.
 
 ## 16. Einstellungen
 
@@ -446,7 +450,7 @@ Das Menü **{{menu.preferences}}** fasst die Einstellungen der App und das Cloud
 
 Unter **{{menu.preferences}} → {{menu.prefs.preferences}}**:
 
-- **{{prefs.language}}:** die Sprache der App (dieselbe wie bei den Flaggen).
+- **{{prefs.language}}:** die Sprache der App (dieselbe wie unter **{{menu.preferences}} → {{menu.prefs.language}}**).
 - **{{prefs.statusBar}}:** Aktivieren Sie **{{prefs.statusBar.hide}}**, um die Statusleiste auszublenden.
 - **{{prefs.iconColor}}:** die Farbe der Symbole in der Symbolleiste.
 - **{{prefs.dir}}:** der Ordner, in dem die Fenster Öffnen und Speichern beginnen. **{{prefs.dir.document}}** nutzt den Ordner des aktuellen Dokuments; **{{prefs.dir.remember}}** kehrt zum zuletzt genutzten Ordner zurück; **{{prefs.dir.custom}}** nutzt immer den mit **{{prefs.dir.choose}}** gewählten Ordner.

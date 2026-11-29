@@ -294,6 +294,26 @@ async function shotMenu(page: Page, file: string, index: number): Promise<void> 
   await sleep(150)
 }
 
+/** Escolhe a área da barra lateral no seletor do topo (Arquivos, API, Controle de versão, Transferências). */
+async function chooseArea(page: Page, area: 'files' | 'api' | 'git' | 'transfer'): Promise<void> {
+  await page.locator('aside select').first().selectOption(area) // o seletor do topo (a área de API tem outro, o do ambiente)
+  await sleep(150)
+}
+
+/** Captura de um submenu aberto (menu da barra → item com submenu), num recorte só. */
+async function shotSubmenu(page: Page, file: string, index: number, path: string[]): Promise<void> {
+  await openMenu(page, index)
+  for (const name of path) await page.getByRole('menuitem', { name, exact: true }).hover()
+  const sub = page.getByRole('menu').nth(path.length)
+  await sub.waitFor()
+  await sleep(200)
+  const box = (await sub.boundingBox())!
+  await shot(page, file, { clip: { x: 0, y: 0, width: Math.min(box.x + box.width + 24, 1120), height: Math.min(box.y + box.height + 16, 720) } })
+  await page.keyboard.press('Escape')
+  await page.getByRole('menu').first().waitFor({ state: 'hidden' })
+  await sleep(150)
+}
+
 async function shotDialog(page: Page, file: string): Promise<void> {
   const dialog = page.getByRole('dialog')
   await dialog.waitFor()
@@ -367,6 +387,7 @@ async function captureLocale(locale: Locale): Promise<void> {
 
     // --- Controle de versão: um arquivo alterado, a mensagem do commit e o submenu Ferramentas → Utilizar Git
     writeFileSync(join(folder, demo.txt.name), demo.txt.text + GIT_DEMO[locale].line)
+    await chooseArea(page, 'git')
     const gitSection = page.locator('aside section[data-section="git"]')
     await gitSection.hover()
     await gitSection.getByRole('button', { name: t('sidebar.refresh') }).click()
@@ -388,6 +409,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await gitSection.hover()
     await gitSection.getByRole('button', { name: t('sidebar.refresh') }).click()
     await page.getByTestId('git-unstaged').waitFor({ state: 'detached' })
+    await chooseArea(page, 'files')
 
     // --- Markdown em modo de edição (barra de formatação)
     await page.getByRole('button', { name: t('toolbar.editText') }).first().click()
@@ -424,8 +446,10 @@ async function captureLocale(locale: Locale): Promise<void> {
     await shotMenu(page, img('s10-menu-language'), MENU.language)
     await shotMenu(page, img('s19-menu-help'), MENU.help)
 
-    // --- Bandeiras dos idiomas
-    await shot(page, img('s08-flags'), { clip: { x: 640, y: 40, width: 480, height: 50 } })
+    // --- Arquivo → Arquivos recentes, Exibir → Áreas da barra lateral e Preferências → Idioma
+    await shotSubmenu(page, img('s36-menu-recent'), MENU.file, [t('menu.file.recent')])
+    await shotSubmenu(page, img('s35-sidebar-areas'), MENU.view, [t('menu.view.sidebarAreas'), t('sidebar.area.files')])
+    await shotSubmenu(page, img('s08-language-menu'), MENU.preferences, [t('menu.prefs.language')])
 
     // --- Caracteres invisíveis num documento de texto
     await page.getByRole('button', { name: t('toolbar.newTypeChoose') }).click()
@@ -576,17 +600,18 @@ async function captureLocale(locale: Locale): Promise<void> {
       const transferSection = page.locator('aside section[data-section="transfer"]')
       await transferSection.hover()
       await transferSection.getByRole('button', { name: t('sidebar.removeArea', { name: t('sidebar.transfer') }) }).click()
+      await chooseArea(page, 'files')
     } finally {
       await sftp.close()
       rmSync(remoteRoot, { recursive: true, force: true })
     }
 
     // --- Modo escuro: a janela inteira, e depois volta ao claro
-    await page.locator('nav button').nth(MENU.view).click()
+    await page.locator('nav button').nth(MENU.preferences).click()
     await page.getByRole('menuitem', { name: t('menu.view.toggleTheme') }).click()
     await sleep(500)
     await shot(page, img('s22-dark-mode'))
-    await page.locator('nav button').nth(MENU.view).click()
+    await page.locator('nav button').nth(MENU.preferences).click()
     await page.getByRole('menuitem', { name: t('menu.view.toggleTheme') }).click()
     await sleep(300)
 
@@ -710,6 +735,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await cloudFile.dblclick()
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
     await page.getByTestId('cloud-usage').waitFor()
+    await chooseArea(page, 'files')
     // Só a área da nuvem aberta na barra lateral, com as pastas expandidas.
     const openHeads = page.locator('aside section[data-section]:not([data-section="cloud"]) > :first-child button[aria-expanded="true"]')
     for (let i = 0; i < 10 && (await openHeads.count()) > 0; i++) await openHeads.first().click()

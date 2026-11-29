@@ -2,7 +2,8 @@
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { _electron as electron, test as base, type ElectronApplication, type Page } from '@playwright/test'
+import { _electron as electron, expect, test as base, type ElectronApplication, type Locator, type Page } from '@playwright/test'
+import { LOCALES, translate } from '../src/shared/i18n/index'
 
 interface Workspace {
   /** Pasta temporária com arquivos de exemplo. */
@@ -70,4 +71,21 @@ export async function stubSaveDialog(app: ElectronApplication, filePath: string)
   }, filePath)
 }
 
-export { expect } from '@playwright/test'
+export { expect }
+
+// Os nomes do item nos seis idiomas não têm caracteres especiais de expressão regular.
+const LANGUAGE_MENU = new RegExp(`^(${LOCALES.map((l) => translate(l.code, 'menu.prefs.language')).join('|')})$`)
+
+/** Abre Preferências → Idioma do Meu Editor de Arquivos (em qualquer idioma) e devolve o submenu. */
+export async function openLanguageMenu(page: Page): Promise<Locator> {
+  await page.locator('nav button').nth(7).click() // menu Preferências
+  await page.getByRole('menuitem', { name: LANGUAGE_MENU }).hover()
+  await expect(page.getByRole('menu')).toHaveCount(2) // o submenu abriu
+  return page.getByRole('menu').nth(1)
+}
+
+/** Troca o idioma do app pelo menu Preferências (o nome do idioma é o da lista, ex.: "English"). */
+export async function chooseLocale(page: Page, name: string): Promise<void> {
+  const menu = await openLanguageMenu(page)
+  await menu.getByRole('menuitem', { name, exact: true }).click()
+}

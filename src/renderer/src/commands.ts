@@ -11,6 +11,7 @@ import { t } from '@/i18n'
 import { useDocuments, isDirty, canPreview, type EditorDocument } from '@/store/documents'
 import { useWorkspace } from '@/store/workspace'
 import { useSidebarLayout } from '@/store/sidebarLayout'
+import { revealArea, selectArea } from '@/sidebarVisibility'
 import { getActiveEditor, revealInDocument, runEditorAction } from '@/editor/editorRef'
 import { useSearch } from '@/store/search'
 import { useView } from '@/store/view'
@@ -49,7 +50,7 @@ export function newFile(extension?: string): void {
 
 /** Ferramentas → Cliente de API (Ctrl+Shift+A): uma nova requisição, aberta no construtor. */
 export function openApiClient(): void {
-  useApiStore.getState().setSidebarOn(true)
+  selectArea('api')
   docs().newDocument('apireq')
 }
 
@@ -60,25 +61,25 @@ export function toggleAssistant(): void {
 
 /** Ferramentas → Ambientes: um ambiente novo, aberto no construtor. */
 export function newEnvironmentDocument(): void {
-  useApiStore.getState().setSidebarOn(true)
+  selectArea('api')
   docs().newDocument('apienv')
 }
 
 /** Ferramentas → WebSocket: uma nova conexão, aberta no construtor. */
 export function newWebSocketDocument(): void {
-  useApiStore.getState().setSidebarOn(true)
+  selectArea('api')
   docs().newDocument('apiws')
 }
 
 /** Ferramentas → gRPC: uma nova chamada, aberta no construtor. */
 export function newGrpcDocument(): void {
-  useApiStore.getState().setSidebarOn(true)
+  selectArea('api')
   docs().newDocument('apigrpc')
 }
 
 /** Ferramentas → Importar…: curl, Postman, OpenAPI, Insomnia, HAR e .http. */
 export function openApiImport(): void {
-  useApiStore.getState().setSidebarOn(true)
+  selectArea('api')
   useApiStore.getState().openDialog({ kind: 'import' })
 }
 
@@ -99,9 +100,8 @@ export function openApiCookies(): void {
 
 /** Ferramentas → Histórico: mostra as seções de API (com o histórico) na barra lateral. */
 export function showApiHistory(): void {
-  useApiStore.getState().setSidebarOn(true)
   useSidebarLayout.getState().setHidden('apiHistory', false)
-  if (!useView.getState().sidebarVisible) useView.getState().toggle('sidebarVisible')
+  revealArea('api')
 }
 
 /** Ctrl+Tab / Ctrl+Shift+Tab: vai para a próxima (ou anterior) aba aberta, voltando ao início no fim. */

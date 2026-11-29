@@ -6,6 +6,7 @@ import { findCollection } from '@/api/collections'
 import { parseCollection, parseEnvironment, serializeEnvironment } from '@/api/environment'
 import { isApiLanguage } from '@/editor/languages'
 import { useDocuments, type EditorDocument } from './documents'
+import { useSidebarLayout } from './sidebarLayout'
 
 /** Janelas do Cliente de API abertas pela barra lateral e pelos menus (renderizadas por ApiDialogs). */
 export type ApiDialog =
@@ -64,7 +65,7 @@ function save(key: string, value: string | null): void {
   }
 }
 
-export const useApiStore = create<ApiState>((set) => ({
+export const useApiStore = create<ApiState>((set, get) => ({
   activeEnvironment: load(ENV_KEY),
   setActiveEnvironment: (key) => {
     save(ENV_KEY, key)
@@ -74,6 +75,8 @@ export const useApiStore = create<ApiState>((set) => ({
   envInfo: null,
   sidebarOn: load(SIDEBAR_KEY) === '1',
   setSidebarOn: (on) => {
+    // Na primeira vez que a parte de API liga, a barra lateral passa para a área dela.
+    if (on && !get().sidebarOn) useSidebarLayout.getState().setArea('api')
     save(SIDEBAR_KEY, on ? '1' : null)
     set({ sidebarOn: on })
   },

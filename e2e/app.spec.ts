@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { _electron as electron } from '@playwright/test'
 import { LOCALES, translate, type Locale } from '../src/shared/i18n/index'
-import { expect, stubOpenDialog, stubSaveDialog, test } from './fixtures'
+import { chooseLocale, expect, openLanguageMenu, stubOpenDialog, stubSaveDialog, test } from './fixtures'
 
 type Api = { readFile(p: string): Promise<unknown>; saveFile(r: object): Promise<unknown> }
 
@@ -68,7 +68,7 @@ test.describe('seleção por coluna e cores do editor', () => {
     })
     expect(numeros.num).toBe(numeros.texto)
     expect(numeros.cor).toBe('rgb(113, 113, 122)')
-    await page.getByRole('button', { name: 'Exibir' }).click()
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
     await page.getByRole('menuitem', { name: 'Alterar entre o modo claro e escuro' }).click()
     await expect.poll(cor).toBe('rgb(45, 45, 49)')
     // No escuro, os números ficam em cinza claro.
@@ -328,27 +328,37 @@ test.describe('idiomas', () => {
     expect(await menuFileLabel('ja-JP')).toBe('File') // sem tradução: inglês
   })
 
-  test('as bandeiras ficam à esquerda do botão Visualizar e trocam o idioma', async ({ app, page, workspace }) => {
+  test('Preferências → Idioma lista os idiomas em ordem alfabética, marca o atual e troca o idioma', async ({ app, page, workspace }) => {
     await stubOpenDialog(app, [workspace.file('leia-me.md')])
     await page.keyboard.press('Control+O')
-    const preview = page.getByRole('button', { name: 'Visualizar' }).or(page.getByRole('button', { name: 'Editar texto' })).first()
-    await expect(preview).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Visualizar' }).or(page.getByRole('button', { name: 'Editar texto' })).first()).toBeVisible()
+    // As bandeiras saíram da barra de ferramentas.
+    await expect(page.getByRole('group', { name: 'Idioma' })).toHaveCount(0)
 
-    const flags = page.getByRole('group', { name: 'Idioma' }).getByRole('button')
-    await expect(flags).toHaveCount(6)
-    const names = await flags.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))
-    expect(names).toEqual(['Deutsch', 'Español', 'Français', 'English', 'Português (Brasil)', 'Português (Portugal)'])
-    const lastFlag = await flags.last().boundingBox()
-    const previewBox = await preview.boundingBox()
-    expect(lastFlag!.x + lastFlag!.width).toBeLessThanOrEqual(previewBox!.x)
+    // O item fica logo abaixo de "Configurações de estilos" e do tema.
+    await page.getByRole('button', { name: 'Preferências', exact: true }).click()
+    const prefs = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
+    const styles = prefs.findIndex((t) => t.startsWith('Configurações de estilos'))
+    expect(prefs[styles + 1]).toMatch(/^Alterar entre o modo claro e escuro/)
+    expect(prefs[styles + 2]).toBe('Idioma do Meu Editor de Arquivos')
+    await page.keyboard.press('Escape')
 
-    await page.getByRole('button', { name: 'English' }).click()
+    const menu = await openLanguageMenu(page)
+    const items = menu.getByRole('menuitem')
+    expect((await items.allInnerTexts()).map((t) => t.trim())).toEqual(['Deutsch', 'English', 'Español', 'Français', 'Português (Brasil)', 'Português (Portugal)'])
+    // Só o idioma atual tem o check.
+    await expect(menu.getByRole('menuitem', { name: 'Português (Brasil)', exact: true }).locator('svg')).toHaveCount(1)
+    await expect(menu.locator('svg')).toHaveCount(1)
+    await menu.getByRole('menuitem', { name: 'English', exact: true }).click()
+
     await expect(page.locator('nav button').first()).toHaveText('File')
-    await expect(page.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('button', { name: 'Edit text' })).toBeVisible()
+    const menuEn = await openLanguageMenu(page)
+    await expect(menuEn.getByRole('menuitem', { name: 'English', exact: true }).locator('svg')).toHaveCount(1)
+    await expect(menuEn.locator('svg')).toHaveCount(1)
+    await menuEn.getByRole('menuitem', { name: 'Deutsch', exact: true }).click()
 
-    await page.getByRole('button', { name: 'Deutsch' }).click()
     await expect(page.locator('nav button').first()).toHaveText('Datei')
     await expect(page.getByRole('button', { name: 'Text bearbeiten' })).toBeVisible()
   })
@@ -359,7 +369,7 @@ test.describe('idiomas', () => {
       const first = await launch(userData, 'pt-BR')
       const page = await first.firstWindow()
       await page.waitForSelector('[role=tab]')
-      await page.getByRole('button', { name: 'Français' }).click()
+      await chooseLocale(page, 'Français')
       await expect(page.locator('nav button').first()).toHaveText('Fichier')
       await first.close()
 
@@ -374,7 +384,7 @@ test.describe('idiomas', () => {
   })
 
   test('os diálogos nativos usam o idioma escolhido', async ({ app, page }) => {
-    await page.getByRole('button', { name: 'English' }).click()
+    await chooseLocale(page, 'English')
     await expect(page.locator('nav button').first()).toHaveText('File')
     const options = await app.evaluate(async ({ dialog }) => {
       let captured: { title?: string; buttons?: string[] } = {}
@@ -397,7 +407,7 @@ test.describe('manual do usuário', () => {
   test('abre em cada um dos seis idiomas, com todas as telas e a troca de idioma', async ({ app, page }) => {
     for (const { code, name } of LOCALES) {
       const locale: Locale = code
-      await page.getByRole('button', { name, exact: true }).click()
+      await chooseLocale(page, name)
       await page.locator('nav button').nth(8).click() // menu Ajuda
       const [manual] = await Promise.all([
         app.waitForEvent('window'),
@@ -410,7 +420,7 @@ test.describe('manual do usuário', () => {
       await expect(manual.locator('main h2')).toHaveCount(19)
       // todas as telas do manual carregam (e estão no idioma do manual: cada idioma tem a sua pasta de imagens)
       const images = await manual.evaluate(() => [...document.images].map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })))
-      expect(images.length).toBe(35)
+      expect(images.length).toBe(37)
       expect(images.filter((i) => !i.ok), `imagens quebradas em ${locale}`).toEqual([])
       // os rótulos do aplicativo citados no texto são os desta tela
       await expect(manual.locator('.ui').first()).toHaveText(translate(locale, 'menu.file'))
@@ -422,7 +432,7 @@ test.describe('manual do usuário', () => {
   })
 
   test('o manual não tem troca de idioma e acompanha o idioma do aplicativo', async ({ app, page }) => {
-    await page.getByRole('button', { name: 'Português (Brasil)', exact: true }).click()
+    await chooseLocale(page, 'Português (Brasil)')
     await page.locator('nav button').nth(8).click()
     const [manual] = await Promise.all([app.waitForEvent('window'), page.getByRole('menuitem', { name: 'Manual do usuário' }).click()])
     await manual.waitForLoadState('load')
@@ -432,7 +442,7 @@ test.describe('manual do usuário', () => {
     await expect(manual.locator('html')).toHaveAttribute('lang', 'pt-BR')
 
     // trocar o idioma no aplicativo com o manual aberto atualiza o manual
-    await page.getByRole('button', { name: 'English', exact: true }).click()
+    await chooseLocale(page, 'English')
     await expect(manual.locator('html')).toHaveAttribute('lang', 'en')
     await expect(manual.locator('h1')).toContainText('User Manual')
     await manual.close()
@@ -1164,7 +1174,7 @@ test.describe('menu Preferências', () => {
   test('o menu tem os itens pedidos e a barra de ferramentas os botões novos', async ({ page }) => {
     await page.getByRole('button', { name: 'Preferências', exact: true }).click()
     const items = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
-    const labels = ['Preferências...', 'Configurações de estilos...', 'Mapeador de atalhos do teclado...', 'Entrar ou criar conta...', 'Arquivos armazenados na nuvem...', 'Gerenciar assinatura...']
+    const labels = ['Preferências...', 'Configurações de estilos...', 'Alterar entre o modo claro e escuro', 'Idioma do Meu Editor de Arquivos', 'Mapeador de atalhos do teclado...', 'Entrar ou criar conta...', 'Arquivos armazenados na nuvem...', 'Gerenciar assinatura...']
     expect(items.map((text, i) => text.startsWith(labels[i]!))).toEqual(labels.map(() => true))
     await page.keyboard.press('Escape')
 

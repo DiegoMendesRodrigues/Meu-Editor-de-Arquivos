@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { useEffect } from 'react'
-import { Minimize2 } from 'lucide-react'
+import { ChevronRight, Minimize2 } from 'lucide-react'
 import { Group, Panel, Separator } from 'react-resizable-panels'
 import { MenuBar } from '@/components/MenuBar'
 import { Toolbar } from '@/components/Toolbar'
@@ -26,7 +26,7 @@ import { HashDialog } from '@/components/HashDialog'
 import { CompareDialog } from '@/components/CompareDialog'
 import { KeymapDialog } from '@/keymap/KeymapDialog'
 import { PreferencesDialog, StylesDialog } from '@/components/PreferencesDialogs'
-import { useKeymap } from '@/keymap/dispatch'
+import { useKeymap, useShortcutText } from '@/keymap/dispatch'
 import { usePrefs } from '@/store/prefs'
 import { useApplyStyles } from '@/applyStyles'
 import { useDialogs } from '@/store/dialogs'
@@ -65,6 +65,7 @@ const separatorClass = 'bg-border transition-colors data-[separator]:hover:bg-ac
 export function App() {
   const t = useT()
   const sidebarVisible = useView((s) => s.sidebarVisible)
+  const sidebarKeys = useShortcutText()('view.sidebar')
   const bottomPanelVisible = useView((s) => s.bottomPanelVisible)
   const fullScreen = useView((s) => s.fullScreen)
   const hasTerminals = useTerminals((s) => s.tabs.length > 0)
@@ -174,7 +175,22 @@ export function App() {
     <div className="relative flex h-full flex-col" {...(fullScreen ? { 'data-fullscreen': '' } : {})}>
       {!fullScreen && <MenuBar />}
       {!fullScreen && <Toolbar />}
-      <Group orientation="horizontal" className="min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1">
+      {/* Barra lateral oculta: uma faixa estreita com o botão de reexibir (o mesmo comando de Ctrl+Shift+B). */}
+      {!sidebarVisible && !fullScreen && (
+        <div className="flex w-7 shrink-0 flex-col items-center border-r border-border bg-chrome pt-2.5">
+          <button
+            type="button"
+            aria-label={t('sidebar.show')}
+            title={sidebarKeys ? `${t('sidebar.show')} (${sidebarKeys})` : t('sidebar.show')}
+            onClick={() => useView.getState().toggle('sidebarVisible')}
+            className="rounded p-0.5 text-zinc-600 hover:bg-zinc-200"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
+      <Group orientation="horizontal" className="min-h-0 min-w-0 flex-1">
         {sidebarVisible && !fullScreen && (
           <>
             <Panel id="sidebar" defaultSize={240} minSize={160} maxSize="50%">
@@ -222,6 +238,7 @@ export function App() {
           </>
         )}
       </Group>
+      </div>
       {!fullScreen && !statusBarHidden && <StatusBar />}
       {fullScreen && (
         <button

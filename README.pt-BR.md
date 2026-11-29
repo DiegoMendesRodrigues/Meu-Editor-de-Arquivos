@@ -29,7 +29,11 @@ Versão atual: **1.2.0**.
 ## Download
 
 - **Windows 11 (64 bits):** [Microsoft Store](https://apps.microsoft.com/detail/9P9LZ413B1XL).
-- **Debian 12 e 13, Ubuntu 22.04 e posteriores, e derivadas:** pacote `.deb` e AppImage na [página de Releases do GitHub](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases).
+- **Linux** ([página de Releases do GitHub](https://github.com/DiegoMendesRodrigues/Meu-Editor-de-Arquivos/releases)):
+  - Debian 12 e 13, MX Linux, Ubuntu 22.04 e posteriores, Linux Mint, Pop!_OS e Zorin OS: pacote `.deb`
+  - Fedora: pacote `.rpm`
+  - Arch Linux, Manjaro e EndeavourOS: pacote `.pacman`
+  - Qualquer distribuição: AppImage
 
 Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INSTALL.pt-BR.md](INSTALL.pt-BR.md).
 
@@ -49,8 +53,9 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 
 ### Documentos e barra lateral
 
-- Barra lateral com explorador, arquivos recentes e busca
-- As áreas da barra lateral recolhem pelo triângulo e podem ser reordenadas arrastando o nome
+- Barra lateral organizada por área do aplicativo, escolhida numa lista no topo (Arquivos, Testar Requisições e APIs, Controle de versão, Transferências), com uma seta para ocultá-la (e outra para reexibi-la, como o Ctrl+Shift+B)
+- Arquivo → Arquivos recentes lista os últimos arquivos abertos (a quantidade é definida em Preferências, de 0 a 20)
+- As seções da barra lateral recolhem pelo triângulo e podem ser reordenadas arrastando o nome; Exibir → Áreas da barra lateral as exibe ou oculta, com um submenu por área
 - Botão direito na barra lateral para renomear, colorir e excluir pastas e arquivos; ícones por tipo de arquivo
 - Arquivos arrastados do explorador do sistema abrem na janela
 - Barra de status com linha, coluna, codificação, linguagem, tamanho, final de linha e caracteres selecionados
@@ -127,8 +132,8 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 
 ### Interface
 
-- Seis idiomas: alemão, espanhol, francês, inglês, português do Brasil e português de Portugal (segue o idioma do sistema; as bandeiras ao lado de "Visualizar" trocam o idioma)
-- Modos claro e escuro (segue o sistema até o usuário escolher)
+- Seis idiomas: alemão, espanhol, francês, inglês, português do Brasil e português de Portugal (segue o idioma do sistema; Preferências → Idioma do Meu Editor de Arquivos troca o idioma)
+- Modos claro e escuro (segue o sistema até o usuário escolher em Preferências)
 - Barra lateral e painel inferior redimensionáveis e ocultáveis
 - Manual do usuário embutido em cada idioma, com telas do aplicativo (Ajuda → Manual do usuário), e Ajuda → Suporte Técnico
 
@@ -158,7 +163,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 | Estado e painéis | [Zustand](https://zustand.docs.pmnd.rs/), [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) |
 | Validação | [Zod](https://zod.dev/) |
 | Build | [Vite](https://vite.dev/) com [electron-vite](https://electron-vite.org/) |
-| Empacotamento | [electron-builder](https://www.electron.build/) (NSIS, portátil, AppX para a Microsoft Store, DEB, AppImage) |
+| Empacotamento | [electron-builder](https://www.electron.build/) (NSIS, portátil, AppX para a Microsoft Store, DEB, RPM, pacman, AppImage) |
 | Logs | [electron-log](https://github.com/megahertz/electron-log) |
 | Testes | [Vitest](https://vitest.dev/) (unitários) e [Playwright](https://playwright.dev/) (interface) |
 | API de contas | [Fastify](https://fastify.dev/) com [MySQL](https://www.mysql.com/) / [MariaDB](https://mariadb.org/) |
