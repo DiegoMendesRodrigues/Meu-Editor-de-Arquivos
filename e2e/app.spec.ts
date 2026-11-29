@@ -185,6 +185,15 @@ test.describe('visualizações', () => {
     await expect(tree).toContainText('Recife')
   })
 
+  test('JSON: copiar o valor do nó usa a área de transferência do sistema', async ({ app, page, workspace }) => {
+    await stubOpenDialog(app, [workspace.file('dados.json')])
+    await page.keyboard.press('Control+O')
+    await page.getByRole('tree').getByText('Recife').click()
+    await app.evaluate(({ clipboard }) => clipboard.writeText('antes'))
+    await page.getByRole('button', { name: 'Valor' }).click()
+    await expect.poll(() => app.evaluate(({ clipboard }) => clipboard.readText())).toBe('"Recife"')
+  })
+
   test('JSON inválido mostra o erro com posição', async ({ app, page, workspace }) => {
     await stubOpenDialog(app, [workspace.file('quebrado.json')])
     await page.keyboard.press('Control+O')
@@ -1047,5 +1056,34 @@ test.describe('marcadores', () => {
     await page.getByRole('menuitem', { name: 'Apagar linhas sem marcadores' }).click()
     await expect(page.locator('.view-lines')).not.toContainText('segunda laranja')
     await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+  })
+
+  test('copiar, colar (substituir) e recortar linhas com marcadores usam a área de transferência do sistema', async ({ app, page, workspace }) => {
+    await stubOpenDialog(app, [workspace.file('notas.txt')])
+    await page.keyboard.press('Control+O')
+    await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+    const lerArea = (): Promise<string> => app.evaluate(({ clipboard }) => clipboard.readText())
+    const marcadores = async (item: string): Promise<void> => {
+      await page.getByRole('button', { name: 'Pesquisar' }).click()
+      await page.getByRole('menuitem', { name: 'Marcadores' }).hover()
+      await page.getByRole('menuitem', { name: item, exact: true }).click()
+    }
+    await page.locator('.view-line').nth(1).click()
+    await page.keyboard.press('Control+F2')
+
+    await app.evaluate(({ clipboard }) => clipboard.writeText('antes'))
+    await marcadores('Copiar linhas com marcadores')
+    await expect.poll(lerArea).toBe('segunda laranja')
+
+    await app.evaluate(({ clipboard }) => clipboard.writeText('banana'))
+    await marcadores('Colar (Substituir) linhas com marcadores')
+    await expect(page.locator('.view-lines')).toContainText('banana')
+    await expect(page.locator('.view-lines')).not.toContainText('segunda laranja')
+
+    await marcadores('Recortar linhas com marcadores')
+    await expect(page.locator('.view-lines')).not.toContainText('banana')
+    await expect(page.locator('.view-lines')).toContainText('primeira laranja')
+    await expect(page.locator('.mea-bookmark')).toHaveCount(0)
+    await expect.poll(lerArea).toBe('banana')
   })
 })

@@ -230,7 +230,7 @@ export function MockDialog({ onClose, dir }: { onClose: () => void; dir?: string
                     {m.url}
                   </code>
                   <span className="text-zinc-500">{m.name}</span>
-                  <button type="button" onClick={() => void navigator.clipboard.writeText(m.url)} title={t('apiClient.mock.copyUrl')} aria-label={t('apiClient.mock.copyUrl')} className="rounded p-1 hover:bg-zinc-200">
+                  <button type="button" onClick={() => void window.api.copyText(m.url)} title={t('apiClient.mock.copyUrl')} aria-label={t('apiClient.mock.copyUrl')} className="rounded p-1 hover:bg-zinc-200">
                     <Copy size={14} />
                   </button>
                   <button type="button" onClick={() => stop(m.mockId)} className={`${buttonClass} ml-auto flex items-center gap-1.5`}>

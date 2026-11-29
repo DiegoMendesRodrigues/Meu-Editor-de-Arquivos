@@ -103,6 +103,7 @@ export const IpcChannels = {
   fullScreenChanged: 'app:full-screen-changed',
   hashText: 'tools:hash-text',
   copyText: 'tools:copy-text',
+  readClipboardText: 'tools:read-clipboard-text',
   formatCode: 'tools:format-code',
   setTheme: 'app:set-theme',
   terminalCreate: 'terminal:create',
@@ -544,6 +545,8 @@ export interface EditorApi {
   hashText(algorithm: HashAlgorithm, text: string): Promise<string>
   /** Copia o texto para a área de transferência do sistema. */
   copyText(text: string): Promise<void>
+  /** Texto da área de transferência do sistema (o Renderer não tem permissão de leitura pelo navegador). */
+  readClipboardText(): Promise<string>
   /** Formata o código no padrão da linguagem (id do Monaco); a extensão distingue casos como .tsx. */
   formatCode(language: string, extension: string, text: string): Promise<FormatResult>
   /**

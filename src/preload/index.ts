@@ -110,6 +110,7 @@ const api: EditorApi = {
   hashText: (algorithm, text) => ipcRenderer.invoke(IpcChannels.hashText, algorithm, text),
   formatCode: (language, extension, text) => ipcRenderer.invoke(IpcChannels.formatCode, language, extension, text),
   copyText: (text) => ipcRenderer.invoke(IpcChannels.copyText, text),
+  readClipboardText: () => ipcRenderer.invoke(IpcChannels.readClipboardText),
   apiSecretsInfo: () => ipcRenderer.invoke(IpcChannels.apiSecretsInfo),
   apiSecretSet: (scope, name, value) => ipcRenderer.invoke(IpcChannels.apiSecretSet, scope, name, value),
   apiSecretHas: (scope, name) => ipcRenderer.invoke(IpcChannels.apiSecretHas, scope, name),

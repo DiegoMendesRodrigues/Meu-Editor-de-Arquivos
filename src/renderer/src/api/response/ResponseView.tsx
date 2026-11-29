@@ -290,7 +290,7 @@ export function ResponseView({
               <FlaskConical size={13} /> {t('ai.api.suggestTests')}
             </button>
           )}
-          <button type="button" disabled={!textual} onClick={() => void navigator.clipboard.writeText(text)} title={t('apiClient.response.copyBody')} aria-label={t('apiClient.response.copyBody')} className="rounded p-1 hover:bg-zinc-200 disabled:opacity-40">
+          <button type="button" disabled={!textual} onClick={() => void window.api.copyText(text)} title={t('apiClient.response.copyBody')} aria-label={t('apiClient.response.copyBody')} className="rounded p-1 hover:bg-zinc-200 disabled:opacity-40">
             <Copy size={14} />
           </button>
           {!saved && (

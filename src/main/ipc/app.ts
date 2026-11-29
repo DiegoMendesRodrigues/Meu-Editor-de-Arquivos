@@ -101,6 +101,7 @@ export function registerAppHandlers(): void {
   )
 
   handle(IpcChannels.copyText, (_e, text: unknown) => clipboard.writeText(textSchema.parse(text)))
+  handle(IpcChannels.readClipboardText, () => clipboard.readText())
 
   handle(IpcChannels.closeWindow, (e) => {
     const win = BrowserWindow.fromWebContents(e.sender)

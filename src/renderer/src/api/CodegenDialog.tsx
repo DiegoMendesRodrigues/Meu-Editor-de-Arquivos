@@ -21,7 +21,7 @@ export function CodegenDialog({ open, onClose, request }: { open: boolean; onClo
 
   const copy = async (): Promise<void> => {
     try {
-      await navigator.clipboard.writeText(code)
+      await window.api.copyText(code)
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {

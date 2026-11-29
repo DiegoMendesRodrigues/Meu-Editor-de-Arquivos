@@ -128,14 +128,14 @@ export function invertBookmarks(): void {
 export async function copyBookmarkedLines(): Promise<void> {
   const t = target()
   const lines = t ? bookmarkedLines(t.model) : []
-  if (t && lines.length > 0) await navigator.clipboard.writeText(linesText(t.model, lines))
+  if (t && lines.length > 0) await window.api.copyText(linesText(t.model, lines))
 }
 
 export async function cutBookmarkedLines(): Promise<void> {
   const t = target()
   const lines = t ? bookmarkedLines(t.model) : []
   if (!t || lines.length === 0) return
-  await navigator.clipboard.writeText(linesText(t.model, lines))
+  await window.api.copyText(linesText(t.model, lines))
   setBookmarks(t.model, [])
   deleteLines(t.ed, t.model, lines)
 }
@@ -162,7 +162,7 @@ export async function pasteToBookmarkedLines(): Promise<void> {
   const t = target()
   const lines = t ? bookmarkedLines(t.model) : []
   if (!t || lines.length === 0) return
-  const text = (await navigator.clipboard.readText()).replace(/\r\n?|\n/g, t.model.getEOL())
+  const text = (await window.api.readClipboardText()).replace(/\r\n?|\n/g, t.model.getEOL())
   const { ed, model } = t
   ed.pushUndoStop()
   ed.executeEdits('bookmarks', lines.map((l) => ({ range: new monaco.Range(l, 1, l, model.getLineMaxColumn(l)), text })))
