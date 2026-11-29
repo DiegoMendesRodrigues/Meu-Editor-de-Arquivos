@@ -34,7 +34,9 @@ describe('caminhos remotos', () => {
   it('nomes inválidos no Windows', () => {
     for (const bad of ['con', 'NUL.txt', 'a:b', 'a?', 'fim.', 'fim ']) expect(isValidLocalName(bad, 'win32'), bad).toBe(false)
     expect(isValidLocalName('a:b', 'linux')).toBe(true)
-    expect(localNameFor('a:b?.txt')).toMatch(/^[^:?]+$/)
+    // A cópia local só troca os caracteres proibidos no Windows; no Linux o nome fica como está.
+    if (process.platform === 'win32') expect(localNameFor('a:b?.txt')).toMatch(/^[^:?]+$/)
+    else expect(localNameFor('a:b?.txt')).toBe('a:b?.txt')
   })
 
   it('dentro da raiz', () => {
