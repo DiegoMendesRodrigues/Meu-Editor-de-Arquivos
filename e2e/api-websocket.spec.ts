@@ -34,6 +34,34 @@ test.afterAll(() => {
 const port = (s: WebSocketServer): number => (s.address() as AddressInfo).port
 
 test.describe('Cliente de API: WebSocket', () => {
+  test('a aba Requisição de API da faixa conecta, envia e desconecta', async ({ page }) => {
+    await page.getByRole('button', { name: 'Ferramentas' }).click()
+    await page.getByRole('menuitem', { name: 'Testar requisições e APIs' }).click()
+    await page.getByRole('menuitem', { name: /WebSocket \(nova conexão\)/ }).click()
+    await expect(page.getByTestId('api-ws-view')).toBeVisible()
+    await page.getByTestId('ribbon').getByRole('radio', { name: 'Requisição de API', exact: true }).click()
+    const panel = page.getByTestId('ribbon-panel')
+    const action = (id: string) => panel.locator(`[data-action="${id}"]`)
+    // Sem URL nada é liberado; gerar código é só da requisição HTTP.
+    await expect(action('api.send')).toBeDisabled()
+    await expect(action('api.cancel')).toBeDisabled()
+    await expect(action('api.code')).toBeDisabled()
+
+    await page.getByTestId('ws-url').fill(`ws://127.0.0.1:${port(echo)}`)
+    await action('api.send').click()
+    await expect(page.getByTestId('ws-status')).toHaveAttribute('data-state', 'open')
+    await expect(action('api.cancel')).toBeEnabled()
+    // Conectado: Enviar manda a mensagem (só com texto).
+    await expect(action('api.send')).toBeDisabled()
+    await page.getByTestId('ws-message').fill('pela faixa')
+    await action('api.send').click()
+    await expect(page.getByTestId('ws-log').locator('[data-direction=in]')).toContainText('pela faixa')
+
+    await action('api.cancel').click()
+    await expect(page.getByTestId('ws-status')).toHaveAttribute('data-state', 'idle')
+    await expect(action('api.cancel')).toBeDisabled()
+  })
+
   test('conecta ao eco, envia, vê a mensagem de volta e salva a mensagem', async ({ page }) => {
     await page.getByRole('button', { name: 'Ferramentas' }).click()
     await page.getByRole('menuitem', { name: 'Testar requisições e APIs' }).click()

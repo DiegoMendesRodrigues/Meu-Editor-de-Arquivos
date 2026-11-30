@@ -38,9 +38,9 @@ Alguns separadores só aparecem quando servem para o documento ativo e ficam des
 
 ![Separador contextual {{ribbon.tab.csv}} do friso](img/s40-ribbon-csv.png)
 
-No separador **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** atuam sobre o pedido aberto, como Ctrl+Enter e Esc no construtor. Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
+No separador **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** atuam sobre o pedido, a ligação WebSocket ou a chamada gRPC aberta, como Ctrl+Enter e Esc no respetivo ecrã (no WebSocket, {{apiRun.send}} liga e, já ligado, envia a mensagem; {{apiRun.cancel}} desliga). Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
 
-Algumas áreas só ficam disponíveis quando servem para o documento: **{{ribbon.group.html}}** (em {{ribbon.tab.insert}}) só em HTML; **{{ribbon.group.align}}** em texto, código, configuração, SQL, CSV, LaTeX e Markdown; em **{{ribbon.group.bookmarks}}**, só **{{menu.bookmarks.toggle}}** até existir um marcador; **{{ribbon.group.symbols}}** só em linguagens com símbolos (funções, classes...); **{{ribbon.group.json}}** e **{{ribbon.group.xml}}** (em {{ribbon.tab.data}}) só em documentos JSON e XML.
+Algumas áreas só ficam disponíveis quando servem para o documento: **{{ribbon.group.html}}** (em {{ribbon.tab.insert}}) só em HTML; **{{ribbon.group.align}}** em texto, código, configuração, SQL, CSV, LaTeX e Markdown; em **{{ribbon.group.bookmarks}}**, só **{{menu.bookmarks.toggle}}** até existir um marcador; **{{ribbon.group.symbols}}** só em linguagens com símbolos (funções, classes...); **{{ribbon.group.json}}** e **{{ribbon.group.xml}}** (em {{ribbon.tab.data}}) só em documentos JSON e XML, ou em texto cujo conteúdo parece JSON ou XML (um .txt que começa com { ou [, ou com <).
 
 Em janelas estreitas o friso encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita passam a um botão com a lista dos comandos. Para ganhar espaço, faça duplo clique num separador, use **Ctrl+F1** ou a seta no canto direito: o friso fica fechado, só com os separadores, e clicar num separador abre o painel por cima do editor. A escolha fica guardada.
 

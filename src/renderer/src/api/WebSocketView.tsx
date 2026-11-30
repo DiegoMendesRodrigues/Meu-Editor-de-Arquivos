@@ -11,6 +11,7 @@ import { Modal, buttonClass, fieldClass, primaryButtonClass } from '@/components
 import { useT } from '@/i18n'
 import { getSendContext } from '@/store/api'
 import { useDocuments, type EditorDocument } from '@/store/documents'
+import { useRequestActions } from './requestActions'
 import { KeyValueTable } from './KeyValueTable'
 import { base64Valid, listenWs, prettyJson, wsErrorKey } from './wsEvents'
 
@@ -158,6 +159,9 @@ export function WebSocketView({ doc }: { doc: EditorDocument }) {
   const [filter, setFilter] = useState('')
   const [dirFilter, setDirFilter] = useState<'all' | 'in' | 'out'>('all')
   const [selected, setSelected] = useState<number | null>(null)
+  // Enviar e cancelar pela barra superior: sem conexão, Enviar conecta; conectado, envia a mensagem. Cancelar desconecta.
+  const actionsRef = useRequestActions(doc.id)
+  actionsRef.current = null
   const [confirmHost, setConfirmHost] = useState<string | null>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
@@ -229,6 +233,13 @@ export function WebSocketView({ doc }: { doc: EditorDocument }) {
     if (!open || !state.connId) return
     if (k === 'binary' && !base64Valid(data)) return
     await window.api.apiWsSend(state.connId, { data: k === 'binary' ? data.replace(/\s+/g, '') : data, binary: k === 'binary' })
+  }
+
+  actionsRef.current = {
+    send: () => void (state.status === 'idle' ? connect() : send()),
+    cancel: () => disconnectWs(doc.id),
+    canSend: state.status === 'idle' ? ws.url.trim() !== '' : open && !messageProblem && message !== '',
+    canCancel: state.status !== 'idle'
   }
 
   const saveCurrent = (): void => {

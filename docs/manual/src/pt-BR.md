@@ -38,9 +38,9 @@ Algumas abas só aparecem quando servem para o documento ativo e ficam destacada
 
 ![Aba contextual {{ribbon.tab.csv}} da faixa de opções](img/s40-ribbon-csv.png)
 
-Na aba **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** agem sobre a requisição aberta, como Ctrl+Enter e Esc no construtor. Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
+Na aba **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** agem sobre a requisição, a conexão WebSocket ou a chamada gRPC aberta, como Ctrl+Enter e Esc na tela dela (no WebSocket, {{apiRun.send}} conecta e, já conectado, envia a mensagem; {{apiRun.cancel}} desconecta). Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
 
-Algumas áreas só ficam liberadas quando servem para o documento: **{{ribbon.group.html}}** (em {{ribbon.tab.insert}}) só em HTML; **{{ribbon.group.align}}** em texto, código, configuração, SQL, CSV, LaTeX e Markdown; em **{{ribbon.group.bookmarks}}**, só **{{menu.bookmarks.toggle}}** até existir um marcador; **{{ribbon.group.symbols}}** só em linguagens com símbolos (funções, classes...); **{{ribbon.group.json}}** e **{{ribbon.group.xml}}** (em {{ribbon.tab.data}}) só em documentos JSON e XML.
+Algumas áreas só ficam liberadas quando servem para o documento: **{{ribbon.group.html}}** (em {{ribbon.tab.insert}}) só em HTML; **{{ribbon.group.align}}** em texto, código, configuração, SQL, CSV, LaTeX e Markdown; em **{{ribbon.group.bookmarks}}**, só **{{menu.bookmarks.toggle}}** até existir um marcador; **{{ribbon.group.symbols}}** só em linguagens com símbolos (funções, classes...); **{{ribbon.group.json}}** e **{{ribbon.group.xml}}** (em {{ribbon.tab.data}}) só em documentos JSON e XML, ou em texto cujo conteúdo parece JSON ou XML (um .txt que começa com { ou [, ou com <).
 
 Em janelas estreitas a faixa encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita viram um botão com a lista dos comandos. Para ganhar espaço, dê um duplo clique numa aba, use **Ctrl+F1** ou a seta no canto direito: a faixa fica recolhida, só com as abas, e clicar numa aba abre o painel por cima do editor. A escolha fica guardada.
 

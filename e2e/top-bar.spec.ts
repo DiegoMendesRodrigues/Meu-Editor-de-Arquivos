@@ -198,6 +198,18 @@ test.describe('Faixa de opções: áreas liberadas só quando servem', () => {
     await showTab('Dados')
     await expect(action('xml.format')).toBeEnabled()
     await expect(action('json.format')).toBeDisabled()
+
+    // Texto cujo conteúdo parece JSON ou XML também libera o grupo correspondente.
+    await openWith(app, page, workspace.file('resposta.txt'), '{"nome":"laranja","itens":[1,2]}\n', 'laranja')
+    await showTab('Dados')
+    await expect(action('json.format')).toBeEnabled()
+    await expect(action('xml.format')).toBeDisabled()
+    await action('json.format').click()
+    await expect(page.locator('.view-lines')).toContainText('"nome": "laranja"')
+    await openWith(app, page, workspace.file('saida.txt'), '<lista><fruta>laranja</fruta></lista>\n', 'laranja')
+    await showTab('Dados')
+    await expect(action('xml.format')).toBeEnabled()
+    await expect(action('json.format')).toBeDisabled()
   })
 })
 

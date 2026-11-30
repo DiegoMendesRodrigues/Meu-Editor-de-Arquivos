@@ -70,7 +70,9 @@ test.describe('Cliente de API: gRPC', () => {
     await page.getByTestId('grpc-method').selectOption('Servidor')
     await expect(page.getByTestId('grpc-kind')).toHaveAttribute('data-kind', 'server')
     await page.getByTestId('grpc-clear').click()
-    await page.getByTestId('grpc-invoke').click()
+    // Pela aba Requisição de API da faixa.
+    await page.getByTestId('ribbon').getByRole('radio', { name: 'Requisição de API', exact: true }).click()
+    await page.getByTestId('ribbon-panel').locator('[data-action="api.send"]').click()
     await expect(log.locator('[data-type=message][data-direction=in]')).toHaveCount(2)
     await expect(log.locator('[data-type=status]')).toContainText('OK (0)')
 

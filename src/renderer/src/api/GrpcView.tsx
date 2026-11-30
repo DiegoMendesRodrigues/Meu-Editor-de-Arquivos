@@ -13,6 +13,7 @@ import { useT } from '@/i18n'
 import { getSendContext } from '@/store/api'
 import { useDocuments, type EditorDocument } from '@/store/documents'
 import { useWorkspace } from '@/store/workspace'
+import { useRequestActions } from './requestActions'
 import { BodyMonaco } from './BodyMonaco'
 import { KeyValueTable } from './KeyValueTable'
 
@@ -132,6 +133,9 @@ export function GrpcView({ doc }: { doc: EditorDocument }) {
   const [selected, setSelected] = useState<number | null>(null)
   const [confirmHost, setConfirmHost] = useState<string | null>(null)
   const [confirmAction, setConfirmAction] = useState<'start' | 'load'>('start')
+  // Enviar e cancelar pela barra superior: parado, Enviar inicia a chamada; num stream do cliente, envia a mensagem.
+  const actionsRef = useRequestActions(doc.id)
+  actionsRef.current = null
   const logRef = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
 
@@ -299,6 +303,14 @@ export function GrpcView({ doc }: { doc: EditorDocument }) {
   const sendMessage = async (text = grpc.message): Promise<void> => {
     if (!running || !state.callId) return
     await window.api.apiGrpcSend(state.callId, text)
+  }
+
+  const streaming = kind === 'client' || kind === 'bidi'
+  actionsRef.current = {
+    send: () => void (busy ? sendMessage() : startCall()),
+    cancel: () => cancelGrpcCall(doc.id),
+    canSend: !!method && (!busy || (running && streaming && grpc.message.trim() !== '')),
+    canCancel: busy
   }
 
   const pickProtos = async (): Promise<void> => {

@@ -14,7 +14,7 @@ import { usePrefs } from '@/store/prefs'
 import { useSpelling } from '@/store/spelling'
 import { useLibrary } from '@/store/library'
 import { useAccount } from '@/store/account'
-import { useResponses } from '@/api/responses'
+import { useRequestStatus, type RequestStatus } from '@/api/requestActions'
 import { useBookmarks } from '@/store/bookmarks'
 import { docKind, type DocKind } from './docKind'
 
@@ -41,10 +41,28 @@ export interface BarContext {
   recording: boolean
   hasMacro: boolean
   account: boolean
-  /** A requisição de API do documento ativo está em andamento. */
-  apiRunning: boolean
+  /** O que a tela do documento de API ativo (.apireq, .apiws, .apigrpc) permite agora; null fora dela. */
+  request: RequestStatus | null
+  /** Documento de texto cujo conteúdo parece JSON ou XML (libera as ferramentas de Dados). */
+  looksJson: boolean
+  looksXml: boolean
   /** Marcadores no documento do editor ativo. */
   bookmarkCount: number
+}
+
+/** Primeiro e último caracteres visíveis do texto (sem percorrer o documento inteiro). */
+function edges(text: string): [string, string] {
+  let i = 0
+  while (i < text.length && /\s/.test(text[i]!)) i++
+  let j = text.length - 1
+  while (j > i && /\s/.test(text[j]!)) j--
+  return i < text.length ? [text[i]!, text[j]!] : ['', '']
+}
+
+/** Texto que parece JSON (`{...}` ou `[...]`) ou XML (`<...>`). */
+export function looksLike(text: string): { json: boolean; xml: boolean } {
+  const [a, b] = edges(text)
+  return { json: (a === '{' && b === '}') || (a === '[' && b === ']'), xml: a === '<' && b === '>' }
 }
 
 export function useBarContext(): BarContext {
@@ -69,11 +87,13 @@ export function useBarContext(): BarContext {
   const hasMacro = useLibrary((s) => s.steps.length > 0)
   const account = useAccount((s) => !!s.status.user)
   const bookmarkCount = useBookmarks((s) => s.count)
-  const apiRunning = useResponses((s) => (doc ? !!s.byDoc[doc.id]?.runId : false))
+  const request = useRequestStatus((s) => (doc ? s.byDoc[doc.id] ?? null : null))
   const hasPreview = canPreview(doc ?? undefined)
+  const kind = docKind(doc, hexOn)
+  const looks = kind === 'text' && doc ? looksLike(doc.content) : { json: false, xml: false }
   return {
     doc,
-    kind: docKind(doc, hexOn),
+    kind,
     hasPreview,
     previewing: hasPreview && doc?.mode === 'preview',
     folderOpen,
@@ -86,7 +106,9 @@ export function useBarContext(): BarContext {
     recording,
     hasMacro,
     account,
-    apiRunning,
+    request,
+    looksJson: looks.json,
+    looksXml: looks.xml,
     bookmarkCount
   }
 }

@@ -1,34 +1,76 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 /**
- * Enviar, cancelar e gerar código da requisição aberta, chamados de fora do construtor (barra superior,
- * paleta de comandos, atalhos). O construtor (`ApiRequestView`) registra as próprias ações enquanto está na tela.
+ * Enviar, cancelar e gerar código do documento de API aberto (.apireq, .apiws, .apigrpc), chamados de fora da tela
+ * dele (barra superior, paleta de comandos, atalhos). Cada tela registra as próprias ações enquanto está aberta e
+ * informa o que pode ser feito agora (a barra e os menus liberam os botões por aqui).
  */
+import { useEffect, useRef } from 'react'
+import { create } from 'zustand'
 import { useDocuments } from '@/store/documents'
-import { useResponses } from './responses'
 
 export type RequestAction = 'send' | 'cancel' | 'code'
-type Handlers = Record<RequestAction, () => void>
 
-const registered = new Map<string, { current: Handlers | null }>()
-
-/** O construtor do documento registra as ações (a referência sempre aponta para as funções atuais). */
-export function registerRequestActions(docId: string, ref: { current: Handlers | null }): () => void {
-  registered.set(docId, ref)
-  return () => {
-    if (registered.get(docId) === ref) registered.delete(docId)
-  }
+export interface RequestActions {
+  send(): void
+  cancel(): void
+  code?: () => void
+  canSend: boolean
+  canCancel: boolean
 }
 
-const activeId = (): string | null => useDocuments.getState().activeId
+export interface RequestStatus {
+  canSend: boolean
+  canCancel: boolean
+  canCode: boolean
+}
 
-/** Há um construtor de requisição na tela para o documento ativo. */
-export const hasRequestView = (docId: string | null | undefined): boolean => !!docId && !!registered.get(docId)?.current
+interface StatusState {
+  byDoc: Record<string, RequestStatus>
+  set(docId: string, status: RequestStatus | null): void
+}
 
-/** A requisição do documento está em andamento. */
-export const isRequestRunning = (docId: string | null | undefined): boolean => !!docId && !!useResponses.getState().byDoc[docId]?.runId
+export const useRequestStatus = create<StatusState>((set) => ({
+  byDoc: {},
+  set: (docId, status) =>
+    set((s) => {
+      const current = s.byDoc[docId]
+      if (!status) {
+        if (!current) return s
+        const { [docId]: _removed, ...rest } = s.byDoc
+        return { byDoc: rest }
+      }
+      if (current && current.canSend === status.canSend && current.canCancel === status.canCancel && current.canCode === status.canCode) return s
+      return { byDoc: { ...s.byDoc, [docId]: status } }
+    })
+}))
+
+const registered = new Map<string, { current: RequestActions | null }>()
+
+/**
+ * Liga a tela do documento às ações de fora. A tela preenche `ref.current` a cada renderização com as funções
+ * atuais e o que está liberado; o estado vai para `useRequestStatus` depois de pintar.
+ */
+export function useRequestActions(docId: string): { current: RequestActions | null } {
+  const ref = useRef<RequestActions | null>(null)
+  useEffect(() => {
+    registered.set(docId, ref)
+    return () => {
+      if (registered.get(docId) === ref) registered.delete(docId)
+      useRequestStatus.getState().set(docId, null)
+    }
+  }, [docId])
+  useEffect(() => {
+    const a = ref.current
+    useRequestStatus.getState().set(docId, a ? { canSend: a.canSend, canCancel: a.canCancel, canCode: !!a.code } : null)
+  })
+  return ref
+}
 
 export function runRequestAction(action: RequestAction): void {
-  const id = activeId()
-  if (!id) return
-  registered.get(id)?.current?.[action]()
+  const id = useDocuments.getState().activeId
+  const actions = id ? registered.get(id)?.current : null
+  if (!actions) return
+  if (action === 'send' && actions.canSend) actions.send()
+  else if (action === 'cancel' && actions.canCancel) actions.cancel()
+  else if (action === 'code') actions.code?.()
 }

@@ -194,8 +194,9 @@ const inText = (c: BarContext): boolean => !!c.doc && !c.previewing && !c.hexOn
 const isMarkdown = (c: BarContext): boolean => c.kind === 'markdown'
 const onDisk = (c: BarContext): boolean => !!c.doc?.path
 const isHtml = (c: BarContext): boolean => c.kind === 'html' && inText(c)
-const isJson = (c: BarContext): boolean => c.kind === 'json'
-const isXml = (c: BarContext): boolean => c.kind === 'xml'
+// Também em texto (.txt, sem extensão) cujo conteúdo parece JSON/XML.
+const isJson = (c: BarContext): boolean => c.kind === 'json' || (c.kind === 'text' && c.looksJson)
+const isXml = (c: BarContext): boolean => c.kind === 'xml' || (c.kind === 'text' && c.looksXml)
 /** Marcadores: só "Alternar marcador" fica liberado enquanto o documento não tem nenhum. */
 const hasBookmarks = (c: BarContext): boolean => inText(c) && c.bookmarkCount > 0
 /** Linguagem com indexador de símbolos (funções, classes...). */
@@ -412,18 +413,18 @@ const ACTIONS: BarAction[] = [
   reg('hex.toggle', Binary, { enabled: (c) => onDisk(c) || c.hexOn, checked: (c) => c.hexOn, kinds: [...TEXT_KINDS, 'hex'] }),
 
   // Dados
-  reg('json.tree', ListTree, { enabled: isJson, kinds: ['json'] }),
-  reg('json.format', FileJson, { enabled: isJson, kinds: ['json'] }),
-  reg('json.minify', Minimize2, { enabled: isJson, kinds: ['json'] }),
-  reg('json.sort', ArrowDownAZ, { enabled: isJson, kinds: ['json'] }),
-  reg('json.validate', ShieldCheck, { enabled: isJson, kinds: ['json'] }),
-  reg('json.schema', FileCheck2, { enabled: isJson, kinds: ['json'] }),
-  reg('json.escape', Type, { enabled: isJson, kinds: ['json'] }),
-  reg('json.unescape', TextWrap, { enabled: isJson, kinds: ['json'] }),
-  reg('xml.format', FileCode, { enabled: isXml, kinds: ['xml'] }),
-  reg('xml.minify', Minimize2, { enabled: isXml, kinds: ['xml'] }),
-  reg('xml.validate', ShieldCheck, { enabled: isXml, kinds: ['xml'] }),
-  reg('xml.structure', ListTree, { enabled: isXml, kinds: ['xml'] }),
+  reg('json.tree', ListTree, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.format', FileJson, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.minify', Minimize2, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.sort', ArrowDownAZ, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.validate', ShieldCheck, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.schema', FileCheck2, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.escape', Type, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('json.unescape', TextWrap, { enabled: isJson, kinds: ['json', 'text'] }),
+  reg('xml.format', FileCode, { enabled: isXml, kinds: ['xml', 'text'] }),
+  reg('xml.minify', Minimize2, { enabled: isXml, kinds: ['xml', 'text'] }),
+  reg('xml.validate', ShieldCheck, { enabled: isXml, kinds: ['xml', 'text'] }),
+  reg('xml.structure', ListTree, { enabled: isXml, kinds: ['xml', 'text'] }),
   reg('csv.validate', FileCheck2, { label: fromKey('toolbar.csvValidate'), enabled: hasDoc, kinds: ['csv', 'text'] }),
   reg('csv.delimiters', Sigma, { enabled: hasDoc, kinds: ['csv'] }),
   reg('csv.headers', Rows3, { enabled: hasDoc, kinds: ['csv'] }),
@@ -479,10 +480,10 @@ const ACTIONS: BarAction[] = [
   // Integrações
   reg('tools.terminal', SquareTerminal),
   reg('tools.ai', Bot),
-  // Construtor da requisição (.apireq) na tela.
-  reg('api.send', Send, { label: (t) => `${t('apiRun.send')} (Ctrl+Enter)`, short: fromKey('apiClient.send'), enabled: (c) => c.doc?.language === 'apireq' && c.previewing && !c.apiRunning, kinds: ['api'] }),
-  reg('api.cancel', CircleStop, { label: (t) => `${t('apiRun.cancel')} (Esc)`, short: fromKey('apiClient.cancel'), enabled: (c) => c.apiRunning, kinds: ['api'] }),
-  reg('api.code', Code, { enabled: (c) => c.doc?.language === 'apireq' && c.previewing, kinds: ['api'] }),
+  // Tela do documento de API (.apireq, .apiws, .apigrpc): cada uma diz o que pode agora.
+  reg('api.send', Send, { label: (t) => `${t('apiRun.send')} (Ctrl+Enter)`, short: fromKey('apiClient.send'), enabled: (c) => !!c.request?.canSend, kinds: ['api'] }),
+  reg('api.cancel', CircleStop, { label: (t) => `${t('apiRun.cancel')} (Esc)`, short: fromKey('apiClient.cancel'), enabled: (c) => !!c.request?.canCancel, kinds: ['api'] }),
+  reg('api.code', Code, { enabled: (c) => !!c.request?.canCode, kinds: ['api'] }),
   reg('tools.apiClient', Send),
   reg('tools.apiWebSocket', Radio),
   reg('tools.apiGrpc', Network),
