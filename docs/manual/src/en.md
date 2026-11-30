@@ -168,6 +168,19 @@ In **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** jum
 
 In HTML, PHP and template documents (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** builds links, images, tables, lists, headings and other elements in a small window, already indented like the current line. The selected text goes inside the element. `javascript:` and `vbscript:` addresses are refused.
 
+### Large files
+
+![1-million-line log opened as a large file, with find in the whole file](img/s43-large-file.png)
+
+Files up to **4 GB** open without freezing the app:
+
+- **10 to 50 MB — {{large.status.light}}:** the whole document stays in the editor and can be edited normally; minimap, folding, spell checker and formatted view are turned off to keep the editor fast.
+- **50 MB to 4 GB — {{large.status.large}}:** the text is loaded in parts (a few MB at a time) and edited in the same editor, with syntax highlighting, multiple cursors and column selection. Line numbers are those of the file. Scrolling past the loaded part, using the arrow keys on the first or last line, **Ctrl+Home**/**Ctrl+End** or the position bar on the right loads the neighboring part. While the file is being indexed (the status bar shows the progress), it is read-only.
+
+In a large file, **Ctrl+F** and **Ctrl+H** open the **{{large.find.find}}** bar: next and previous (**Enter**, **Shift+Enter**, **F3**), **{{large.find.all}}** and **{{large.find.replaceAll}}** go through the whole file in a separate task, with progress and **{{large.op.cancel}}**. **Ctrl+G** goes to any line. Converting line endings, changing the encoding, **{{menu.tools.hashSubmenu}} → {{large.hashFile}}** and saving also apply to the whole file; **{{menu.edit}} → {{large.undoAll}}** undoes a replacement or conversion. Saving first writes a temporary file in the same folder and only then replaces the original; if another program changed the file, the app asks first.
+
+Tools that need the whole text in memory (formatted view, JSON tree, compare, print, export, format and send to the cloud) are not available for files over 50 MB. Changes to a large file are not kept in the session: when closing, the app asks whether to save them.
+
 ### Hexadecimal view
 
 **{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) shows the bytes of the saved file: offset, hexadecimal values and ASCII characters. Large files are read a piece at a time. Type over the values to change them (**Tab** switches between the hexadecimal and ASCII columns), search for byte sequences or text, and go to an offset. Changes only reach the disk with **{{hex.save}}**; if another program changed the file, the app asks first. **{{hex.backToText}}** returns to the editor.

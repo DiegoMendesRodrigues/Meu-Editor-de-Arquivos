@@ -20,6 +20,12 @@ const act =
   (): Promise<void> =>
     import('./actions').then((a) => void fn(a))
 
+/** No arquivo grande, localizar/substituir/ir para valem para o arquivo inteiro (src/renderer/src/largeFile/). */
+const orLarge =
+  (large: (l: typeof import('@/largeFile/client')) => unknown, normal: () => Promise<void>) =>
+  (): Promise<void> =>
+    import('@/largeFile/client').then((l) => (l.isLargeActive() ? void large(l) : normal()))
+
 export interface ToolCommand {
   id: string
   group: MessageKey
@@ -86,12 +92,12 @@ export const TOOL_COMMANDS: ToolCommand[] = [
   { id: 'html.element', group: 'menu.edit', label: 'menu.html.element', run: html('element') },
 
   // Pesquisar
-  { id: 'search.findNext', group: 'menu.search', label: 'menu.search.findNext', keys: ['F3'], run: act((a) => a.findNext()), monaco: 'editor.action.nextMatchFindAction', monacoWhen: 'editorFocus' },
-  { id: 'search.findPrevious', group: 'menu.search', label: 'menu.search.findPrevious', keys: ['Shift+F3'], run: act((a) => a.findPrevious()), monaco: 'editor.action.previousMatchFindAction', monacoWhen: 'editorFocus' },
-  { id: 'search.replaceNext', group: 'menu.search', label: 'menu.search.replaceNext', run: act((a) => a.replaceNext()) },
-  { id: 'search.replaceAll', group: 'menu.search', label: 'menu.search.replaceAll', run: act((a) => a.replaceAll()) },
+  { id: 'search.findNext', group: 'menu.search', label: 'menu.search.findNext', keys: ['F3'], run: orLarge((l) => l.largeFindNext(false), act((a) => a.findNext())), monaco: 'editor.action.nextMatchFindAction', monacoWhen: 'editorFocus' },
+  { id: 'search.findPrevious', group: 'menu.search', label: 'menu.search.findPrevious', keys: ['Shift+F3'], run: orLarge((l) => l.largeFindNext(true), act((a) => a.findPrevious())), monaco: 'editor.action.previousMatchFindAction', monacoWhen: 'editorFocus' },
+  { id: 'search.replaceNext', group: 'menu.search', label: 'menu.search.replaceNext', run: orLarge((l) => l.largeReplaceOne(), act((a) => a.replaceNext())) },
+  { id: 'search.replaceAll', group: 'menu.search', label: 'menu.search.replaceAll', run: orLarge((l) => l.largeReplaceAll(), act((a) => a.replaceAll())) },
   { id: 'search.multiReplace', group: 'menu.search', label: 'menu.search.multiReplace', keys: ['Ctrl+Shift+H'], run: act((a) => a.multiReplaceDialog()) },
-  { id: 'search.goTo', group: 'menu.search', label: 'menu.search.goTo', keys: ['Ctrl+Alt+G'], run: act((a) => a.goToDialog()) },
+  { id: 'search.goTo', group: 'menu.search', label: 'menu.search.goTo', keys: ['Ctrl+Alt+G'], run: orLarge((l) => l.openLargeGoto(), act((a) => a.goToDialog())) },
   { id: 'symbols.find', group: 'menu.search', label: 'menu.symbols.find', keys: ['Ctrl+T'], run: act((a) => a.findSymbolDialog()) },
   { id: 'symbols.document', group: 'menu.search', label: 'menu.symbols.document', run: act((a) => a.documentSymbols()) },
   { id: 'symbols.definition', group: 'menu.search', label: 'menu.symbols.definition', keys: ['F12'], run: act((a) => a.goToDefinition()), when: editorOpen },

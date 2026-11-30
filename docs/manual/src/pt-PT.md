@@ -168,6 +168,19 @@ Em **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** sal
 
 Em documentos HTML, PHP e modelos (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** monta ligações, imagens, tabelas, listas, títulos e outros elementos numa pequena janela, já com o recuo da linha. O texto selecionado vai para dentro do elemento. Endereços `javascript:` e `vbscript:` são recusados.
 
+### Ficheiros grandes
+
+![Registo de 1 milhão de linhas aberto como ficheiro grande, com a pesquisa no ficheiro inteiro](img/s43-large-file.png)
+
+Ficheiros de até **4 GB** abrem sem bloquear a aplicação:
+
+- **De 10 a 50 MB — {{large.status.light}}:** o documento inteiro fica no editor e pode ser editado normalmente; o minimapa, a dobragem, o corretor ortográfico e a visualização formatada ficam desativados para manter o editor rápido.
+- **De 50 MB a 4 GB — {{large.status.large}}:** o texto é carregado por partes (alguns MB de cada vez) e editado no mesmo editor, com realce de sintaxe, vários cursores e seleção por coluna. Os números de linha são os do ficheiro. Ao deslocar além da parte carregada, usar as setas na primeira ou na última linha, **Ctrl+Home**/**Ctrl+End** ou a barra de posição à direita, a aplicação carrega a parte vizinha. Enquanto o ficheiro é indexado (a barra de estado mostra o progresso), fica só de leitura.
+
+No ficheiro grande, **Ctrl+F** e **Ctrl+H** abrem a barra **{{large.find.find}}**: seguinte e anterior (**Enter**, **Shift+Enter**, **F3**), **{{large.find.all}}** e **{{large.find.replaceAll}}** percorrem o ficheiro inteiro numa tarefa separada, com progresso e **{{large.op.cancel}}**. **Ctrl+G** vai para qualquer linha. Converter a quebra de linha, mudar a codificação, **{{menu.tools.hashSubmenu}} → {{large.hashFile}}** e guardar também valem para o ficheiro inteiro; **{{menu.edit}} → {{large.undoAll}}** anula uma substituição ou conversão. Guardar grava primeiro um ficheiro temporário na mesma pasta e só depois substitui o original; se outro programa tiver alterado o ficheiro, a aplicação pergunta antes.
+
+As ferramentas que precisam do texto inteiro em memória (visualização formatada, árvore do JSON, comparar, imprimir, exportar, formatar e enviar para a nuvem) não estão disponíveis para ficheiros acima de 50 MB. As alterações de um ficheiro grande não são guardadas na sessão: ao fechar, a aplicação pergunta se as deve guardar.
+
 ### Visualização hexadecimal
 
 **{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) mostra os bytes do ficheiro guardado: deslocamento, valores hexadecimais e caracteres ASCII. Ficheiros grandes são lidos aos poucos. Escreva sobre os valores para os alterar (**Tab** alterna entre a coluna hexadecimal e a ASCII), procure sequências de bytes ou texto e vá para um deslocamento. As alterações só vão para o disco em **{{hex.save}}**; se outro programa tiver mudado o ficheiro, a aplicação pergunta antes. **{{hex.backToText}}** volta ao editor.

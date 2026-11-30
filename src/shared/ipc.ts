@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import type { LargeFileApi } from './largeFile'
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
@@ -233,6 +234,8 @@ export interface OpenedFile {
   encoding: Encoding
   eol: Eol
   size: number
+  /** Arquivo grande (acima de `LARGE_FILE_BYTES`): `content` vem vazio e o texto é lido por janelas. */
+  large?: { size: number; mtimeMs: number }
 }
 
 interface SaveRequest {
@@ -464,6 +467,8 @@ export interface EditorApi {
   transfer: TransferApi
   /** Ferramentas de documento que precisam do Main: bytes (hexadecimal), exportação e análise da pasta. */
   documentTools: DocumentToolsApi
+  /** Arquivos grandes, editados por janelas (src/main/ipc/largeFile.ts). */
+  largeFile: LargeFileApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

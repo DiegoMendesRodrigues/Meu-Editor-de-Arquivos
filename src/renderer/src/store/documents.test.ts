@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { beforeEach, describe, expect, it } from 'vitest'
-import { isDirty, useDocuments } from './documents'
+import { canPreview, isDirty, isLarge, isLight, useDocuments } from './documents'
 
 const file = { path: '/p/a.md', name: 'a.md', content: 'um\ndois\n', encoding: 'UTF-8' as const, eol: 'LF' as const, size: 8 }
 
@@ -61,5 +61,35 @@ describe('conversões do documento', () => {
     expect(doc().mode).toBe('preview')
     useDocuments.getState().setLanguage(doc().id, 'python')
     expect(doc()).toMatchObject({ language: 'python', mode: 'edit' })
+  })
+})
+
+describe('arquivos grandes', () => {
+  beforeEach(() => useDocuments.setState({ documents: [], activeId: null, untitledCounter: 0 }))
+  const MB = 1024 * 1024
+
+  it('acima de 50 MB: sem texto no Renderer, alterado só pelo aviso do Main', () => {
+    useDocuments.getState().addOpenedFiles([{ ...file, path: '/p/g.md', name: 'g.md', content: '', size: 60 * MB, large: { size: 60 * MB, mtimeMs: 1 } }])
+    const d = useDocuments.getState().documents[0]!
+    expect(isLarge(d)).toBe(true)
+    expect(isLight(d)).toBe(false)
+    expect(canPreview(d)).toBe(false)
+    expect(d.mode).toBe('edit')
+    expect(isDirty(d)).toBe(false)
+    useDocuments.getState().syncLarge(d.id, { dirty: true, eol: 'CRLF', encoding: 'UTF-8 BOM' })
+    const after = useDocuments.getState().documents[0]!
+    expect(isDirty(after)).toBe(true)
+    expect([after.eol, after.encoding]).toEqual(['CRLF', 'UTF-8 BOM'])
+    useDocuments.getState().markLargeSaved(d.id, { path: '/p/h.md', name: 'h.md', size: 61 * MB })
+    const saved = useDocuments.getState().documents[0]!
+    expect([saved.path, saved.name, isDirty(saved), saved.large?.size]).toEqual(['/p/h.md', 'h.md', false, 61 * MB])
+  })
+
+  it('de 10 a 50 MB: edição leve, abre no texto (sem visualização formatada)', () => {
+    useDocuments.getState().addOpenedFiles([{ ...file, size: 20 * MB }])
+    const d = useDocuments.getState().documents[0]!
+    expect(isLight(d)).toBe(true)
+    expect(canPreview(d)).toBe(false)
+    expect(d.mode).toBe('edit')
   })
 })

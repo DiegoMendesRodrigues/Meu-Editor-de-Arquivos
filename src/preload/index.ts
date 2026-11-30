@@ -7,6 +7,8 @@ import { GitChannels, GitHubChannels } from '@shared/vcsChannels'
 import type { TransferApi, TransferEvent } from '@shared/transfer'
 import type { DocumentToolsApi } from '@shared/documentTools/api'
 import { TransferChannels, TransferEventChannels } from '@shared/transferChannels'
+import type { LargeFileApi } from '@shared/largeFile'
+import { LargeFileChannels } from '@shared/largeFileChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
@@ -46,7 +48,13 @@ const documentTools: DocumentToolsApi = {
   jsonSchema: (text, schema) => ipcRenderer.invoke(IpcChannels.jsonSchema, text, schema)
 }
 
+/** Arquivos grandes: um método por canal fixo (o Main valida, confere a dona da sessão e a autorização). */
+const largeFile = Object.fromEntries(
+  Object.entries(LargeFileChannels).map(([name, channel]) => [name, (arg: unknown) => ipcRenderer.invoke(channel, arg)])
+) as unknown as LargeFileApi
+
 const api: EditorApi = {
+  largeFile,
   git,
   github,
   transfer,

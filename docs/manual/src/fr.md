@@ -168,6 +168,19 @@ Dans **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** s
 
 Dans les documents HTML, PHP et les modèles (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** crée liens, images, tableaux, listes, titres et autres éléments dans une petite fenêtre, déjà à l’indentation de la ligne. Le texte sélectionné va à l’intérieur de l’élément. Les adresses `javascript:` et `vbscript:` sont refusées.
 
+### Fichiers volumineux
+
+![Journal d’un million de lignes ouvert comme fichier volumineux, avec la recherche dans tout le fichier](img/s43-large-file.png)
+
+Les fichiers jusqu’à **4 Go** s’ouvrent sans bloquer l’application :
+
+- **De 10 à 50 Mo — {{large.status.light}} :** tout le document reste dans l’éditeur et se modifie normalement ; la minicarte, le pliage, le correcteur orthographique et la vue mise en forme sont désactivés pour garder l’éditeur rapide.
+- **De 50 Mo à 4 Go — {{large.status.large}} :** le texte est chargé par parties (quelques Mo à la fois) et modifié dans le même éditeur, avec la coloration syntaxique, plusieurs curseurs et la sélection en colonne. Les numéros de ligne sont ceux du fichier. Faire défiler au-delà de la partie chargée, utiliser les flèches sur la première ou la dernière ligne, **Ctrl+Origine**/**Ctrl+Fin** ou la barre de position à droite charge la partie voisine. Pendant l’indexation du fichier (la barre d’état affiche la progression), il est en lecture seule.
+
+Dans un fichier volumineux, **Ctrl+F** et **Ctrl+H** ouvrent la barre **{{large.find.find}}** : suivant et précédent (**Entrée**, **Maj+Entrée**, **F3**), **{{large.find.all}}** et **{{large.find.replaceAll}}** parcourent tout le fichier dans une tâche séparée, avec la progression et **{{large.op.cancel}}**. **Ctrl+G** va à n’importe quelle ligne. Convertir les fins de ligne, changer l’encodage, **{{menu.tools.hashSubmenu}} → {{large.hashFile}}** et enregistrer s’appliquent aussi à tout le fichier ; **{{menu.edit}} → {{large.undoAll}}** annule un remplacement ou une conversion. L’enregistrement écrit d’abord un fichier temporaire dans le même dossier, puis remplace l’original ; si un autre programme a modifié le fichier, l’application demande d’abord.
+
+Les outils qui ont besoin de tout le texte en mémoire (vue mise en forme, arbre JSON, comparer, imprimer, exporter, mettre en forme et envoyer dans le cloud) ne sont pas disponibles pour les fichiers de plus de 50 Mo. Les modifications d’un fichier volumineux ne sont pas conservées dans la session : à la fermeture, l’application demande s’il faut les enregistrer.
+
 ### Vue hexadécimale
 
 **{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) affiche les octets du fichier enregistré : décalage, valeurs hexadécimales et caractères ASCII. Les gros fichiers sont lus par morceaux. Tapez sur les valeurs pour les modifier (**Tab** passe de la colonne hexadécimale à la colonne ASCII), recherchez des suites d’octets ou du texte et allez à un décalage. Les modifications ne sont écrites sur le disque qu’avec **{{hex.save}}** ; si un autre programme a modifié le fichier, l’application demande d’abord. **{{hex.backToText}}** revient à l’éditeur.

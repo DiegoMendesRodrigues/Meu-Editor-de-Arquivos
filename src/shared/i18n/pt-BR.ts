@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
+import { largePtBR } from './large/pt-BR'
 /** Português do Brasil: idioma de referência. As chaves daqui definem o que os demais idiomas precisam ter. */
 export const ptBR = {
   "dlg.openFiles": "Abrir arquivos",
@@ -24,7 +25,7 @@ export const ptBR = {
   "dlg.reload.keep": "Manter minhas alterações",
   "dlg.reload.reload": "Recarregar do disco",
   "err.isFolder": "{name} é uma pasta.",
-  "err.tooBig": "O arquivo {name} tem mais de 50 MB e ainda não pode ser aberto.",
+  "err.tooBig": "O arquivo {name} tem mais de 4 GB e não pode ser aberto.",
   "err.notAuthorized": "Acesso negado: o caminho não foi aberto pelo usuário.",
   "err.invalidName": "Nome inválido.",
   "err.renameRoot": "A pasta aberta no explorador não pode ser renomeada nem excluída.",
@@ -2116,7 +2117,8 @@ export const ptBR = {
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as configurações de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
   ...toolsPtBR,
-  ...barPtBR
+  ...barPtBR,
+  ...largePtBR
 }
 
 export type Messages = typeof ptBR

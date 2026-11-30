@@ -6,7 +6,9 @@ import { formatStorage, useCloud, useStorageMode, usageLevel, type UsageLevel } 
 import { isApiLanguage, languageLabel } from '@/editor/languages'
 import { useApiStore } from '@/store/api'
 import { useT } from '@/i18n'
-import { useActiveDocument, useDocuments } from '@/store/documents'
+import { isLight, useActiveDocument, useDocuments } from '@/store/documents'
+import { useLargeEntry } from '@/largeFile/store'
+import { cancelLargeOp } from '@/largeFile/client'
 import { useLibrary } from '@/store/library'
 import { useNotice } from '@/store/notice'
 import { useVersionControl } from '@/store/versionControl'
@@ -16,7 +18,13 @@ import { workCopyFor } from '@/transfer/hooks'
 import { TRANSFER_DOC_COMMANDS } from '@/transfer/commands'
 
 const formatSize = (bytes: number): string =>
-  bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+  bytes < 1024
+    ? `${bytes} B`
+    : bytes < 1024 * 1024
+      ? `${(bytes / 1024).toFixed(1)} KB`
+      : bytes < 1024 ** 3
+        ? `${(bytes / 1024 / 1024).toFixed(1)} MB`
+        : `${(bytes / 1024 ** 3).toFixed(2)} GB`
 
 const encoder = new TextEncoder()
 
@@ -50,6 +58,7 @@ export function StatusBar() {
   const sizeLevel = usageLevel(storageBytes ?? 0, plan ? plan.maxSizeMb * 1024 * 1024 : null)
   const apiEnv = useApiStore((s) => s.envInfo)
   const apiEnvKey = useApiStore((s) => s.activeEnvironment)
+  const large = useLargeEntry(doc?.large ? doc.id : undefined)?.status ?? null
 
   // Ao entrar (ou trocar de conta), busca o espaço usado na nuvem; ao sair, ele some do rodapé.
   useEffect(() => {
@@ -83,7 +92,26 @@ export function StatusBar() {
               {apiEnv && apiEnv.key === apiEnvKey ? t('apiClient.env.status', { name: apiEnv.name }) : t('apiClient.env.statusNone')}
             </span>
           )}
-          <span className="ml-auto">{formatSize(size)}</span>
+          {doc.large && (
+            <span data-testid="status-large" className="flex items-center gap-2 font-medium text-sky-700 dark:text-sky-300">
+              {t('large.status.large')}
+              {large && <span className="font-normal">{large.indexing ? t('large.status.indexing', { pct: Math.floor(large.indexed * 100) }) : t('large.status.lines', { n: large.lineCount })}</span>}
+              {large?.op && (
+                <span className="font-normal">
+                  {t('large.status.op', { op: t(`large.op.${large.op.kind}`), pct: Math.floor(large.op.progress * 100) })}{' '}
+                  <button type="button" className="rounded px-1 hover:bg-zinc-300" onClick={cancelLargeOp}>
+                    {t('large.op.cancel')}
+                  </button>
+                </span>
+              )}
+            </span>
+          )}
+          {isLight(doc) && (
+            <span data-testid="status-light" className="font-medium text-sky-700 dark:text-sky-300">
+              {t('large.status.light')}
+            </span>
+          )}
+          <span className="ml-auto">{formatSize(doc.large ? large?.size ?? doc.large.size : size)}</span>
           <span>{doc.encoding}</span>
           <span>{doc.eol}</span>
           <span>{languageLabel(doc.language)}</span>

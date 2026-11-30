@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsFr } from './tools/fr'
 import { barFr } from './bar/fr'
+import { largeFr } from './large/fr'
 import type { Messages } from './pt-BR'
 
 export const fr: Messages = {
@@ -25,7 +26,7 @@ export const fr: Messages = {
   "dlg.reload.keep": "Conserver mes modifications",
   "dlg.reload.reload": "Recharger depuis le disque",
   "err.isFolder": "{name} est un dossier.",
-  "err.tooBig": "Le fichier {name} dépasse 50 Mo et ne peut pas encore être ouvert.",
+  "err.tooBig": "Le fichier {name} dépasse 4 Go et ne peut pas être ouvert.",
   "err.notAuthorized": "Accès refusé : le chemin n'a pas été ouvert par l'utilisateur.",
   "err.invalidName": "Nom non valide.",
   "err.renameRoot": "Le dossier ouvert dans l'explorateur ne peut être ni renommé ni supprimé.",
@@ -2117,5 +2118,6 @@ export const fr: Messages = {
   "transfer.err.storageUnavailable": "Impossible de lire ou d’écrire les paramètres de transfert.",
   "transfer.err.failed": "L’opération n’a pas abouti.",
   ...toolsFr,
-  ...barFr
+  ...barFr,
+  ...largeFr
 }

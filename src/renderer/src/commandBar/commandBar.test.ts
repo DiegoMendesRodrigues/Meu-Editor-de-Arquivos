@@ -74,6 +74,13 @@ describe('catálogo, perfis e abas', async () => {
     const missing = used.filter((id) => id !== SEPARATOR && !BAR_ACTIONS.has(id))
     expect(missing).toEqual([])
   })
+  it('ações bloqueadas para arquivos grandes existem e ficam desligadas', async () => {
+    const { LARGE_BLOCKED, isEnabled } = await import('./catalog')
+    expect([...LARGE_BLOCKED].filter((id) => !BAR_ACTIONS.has(id))).toEqual([])
+    const ctx = { doc: { large: { size: 1, mtimeMs: 1 } }, kind: 'text' } as never
+    expect(isEnabled(BAR_ACTIONS.get('file.print')!, ctx)).toBe(false)
+    expect(isEnabled(BAR_ACTIONS.get('search.find')!, ctx)).toBe(true)
+  })
   it('há perfil para todo tipo de documento', () => {
     for (const kind of DOC_KINDS) expect(SIMPLE_PROFILES[kind].length).toBeGreaterThan(0)
   })

@@ -17,7 +17,11 @@ import { attachRecorder } from '@/editor/macros'
 import { attachBookmarks } from '@/editor/bookmarks'
 import { registerMarkdownKeybindings } from '@/markdown/editorFormatting'
 import { MarkdownWysiwyg } from '@/markdown/MarkdownWysiwyg'
-import { canPreview, modelPath, useActiveDocument, useDocuments, type EditorDocument } from '@/store/documents'
+import { canPreview, isLight, modelPath, useActiveDocument, useDocuments, type EditorDocument } from '@/store/documents'
+import { LargeFileEditor } from '@/largeFile/LargeFileEditor'
+import { closeLargeSessions, formatSize } from '@/largeFile/client'
+import { useNotice } from '@/store/notice'
+import { t as translate } from '@/i18n'
 import { useView } from '@/store/view'
 import { useShallow } from 'zustand/react/shallow'
 import { newFile, openFile } from '@/commands'
@@ -33,6 +37,9 @@ import { usePrefs } from '@/store/prefs'
 import { editorFontFamily } from '@/applyStyles'
 
 registerSpellcheck()
+
+/** Documentos em edição leve já avisados (o aviso aparece uma vez por documento). */
+const lightNoticeShown = new Set<string>()
 
 function CodeEditor({ doc }: { doc: EditorDocument }) {
   const updateContent = useDocuments((s) => s.updateContent)
@@ -50,8 +57,15 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   const transferRef = useRef<IDisposable | null>(null)
   const toolsRef = useRef<IDisposable | null>(null)
 
+  // Edição leve (arquivo entre 10 e 50 MB): sem corretor, minimapa, dobra nem realce de ocorrências.
+  const light = isLight(doc)
+
   const handleMount: OnMount = (ed) => {
     editorRef.current = ed
+    if (light && !lightNoticeShown.has(doc.id)) {
+      lightNoticeShown.add(doc.id)
+      useNotice.getState().show(translate('large.notice.light', { size: formatSize(doc.fileSize ?? 0) }))
+    }
     // O modelo é mantido entre as trocas de modo; se o texto mudou na visualização editável,
     // traz a mudança para cá (como uma edição: Ctrl+Z volta ao texto anterior).
     const model = ed.getModel()
@@ -61,7 +75,7 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     setActiveEditor(ed)
     registerMarkdownKeybindings(ed)
     attachRecorder(ed)
-    spellRef.current = attachSpellcheck(ed)
+    spellRef.current = light ? null : attachSpellcheck(ed)
     transferRef.current = attachTransferActions(ed)
     toolsRef.current = attachDocToolsActions(ed)
     attachBookmarks(ed)
@@ -149,13 +163,14 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
         automaticLayout: true,
         fontSize: view.fontSize,
         fontFamily: editorFontFamily(fontFamily),
-        minimap: { enabled: view.minimap },
+        minimap: { enabled: view.minimap && !light },
         wordWrap: view.wordWrap ? 'on' : 'off',
         renderWhitespace: view.showInvisibles ? 'all' : 'selection',
         renderControlCharacters: view.showInvisibles,
         lineDecorationsWidth: 16,
-        folding: true,
+        folding: !light,
         showFoldingControls: 'always',
+        ...(light ? { occurrencesHighlight: 'off' as const, codeLens: false, links: false, colorDecorators: false } : {}),
         multiCursorModifier: 'ctrlCmd',
         smoothScrolling: true,
         scrollBeyondLastLine: false,
@@ -183,8 +198,9 @@ export function EditorPane() {
   const updateContent = useDocuments((s) => s.updateContent)
   const hex = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
 
-  // Descarta os modelos dos documentos fechados para liberar memória.
+  // Descarta os modelos dos documentos fechados para liberar memória (e fecha as sessões de arquivos grandes).
   useEffect(() => {
+    closeLargeSessions(new Set(documents.map((d) => d.id)))
     const open = new Set(documents.map((d) => modelPath(d)))
     for (const model of monaco.editor.getModels()) {
       if (model.uri.scheme === 'inmemory' && model.uri.authority === 'doc' && !open.has(model.uri.toString(true))) {
@@ -213,6 +229,9 @@ export function EditorPane() {
 
   // Exibir → Visualização hexadecimal: os bytes do arquivo no disco.
   if (hex && doc.path) return <HexEditor key={doc.id} doc={doc} />
+
+  // Arquivo grande: editado por janelas lidas do Main.
+  if (doc.large && doc.path) return <LargeFileEditor key={doc.id} doc={doc} />
 
   if (canPreview(doc) && doc.mode === 'preview') {
     // key: cada requisição tem o seu construtor (aba e painel abertos).

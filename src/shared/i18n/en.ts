@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsEn } from './tools/en'
 import { barEn } from './bar/en'
+import { largeEn } from './large/en'
 import type { Messages } from './pt-BR'
 
 export const en: Messages = {
@@ -25,7 +26,7 @@ export const en: Messages = {
   "dlg.reload.keep": "Keep my changes",
   "dlg.reload.reload": "Reload from disk",
   "err.isFolder": "{name} is a folder.",
-  "err.tooBig": "The file {name} is larger than 50 MB and cannot be opened yet.",
+  "err.tooBig": "The file {name} is larger than 4 GB and cannot be opened.",
   "err.notAuthorized": "Access denied: the path was not opened by the user.",
   "err.invalidName": "Invalid name.",
   "err.renameRoot": "The folder open in the explorer cannot be renamed or deleted.",
@@ -2117,5 +2118,6 @@ export const en: Messages = {
   "transfer.err.storageUnavailable": "The transfer settings could not be read or written.",
   "transfer.err.failed": "The operation did not complete.",
   ...toolsEn,
-  ...barEn
+  ...barEn,
+  ...largeEn
 }

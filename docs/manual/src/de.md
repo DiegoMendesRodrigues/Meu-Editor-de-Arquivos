@@ -168,6 +168,19 @@ Unter **{{menu.edit}} → {{menu.edit.brackets}}** springt **{{menu.brackets.mat
 
 In HTML-, PHP- und Vorlagendokumenten (Handlebars, Twig, Razor, Liquid) erstellt **{{menu.edit}} → {{menu.edit.html}}** Links, Bilder, Tabellen, Listen, Überschriften und andere Elemente in einem kleinen Fenster, bereits mit der Einrückung der Zeile. Der ausgewählte Text kommt in das Element. Adressen mit `javascript:` und `vbscript:` werden abgelehnt.
 
+### Große Dateien
+
+![Protokoll mit 1 Million Zeilen als große Datei geöffnet, mit der Suche in der ganzen Datei](img/s43-large-file.png)
+
+Dateien bis **4 GB** öffnen sich, ohne die App zu blockieren:
+
+- **10 bis 50 MB — {{large.status.light}}:** Das ganze Dokument bleibt im Editor und lässt sich normal bearbeiten; Minimap, Faltung, Rechtschreibprüfung und formatierte Ansicht sind ausgeschaltet, damit der Editor schnell bleibt.
+- **50 MB bis 4 GB — {{large.status.large}}:** Der Text wird in Teilen (jeweils einige MB) geladen und im selben Editor bearbeitet, mit Syntaxhervorhebung, mehreren Cursorn und Spaltenauswahl. Die Zeilennummern sind die der Datei. Beim Scrollen über den geladenen Teil hinaus, mit den Pfeiltasten in der ersten oder letzten Zeile, mit **Strg+Pos1**/**Strg+Ende** oder über die Positionsleiste rechts lädt die App den benachbarten Teil. Während die Datei indiziert wird (die Statusleiste zeigt den Fortschritt), ist sie schreibgeschützt.
+
+In einer großen Datei öffnen **Strg+F** und **Strg+H** die Leiste **{{large.find.find}}**: nächster und vorheriger Treffer (**Eingabe**, **Umschalt+Eingabe**, **F3**), **{{large.find.all}}** und **{{large.find.replaceAll}}** durchlaufen die ganze Datei in einer eigenen Aufgabe, mit Fortschritt und **{{large.op.cancel}}**. **Strg+G** springt zu jeder Zeile. Zeilenenden umwandeln, die Kodierung ändern, **{{menu.tools.hashSubmenu}} → {{large.hashFile}}** und Speichern gelten ebenfalls für die ganze Datei; **{{menu.edit}} → {{large.undoAll}}** macht ein Ersetzen oder Umwandeln rückgängig. Beim Speichern wird zuerst eine temporäre Datei im selben Ordner geschrieben und erst dann das Original ersetzt; hat ein anderes Programm die Datei geändert, fragt die App vorher nach.
+
+Werkzeuge, die den ganzen Text im Speicher brauchen (formatierte Ansicht, JSON-Baum, Vergleichen, Drucken, Exportieren, Formatieren und Senden in die Cloud), sind für Dateien über 50 MB nicht verfügbar. Änderungen an einer großen Datei werden nicht in der Sitzung gespeichert: Beim Schließen fragt die App, ob sie gespeichert werden sollen.
+
 ### Hexadezimalansicht
 
 **{{menu.view}} → {{menu.view.hex}}** (**Strg+Alt+H**) zeigt die Bytes der gespeicherten Datei: Offset, Hexadezimalwerte und ASCII-Zeichen. Große Dateien werden stückweise gelesen. Überschreiben Sie die Werte, um sie zu ändern (**Tab** wechselt zwischen der Hexadezimal- und der ASCII-Spalte), suchen Sie Bytefolgen oder Text und springen Sie zu einem Offset. Änderungen gelangen erst mit **{{hex.save}}** auf den Datenträger; hat ein anderes Programm die Datei geändert, fragt die Anwendung vorher. **{{hex.backToText}}** kehrt zum Editor zurück.

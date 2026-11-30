@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
+import { largePtPT } from './large/pt-PT'
 import type { Messages } from './pt-BR'
 
 export const ptPT: Messages = {
@@ -25,7 +26,7 @@ export const ptPT: Messages = {
   "dlg.reload.keep": "Manter as minhas alterações",
   "dlg.reload.reload": "Recarregar do disco",
   "err.isFolder": "{name} é uma pasta.",
-  "err.tooBig": "O ficheiro {name} tem mais de 50 MB e ainda não pode ser aberto.",
+  "err.tooBig": "O ficheiro {name} tem mais de 4 GB e não pode ser aberto.",
   "err.notAuthorized": "Acesso negado: o caminho não foi aberto pelo utilizador.",
   "err.invalidName": "Nome inválido.",
   "err.renameRoot": "A pasta aberta no explorador não pode ser mudada de nome nem eliminada.",
@@ -2117,5 +2118,6 @@ export const ptPT: Messages = {
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as definições de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
   ...toolsPtPT,
-  ...barPtPT
+  ...barPtPT,
+  ...largePtPT
 }

@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsEs } from './tools/es'
 import { barEs } from './bar/es'
+import { largeEs } from './large/es'
 import type { Messages } from './pt-BR'
 
 export const es: Messages = {
@@ -25,7 +26,7 @@ export const es: Messages = {
   "dlg.reload.keep": "Mantener mis cambios",
   "dlg.reload.reload": "Recargar desde el disco",
   "err.isFolder": "{name} es una carpeta.",
-  "err.tooBig": "El archivo {name} supera los 50 MB y aún no se puede abrir.",
+  "err.tooBig": "El archivo {name} supera los 4 GB y no se puede abrir.",
   "err.notAuthorized": "Acceso denegado: el usuario no abrió esta ruta.",
   "err.invalidName": "Nombre no válido.",
   "err.renameRoot": "La carpeta abierta en el explorador no se puede renombrar ni eliminar.",
@@ -2117,5 +2118,6 @@ export const es: Messages = {
   "transfer.err.storageUnavailable": "No se pudo leer ni escribir la configuración de transferencia.",
   "transfer.err.failed": "La operación no se completó.",
   ...toolsEs,
-  ...barEs
+  ...barEs,
+  ...largeEs
 }

@@ -5,6 +5,7 @@ import { untitledNumber } from '@shared/i18n'
 import { isApiLanguage, languageFromName } from '@/editor/languages'
 import { t } from '@/i18n'
 import { applyEol } from '@shared/eol'
+import { LIGHT_EDIT_BYTES } from '@shared/largeFile'
 import { newApiGrpc, newApiRequest, newApiWebSocket, serializeApiRequest } from '@shared/api/schema'
 import { newCollection, newEnvironment, serializeCollection, serializeEnvironment } from '@/api/environment'
 
@@ -32,6 +33,15 @@ export interface EditorDocument {
   cloud?: CloudRef
   /** Identificador entre computadores, para a área de trabalho sincronizada pela nuvem. */
   syncId?: string
+  /** Tamanho do arquivo ao abrir (decide a edição leve). */
+  fileSize?: number
+  /**
+   * Arquivo grande (acima de `LARGE_FILE_BYTES`): o texto fica no Main e o editor recebe janelas
+   * (src/renderer/src/largeFile/). `content` e `savedContent` ficam vazios.
+   */
+  large?: { size: number; mtimeMs: number }
+  /** Arquivo grande com alterações ainda não salvas (na janela ou no Main). */
+  largeDirty?: boolean
 }
 
 export interface CloudRef {
@@ -82,6 +92,10 @@ interface DocumentsState {
   setEncoding(id: string, encoding: Encoding): void
   /** Converte as quebras de linha do texto (e do documento) para o formato escolhido. */
   setEol(id: string, eol: Eol): void
+  /** Arquivo grande: alterações pendentes, codificação e quebra de linha vindas do Main. */
+  syncLarge(id: string, info: { dirty?: boolean; encoding?: Encoding; eol?: Eol }): void
+  /** Arquivo grande gravado (talvez com outro caminho, no Salvar como). */
+  markLargeSaved(id: string, saved: SavedFile): void
   /**
    * Aplica a área de trabalho sincronizada: documentos sem id são novos. A aba ativa continua a mesma,
    * se ainda existir; senão vai para a indicada por activeSyncId ou para a última.
@@ -98,6 +112,7 @@ const nextId = (): string => `doc-${++seq}`
 export const newSyncId = (): string => crypto.randomUUID()
 
 export const isDirty = (d: EditorDocument): boolean =>
+  !!d.largeDirty ||
   d.content !== d.savedContent || d.encoding !== (d.savedEncoding ?? d.encoding) || d.eol !== (d.savedEol ?? d.eol)
 
 /** Identificador estável do modelo no Monaco (um modelo por documento). */
@@ -210,7 +225,9 @@ export const useDocuments = create<DocumentsState>((set) => ({
           encoding: f.encoding,
           savedEncoding: f.encoding,
           eol: f.eol,
-          mode: canPreviewLanguage(language) ? 'preview' : 'edit'
+          fileSize: f.size,
+          ...(f.large ? { large: f.large } : {}),
+          mode: canPreviewLanguage(language) && f.size <= LIGHT_EDIT_BYTES ? 'preview' : 'edit'
         }
         documents.push(doc)
         activeId = doc.id
@@ -250,7 +267,19 @@ export const useDocuments = create<DocumentsState>((set) => ({
     set((s) => ({
       documents: s.documents.map((d) =>
         d.id === id
-          ? { ...d, content: file.content, savedContent: file.content, encoding: file.encoding, savedEncoding: file.encoding, eol: file.eol, savedEol: undefined, missingOnDisk: false }
+          ? {
+              ...d,
+              content: file.content,
+              savedContent: file.content,
+              encoding: file.encoding,
+              savedEncoding: file.encoding,
+              eol: file.eol,
+              savedEol: undefined,
+              missingOnDisk: false,
+              fileSize: file.size,
+              large: file.large,
+              largeDirty: false
+            }
           : d
       )
     })),
@@ -342,6 +371,27 @@ export const useDocuments = create<DocumentsState>((set) => ({
   setEncoding: (id, encoding) =>
     set((s) => ({ documents: s.documents.map((d) => (d.id === id ? { ...d, encoding } : d)) })),
 
+  syncLarge: (id, info) =>
+    set((s) => ({
+      documents: s.documents.map((d) =>
+        d.id !== id
+          ? d
+          : {
+              ...d,
+              ...(info.dirty !== undefined ? { largeDirty: info.dirty } : {}),
+              ...(info.encoding ? { encoding: info.encoding, savedEncoding: info.encoding } : {}),
+              ...(info.eol ? { eol: info.eol, savedEol: undefined } : {})
+            }
+      )
+    })),
+
+  markLargeSaved: (id, saved) =>
+    set((s) => ({
+      documents: s.documents.map((d) =>
+        d.id === id ? { ...d, path: saved.path, name: saved.name, language: languageFromName(saved.name), largeDirty: false, missingOnDisk: false, large: d.large ? { ...d.large, size: saved.size } : d.large } : d
+      )
+    })),
+
   setEol: (id, eol) =>
     set((s) => ({
       documents: s.documents.map((d) =>
@@ -352,7 +402,12 @@ export const useDocuments = create<DocumentsState>((set) => ({
 
 /** Linguagens com visualização própria: Markdown formatado, JSON em árvore e o construtor de requisições de API. */
 export const canPreviewLanguage = (language: string): boolean => language === 'markdown' || language === 'json' || isApiLanguage(language)
-export const canPreview = (d: EditorDocument | undefined): boolean => !!d && canPreviewLanguage(d.language)
+export const canPreview = (d: EditorDocument | undefined): boolean => !!d && !d.large && !isLight(d) && canPreviewLanguage(d.language)
+
+/** Arquivo grande, editado por janelas. */
+export const isLarge = (d: EditorDocument | undefined | null): boolean => !!d?.large
+/** Edição leve: o documento inteiro no editor, mas sem os recursos caros. */
+export const isLight = (d: EditorDocument | undefined | null): boolean => !!d && !d.large && (d.fileSize ?? 0) > LIGHT_EDIT_BYTES
 
 export const useActiveDocument = (): EditorDocument | undefined =>
   useDocuments((s) => s.documents.find((d) => d.id === s.activeId))

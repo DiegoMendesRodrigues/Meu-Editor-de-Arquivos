@@ -5,6 +5,7 @@ import { BrowserWindow, dialog, type IpcMainInvokeEvent } from 'electron'
 import log from 'electron-log/main'
 import { z } from 'zod'
 import { IpcChannels, type OpenedFile, type SavedFile, type UnsavedChoice } from '@shared/ipc'
+import { LARGE_FILE_BYTES, LARGE_FILE_MAX } from '@shared/largeFile'
 import { decodeText, encodeText } from './textCodec'
 import { assertAuthorized, authorizeFile } from './access'
 import { addRecent } from './recent'
@@ -13,8 +14,6 @@ import { stopWatching, watchFile } from '../watcher'
 import { tm } from '../i18n'
 import { handle } from './secure'
 
-/** Acima deste tamanho o arquivo não é aberto (o suporte a arquivos grandes vem depois). */
-const MAX_OPEN_BYTES = 50 * 1024 * 1024
 
 const encodingSchema = z.enum(['UTF-8', 'UTF-8 BOM'])
 const pathSchema = z.string().min(1)
@@ -37,8 +36,15 @@ const ownerWindow = (e: IpcMainInvokeEvent): BrowserWindow | undefined =>
 async function readOne(path: string): Promise<OpenedFile> {
   const info = await stat(path)
   if (info.isDirectory()) throw new Error(tm('err.isFolder', { name: basename(path) }))
-  if (info.size > MAX_OPEN_BYTES) {
+  if (info.size > LARGE_FILE_MAX) {
     throw new Error(tm('err.tooBig', { name: basename(path) }))
+  }
+  if (info.size > LARGE_FILE_BYTES) {
+    // Arquivo grande: o conteúdo não é lido aqui; o Renderer abre uma sessão (ipc/largeFile.ts) e recebe janelas.
+    authorizeFile(path)
+    addRecent(path)
+    watchFile(path, info.mtimeMs)
+    return { path, name: basename(path), size: info.size, content: '', encoding: 'UTF-8', eol: 'LF', large: { size: info.size, mtimeMs: info.mtimeMs } }
   }
   const decoded = decodeText(await readFile(path))
   authorizeFile(path)

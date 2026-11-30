@@ -539,7 +539,23 @@ export const BAR_ACTIONS: ReadonlyMap<string, BarAction> = new Map(ACTIONS.map((
 /** Separador entre grupos de ícones (barra simples e Personalizar). */
 export const SEPARATOR = '|'
 
-export const isEnabled = (action: BarAction, c: BarContext): boolean => (action.enabled ? action.enabled(c) : true)
+/**
+ * Ações que precisam do texto inteiro na memória (ou de enviá-lo a outro lugar) e por isso não valem para arquivos
+ * grandes (editados por janelas). Localizar, substituir tudo, ir para linha, quebra de linha, codificação, hash e
+ * salvar continuam, pelo Main.
+ */
+export const LARGE_BLOCKED = new Set([
+  'file.saveCloud', 'file.print', 'export', 'export.pdf', 'export.html', 'view.togglePreview', 'view.minimap',
+  'tools.compare', 'compare.withFile', 'compare.withSaved', 'json.tree', 'json.format', 'json.minify', 'json.sort',
+  'json.validate', 'json.schema', 'json.escape', 'json.unescape', 'xml.format', 'xml.minify', 'xml.validate',
+  'xml.structure', 'csv.validate', 'csv.delimiters', 'csv.headers', 'csv.inconsistencies', 'csv.query',
+  'encoding.autoFormat', 'lint.document', 'search.multiReplace', 'tools.spellCheck', 'spellLanguage',
+  'transfer.uploadCurrent', 'bookmarks.toggle', 'bookmarks.next', 'bookmarks.previous', 'bookmarks.clear',
+  'view.foldAll', 'view.unfoldAll'
+])
+
+export const isEnabled = (action: BarAction, c: BarContext): boolean =>
+  c.doc?.large && LARGE_BLOCKED.has(action.id) ? false : action.enabled ? action.enabled(c) : true
 export const isChecked = (action: BarAction, c: BarContext): boolean => (action.checked ? action.checked(c) : false)
 /** A ação serve para o tipo de documento (lista "Disponíveis" de Personalizar barra). */
 export const offeredFor = (action: BarAction, kind: DocKind): boolean => !action.kinds || action.kinds.includes(kind)

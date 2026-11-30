@@ -628,6 +628,33 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.getByTestId('ribbon').waitFor()
     await sleep(150)
 
+    // --- Arquivo grande (mais de 50 MB): editado por janelas, com a busca no arquivo inteiro
+    const bigLog = join(work, 'servidor.log')
+    const logLines: string[] = []
+    for (let i = 0; i < 1_000_000; i++) logLines.push(`2026-11-30 10:${String(Math.floor(i / 60_000) % 60).padStart(2, '0')}:${String(Math.floor(i / 1000) % 60).padStart(2, '0')} ${i % 997 === 0 ? 'ERROR' : 'INFO '} [worker-${i % 8}] request ${i} completed in ${(i * 7) % 900} ms`)
+    writeFileSync(bigLog, logLines.join('\n') + '\n')
+    logLines.length = 0
+    await stubOpen(app, [bigLog])
+    await page.keyboard.press('Control+O')
+    await page.getByTestId('large-editor').locator('.view-lines').filter({ hasText: 'request 0 completed' }).waitFor()
+    // Indexação terminada: a barra de status passa a mostrar o total de linhas.
+    await page.getByTestId('status-large').filter({ hasText: '1000001' }).waitFor({ timeout: 120_000 })
+    await page.getByTestId('large-editor').locator('.view-lines').click()
+    await page.keyboard.press('Control+G')
+    await page.getByTestId('large-goto').getByRole('textbox').fill('612000')
+    await page.keyboard.press('Enter')
+    await page.getByTestId('large-editor').locator('.view-lines').filter({ hasText: 'request 611999 completed' }).waitFor()
+    await page.getByTestId('large-editor').locator('.view-lines').click()
+    await page.keyboard.press('Control+F')
+    await page.getByRole('textbox', { name: t('large.find.find') }).fill('ERROR')
+    await page.keyboard.press('Enter')
+    await page.getByTestId('large-editor').locator('.view-lines').filter({ hasText: 'ERROR' }).waitFor()
+    await sleep(600)
+    await shot(page, img('s43-large-file'))
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Control+W')
+    await sleep(200)
+
     // --- Transferência de Arquivos: servidor SFTP local de teste (127.0.0.1), área da barra lateral com um
     // arquivo remoto aberto para editar, e o gerenciador com a fila
     const remoteRoot = join(work, 'servidor')

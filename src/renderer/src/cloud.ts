@@ -22,11 +22,18 @@ export function planLimitReached(res: CloudSaveResult): boolean {
   return true
 }
 
+/** Arquivos grandes (mais de 50 MB) não vão para a nuvem: o texto nem fica no Renderer. */
+function largeNotAvailable(): false {
+  window.alert(t('large.notAvailable'))
+  return false
+}
+
 /**
  * Envia o documento para a nuvem no caminho indicado.
  * Se a versão na nuvem mudou desde a última sincronização, pergunta antes de sobrescrever.
  */
 export async function pushToCloud(doc: EditorDocument, cloudPath: string): Promise<boolean> {
+  if (doc.large) return largeNotAvailable()
   const content = doc.content
   const baseVersion = doc.cloud && doc.cloud.path === cloudPath ? doc.cloud.version : null
   try {
@@ -64,6 +71,7 @@ let pendingSave: { docId: string; resolve: (saved: boolean) => void } | null = n
 
 /** Abre o diálogo de salvar na nuvem para o documento; resolve com true se ele foi salvo. */
 export function requestCloudSave(doc: EditorDocument): Promise<boolean> {
+  if (doc.large) return Promise.resolve(largeNotAvailable())
   pendingSave?.resolve(false)
   return new Promise((resolve) => {
     pendingSave = { docId: doc.id, resolve }
@@ -85,6 +93,7 @@ export function finishCloudSave(saved: boolean): void {
  * O documento continua ligado ao arquivo do disco; a cópia aparece na árvore da nuvem.
  */
 export async function copyDocumentToCloud(doc: EditorDocument, folder: string): Promise<boolean> {
+  if (doc.large) return largeNotAvailable()
   const path = joinPath(folder, doc.name)
   const req = { path, content: toStoredText(doc.content, doc.eol), encoding: doc.encoding, baseVersion: null, force: false }
   try {

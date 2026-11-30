@@ -38,7 +38,8 @@ export function snapshot(includeUnsaved: boolean): SessionData {
     language: d.language,
     ...(d.cloud ? { cloud: d.cloud } : {}),
     ...(d.syncId ? { syncId: d.syncId } : {}),
-    ...(includeUnsaved && (isDirty(d) || d.path === null) ? { unsavedContent: d.content } : {})
+    // Arquivo grande: as alterações ficam no Main; a sessão guarda só o caminho.
+    ...(includeUnsaved && !d.large && (isDirty(d) || d.path === null) ? { unsavedContent: d.content } : {})
   }))
 
   return {
@@ -79,7 +80,7 @@ async function write(includeUnsaved: boolean): Promise<boolean> {
 
 /** Há texto não salvo (alterações ou documentos sem arquivo) que a sessão precisa guardar? */
 export function hasUnsavedText(): boolean {
-  return useDocuments.getState().documents.some((d) => isDirty(d) || (d.path === null && d.content !== ''))
+  return useDocuments.getState().documents.some((d) => !d.large && (isDirty(d) || (d.path === null && d.content !== '')))
 }
 
 /** O texto não salvo cabe no limite da sessão? */
@@ -130,7 +131,9 @@ async function restoreDocument(s: SessionDocument): Promise<Omit<EditorDocument,
       savedEol: file.eol,
       eol: s.unsavedContent === undefined ? file.eol : s.eol,
       content: s.unsavedContent ?? file.content,
-      savedContent: file.content
+      savedContent: file.content,
+      fileSize: file.size,
+      ...(file.large ? { large: file.large } : {})
     }
   } catch {
     // O arquivo sumiu do disco: só vale reabrir se havia texto não salvo para recuperar.

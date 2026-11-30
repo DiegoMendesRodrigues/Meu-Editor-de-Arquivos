@@ -8,6 +8,7 @@
 import type { FileChange } from '@shared/ipc'
 import { monaco } from '@/editor/monacoSetup'
 import { isDirty, modelPath, useDocuments, type EditorDocument } from '@/store/documents'
+import { reloadLarge } from '@/largeFile/client'
 
 /** Atualiza o modelo do Monaco mantendo o histórico (Ctrl+Z volta ao conteúdo anterior). */
 function replaceModelContent(doc: EditorDocument, text: string): void {
@@ -30,6 +31,8 @@ async function handleChange(change: FileChange): Promise<void> {
   pending.add(doc.id)
   try {
     if (isDirty(doc) && !(await window.api.confirmReload(doc.name))) return
+    // Arquivo grande: o Main relê e reindexa (um log que cresce continua visível); o texto não passa por aqui.
+    if (doc.large) return await reloadLarge(doc)
     const file = await window.api.readFile(change.path)
     const current = useDocuments.getState().documents.find((d) => d.id === doc.id)
     if (!current) return

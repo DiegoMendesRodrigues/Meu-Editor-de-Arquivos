@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
+import { largeDe } from './large/de'
 import type { Messages } from './pt-BR'
 
 export const de: Messages = {
@@ -25,7 +26,7 @@ export const de: Messages = {
   "dlg.reload.keep": "Meine Änderungen behalten",
   "dlg.reload.reload": "Von Festplatte neu laden",
   "err.isFolder": "{name} ist ein Ordner.",
-  "err.tooBig": "Die Datei {name} ist größer als 50 MB und kann noch nicht geöffnet werden.",
+  "err.tooBig": "Die Datei {name} ist größer als 4 GB und kann nicht geöffnet werden.",
   "err.notAuthorized": "Zugriff verweigert: Der Pfad wurde nicht vom Benutzer geöffnet.",
   "err.invalidName": "Ungültiger Name.",
   "err.renameRoot": "Der im Explorer geöffnete Ordner kann weder umbenannt noch gelöscht werden.",
@@ -2117,5 +2118,6 @@ export const de: Messages = {
   "transfer.err.storageUnavailable": "Die Übertragungseinstellungen konnten nicht gelesen oder geschrieben werden.",
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
   ...toolsDe,
-  ...barDe
+  ...barDe,
+  ...largeDe
 }

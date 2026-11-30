@@ -32,6 +32,7 @@ import { selectedText } from '@/textCommands'
 import { createTerminal } from '@/terminal/terminalBus'
 import { useApiStore } from '@/store/api'
 import { useAi } from '@/ai/store'
+import { isLargeActive, largeConvertEol, largeHash, largeSetEncoding, openLargeFind, openLargeGoto, saveLarge } from '@/largeFile/client'
 export { autoFormat, collapseSpaces, convertCase, removeEmpty, splitLines, trimSpaces, urlEncodeDecode } from '@/textCommands'
 
 const docs = () => useDocuments.getState()
@@ -164,6 +165,8 @@ export const closeFolder = (): void => useWorkspace.getState().setFolder(null)
 
 export async function saveAs(doc = active()): Promise<boolean> {
   if (!doc) return false
+  // Arquivo grande: gravado pelo Main, por streaming (nunca vai inteiro para o Renderer nem para a nuvem).
+  if (doc.large) return saveLarge(doc, true)
   if (storageMode() === 'cloud') return requestCloudSave(doc)
   try {
     const content = doc.content
@@ -188,6 +191,7 @@ export async function saveAs(doc = active()): Promise<boolean> {
 
 export async function save(doc = active()): Promise<boolean> {
   if (!doc) return false
+  if (doc.large) return saveLarge(doc, false)
   // Documento aberto da nuvem (sem arquivo no disco): Ctrl+S grava de volta na nuvem.
   if (!doc.path && doc.cloud) return pushToCloud(doc, doc.cloud.path)
   if (!doc.path) return saveAs(doc)
@@ -273,6 +277,8 @@ export async function closeAll(): Promise<void> {
  * falha ao gravar) é que o app pergunta o que fazer com os não salvos.
  */
 export async function requestQuit(): Promise<void> {
+  // Alterações de arquivos grandes não cabem na sessão: pergunta antes (salvar, descartar ou cancelar).
+  if (!(await resolveUnsaved(docs().documents.filter((d) => d.large)))) return
   await flushWorkspace()
   if (!hasUnsavedText() || unsavedFitsInSession()) {
     if (await flushSession(true)) return window.api.closeWindow()
@@ -285,9 +291,9 @@ export async function requestQuit(): Promise<void> {
 // Na visualização editável do Markdown, desfazer e refazer valem para o editor formatado.
 export const undo = (): void => void (getActiveWysiwyg()?.chain().focus().undo().run() ?? runEditorAction('undo'))
 export const redo = (): void => void (getActiveWysiwyg()?.chain().focus().redo().run() ?? runEditorAction('redo'))
-export const find = (): void => runEditorAction('actions.find')
-export const replace = (): void => runEditorAction('editor.action.startFindReplaceAction')
-export const goToLine = (): void => runEditorAction('editor.action.gotoLine')
+export const find = (): void => (isLargeActive() ? openLargeFind(false) : runEditorAction('actions.find'))
+export const replace = (): void => (isLargeActive() ? openLargeFind(true) : runEditorAction('editor.action.startFindReplaceAction'))
+export const goToLine = (): void => (isLargeActive() ? openLargeGoto() : runEditorAction('editor.action.gotoLine'))
 export const selectAll = (): void => runEditorAction('editor.action.selectAll')
 export const commandPalette = (): void => runEditorAction('editor.action.quickCommand')
 export const sortLinesAsc = (): void => runEditorAction('editor.action.sortLinesAscending')
@@ -339,12 +345,14 @@ export function setLanguage(language: string): void {
 
 export function convertEncoding(encoding: 'UTF-8' | 'UTF-8 BOM'): void {
   const doc = active()
+  if (doc?.large) return void largeSetEncoding(doc, encoding)
   if (doc) docs().setEncoding(doc.id, encoding)
 }
 
 /** Converte as quebras de linha do documento ativo: Windows (CRLF), Unix (LF) ou Mac (CR). */
 export function convertEol(eol: Eol): void {
   const doc = active()
+  if (doc?.large) return void largeConvertEol(doc, eol)
   if (doc) docs().setEol(doc.id, eol)
 }
 
@@ -378,6 +386,12 @@ export const openCustomizeBar = (): void => useDialogs.getState().show('customiz
 export const openHash = (algorithm: HashAlgorithm): void => useDialogs.getState().showHash(algorithm)
 
 /** Gera o hash do texto selecionado no documento e o deixa na área de transferência. */
+/** Hash do arquivo grande inteiro (calculado no Main, como ficará gravado). */
+export async function hashLargeFile(algorithm: HashAlgorithm): Promise<void> {
+  const doc = active()
+  if (doc?.large) await largeHash(doc, algorithm)
+}
+
 export async function hashSelection(algorithm: HashAlgorithm): Promise<void> {
   const text = selectedText()
   if (!text) return window.alert(t('hash.noSelection', { algorithm }))

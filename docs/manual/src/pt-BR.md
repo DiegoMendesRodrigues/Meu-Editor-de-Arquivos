@@ -168,6 +168,19 @@ Em **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** sal
 
 Em documentos HTML, PHP e modelos (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** monta links, imagens, tabelas, listas, títulos e outros elementos numa pequena janela, já com o recuo da linha. O texto selecionado vai para dentro do elemento. Endereços `javascript:` e `vbscript:` são recusados.
 
+### Arquivos grandes
+
+![Log de 1 milhão de linhas aberto como arquivo grande, com a busca no arquivo inteiro](img/s43-large-file.png)
+
+Arquivos de até **4 GB** abrem sem travar o aplicativo:
+
+- **De 10 a 50 MB — {{large.status.light}}:** o documento inteiro fica no editor e pode ser editado normalmente; minimapa, dobra, corretor ortográfico e visualização formatada ficam desligados para manter o editor rápido.
+- **De 50 MB a 4 GB — {{large.status.large}}:** o texto é carregado por partes (alguns MB de cada vez) e editado no mesmo editor, com realce de sintaxe, múltiplos cursores e seleção por coluna. Os números de linha são os do arquivo. Ao rolar além da parte carregada, usar as setas na primeira ou na última linha, **Ctrl+Home**/**Ctrl+End** ou a barra de posição à direita, o aplicativo carrega a parte vizinha. Enquanto o arquivo é indexado (a barra de status mostra o progresso), ele fica só para leitura.
+
+No arquivo grande, **Ctrl+F** e **Ctrl+H** abrem a barra **{{large.find.find}}**: próxima e anterior (**Enter**, **Shift+Enter**, **F3**), **{{large.find.all}}** e **{{large.find.replaceAll}}** percorrem o arquivo inteiro numa tarefa separada, com progresso e **{{large.op.cancel}}**. **Ctrl+G** vai para qualquer linha. Converter a quebra de linha, trocar a codificação, **{{menu.tools.hashSubmenu}} → {{large.hashFile}}** e salvar também valem para o arquivo inteiro; **{{menu.edit}} → {{large.undoAll}}** desfaz uma substituição ou conversão. Salvar grava primeiro um arquivo temporário na mesma pasta e só então substitui o original; se outro programa tiver alterado o arquivo, o aplicativo pergunta antes.
+
+Ferramentas que precisam do texto inteiro na memória (visualização formatada, árvore do JSON, comparar, imprimir, exportar, formatar e enviar para a nuvem) não ficam disponíveis para arquivos acima de 50 MB. As alterações de um arquivo grande não são guardadas na sessão: ao fechar, o aplicativo pergunta se deve salvá-las.
+
 ### Visualização hexadecimal
 
 **{{menu.view}} → {{menu.view.hex}}** (**Ctrl+Alt+H**) mostra os bytes do arquivo salvo: deslocamento, valores hexadecimais e caracteres ASCII. Arquivos grandes são lidos aos poucos. Digite sobre os valores para alterá-los (**Tab** alterna entre a coluna hexadecimal e a ASCII), procure sequências de bytes ou texto e vá para um deslocamento. As alterações só vão para o disco em **{{hex.save}}**; se outro programa tiver mudado o arquivo, o aplicativo pergunta antes. **{{hex.backToText}}** volta ao editor.

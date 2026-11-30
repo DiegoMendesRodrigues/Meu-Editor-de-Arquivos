@@ -26,6 +26,8 @@ import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { useTransfer } from '@/store/transfer'
 import { runToolCommand, TOOL_COMMAND_BY_ID } from '@/docTools/commands'
 import { useDocTools } from '@/docTools/store'
+import { useLargeEntry } from '@/largeFile/store'
+import { largeRedoAll, largeUndoAll } from '@/largeFile/client'
 
 export interface Item {
   /** Comando do registro: a disponibilidade e a marca vêm do catálogo da barra superior (as mesmas regras). */
@@ -165,6 +167,7 @@ export function MenuBar() {
   const recentFiles = useWorkspace((s) => s.recentFiles)
   const locale = useLocale((s) => s.locale)
   const hexOn = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
+  const largeStatus = useLargeEntry(doc?.large ? doc.id : undefined)?.status
   /** Item de um comando das ferramentas de documento (precisa de um documento aberto). */
   const tool = (id: string, extra: Partial<Item> = {}): Item => ({
     id,
@@ -217,6 +220,13 @@ export function MenuBar() {
       items: [
         { label: t('menu.edit.undo'), id: 'edit.undo', shortcut: k('edit.undo'), action: cmd.undo },
         { label: t('menu.edit.redo'), id: 'edit.redo', shortcut: k('edit.redo'), action: cmd.redo },
+        // Arquivo grande: desfazer/refazer as alterações já enviadas ao arquivo inteiro (substituir tudo, quebra de linha...).
+        ...(doc?.large
+          ? [
+              { label: t('large.undoAll'), action: largeStatus?.canUndo ? () => void largeUndoAll() : undefined },
+              { label: t('large.redoAll'), action: largeStatus?.canRedo ? () => void largeRedoAll() : undefined }
+            ]
+          : []),
         'separator',
         { label: t('menu.edit.selectAll'), id: 'edit.selectAll', shortcut: k('edit.selectAll'), action: cmd.selectAll },
         { label: t('menu.edit.columnSelection'), id: 'edit.columnSelection', shortcut: k('edit.columnSelection') ?? t('menu.edit.columnSelectionKeys'), action: cmd.toggleColumnSelection },
@@ -522,7 +532,9 @@ export function MenuBar() {
             label: algorithm,
             items: [
               { label: t('menu.tools.hashGenerate'), shortcut: k(`tools.hash${algorithm.replace(/[^A-Za-z0-9]/g, '')}`), action: () => cmd.openHash(algorithm) },
-              { label: t('menu.tools.hashSelection'), action: withDoc(() => void cmd.hashSelection(algorithm)) }
+              { label: t('menu.tools.hashSelection'), action: withDoc(() => void cmd.hashSelection(algorithm)) },
+              // Arquivo grande: o hash do arquivo inteiro, calculado no Main.
+              ...(doc?.large ? [{ label: t('large.hashFile'), action: () => void cmd.hashLargeFile(algorithm) }] : [])
             ]
           }))
         }

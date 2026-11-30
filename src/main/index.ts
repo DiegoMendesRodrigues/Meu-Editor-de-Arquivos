@@ -13,6 +13,7 @@ import { loadAccount, registerAccountHandlers } from './ipc/account'
 import { registerLibraryHandlers } from './ipc/library'
 import { registerSessionHandlers } from './ipc/session'
 import { registerDocumentToolsHandlers } from './ipc/documentTools'
+import { closeAllLargeSessions, registerLargeFileHandlers } from './ipc/largeFile'
 import { killAllTerminals, registerTerminalHandlers } from './ipc/terminal'
 import { registerFormatHandlers } from './ipc/format'
 import { registerPrintHandlers } from './ipc/print'
@@ -134,6 +135,7 @@ app.whenReady().then(async () => {
   registerFormatHandlers()
   registerPrintHandlers()
   registerDocumentToolsHandlers()
+  registerLargeFileHandlers()
   registerPrefsHandlers()
   registerGitHandlers()
   registerGitHubHandlers()
@@ -148,7 +150,10 @@ app.whenReady().then(async () => {
 })
 
 // Nenhum shell do terminal integrado fica rodando depois que o app fecha.
-app.on('will-quit', killAllTerminals)
+app.on('will-quit', () => {
+  killAllTerminals()
+  void closeAllLargeSessions()
+})
 
 // Transferências em andamento são canceladas e as conexões FTP/SFTP fechadas antes de sair.
 let transfersClosed = false
