@@ -26,7 +26,7 @@ import { playMacro, startRecording, stopRecording } from '@/editor/macros'
 import { flushWorkspace } from '@/workspaceSync'
 import { flushSession, hasUnsavedText, unsavedFitsInSession } from '@/session'
 import { toStoredText } from '@shared/eol'
-import type { EditCommand, Eol, HashAlgorithm } from '@shared/ipc'
+import type { EditCommand, Encoding, Eol, HashAlgorithm } from '@shared/ipc'
 import { useNotice } from '@/store/notice'
 import { selectedText } from '@/textCommands'
 import { createTerminal } from '@/terminal/terminalBus'
@@ -347,6 +347,16 @@ export function convertEncoding(encoding: 'UTF-8' | 'UTF-8 BOM'): void {
   const doc = active()
   if (doc?.large) return void largeSetEncoding(doc, encoding)
   if (doc) docs().setEncoding(doc.id, encoding)
+}
+
+/** Codificação → "Codificar em": relê o documento na codificação pedida (o texto muda). */
+export function encodeIn(encoding: Encoding): void {
+  void import('@/encoding/actions').then((m) => m.encodeIn(encoding))
+}
+
+/** Codificação → "Converter para": mantém o texto e grava na codificação pedida. */
+export function convertEncodingTo(encoding: Encoding): void {
+  void import('@/encoding/actions').then((m) => m.convertTo(encoding))
 }
 
 /** Converte as quebras de linha do documento ativo: Windows (CRLF), Unix (LF) ou Mac (CR). */

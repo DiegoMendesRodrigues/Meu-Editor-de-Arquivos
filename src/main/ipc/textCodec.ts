@@ -1,23 +1,23 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import type { Encoding, Eol } from '@shared/ipc'
 import { fromStoredText, predominantEol } from '@shared/eol'
-
-const UTF8_BOM = Buffer.from([0xef, 0xbb, 0xbf])
+import { decodeBytes, detectEncoding, encodeString } from '@shared/textEncoding'
 
 /**
- * Decodifica um arquivo de texto, detectando BOM UTF-8 e o tipo de quebra de linha.
- * Arquivos no formato Mac (CR) chegam com LF; a conversão de volta é feita ao gravar.
+ * Decodifica um arquivo de texto: detecta a codificação (BOM UTF-8/UTF-16; sem BOM, UTF-8 ou ANSI) e o tipo de quebra
+ * de linha. Com `forced`, lê na codificação pedida ("Codificar em"). Arquivos no formato Mac (CR) chegam com LF; a
+ * conversão de volta é feita ao gravar.
  */
-export function decodeText(buf: Buffer): { content: string; encoding: Encoding; eol: Eol } {
-  const hasBom = buf.length >= 3 && buf.subarray(0, 3).equals(UTF8_BOM)
-  const raw = (hasBom ? buf.subarray(3) : buf).toString('utf8')
+export function decodeText(buf: Buffer, forced?: Encoding): { content: string; encoding: Encoding; eol: Eol } {
+  const encoding = forced ?? detectEncoding(buf)
+  const raw = decodeBytes(buf, encoding)
   const eol = detectEol(raw)
-  return { content: fromStoredText(raw, eol), encoding: hasBom ? 'UTF-8 BOM' : 'UTF-8', eol }
+  return { content: fromStoredText(raw, eol), encoding, eol }
 }
 
 export function encodeText(content: string, encoding: Encoding): Buffer {
-  const body = Buffer.from(content, 'utf8')
-  return encoding === 'UTF-8 BOM' ? Buffer.concat([UTF8_BOM, body]) : body
+  const bytes = encodeString(content, encoding)
+  return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
 }
 
 /** Usa a quebra de linha predominante; arquivos sem quebra seguem o padrão da plataforma. */

@@ -77,7 +77,7 @@ const api: EditorApi = {
         .map((f) => webUtils.getPathForFile(f))
         .filter(Boolean)
     ),
-  readFile: (path) => ipcRenderer.invoke(IpcChannels.readFile, path),
+  readFile: (path, encoding) => ipcRenderer.invoke(IpcChannels.readFile, encoding ? { path, encoding } : path),
   saveFile: (req) => ipcRenderer.invoke(IpcChannels.saveFile, req),
   saveFileAs: (req) => ipcRenderer.invoke(IpcChannels.saveFileAs, req),
   unwatchFile: (path) => ipcRenderer.invoke(IpcChannels.unwatchFile, path),

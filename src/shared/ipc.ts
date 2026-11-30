@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import type { Encoding } from './textEncoding'
 import type { LargeFileApi } from './largeFile'
 import type { HtmlPreviewApi } from './htmlPreview'
 import type { FolderColor } from './folderColors'
@@ -226,7 +227,7 @@ export const SESSION_MAX_UNSAVED_CHARS = 100 * 1024 * 1024
 
 /** Windows (CRLF), Unix (LF) ou Mac clássico (CR). */
 export type Eol = 'LF' | 'CRLF' | 'CR'
-export type Encoding = 'UTF-8' | 'UTF-8 BOM'
+export type { Encoding } from './textEncoding'
 
 export interface OpenedFile {
   path: string
@@ -480,7 +481,8 @@ export interface EditorApi {
    */
   openDroppedFiles(files: File[]): Promise<{ opened: OpenedFile[]; failed: string[] }>
   /** Lê um arquivo já autorizado (dentro de uma pasta aberta ou da lista de recentes). */
-  readFile(path: string): Promise<OpenedFile>
+  /** Lê um arquivo autorizado; com `encoding`, relê na codificação pedida em vez de detectar ("Codificar em"). */
+  readFile(path: string, encoding?: Encoding): Promise<OpenedFile>
   saveFile(req: SaveRequest): Promise<SavedFile>
   saveFileAs(req: SaveAsRequest): Promise<SavedFile | null>
   unwatchFile(path: string): Promise<void>

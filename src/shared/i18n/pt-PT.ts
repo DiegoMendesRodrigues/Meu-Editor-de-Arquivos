@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { encodingPtPT } from './encoding/pt-PT'
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
 import { largePtPT } from './large/pt-PT'
@@ -2118,6 +2119,7 @@ export const ptPT: Messages = {
   "transfer.err.protocolFailure": "O servidor respondeu de forma inesperada.",
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as definições de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
+  ...encodingPtPT,
   ...toolsPtPT,
   ...barPtPT,
   ...largePtPT,

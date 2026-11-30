@@ -2,6 +2,7 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { Check, ChevronRight } from 'lucide-react'
 import * as cmd from '@/commands'
+import { CONVERT_ITEMS, ENCODE_IN_ITEMS, itemChecked, itemEnabled, itemLabel, runEncodingItem, type EncodingItem } from '@/encoding/menu'
 import { languageLabel, languageMenu } from '@/editor/languages'
 import { applyLocale, useLocale, useT } from '@/i18n'
 import { useActiveDocument } from '@/store/documents'
@@ -161,6 +162,13 @@ export function MenuBar() {
   const account = useAccount((s) => s.status.user)
   const hasRecording = useLibrary((s) => s.steps.length > 0)
   const withDoc = (fn: () => void): (() => void) | undefined => (doc ? fn : undefined)
+  const encodingEntry = (item: EncodingItem): Entry => ({
+    label: itemLabel(item, t),
+    id: item.id,
+    shortcut: k(item.id),
+    checked: itemChecked(item, doc),
+    action: itemEnabled(item, doc) ? () => runEncodingItem(item) : undefined
+  })
   // Atalho atual de cada comando (Preferências → Mapeador de atalhos do teclado).
   const k = useShortcutText()
   const githubAccount = useGitHub((s) => !!s.status?.account)
@@ -424,8 +432,10 @@ export function MenuBar() {
     {
       title: t('menu.encoding'),
       items: [
-        { label: 'UTF-8', id: 'encoding.utf8', shortcut: k('encoding.utf8'), checked: doc?.encoding === 'UTF-8', action: withDoc(() => cmd.convertEncoding('UTF-8')) },
-        { label: t('menu.encoding.utf8bom'), id: 'encoding.utf8bom', shortcut: k('encoding.utf8bom'), checked: doc?.encoding === 'UTF-8 BOM', action: withDoc(() => cmd.convertEncoding('UTF-8 BOM')) },
+        // "Codificar em" (marcado na codificação atual) e, depois do separador, "Converter para".
+        ...ENCODE_IN_ITEMS.map(encodingEntry),
+        'separator',
+        ...CONVERT_ITEMS.map(encodingEntry),
         'separator',
         { label: t('menu.encoding.crlf'), checked: doc?.eol === 'CRLF', action: withDoc(() => cmd.convertEol('CRLF')) },
         { label: t('menu.encoding.lf'), checked: doc?.eol === 'LF', action: withDoc(() => cmd.convertEol('LF')) },

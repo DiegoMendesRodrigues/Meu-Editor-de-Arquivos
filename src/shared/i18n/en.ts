@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { encodingEn } from './encoding/en'
 import { toolsEn } from './tools/en'
 import { barEn } from './bar/en'
 import { largeEn } from './large/en'
@@ -2118,6 +2119,7 @@ export const en: Messages = {
   "transfer.err.protocolFailure": "The server responded unexpectedly.",
   "transfer.err.storageUnavailable": "The transfer settings could not be read or written.",
   "transfer.err.failed": "The operation did not complete.",
+  ...encodingEn,
   ...toolsEn,
   ...barEn,
   ...largeEn,

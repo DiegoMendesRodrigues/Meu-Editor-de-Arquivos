@@ -66,7 +66,7 @@ export function TabBar() {
   const tabActiveColor = usePrefs((s) => s.prefs.tabActiveColor)
 
   return (
-    <div role="tablist" className="flex h-9 shrink-0 overflow-x-auto border-b border-border bg-chrome">
+    <div role="tablist" className="flex h-[30px] shrink-0 overflow-x-auto border-b border-border bg-chrome">
       {documents.map((d) => {
         const active = d.id === activeId
         const dirty = isDirty(d)

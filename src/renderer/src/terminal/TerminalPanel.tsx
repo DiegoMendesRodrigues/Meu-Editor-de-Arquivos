@@ -111,7 +111,9 @@ function TerminalView({ id, active }: { id: number; active: boolean }) {
     termRef.current?.focus()
   }, [active])
 
-  return <div ref={hostRef} data-terminal className={`absolute inset-0 px-2 pt-1 ${active ? '' : 'invisible'}`} />
+  // overflow-hidden: o FitAddon ignora o pt-1 e pode passar 1–2 px; sem cortar, o painel ganha barra de rolagem,
+  // o terminal encolhe, a barra some e o ajuste fica oscilando.
+  return <div ref={hostRef} data-terminal className={`absolute inset-0 overflow-hidden px-2 pt-1 ${active ? '' : 'invisible'}`} />
 }
 
 /** Painel de terminais, abaixo do documento: uma aba por terminal aberto. */
@@ -123,7 +125,7 @@ export function TerminalPanel() {
 
   return (
     <section aria-label={t('terminal.panel')} className="flex h-full flex-col bg-surface">
-      <div role="tablist" className="flex h-9 shrink-0 overflow-x-auto border-b border-border bg-chrome">
+      <div role="tablist" className="flex h-[30px] shrink-0 overflow-x-auto border-b border-border bg-chrome">
         {tabs.map((tab) => {
           const active = tab.id === activeId
           const title = t('terminal.title', { n: tab.number })

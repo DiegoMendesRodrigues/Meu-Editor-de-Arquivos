@@ -19,7 +19,7 @@ export function BottomPanel() {
   ]
   return (
     <div className="flex h-full flex-col bg-surface">
-      <div role="tablist" className="flex h-8 shrink-0 items-center gap-4 border-b border-border bg-chrome px-3 text-xs font-semibold uppercase tracking-wide text-zinc-600">
+      <div role="tablist" className="flex h-[30px] shrink-0 items-center gap-4 border-b border-border bg-chrome px-3 text-xs font-semibold uppercase tracking-wide text-zinc-600">
         {tabs.map((x) => (
           <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} onClick={() => setTab(x.id)} className={`py-1.5 uppercase ${tab === x.id ? 'border-b-2 border-accent' : 'border-b-2 border-transparent hover:text-zinc-900'}`}>
             {x.label}

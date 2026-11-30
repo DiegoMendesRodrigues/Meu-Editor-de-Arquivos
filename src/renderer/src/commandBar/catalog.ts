@@ -143,6 +143,7 @@ import {
   CircleStop
 } from 'lucide-react'
 import * as cmd from '@/commands'
+import { CONVERT_ITEMS, ENCODE_IN_ITEMS, itemChecked, itemEnabled, itemLabel, runEncodingItem } from '@/encoding/menu'
 import * as md from '@/markdown/editorFormatting'
 import { KEY_COMMAND_BY_ID } from '@/keymap/registry'
 import { NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel } from '@/newTypes'
@@ -462,8 +463,9 @@ const ACTIONS: BarAction[] = [
     label: fromKey('menu.encoding'),
     enabled: hasDoc,
     menu: (t, c) => [
-      { label: 'UTF-8', checked: c.doc?.encoding === 'UTF-8', action: () => cmd.convertEncoding('UTF-8') },
-      { label: t('menu.encoding.utf8bom'), checked: c.doc?.encoding === 'UTF-8 BOM', action: () => cmd.convertEncoding('UTF-8 BOM') },
+      ...ENCODE_IN_ITEMS.map((item) => ({ label: itemLabel(item, t), checked: itemChecked(item, c.doc), action: itemEnabled(item, c.doc) ? () => runEncodingItem(item) : undefined })),
+      'separator',
+      ...CONVERT_ITEMS.map((item) => ({ label: itemLabel(item, t), action: itemEnabled(item, c.doc) ? () => runEncodingItem(item) : undefined })),
       'separator',
       { label: t('menu.encoding.url'), action: cmd.urlEncodeDecode }
     ]

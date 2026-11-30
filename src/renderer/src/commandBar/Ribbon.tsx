@@ -197,7 +197,7 @@ export function Ribbon({ ctx }: { ctx: BarContext }) {
 
   return (
     <div ref={rootRef} className="relative z-30 shrink-0 border-b border-border bg-surface" data-testid="ribbon" data-collapsed={collapsed ? 'true' : 'false'}>
-      <div className="flex h-8 items-end gap-0.5 px-2">
+      <div className="flex h-[30px] items-end gap-0.5 px-2">
         <div role="radiogroup" aria-label={t('bar.ribbon')} className="flex min-w-0 flex-1 items-end gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {tabs.map((tab, i) => {
             const selected = tab.id === active.id && showPanel

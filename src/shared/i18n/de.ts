@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { encodingDe } from './encoding/de'
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
@@ -2118,6 +2119,7 @@ export const de: Messages = {
   "transfer.err.protocolFailure": "Der Server hat unerwartet geantwortet.",
   "transfer.err.storageUnavailable": "Die Übertragungseinstellungen konnten nicht gelesen oder geschrieben werden.",
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
+  ...encodingDe,
   ...toolsDe,
   ...barDe,
   ...largeDe,

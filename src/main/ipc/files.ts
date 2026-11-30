@@ -4,7 +4,8 @@ import { basename, join, resolve } from 'node:path'
 import { BrowserWindow, dialog, type IpcMainInvokeEvent } from 'electron'
 import log from 'electron-log/main'
 import { z } from 'zod'
-import { IpcChannels, type OpenedFile, type SavedFile, type UnsavedChoice } from '@shared/ipc'
+import { IpcChannels, type Encoding, type OpenedFile, type SavedFile, type UnsavedChoice } from '@shared/ipc'
+import { ENCODINGS } from '@shared/textEncoding'
 import { LARGE_FILE_BYTES, LARGE_FILE_MAX } from '@shared/largeFile'
 import { decodeText, encodeText } from './textCodec'
 import { assertAuthorized, authorizeFile } from './access'
@@ -15,7 +16,7 @@ import { tm } from '../i18n'
 import { handle } from './secure'
 
 
-const encodingSchema = z.enum(['UTF-8', 'UTF-8 BOM'])
+const encodingSchema = z.enum(ENCODINGS)
 const pathSchema = z.string().min(1)
 const saveSchema = z.object({ path: pathSchema, content: z.string(), encoding: encodingSchema })
 const saveAsSchema = z.object({ suggestedName: z.string().max(1024), content: z.string(), encoding: encodingSchema, documentPath: z.string().max(4096).optional() })
@@ -33,7 +34,7 @@ const filters = (): Electron.FileFilter[] => [
 const ownerWindow = (e: IpcMainInvokeEvent): BrowserWindow | undefined =>
   BrowserWindow.fromWebContents(e.sender) ?? undefined
 
-async function readOne(path: string): Promise<OpenedFile> {
+async function readOne(path: string, forced?: Encoding): Promise<OpenedFile> {
   const info = await stat(path)
   if (info.isDirectory()) throw new Error(tm('err.isFolder', { name: basename(path) }))
   if (info.size > LARGE_FILE_MAX) {
@@ -46,14 +47,14 @@ async function readOne(path: string): Promise<OpenedFile> {
     watchFile(path, info.mtimeMs)
     return { path, name: basename(path), size: info.size, content: '', encoding: 'UTF-8', eol: 'LF', large: { size: info.size, mtimeMs: info.mtimeMs } }
   }
-  const decoded = decodeText(await readFile(path))
+  const decoded = decodeText(await readFile(path), forced)
   authorizeFile(path)
   addRecent(path)
   watchFile(path, info.mtimeMs)
   return { path, name: basename(path), size: info.size, ...decoded }
 }
 
-async function writeOne(path: string, content: string, encoding: 'UTF-8' | 'UTF-8 BOM'): Promise<SavedFile> {
+async function writeOne(path: string, content: string, encoding: Encoding): Promise<SavedFile> {
   const data = encodeText(content, encoding)
   await writeFile(path, data)
   // Registra a nova data de modificação para não confundir a própria gravação com uma alteração externa.
@@ -81,7 +82,7 @@ export function registerFileHandlers(): void {
     const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
     if (result.canceled) return []
     if (result.filePaths[0]) rememberDialogDir(result.filePaths[0])
-    return Promise.all(result.filePaths.map(readOne))
+    return Promise.all(result.filePaths.map((path) => readOne(path)))
   })
 
   // Arquivos soltos na janela: o usuário escolheu cada um ao arrastar (como no diálogo de abrir).
@@ -101,7 +102,9 @@ export function registerFileHandlers(): void {
   })
 
   handle(IpcChannels.readFile, async (_e, raw: unknown): Promise<OpenedFile> => {
-    return readOne(await assertAuthorized(pathSchema.parse(raw)))
+    // Só o caminho (detecta a codificação) ou { path, encoding } ("Codificar em": relê na codificação pedida).
+    const req = typeof raw === 'string' ? { path: pathSchema.parse(raw), encoding: undefined } : z.object({ path: pathSchema, encoding: encodingSchema }).parse(raw)
+    return readOne(await assertAuthorized(req.path), req.encoding)
   })
 
   handle(IpcChannels.saveFile, async (_e, raw: unknown): Promise<SavedFile> => {

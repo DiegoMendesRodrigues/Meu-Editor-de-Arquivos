@@ -19,6 +19,7 @@
  * - aba fechada lá (e sem mudanças aqui): é fechada; aba nova lá: é aberta.
  * Arquivos abertos do disco não entram: o caminho só existe neste computador.
  */
+import { ENCODINGS, legacyEncoding } from '@shared/textEncoding'
 import { z } from 'zod'
 import { t } from '@/i18n'
 import { useAccount } from '@/store/account'
@@ -35,7 +36,7 @@ const commonEntry = {
   name: z.string().min(1).max(260),
   language: z.string().max(64),
   mode: z.enum(['preview', 'edit']),
-  encoding: z.enum(['UTF-8', 'UTF-8 BOM']),
+  encoding: z.enum(ENCODINGS),
   eol: z.enum(['LF', 'CRLF', 'CR']),
   cloud: cloudRefSchema.optional()
 }
@@ -63,7 +64,8 @@ export function toEntry(d: EditorDocument): SyncEntry {
     name: d.name,
     language: d.language,
     mode: d.mode,
-    encoding: d.encoding,
+    // Versões anteriores do app só leem UTF-8/UTF-8 com BOM: ANSI e UCS-2 viajam como UTF-8 (o texto é o mesmo).
+    encoding: legacyEncoding(d.encoding),
     eol: d.eol,
     ...(d.cloud ? { cloud: d.cloud } : {}),
     ...(hasUnsavedText(d) ? { content: d.content } : {})

@@ -5,6 +5,7 @@
  * - Com `monaco`: é um comando do editor de código; o próprio Monaco atende, e um atalho trocado vira regra dele.
  */
 import * as cmd from '@/commands'
+import { ENCODING_ITEMS, itemLabel, runEncodingItem } from '@/encoding/menu'
 import * as md from '@/markdown/editorFormatting'
 import { getActiveEditor } from '@/editor/editorRef'
 import { useView } from '@/store/view'
@@ -144,8 +145,12 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'view.unfoldAll', group: 'menu.view', label: label('menu.view.unfoldAll'), run: cmd.unfoldAll },
 
   // Codificação
-  { id: 'encoding.utf8', group: 'menu.encoding', label: () => 'UTF-8', run: () => cmd.convertEncoding('UTF-8') },
-  { id: 'encoding.utf8bom', group: 'menu.encoding', label: label('menu.encoding.utf8bom'), run: () => cmd.convertEncoding('UTF-8 BOM') },
+  ...ENCODING_ITEMS.map((item) => ({
+    id: item.id,
+    group: 'menu.encoding' as const,
+    label: (t: (key: MessageKey) => string) => itemLabel(item, t),
+    run: () => runEncodingItem(item)
+  })),
   { id: 'encoding.autoFormat', group: 'menu.encoding', label: label('menu.encoding.autoFormat'), keys: ['Alt+Shift+F'], run: cmd.autoFormat },
   { id: 'encoding.url', group: 'menu.encoding', label: label('menu.encoding.url'), keys: ['Alt+Shift+E'], run: cmd.urlEncodeDecode },
 

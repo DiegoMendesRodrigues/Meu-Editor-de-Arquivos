@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { encodingPtBR } from './encoding/pt-BR'
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
@@ -2117,6 +2118,7 @@ export const ptBR = {
   "transfer.err.protocolFailure": "O servidor respondeu de forma inesperada.",
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as configurações de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
+  ...encodingPtBR,
   ...toolsPtBR,
   ...barPtBR,
   ...largePtBR,
