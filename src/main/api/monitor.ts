@@ -4,7 +4,8 @@
  * execuções em um JSON, agenda com setTimeout em sequência (nunca duas execuções do mesmo monitor ao
  * mesmo tempo) e avisa só na passagem de ok para falha e na recuperação. Só roda com o app aberto.
  */
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { API_LIMITS } from '@shared/api/limits'
 import { monitorSchema, type ApiMonitor, type ApiMonitorRun, type ApiMonitorSaveResult, type ApiMonitorState } from '@shared/api/protocol'
 
@@ -78,9 +79,9 @@ export function createFileStore(path: string, onWarn: (msg: string) => void = ()
         .then(async () => {
           const tmp = `${path}.tmp`
           await writeFile(tmp, text, 'utf8')
-          await rename(tmp, path)
+          await renameWithRetry(tmp, path)
         })
-        .catch(() => onWarn('Cliente de API: falha ao gravar os monitores'))
+        .catch((err) => onWarn(`Cliente de API: falha ao gravar os monitores (${(err as NodeJS.ErrnoException).code ?? 'erro'})`))
       return writing
     }
   }

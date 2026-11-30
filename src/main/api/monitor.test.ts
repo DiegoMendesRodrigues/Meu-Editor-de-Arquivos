@@ -189,10 +189,13 @@ describe('persistência', () => {
     const dir = await mkdtemp(join(tmpdir(), 'monitor-'))
     try {
       const file = join(dir, 'api-monitors.json')
-      const a = setup({ store: createFileStore(file) })
+      // Uma gravação que falha só vira aviso: guardado aqui para o motivo aparecer se o teste falhar.
+      const warnings: string[] = []
+      const a = setup({ store: createFileStore(file, (m) => void warnings.push(m)) })
       await a.svc.save(input({ environment: '/colecao/dev.apienv' }))
       await a.svc.runNow(ID)
       a.svc.stop()
+      expect(warnings).toEqual([])
       const text = await readFile(file, 'utf8')
       expect(JSON.parse(text).monitors[0].runs).toHaveLength(1)
       const b = setup({ store: createFileStore(file) })
