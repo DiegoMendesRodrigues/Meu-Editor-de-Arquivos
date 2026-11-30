@@ -15,6 +15,7 @@ import { useSpelling } from '@/store/spelling'
 import { useLibrary } from '@/store/library'
 import { useAccount } from '@/store/account'
 import { useResponses } from '@/api/responses'
+import { useBookmarks } from '@/store/bookmarks'
 import { docKind, type DocKind } from './docKind'
 
 export interface BarContext {
@@ -42,6 +43,8 @@ export interface BarContext {
   account: boolean
   /** A requisição de API do documento ativo está em andamento. */
   apiRunning: boolean
+  /** Marcadores no documento do editor ativo. */
+  bookmarkCount: number
 }
 
 export function useBarContext(): BarContext {
@@ -65,6 +68,7 @@ export function useBarContext(): BarContext {
   const recording = useLibrary((s) => s.recording)
   const hasMacro = useLibrary((s) => s.steps.length > 0)
   const account = useAccount((s) => !!s.status.user)
+  const bookmarkCount = useBookmarks((s) => s.count)
   const apiRunning = useResponses((s) => (doc ? !!s.byDoc[doc.id]?.runId : false))
   const hasPreview = canPreview(doc ?? undefined)
   return {
@@ -82,6 +86,7 @@ export function useBarContext(): BarContext {
     recording,
     hasMacro,
     account,
-    apiRunning
+    apiRunning,
+    bookmarkCount
   }
 }

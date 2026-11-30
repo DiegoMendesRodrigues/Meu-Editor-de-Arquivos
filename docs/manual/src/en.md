@@ -40,6 +40,8 @@ Some tabs only appear when they apply to the active document and are highlighted
 
 On the **{{ribbon.tab.api}}** tab, **{{apiRun.send}}**, **{{apiRun.cancel}}** and **{{apiRun.code}}** act on the open request, like Ctrl+Enter and Esc in the builder. The menus follow the same rules as the bar: whatever is unavailable in one is also unavailable in the other.
 
+Some areas are only available when they apply to the document: **{{ribbon.group.html}}** (in {{ribbon.tab.insert}}) only in HTML; **{{ribbon.group.align}}** in text, code, configuration, SQL, CSV, LaTeX and Markdown; in **{{ribbon.group.bookmarks}}**, only **{{menu.bookmarks.toggle}}** until there is a bookmark; **{{ribbon.group.symbols}}** only in languages with symbols (functions, classes...); **{{ribbon.group.json}}** and **{{ribbon.group.xml}}** (in {{ribbon.tab.data}}) only in JSON and XML documents.
+
 In narrow windows the ribbon shrinks step by step: small buttons lose their text, then large buttons become small and, finally, the groups on the right turn into a button with the list of commands. To save space, double-click a tab, press **Ctrl+F1** or use the arrow in the right corner: the ribbon is collapsed to just the tabs, and clicking a tab opens the panel over the editor. Your choice is remembered.
 
 In **{{menu.view}} → {{menu.view.topBar}}** (or in **{{menu.preferences}} → {{prefs.title}}**) you can switch to the **{{menu.view.topBarSimple}}** bar: icons only, on one line. It always starts with new, open, save, save all, undo, redo, find and replace, followed by the icons for the type of the open document: formatting for Markdown, JSON tools, CSV tools, code tools, XML, HTML and so on. Whatever doesn't fit in the window goes to the **⋯** button ({{bar.more}}).

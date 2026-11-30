@@ -40,6 +40,8 @@ Alguns separadores só aparecem quando servem para o documento ativo e ficam des
 
 No separador **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** atuam sobre o pedido aberto, como Ctrl+Enter e Esc no construtor. Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
 
+Algumas áreas só ficam disponíveis quando servem para o documento: **{{ribbon.group.html}}** (em {{ribbon.tab.insert}}) só em HTML; **{{ribbon.group.align}}** em texto, código, configuração, SQL, CSV, LaTeX e Markdown; em **{{ribbon.group.bookmarks}}**, só **{{menu.bookmarks.toggle}}** até existir um marcador; **{{ribbon.group.symbols}}** só em linguagens com símbolos (funções, classes...); **{{ribbon.group.json}}** e **{{ribbon.group.xml}}** (em {{ribbon.tab.data}}) só em documentos JSON e XML.
+
 Em janelas estreitas o friso encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita passam a um botão com a lista dos comandos. Para ganhar espaço, faça duplo clique num separador, use **Ctrl+F1** ou a seta no canto direito: o friso fica fechado, só com os separadores, e clicar num separador abre o painel por cima do editor. A escolha fica guardada.
 
 Em **{{menu.view}} → {{menu.view.topBar}}** (ou em **{{menu.preferences}} → {{prefs.title}}**) pode mudar para a barra **{{menu.view.topBarSimple}}**: apenas ícones, numa linha. Começa sempre com novo, abrir, guardar, guardar todos, anular, refazer, procurar e substituir e depois mostra os ícones do tipo de documento aberto: formatação no Markdown, ferramentas de JSON, de CSV, de código, de XML, de HTML e assim por diante. O que não couber na largura da janela passa para o botão **⋯** ({{bar.more}}).

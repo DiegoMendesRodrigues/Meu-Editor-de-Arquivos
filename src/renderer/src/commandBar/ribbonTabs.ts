@@ -137,7 +137,7 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
     contextual: isMd,
     groups: [
       MD_FORMAT,
-      { id: 'mdInsert', label: 'ribbon.group.insert', large: ['md.table', 'md.link'], small: ['html.image', 'html.element'] },
+      { id: 'mdInsert', label: 'ribbon.group.insert', large: ['md.table', 'md.link'], small: ['md.bulletList', 'md.numberedList'] },
       { id: 'spelling', label: 'ribbon.group.spelling', large: ['tools.spellCheck'], small: ['spellLanguage'] },
       { id: 'mdOutput', label: 'ribbon.group.output', large: ['view.togglePreview'], small: ['export.pdf', 'export.html', 'file.print'] }
     ]

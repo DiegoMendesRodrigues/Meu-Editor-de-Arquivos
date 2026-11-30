@@ -11,6 +11,19 @@ async function openWith(app: ElectronApplication, page: Page, path: string, cont
   await expect(page.locator('.view-lines')).toContainText(visible)
 }
 
+/** Abre um .json (que abre em árvore) e passa para o texto, onde as ferramentas de JSON agem. */
+async function openJsonAsText(app: ElectronApplication, page: Page, path: string, content: string, visible: string): Promise<void> {
+  writeFileSync(path, content)
+  await stubOpenDialog(app, [path])
+  await page.keyboard.press('Control+O')
+  // A árvore (ou o aviso de JSON inválido) aparece primeiro: espera um dos dois antes de decidir.
+  const text = page.locator('.view-lines').filter({ hasText: visible })
+  const edit = page.getByRole('button', { name: 'Editar texto' }).first()
+  await expect(text.or(edit).first()).toBeVisible()
+  if (!(await text.isVisible())) await edit.click()
+  await expect(page.locator('.view-lines')).toContainText(visible)
+}
+
 /** Clica no menu principal e segue os submenus até o item. */
 async function menu(page: Page, top: string, ...path: (string | RegExp)[]): Promise<void> {
   await page.getByRole('button', { name: top, exact: true }).click()
@@ -23,7 +36,7 @@ async function menu(page: Page, top: string, ...path: (string | RegExp)[]): Prom
 
 test.describe('Dados estruturados', () => {
   test('formata JSON e aponta erros no painel Problemas', async ({ app, page, workspace }) => {
-    await openWith(app, page, workspace.file('compacto.txt'), '{"nome":"Ana","itens":[1,2]}', '"nome"')
+    await openJsonAsText(app, page, workspace.file('compacto.json'), '{"nome":"Ana","itens":[1,2]}', '"nome"')
     await menu(page, 'Ferramentas', 'Dados estruturados', 'JSON', 'Formatar JSON')
     await expect(page.locator('.view-lines')).toContainText('"itens": [')
     await expect(page.getByText('JSON formatado.')).toBeVisible()
@@ -191,7 +204,7 @@ test.describe('Exibir e barra de ferramentas', () => {
     const toolbarButton = (label: string) => page.getByTestId('simple-bar').locator(`.mea-toolbar-icon[aria-label="${label}"]`)
     await menu(page, 'Exibir', 'Barra superior', /^Simples/)
     await expect(page.getByTestId('simple-bar')).toBeVisible()
-    await openWith(app, page, workspace.file('dados-invalidos.txt'), '{"a": 1,}', '"a"')
+    await openJsonAsText(app, page, workspace.file('dados-invalidos.json'), '{"a": 1,}', '"a"')
     await expect(toolbarButton('Validar CSV (Ctrl+Alt+V)')).toHaveCount(0)
     await expect(toolbarButton('Exibir problemas')).toHaveCount(0)
 

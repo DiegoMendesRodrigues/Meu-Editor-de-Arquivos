@@ -7,6 +7,7 @@
 import type { editor, IDisposable } from 'monaco-editor'
 import { monaco } from '@/editor/monacoSetup'
 import { getActiveEditor } from '@/editor/editorRef'
+import { useBookmarks } from '@/store/bookmarks'
 
 export const BOOKMARK_CLASS = 'mea-bookmark'
 
@@ -33,7 +34,22 @@ export function bookmarkedLines(model: editor.ITextModel): number[] {
 
 /** Liga o clique na margem dos marcadores (à direita dos números de linha) ao editor. */
 export function attachBookmarks(ed: editor.IStandaloneCodeEditor): IDisposable {
-  return ed.onMouseDown((e) => {
+  // Contagem do editor ativo: muda ao pôr/tirar marcadores, ao trocar de documento e ao focar outro painel.
+  const count = (): void => {
+    const model = ed.getModel()
+    useBookmarks.getState().setCount(model ? bookmarkedLines(model).length : 0)
+  }
+  // As decorações mudam muito ao digitar (ortografia, análise): conta no máximo uma vez por quadro.
+  let frame = 0
+  const report = (): void => {
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0
+      count()
+    })
+  }
+  count()
+  const listeners = [ed.onDidChangeModel(count), ed.onDidChangeModelDecorations(report), ed.onDidFocusEditorText(count)]
+  const click = ed.onMouseDown((e) => {
     if (e.target.type !== monaco.editor.MouseTargetType.GUTTER_LINE_DECORATIONS || !e.event.leftButton) return
     const line = e.target.position?.lineNumber
     const model = ed.getModel()
@@ -42,6 +58,12 @@ export function attachBookmarks(ed: editor.IStandaloneCodeEditor): IDisposable {
     e.event.preventDefault()
     toggleBookmark(model, line)
   })
+  return {
+    dispose: () => {
+      cancelAnimationFrame(frame)
+      ;[click, ...listeners].forEach((d) => d.dispose())
+    }
+  }
 }
 
 /** Agrupa linhas (em ordem) em blocos contínuos [início, fim]. */

@@ -149,6 +149,7 @@ import { useSpelling } from '@/store/spelling'
 import { usePrefs } from '@/store/prefs'
 import { TRANSFER_DOC_COMMANDS } from '@/transfer/commands'
 import { HASH_ALGORITHMS } from '@shared/ipc'
+import { hasSymbolSupport } from '@shared/documentTools/symbols'
 import { LOCALES, type MessageKey, type Params } from '@shared/i18n'
 import { recentMenu, type Entry } from '@/components/MenuBar'
 import type { BarContext } from './context'
@@ -192,6 +193,16 @@ const hasDoc = (c: BarContext): boolean => !!c.doc
 const inText = (c: BarContext): boolean => !!c.doc && !c.previewing && !c.hexOn
 const isMarkdown = (c: BarContext): boolean => c.kind === 'markdown'
 const onDisk = (c: BarContext): boolean => !!c.doc?.path
+const isHtml = (c: BarContext): boolean => c.kind === 'html' && inText(c)
+const isJson = (c: BarContext): boolean => c.kind === 'json'
+const isXml = (c: BarContext): boolean => c.kind === 'xml'
+/** Marcadores: só "Alternar marcador" fica liberado enquanto o documento não tem nenhum. */
+const hasBookmarks = (c: BarContext): boolean => inText(c) && c.bookmarkCount > 0
+/** Linguagem com indexador de símbolos (funções, classes...). */
+const hasSymbols = (c: BarContext): boolean => !!c.doc && hasSymbolSupport(c.doc.language)
+/** Alinhamento: texto, código, configuração, SQL, CSV, LaTeX e Markdown no texto (não JSON, XML, HTML nem API). */
+const ALIGN_KINDS: DocKind[] = ['text', 'code', 'config', 'sql', 'csv', 'latex', 'markdown']
+const canAlign = (c: BarContext): boolean => inText(c) && ALIGN_KINDS.includes(c.kind)
 
 const TEXT_KINDS: DocKind[] = ['markdown', 'text', 'code', 'json', 'xml', 'html', 'csv', 'latex', 'config', 'sql']
 const CODE_KINDS: DocKind[] = ['code', 'json', 'xml', 'html', 'config', 'sql', 'latex']
@@ -295,12 +306,12 @@ const ACTIONS: BarAction[] = [
   reg('edit.cursorAbove', MoveUp, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.cursorBelow', MoveDown, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.selectOccurrences', MousePointerClick, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.equals', AlignCenter, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.left', AlignLeft, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.right', AlignRight, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.separator', AlignHorizontalJustifyStart, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.delimiters', Brackets, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('align.remove', RemoveFormatting, { enabled: inText, kinds: TEXT_KINDS }),
+  reg('align.equals', AlignCenter, { enabled: canAlign, kinds: ALIGN_KINDS }),
+  reg('align.left', AlignLeft, { enabled: canAlign, kinds: ALIGN_KINDS }),
+  reg('align.right', AlignRight, { enabled: canAlign, kinds: ALIGN_KINDS }),
+  reg('align.separator', AlignHorizontalJustifyStart, { enabled: canAlign, kinds: ALIGN_KINDS }),
+  reg('align.delimiters', Brackets, { enabled: canAlign, kinds: ALIGN_KINDS }),
+  reg('align.remove', RemoveFormatting, { enabled: canAlign, kinds: ALIGN_KINDS }),
   reg('brackets.match', Braces, { enabled: inText, kinds: TEXT_KINDS }),
   reg('brackets.selectInside', TextQuote, { enabled: inText, kinds: TEXT_KINDS }),
   reg('brackets.remove', Eraser, { enabled: inText, kinds: TEXT_KINDS }),
@@ -316,13 +327,13 @@ const ACTIONS: BarAction[] = [
         action: () => void KEY_COMMAND_BY_ID.get(id)!.run()
       }))
   },
-  reg('html.link', Link, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.image', Image, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.table', Table, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.unorderedList', List, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.orderedList', ListOrdered, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.heading', Heading, { enabled: inText, kinds: ['html', 'markdown'] }),
-  reg('html.element', FileCode, { enabled: inText, kinds: ['html', 'markdown'] }),
+  reg('html.link', Link, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.image', Image, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.table', Table, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.unorderedList', List, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.orderedList', ListOrdered, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.heading', Heading, { enabled: isHtml, kinds: ['html'] }),
+  reg('html.element', FileCode, { enabled: isHtml, kinds: ['html'] }),
   reg('tools.snippets', ScrollText),
 
   // Markdown
@@ -357,14 +368,14 @@ const ACTIONS: BarAction[] = [
   reg('search.goToLine', TextCursorInput, { enabled: inText }),
   reg('search.goTo', CircleDot, { enabled: inText }),
   reg('bookmarks.toggle', Bookmark, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('bookmarks.next', BookmarkPlus, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('bookmarks.previous', BookmarkMinus, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('bookmarks.clear', BookmarkX, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('symbols.find', SearchCode, { kinds: CODE_KINDS }),
-  reg('symbols.document', ListTree, { enabled: inText, kinds: CODE_KINDS }),
-  reg('symbols.definition', FileSearch, { enabled: inText, kinds: CODE_KINDS }),
-  reg('symbols.references', Network, { enabled: inText, kinds: CODE_KINDS }),
-  reg('symbols.index', FolderTree, { enabled: (c) => c.folderOpen, kinds: CODE_KINDS }),
+  reg('bookmarks.next', BookmarkPlus, { enabled: hasBookmarks, kinds: TEXT_KINDS }),
+  reg('bookmarks.previous', BookmarkMinus, { enabled: hasBookmarks, kinds: TEXT_KINDS }),
+  reg('bookmarks.clear', BookmarkX, { enabled: hasBookmarks, kinds: TEXT_KINDS }),
+  reg('symbols.find', SearchCode, { enabled: hasSymbols, kinds: CODE_KINDS }),
+  reg('symbols.document', ListTree, { enabled: (c) => inText(c) && hasSymbols(c), kinds: CODE_KINDS }),
+  reg('symbols.definition', FileSearch, { enabled: (c) => inText(c) && hasSymbols(c), kinds: CODE_KINDS }),
+  reg('symbols.references', Network, { enabled: (c) => inText(c) && hasSymbols(c), kinds: CODE_KINDS }),
+  reg('symbols.index', FolderTree, { enabled: (c) => c.folderOpen && hasSymbols(c), kinds: CODE_KINDS }),
 
   // Exibir
   reg('view.togglePreview', Eye, { label: fromKey('toolbar.togglePreview'), enabled: (c) => c.hasPreview, checked: (c) => c.previewing }),
@@ -401,18 +412,18 @@ const ACTIONS: BarAction[] = [
   reg('hex.toggle', Binary, { enabled: (c) => onDisk(c) || c.hexOn, checked: (c) => c.hexOn, kinds: [...TEXT_KINDS, 'hex'] }),
 
   // Dados
-  reg('json.tree', ListTree, { enabled: hasDoc, kinds: ['json'] }),
-  reg('json.format', FileJson, { enabled: hasDoc, kinds: ['json', 'text'] }),
-  reg('json.minify', Minimize2, { enabled: hasDoc, kinds: ['json', 'text'] }),
-  reg('json.sort', ArrowDownAZ, { enabled: hasDoc, kinds: ['json'] }),
-  reg('json.validate', ShieldCheck, { enabled: hasDoc, kinds: ['json', 'text'] }),
-  reg('json.schema', FileCheck2, { enabled: hasDoc, kinds: ['json'] }),
-  reg('json.escape', Type, { enabled: hasDoc, kinds: ['json', 'text', 'code'] }),
-  reg('json.unescape', TextWrap, { enabled: hasDoc, kinds: ['json', 'text', 'code'] }),
-  reg('xml.format', FileCode, { enabled: hasDoc, kinds: ['xml', 'html'] }),
-  reg('xml.minify', Minimize2, { enabled: hasDoc, kinds: ['xml', 'html'] }),
-  reg('xml.validate', ShieldCheck, { enabled: hasDoc, kinds: ['xml', 'html'] }),
-  reg('xml.structure', ListTree, { enabled: hasDoc, kinds: ['xml', 'html'] }),
+  reg('json.tree', ListTree, { enabled: isJson, kinds: ['json'] }),
+  reg('json.format', FileJson, { enabled: isJson, kinds: ['json'] }),
+  reg('json.minify', Minimize2, { enabled: isJson, kinds: ['json'] }),
+  reg('json.sort', ArrowDownAZ, { enabled: isJson, kinds: ['json'] }),
+  reg('json.validate', ShieldCheck, { enabled: isJson, kinds: ['json'] }),
+  reg('json.schema', FileCheck2, { enabled: isJson, kinds: ['json'] }),
+  reg('json.escape', Type, { enabled: isJson, kinds: ['json'] }),
+  reg('json.unescape', TextWrap, { enabled: isJson, kinds: ['json'] }),
+  reg('xml.format', FileCode, { enabled: isXml, kinds: ['xml'] }),
+  reg('xml.minify', Minimize2, { enabled: isXml, kinds: ['xml'] }),
+  reg('xml.validate', ShieldCheck, { enabled: isXml, kinds: ['xml'] }),
+  reg('xml.structure', ListTree, { enabled: isXml, kinds: ['xml'] }),
   reg('csv.validate', FileCheck2, { label: fromKey('toolbar.csvValidate'), enabled: hasDoc, kinds: ['csv', 'text'] }),
   reg('csv.delimiters', Sigma, { enabled: hasDoc, kinds: ['csv'] }),
   reg('csv.headers', Rows3, { enabled: hasDoc, kinds: ['csv'] }),

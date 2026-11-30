@@ -145,3 +145,59 @@ test.describe('Menus e barra com as mesmas regras', () => {
     await page.keyboard.press('Escape')
   })
 })
+
+test.describe('Faixa de opções: áreas liberadas só quando servem', () => {
+  test('HTML, alinhamento, marcadores, símbolos, JSON e XML conforme o documento', async ({ app, page, workspace }) => {
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(1700, 900))
+    const action = (id: string) => panel(page).locator(`[data-action="${id}"]`)
+    const showTab = async (name: string): Promise<void> => {
+      await ribbonTab(page, name).click()
+      await expect(panel(page)).toBeVisible()
+    }
+
+    // Texto simples: sem HTML, sem símbolos, sem JSON/XML; alinhamento liberado; marcadores só "Alternar".
+    await openWith(app, page, workspace.file('notas.txt'), null, 'primeira laranja')
+    await showTab('Inserir')
+    await expect(action('html.link')).toBeDisabled()
+    await expect(action('html.element')).toBeDisabled()
+    await showTab('Editar')
+    await expect(action('align.equals')).toBeEnabled()
+    await showTab('Pesquisar')
+    await expect(action('bookmarks.toggle')).toBeEnabled()
+    for (const id of ['bookmarks.next', 'bookmarks.previous', 'bookmarks.clear', 'symbols.document', 'symbols.definition']) await expect(action(id)).toBeDisabled()
+    await page.locator('.monaco-editor').first().click()
+    await action('bookmarks.toggle').click()
+    await expect(page.locator('.mea-bookmark')).toHaveCount(1)
+    for (const id of ['bookmarks.next', 'bookmarks.previous', 'bookmarks.clear']) await expect(action(id)).toBeEnabled()
+    await action('bookmarks.clear').click()
+    await expect(page.locator('.mea-bookmark')).toHaveCount(0)
+    await expect(action('bookmarks.next')).toBeDisabled()
+    await showTab('Dados')
+    for (const id of ['json.format', 'json.validate', 'xml.format', 'xml.validate']) await expect(action(id)).toBeDisabled()
+
+    // Código com símbolos.
+    await openWith(app, page, workspace.file('src/a.ts'), null, 'laranja')
+    await showTab('Pesquisar')
+    await expect(action('symbols.document')).toBeEnabled()
+
+    // HTML: inserção liberada, alinhamento não.
+    await openWith(app, page, workspace.file('pagina.html'), '<p>oi</p>\n', 'oi')
+    await showTab('Inserir')
+    await expect(action('html.link')).toBeEnabled()
+    await showTab('Editar')
+    await expect(action('align.equals')).toBeDisabled()
+
+    // JSON e XML: cada grupo só no seu tipo.
+    await stubOpenDialog(app, [workspace.file('dados.json')])
+    await page.keyboard.press('Control+O')
+    await expect(page.getByRole('tab', { name: /dados\.json/ })).toBeVisible()
+    await showTab('Dados')
+    await expect(action('json.format')).toBeEnabled()
+    await expect(action('xml.format')).toBeDisabled()
+    await openWith(app, page, workspace.file('pedido.xml'), '<pedido><item/></pedido>\n', 'pedido')
+    await showTab('Dados')
+    await expect(action('xml.format')).toBeEnabled()
+    await expect(action('json.format')).toBeDisabled()
+  })
+})
+

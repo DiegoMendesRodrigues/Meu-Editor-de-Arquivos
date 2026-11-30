@@ -25,7 +25,7 @@ export const SIMPLE_PROFILES: Record<DocKind, readonly string[]> = {
   ],
   json: ['json.tree', 'json.format', 'json.minify', 'json.validate', 'json.sort', S, 'json.escape', 'json.unescape', S, 'tools.compare'],
   xml: ['xml.format', 'xml.minify', 'xml.validate', 'xml.structure', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
-  html: ['encoding.autoFormat', 'xml.validate', 'xml.structure', S, 'html.link', 'html.image', 'html.table', 'html.unorderedList', 'html.element', S, 'tools.compare'],
+  html: ['encoding.autoFormat', S, 'html.link', 'html.image', 'html.table', 'html.unorderedList', 'html.element', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
   csv: ['csv.validate', 'csv.delimiters', 'csv.headers', 'csv.query', S, 'edit.columnEditor', 'edit.sortAsc', S, 'tools.compare'],
   latex: ['edit.comment', 'tools.spellCheck', 'wrap', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
   config: ['encoding.autoFormat', 'edit.comment', 'lint.document', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
