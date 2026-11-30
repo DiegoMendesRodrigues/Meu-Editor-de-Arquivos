@@ -70,6 +70,10 @@ export const prefsSchema = z.object({
   topBarStyle: z.enum(TOP_BAR_STYLES).default('ribbon').catch('ribbon'),
   /** Faixa de opções recolhida (só a linha de abas; Ctrl+F1 ou duplo clique na aba). */
   ribbonCollapsed: z.boolean().default(false).catch(false),
+  /** Exibir HTML: atualizar a visualização sozinha depois de uma pausa na digitação. */
+  htmlPreviewAuto: z.boolean().default(true).catch(true),
+  /** Exibir HTML: pausa (ms) antes da atualização automática. */
+  htmlPreviewDebounceMs: z.number().int().min(300).max(2000).default(500).catch(500),
   /** Barra simples personalizada: tipo de documento → ids das ações ('|' = separador). Só o que difere do padrão. */
   simpleBarCustom: z
     .record(z.string().regex(/^[a-z]{1,16}$/), z.array(z.string().regex(/^[a-zA-Z0-9.|]{1,64}$/)).max(80))

@@ -89,6 +89,7 @@ Building the Windows installer or portable version yourself is described in [INS
 - Column editor (Ctrl+Alt+K): insert, replace, delete, prefix, suffix and number a rectangular block; split a selection into lines, add cursors and select occurrences
 - Alignment by assignment sign, by a separator or in columns; delimiter tools (go to match, select inside with Ctrl+Alt+B, remove the pair, wrap the selection)
 - HTML insertion (link, image, table, lists, heading, element) in HTML, PHP and template documents
+- View HTML (Ctrl+Shift+V): isolated live preview of .html/.htm next to the code or alone, with local CSS/images from the document folder, internet resources and scripts blocked by default and an optional interactive mode
 - Hexadecimal view and editor (Ctrl+Alt+H) for the saved file, read in pieces, with search, go to offset and a conflict check before writing
 - Code analysis (Ctrl+Alt+L) of the document or the open folder, with results in the Problems panel (filters, Alt+F8 / Alt+Shift+F8) and configurable rules
 - Export to HTML, RTF, PDF and text, and copy with syntax highlighting

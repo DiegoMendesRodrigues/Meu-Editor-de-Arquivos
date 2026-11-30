@@ -2,6 +2,7 @@
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
 import { largePtPT } from './large/pt-PT'
+import { htmlPreviewPtPT } from './htmlPreview/pt-PT'
 import type { Messages } from './pt-BR'
 
 export const ptPT: Messages = {
@@ -2119,5 +2120,6 @@ export const ptPT: Messages = {
   "transfer.err.failed": "A operação não foi concluída.",
   ...toolsPtPT,
   ...barPtPT,
-  ...largePtPT
+  ...largePtPT,
+  ...htmlPreviewPtPT
 }

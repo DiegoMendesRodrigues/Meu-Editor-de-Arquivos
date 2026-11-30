@@ -59,7 +59,7 @@ export function PreferencesDialog() {
   const prefs = usePrefs((s) => s.prefs)
   const update = usePrefs((s) => s.update)
   const locale = useLocale((s) => s.locale)
-  const ids = { locale: useId(), recent: useId() }
+  const ids = { locale: useId(), recent: useId(), debounce: useId() }
 
   const setRecentMax = async (recentMax: number): Promise<void> => {
     await update({ recentMax })
@@ -158,6 +158,23 @@ export function PreferencesDialog() {
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={prefs.autocomplete} onChange={(e) => void update({ autocomplete: e.target.checked })} />
             {t('prefs.autocomplete.enable')}
+          </label>
+        </Section>
+
+        <Section title={t('prefs.htmlPreview')}>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={prefs.htmlPreviewAuto} onChange={(e) => void update({ htmlPreviewAuto: e.target.checked })} />
+            {t('prefs.htmlPreview.auto')}
+          </label>
+          <label htmlFor={ids.debounce} className="mt-1.5 flex items-center gap-2">
+            {t('prefs.htmlPreview.debounce')}
+            <select id={ids.debounce} value={prefs.htmlPreviewDebounceMs} onChange={(e) => void update({ htmlPreviewDebounceMs: Number(e.target.value) })} className={`${fieldClass} w-24`}>
+              {[300, 500, 700, 1000, 1500, 2000].map((ms) => (
+                <option key={ms} value={ms}>
+                  {ms}
+                </option>
+              ))}
+            </select>
           </label>
         </Section>
 

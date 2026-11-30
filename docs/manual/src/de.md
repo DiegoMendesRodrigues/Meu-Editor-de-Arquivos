@@ -34,7 +34,7 @@ Das bietet Ihnen das Programm:
 
 Das **{{menu.view.topBarRibbon}}** fasst fast alle Funktionen der App in Registerkarten zusammen: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** und **{{ribbon.tab.integrations}}**. Jede Registerkarte enthält Gruppen mit ihrem Namen darunter; die großen Schaltflächen sind die meistgenutzten, Schaltflächen mit Pfeil öffnen eine Liste. Fahren Sie mit der Maus über eine Schaltfläche, um den vollständigen Namen und das Tastenkürzel zu sehen.
 
-Einige Registerkarten erscheinen nur, wenn sie zum aktiven Dokument passen, und sind blau hervorgehoben: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** und **{{ribbon.tab.remote}}** (eine von einem Server der Übertragungen geöffnete Datei).
+Einige Registerkarten erscheinen nur, wenn sie zum aktiven Dokument passen, und sind blau hervorgehoben: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** und **{{ribbon.tab.remote}}** (eine von einem Server der Übertragungen geöffnete Datei).
 
 ![Kontextregisterkarte {{ribbon.tab.csv}} des Menübands](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ Unter **{{menu.edit}} → {{menu.edit.brackets}}** springt **{{menu.brackets.mat
 ### HTML einfügen
 
 In HTML-, PHP- und Vorlagendokumenten (Handlebars, Twig, Razor, Liquid) erstellt **{{menu.edit}} → {{menu.edit.html}}** Links, Bilder, Tabellen, Listen, Überschriften und andere Elemente in einem kleinen Fenster, bereits mit der Einrückung der Zeile. Der ausgewählte Text kommt in das Element. Adressen mit `javascript:` und `vbscript:` werden abgelehnt.
+
+### HTML anzeigen
+
+![HTML-Seite mit dem Code links und der Vorschau rechts](img/s44-html-preview.png)
+
+Ist ein **.html**- oder **.htm**-Dokument aktiv, zeigt **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) die Seite neben dem Code. Die Vorschau folgt der Eingabe (**{{htmlPreview.auto}}**, mit einer kurzen Verzögerung, einstellbar unter **{{menu.preferences}} → {{prefs.title}}**); ist sie aus, meldet der Bereich, wenn er veraltet ist, und **{{menu.view.htmlRefresh}}** aktualisiert sofort. **{{menu.view.htmlSplit}}** wechselt zwischen Code und Seite nebeneinander und nur der Seite. Derselbe Befehl schließt die Vorschau.
+
+Die Seite läuft isoliert von der Anwendung. CSS, Bilder und Schriften mit relativem Pfad werden aus dem Ordner des Dokuments geladen (oder aus dem im Explorer geöffneten Ordner, der es enthält); außerhalb davon wird nichts gelesen, und die Leiste unten im Bereich zählt nicht gefundene oder blockierte Ressourcen. Ressourcen aus dem Internet sind blockiert: Verwendet die Seite welche, bietet der Bereich **{{htmlPreview.allowRemote}}** an (nur Bilder, Stile, Schriften und Medien, und nur bis die Vorschau geschlossen wird). Ein noch nicht gespeichertes Dokument zeigt nur sein eigenes HTML.
+
+Standardmäßig laufen keine Skripte. **{{menu.view.htmlInteractive}}** schaltet das JavaScript der Seite ein, mit einem dauerhaften Warnstreifen und der Schaltfläche **{{htmlPreview.backToSafe}}**; auch dann erreicht die Seite weder das Internet noch Ihre Dateien oder die Anwendung. Verwenden Sie diesen Modus nur mit vertrauenswürdigen Seiten.
 
 ### Große Dateien
 

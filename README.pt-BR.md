@@ -89,6 +89,7 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 - Editor de colunas (Ctrl+Alt+K): inserir, substituir, excluir, prefixar, sufixar e numerar um bloco retangular; dividir a seleção em linhas, adicionar cursores e selecionar ocorrências
 - Alinhamento pelo sinal de atribuição, por um separador ou em colunas; ferramentas de delimitadores (ir ao correspondente, selecionar o conteúdo com Ctrl+Alt+B, remover o par, envolver a seleção)
 - Inserção de HTML (link, imagem, tabela, listas, título, elemento) em documentos HTML, PHP e modelos
+- Exibir HTML (Ctrl+Shift+V): visualização isolada e ao vivo de .html/.htm ao lado do código ou sozinha, com CSS e imagens locais da pasta do documento, recursos da internet e scripts bloqueados por padrão e um modo interativo opcional
 - Visualização e edição hexadecimal (Ctrl+Alt+H) do arquivo salvo, lido aos poucos, com busca, ir para deslocamento e conferência de conflito antes de gravar
 - Análise de código (Ctrl+Alt+L) do documento ou da pasta aberta, com os resultados no painel Problemas (filtros, Alt+F8 / Alt+Shift+F8) e regras configuráveis
 - Exportar para HTML, RTF, PDF e texto, e copiar com realce de sintaxe

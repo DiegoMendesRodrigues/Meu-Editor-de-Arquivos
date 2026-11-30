@@ -34,7 +34,7 @@ Ce que vous y trouverez :
 
 Le **{{menu.view.topBarRibbon}}** rassemble presque toutes les fonctions de l'application dans des onglets : **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** et **{{ribbon.tab.integrations}}**. Chaque onglet contient des groupes dont le nom figure en dessous ; les grands boutons sont les plus utilisés et les boutons avec une flèche ouvrent une liste. Survolez un bouton pour voir son nom complet et son raccourci.
 
-Certains onglets n'apparaissent que lorsqu'ils s'appliquent au document actif et sont mis en évidence en bleu : **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** et **{{ribbon.tab.remote}}** (fichier ouvert depuis un serveur des Transferts).
+Certains onglets n'apparaissent que lorsqu'ils s'appliquent au document actif et sont mis en évidence en bleu : **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** et **{{ribbon.tab.remote}}** (fichier ouvert depuis un serveur des Transferts).
 
 ![Onglet contextuel {{ribbon.tab.csv}} du ruban](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ Dans **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** s
 ### Insérer du HTML
 
 Dans les documents HTML, PHP et les modèles (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** crée liens, images, tableaux, listes, titres et autres éléments dans une petite fenêtre, déjà à l’indentation de la ligne. Le texte sélectionné va à l’intérieur de l’élément. Les adresses `javascript:` et `vbscript:` sont refusées.
+
+### Afficher le HTML
+
+![Page HTML avec le code à gauche et l'aperçu à droite](img/s44-html-preview.png)
+
+Avec un document **.html** ou **.htm** actif, **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) affiche la page à côté du code. L'aperçu suit la saisie (**{{htmlPreview.auto}}**, avec un léger délai réglable dans **{{menu.preferences}} → {{prefs.title}}**) ; désactivé, le panneau signale quand il n'est plus à jour et **{{menu.view.htmlRefresh}}** le met à jour immédiatement. **{{menu.view.htmlSplit}}** bascule entre code et page côte à côte et la page seule. La même commande ferme l'aperçu.
+
+La page s'exécute isolée de l'application. Les CSS, images et polices aux chemins relatifs sont chargées depuis le dossier du document (ou depuis le dossier ouvert dans l'Explorateur qui le contient) ; rien en dehors n'est lu, et la barre en bas du panneau compte les ressources introuvables ou bloquées. Les ressources d'Internet sont bloquées : lorsque la page en utilise, le panneau propose **{{htmlPreview.allowRemote}}** (images, styles, polices et médias uniquement, et seulement jusqu'à la fermeture de l'aperçu). Un document pas encore enregistré n'affiche que son propre HTML.
+
+Par défaut, les scripts ne s'exécutent pas. **{{menu.view.htmlInteractive}}** active le JavaScript de la page, avec un bandeau d'avertissement permanent et le bouton **{{htmlPreview.backToSafe}}** ; même alors, la page n'accède ni à Internet, ni à vos fichiers, ni à l'application. N'utilisez ce mode qu'avec des pages de confiance.
 
 ### Fichiers volumineux
 

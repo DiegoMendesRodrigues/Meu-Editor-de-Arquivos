@@ -2,6 +2,7 @@
 import { toolsFr } from './tools/fr'
 import { barFr } from './bar/fr'
 import { largeFr } from './large/fr'
+import { htmlPreviewFr } from './htmlPreview/fr'
 import type { Messages } from './pt-BR'
 
 export const fr: Messages = {
@@ -2119,5 +2120,6 @@ export const fr: Messages = {
   "transfer.err.failed": "L’opération n’a pas abouti.",
   ...toolsFr,
   ...barFr,
-  ...largeFr
+  ...largeFr,
+  ...htmlPreviewFr
 }

@@ -1,0 +1,40 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/** Textos de Exibir HTML (português de Portugal). Entram no dicionário principal do idioma. */
+import type { htmlPreviewPtBR as Ref } from './pt-BR'
+
+export const htmlPreviewPtPT: typeof Ref = {
+  "menu.view.htmlPreview": "Mostrar HTML",
+  "menu.view.htmlRefresh": "Atualizar pré-visualização",
+  "menu.view.htmlSplit": "Modo dividido",
+  "menu.view.htmlInteractive": "Modo interativo (JavaScript)",
+  "bar.htmlPreview": "Mostrar HTML",
+  "ribbon.tab.html": "HTML",
+  "ribbon.group.htmlPreview": "Pré-visualização HTML",
+  "htmlPreview.panel": "Pré-visualização do HTML",
+  "htmlPreview.toolbar": "Barra da pré-visualização do HTML",
+  "htmlPreview.title": "Mostrar HTML",
+  "htmlPreview.refresh": "Atualizar",
+  "htmlPreview.auto": "Atualização automática",
+  "htmlPreview.split": "Modo dividido",
+  "htmlPreview.previewOnly": "Só pré-visualização",
+  "htmlPreview.mode.safe": "Modo seguro",
+  "htmlPreview.mode.interactive": "Modo interativo",
+  "htmlPreview.stale": "Pré-visualização desatualizada",
+  "htmlPreview.loading": "A carregar…",
+  "htmlPreview.close": "Fechar a pré-visualização",
+  "htmlPreview.interactiveWarning": "Modo interativo: o JavaScript da página está a ser executado, isolado do editor e sem acesso à rede.",
+  "htmlPreview.backToSafe": "Voltar ao modo seguro",
+  "htmlPreview.remoteBlocked": "Recursos remotos bloqueados: a página tenta carregar imagens, estilos ou tipos de letra da internet.",
+  "htmlPreview.allowRemote": "Permitir nesta sessão",
+  "htmlPreview.unsaved": "Documento ainda não guardado: imagens, estilos e outros ficheiros relativos só aparecem depois de guardar.",
+  "htmlPreview.missing": "Recursos locais não encontrados: {n}",
+  "htmlPreview.blocked": "Recursos bloqueados (fora da pasta permitida ou de tipo não aceite): {n}",
+  "htmlPreview.frameTitle": "Pré-visualização de {name}",
+  "htmlPreview.err.notHtml": "Este documento não é HTML.",
+  "htmlPreview.err.tooLarge": "O documento é demasiado grande para a pré-visualização.",
+  "htmlPreview.err.notAuthorized": "Não foi possível aceder ao ficheiro para a pré-visualização.",
+  "htmlPreview.err.failed": "Erro ao apresentar a pré-visualização.",
+  "prefs.htmlPreview": "Mostrar HTML",
+  "prefs.htmlPreview.auto": "Atualizar a pré-visualização automaticamente ao editar",
+  "prefs.htmlPreview.debounce": "Pausa antes de atualizar (ms)"
+}

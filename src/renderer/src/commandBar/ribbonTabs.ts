@@ -89,6 +89,7 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
     groups: [
       { id: 'show', label: 'ribbon.group.show', large: ['topBar'], small: ['view.sidebar', 'view.bottomPanel', 'view.statusBar', 'view.minimap'] },
       { id: 'document', label: 'ribbon.group.document', large: ['view.togglePreview'], small: ['view.wordWrap', 'view.invisibles', 'view.fullScreen'] },
+      { id: 'htmlPreview', label: 'ribbon.group.htmlPreview', large: ['view.htmlPreview'], small: ['view.htmlRefresh', 'view.htmlSplit', 'view.htmlInteractive'], when: (c) => c.htmlPreviewable },
       { id: 'compare', label: 'ribbon.group.compare', large: ['tools.compare'], small: ['compare.withFile', 'compare.withSaved'] },
       { id: 'hex', label: 'ribbon.group.hex', large: ['hex.toggle'] },
       { id: 'fold', label: 'ribbon.group.fold', small: ['view.foldAll', 'view.unfoldAll'] },
@@ -149,6 +150,17 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
     groups: [
       { id: 'jsonView', label: 'ribbon.group.json', large: ['json.tree', 'json.format'], small: ['json.minify', 'json.sort', 'json.schema'] },
       { id: 'jsonCheck', label: 'ribbon.group.validate', large: ['json.validate'], small: ['json.escape', 'json.unescape'] },
+      { id: 'compare', label: 'ribbon.group.compare', large: ['tools.compare'] }
+    ]
+  },
+  {
+    id: 'ctxHtml',
+    label: 'ribbon.tab.html',
+    contextual: (c) => c.htmlPreviewable,
+    groups: [
+      { id: 'htmlPreview', label: 'ribbon.group.htmlPreview', large: ['view.htmlPreview'], small: ['view.htmlRefresh', 'view.htmlSplit', 'view.htmlInteractive'] },
+      { id: 'html', label: 'ribbon.group.html', small: ['html.link', 'html.image', 'html.table', 'html.unorderedList', 'html.orderedList', 'html.heading', 'html.element'] },
+      { id: 'format', label: 'ribbon.group.format', large: ['encoding.autoFormat'] },
       { id: 'compare', label: 'ribbon.group.compare', large: ['tools.compare'] }
     ]
   },

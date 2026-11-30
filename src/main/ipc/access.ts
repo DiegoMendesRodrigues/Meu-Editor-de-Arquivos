@@ -77,6 +77,20 @@ export async function isAuthorized(target: string): Promise<boolean> {
   return false
 }
 
+/**
+ * Pasta aberta pelo usuário que contém o caminho (conferindo também o destino real dos links simbólicos), ou null.
+ * Havendo pastas aninhadas, devolve a mais externa. Usada pelo Exibir HTML como raiz dos recursos relativos.
+ */
+export async function authorizedRootOf(target: string): Promise<string | null> {
+  if (hasAlternateStream(target)) return null
+  const realTarget = await real(target)
+  let best: string | null = null
+  for (const root of authorizedRoots) {
+    if (isInside(root, target) && isInside(await real(root), realTarget) && (!best || root.length < best.length)) best = root
+  }
+  return best
+}
+
 export async function assertAuthorized(target: string): Promise<string> {
   const abs = resolve(target)
   if (!(await isAuthorized(abs))) throw new Error(tm('err.notAuthorized'))

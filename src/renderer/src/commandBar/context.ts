@@ -17,6 +17,7 @@ import { useAccount } from '@/store/account'
 import { useRequestStatus, type RequestStatus } from '@/api/requestActions'
 import { useBookmarks } from '@/store/bookmarks'
 import { docKind, type DocKind } from './docKind'
+import { DEFAULT_DOC_PREVIEW, useHtmlPreview, type DocPreview } from '@/htmlPreview/store'
 
 export interface BarContext {
   doc: EditorDocument | null
@@ -48,6 +49,9 @@ export interface BarContext {
   looksXml: boolean
   /** Marcadores no documento do editor ativo. */
   bookmarkCount: number
+  /** Exibir HTML: o documento ativo é HTML visualizável e o estado do preview dele. */
+  htmlPreviewable: boolean
+  htmlPreview: DocPreview
 }
 
 /** Primeiro e último caracteres visíveis do texto (sem percorrer o documento inteiro). */
@@ -87,6 +91,8 @@ export function useBarContext(): BarContext {
   const hasMacro = useLibrary((s) => s.steps.length > 0)
   const account = useAccount((s) => !!s.status.user)
   const bookmarkCount = useBookmarks((s) => s.count)
+  const htmlPreviewable = useHtmlPreview((s) => !!doc && s.activeHtmlDoc === doc.id)
+  const htmlPreview = useHtmlPreview((s) => (doc && s.docs[doc.id]) || DEFAULT_DOC_PREVIEW)
   const request = useRequestStatus((s) => (doc ? s.byDoc[doc.id] ?? null : null))
   const hasPreview = canPreview(doc ?? undefined)
   const kind = docKind(doc, hexOn)
@@ -109,6 +115,8 @@ export function useBarContext(): BarContext {
     request,
     looksJson: looks.json,
     looksXml: looks.xml,
-    bookmarkCount
+    bookmarkCount,
+    htmlPreviewable,
+    htmlPreview
   }
 }

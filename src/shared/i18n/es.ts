@@ -2,6 +2,7 @@
 import { toolsEs } from './tools/es'
 import { barEs } from './bar/es'
 import { largeEs } from './large/es'
+import { htmlPreviewEs } from './htmlPreview/es'
 import type { Messages } from './pt-BR'
 
 export const es: Messages = {
@@ -2119,5 +2120,6 @@ export const es: Messages = {
   "transfer.err.failed": "La operación no se completó.",
   ...toolsEs,
   ...barEs,
-  ...largeEs
+  ...largeEs,
+  ...htmlPreviewEs
 }

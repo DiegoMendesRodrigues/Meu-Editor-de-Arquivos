@@ -34,6 +34,7 @@ import {
   CloudDownload,
   CloudUpload,
   Code,
+  Columns2,
   Columns3,
   Copy,
   CopyPlus,
@@ -82,6 +83,7 @@ import {
   Map as MapIcon,
   Maximize,
   Minimize2,
+  MonitorPlay,
   Moon,
   MousePointerClick,
   MoveDown,
@@ -110,6 +112,7 @@ import {
   Send,
   Server,
   Settings2,
+  ShieldAlert,
   ShieldCheck,
   Sigma,
   SpellCheck,
@@ -194,6 +197,7 @@ const inText = (c: BarContext): boolean => !!c.doc && !c.previewing && !c.hexOn
 const isMarkdown = (c: BarContext): boolean => c.kind === 'markdown'
 const onDisk = (c: BarContext): boolean => !!c.doc?.path
 const isHtml = (c: BarContext): boolean => c.kind === 'html' && inText(c)
+const htmlOpen = (c: BarContext): boolean => c.htmlPreviewable && c.htmlPreview.view !== 'off'
 // Também em texto (.txt, sem extensão) cujo conteúdo parece JSON/XML.
 const isJson = (c: BarContext): boolean => c.kind === 'json' || (c.kind === 'text' && c.looksJson)
 const isXml = (c: BarContext): boolean => c.kind === 'xml' || (c.kind === 'text' && c.looksXml)
@@ -393,6 +397,11 @@ const ACTIONS: BarAction[] = [
   reg('view.foldAll', ChevronsDownUp, { enabled: inText, kinds: TEXT_KINDS }),
   reg('view.unfoldAll', ChevronsUpDown, { enabled: inText, kinds: TEXT_KINDS }),
   reg('view.toggleTheme', Moon, { short: fromKey('ribbon.group.theme') }),
+  // Exibir HTML: só com um HTML ativo; atualizar, dividir e modo interativo só com o preview aberto.
+  reg('view.htmlPreview', MonitorPlay, { short: fromKey('bar.htmlPreview'), enabled: (c) => c.htmlPreviewable, checked: (c) => c.htmlPreviewable && c.htmlPreview.view !== 'off', kinds: ['html'] }),
+  reg('view.htmlRefresh', RefreshCw, { enabled: htmlOpen, kinds: ['html'] }),
+  reg('view.htmlSplit', Columns2, { enabled: htmlOpen, checked: (c) => htmlOpen(c) && c.htmlPreview.view === 'split', kinds: ['html'] }),
+  reg('view.htmlInteractive', ShieldAlert, { enabled: htmlOpen, checked: (c) => htmlOpen(c) && c.htmlPreview.mode === 'interactive', kinds: ['html'] }),
   {
     id: 'topBar',
     icon: PanelTop,
@@ -545,7 +554,7 @@ export const SEPARATOR = '|'
  * salvar continuam, pelo Main.
  */
 export const LARGE_BLOCKED = new Set([
-  'file.saveCloud', 'file.print', 'export', 'export.pdf', 'export.html', 'view.togglePreview', 'view.minimap',
+  'file.saveCloud', 'file.print', 'export', 'export.pdf', 'export.html', 'view.togglePreview', 'view.htmlPreview', 'view.minimap',
   'tools.compare', 'compare.withFile', 'compare.withSaved', 'json.tree', 'json.format', 'json.minify', 'json.sort',
   'json.validate', 'json.schema', 'json.escape', 'json.unescape', 'xml.format', 'xml.minify', 'xml.validate',
   'xml.structure', 'csv.validate', 'csv.delimiters', 'csv.headers', 'csv.inconsistencies', 'csv.query',

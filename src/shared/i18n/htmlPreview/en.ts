@@ -1,0 +1,40 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/** Textos de Exibir HTML (inglês). Entram no dicionário principal do idioma. */
+import type { htmlPreviewPtBR as Ref } from './pt-BR'
+
+export const htmlPreviewEn: typeof Ref = {
+  "menu.view.htmlPreview": "Show HTML",
+  "menu.view.htmlRefresh": "Refresh preview",
+  "menu.view.htmlSplit": "Split view",
+  "menu.view.htmlInteractive": "Interactive mode (JavaScript)",
+  "bar.htmlPreview": "Show HTML",
+  "ribbon.tab.html": "HTML",
+  "ribbon.group.htmlPreview": "HTML preview",
+  "htmlPreview.panel": "HTML preview",
+  "htmlPreview.toolbar": "HTML preview toolbar",
+  "htmlPreview.title": "Show HTML",
+  "htmlPreview.refresh": "Refresh",
+  "htmlPreview.auto": "Auto refresh",
+  "htmlPreview.split": "Split view",
+  "htmlPreview.previewOnly": "Preview only",
+  "htmlPreview.mode.safe": "Safe mode",
+  "htmlPreview.mode.interactive": "Interactive mode",
+  "htmlPreview.stale": "Preview out of date",
+  "htmlPreview.loading": "Loading…",
+  "htmlPreview.close": "Close preview",
+  "htmlPreview.interactiveWarning": "Interactive mode: the page’s JavaScript is running, isolated from the editor and without network access.",
+  "htmlPreview.backToSafe": "Back to safe mode",
+  "htmlPreview.remoteBlocked": "Remote resources blocked: the page tries to load images, styles or fonts from the internet.",
+  "htmlPreview.allowRemote": "Allow for this session",
+  "htmlPreview.unsaved": "Document not saved yet: images, styles and other relative files only appear after saving.",
+  "htmlPreview.missing": "Local resources not found: {n}",
+  "htmlPreview.blocked": "Blocked resources (outside the allowed folder or of a type not accepted): {n}",
+  "htmlPreview.frameTitle": "Preview of {name}",
+  "htmlPreview.err.notHtml": "This document is not HTML.",
+  "htmlPreview.err.tooLarge": "The document is too large for the preview.",
+  "htmlPreview.err.notAuthorized": "The file could not be accessed for the preview.",
+  "htmlPreview.err.failed": "Error rendering the preview.",
+  "prefs.htmlPreview": "Show HTML",
+  "prefs.htmlPreview.auto": "Refresh the preview automatically while editing",
+  "prefs.htmlPreview.debounce": "Pause before refreshing (ms)"
+}

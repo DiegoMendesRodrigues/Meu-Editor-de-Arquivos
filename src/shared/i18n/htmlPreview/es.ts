@@ -1,0 +1,40 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/** Textos de Exibir HTML (espanhol). Entram no dicionário principal do idioma. */
+import type { htmlPreviewPtBR as Ref } from './pt-BR'
+
+export const htmlPreviewEs: typeof Ref = {
+  "menu.view.htmlPreview": "Mostrar HTML",
+  "menu.view.htmlRefresh": "Actualizar vista previa",
+  "menu.view.htmlSplit": "Vista dividida",
+  "menu.view.htmlInteractive": "Modo interactivo (JavaScript)",
+  "bar.htmlPreview": "Mostrar HTML",
+  "ribbon.tab.html": "HTML",
+  "ribbon.group.htmlPreview": "Vista previa HTML",
+  "htmlPreview.panel": "Vista previa del HTML",
+  "htmlPreview.toolbar": "Barra de la vista previa del HTML",
+  "htmlPreview.title": "Mostrar HTML",
+  "htmlPreview.refresh": "Actualizar",
+  "htmlPreview.auto": "Actualización automática",
+  "htmlPreview.split": "Vista dividida",
+  "htmlPreview.previewOnly": "Solo vista previa",
+  "htmlPreview.mode.safe": "Modo seguro",
+  "htmlPreview.mode.interactive": "Modo interactivo",
+  "htmlPreview.stale": "Vista previa desactualizada",
+  "htmlPreview.loading": "Cargando…",
+  "htmlPreview.close": "Cerrar la vista previa",
+  "htmlPreview.interactiveWarning": "Modo interactivo: el JavaScript de la página se está ejecutando, aislado del editor y sin acceso a la red.",
+  "htmlPreview.backToSafe": "Volver al modo seguro",
+  "htmlPreview.remoteBlocked": "Recursos remotos bloqueados: la página intenta cargar imágenes, estilos o fuentes de internet.",
+  "htmlPreview.allowRemote": "Permitir en esta sesión",
+  "htmlPreview.unsaved": "Documento aún no guardado: las imágenes, estilos y otros archivos relativos solo aparecen después de guardar.",
+  "htmlPreview.missing": "Recursos locales no encontrados: {n}",
+  "htmlPreview.blocked": "Recursos bloqueados (fuera de la carpeta permitida o de un tipo no aceptado): {n}",
+  "htmlPreview.frameTitle": "Vista previa de {name}",
+  "htmlPreview.err.notHtml": "Este documento no es HTML.",
+  "htmlPreview.err.tooLarge": "El documento es demasiado grande para la vista previa.",
+  "htmlPreview.err.notAuthorized": "No se pudo acceder al archivo para la vista previa.",
+  "htmlPreview.err.failed": "Error al mostrar la vista previa.",
+  "prefs.htmlPreview": "Mostrar HTML",
+  "prefs.htmlPreview.auto": "Actualizar la vista previa automáticamente al editar",
+  "prefs.htmlPreview.debounce": "Pausa antes de actualizar (ms)"
+}

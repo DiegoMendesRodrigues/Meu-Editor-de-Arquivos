@@ -9,6 +9,8 @@ import type { DocumentToolsApi } from '@shared/documentTools/api'
 import { TransferChannels, TransferEventChannels } from '@shared/transferChannels'
 import type { LargeFileApi } from '@shared/largeFile'
 import { LargeFileChannels } from '@shared/largeFileChannels'
+import type { HtmlPreviewApi } from '@shared/htmlPreview'
+import { HtmlPreviewChannels } from '@shared/htmlPreviewChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
@@ -53,8 +55,14 @@ const largeFile = Object.fromEntries(
   Object.entries(LargeFileChannels).map(([name, channel]) => [name, (arg: unknown) => ipcRenderer.invoke(channel, arg)])
 ) as unknown as LargeFileApi
 
+/** Exibir HTML: abrir/atualizar/fechar a sessão do preview; o conteúdo chega ao iframe pelo protocolo do Main. */
+const htmlPreview = Object.fromEntries(
+  Object.entries(HtmlPreviewChannels).map(([name, channel]) => [name, (arg: unknown) => ipcRenderer.invoke(channel, arg)])
+) as unknown as HtmlPreviewApi
+
 const api: EditorApi = {
   largeFile,
+  htmlPreview,
   git,
   github,
   transfer,

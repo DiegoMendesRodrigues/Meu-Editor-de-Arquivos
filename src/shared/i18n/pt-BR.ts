@@ -2,6 +2,7 @@
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
+import { htmlPreviewPtBR } from './htmlPreview/pt-BR'
 /** Português do Brasil: idioma de referência. As chaves daqui definem o que os demais idiomas precisam ter. */
 export const ptBR = {
   "dlg.openFiles": "Abrir arquivos",
@@ -2118,7 +2119,8 @@ export const ptBR = {
   "transfer.err.failed": "A operação não foi concluída.",
   ...toolsPtBR,
   ...barPtBR,
-  ...largePtBR
+  ...largePtBR,
+  ...htmlPreviewPtBR
 }
 
 export type Messages = typeof ptBR

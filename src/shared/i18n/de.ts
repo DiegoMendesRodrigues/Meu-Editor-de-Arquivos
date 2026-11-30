@@ -2,6 +2,7 @@
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
+import { htmlPreviewDe } from './htmlPreview/de'
 import type { Messages } from './pt-BR'
 
 export const de: Messages = {
@@ -2119,5 +2120,6 @@ export const de: Messages = {
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
   ...toolsDe,
   ...barDe,
-  ...largeDe
+  ...largeDe,
+  ...htmlPreviewDe
 }

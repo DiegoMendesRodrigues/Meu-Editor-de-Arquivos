@@ -34,7 +34,7 @@ O que você encontra nele:
 
 A **{{menu.view.topBarRibbon}}** reúne praticamente todas as funções do aplicativo em abas: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** e **{{ribbon.tab.integrations}}**. Cada aba tem grupos com o nome embaixo; os botões grandes são os mais usados e os botões com seta abrem uma lista. Passe o mouse sobre um botão para ver o nome completo e o atalho.
 
-Algumas abas só aparecem quando servem para o documento ativo e ficam destacadas em azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** e **{{ribbon.tab.remote}}** (arquivo aberto de um servidor das Transferências).
+Algumas abas só aparecem quando servem para o documento ativo e ficam destacadas em azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** e **{{ribbon.tab.remote}}** (arquivo aberto de um servidor das Transferências).
 
 ![Aba contextual {{ribbon.tab.csv}} da faixa de opções](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ Em **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** sal
 ### Inserir HTML
 
 Em documentos HTML, PHP e modelos (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** monta links, imagens, tabelas, listas, títulos e outros elementos numa pequena janela, já com o recuo da linha. O texto selecionado vai para dentro do elemento. Endereços `javascript:` e `vbscript:` são recusados.
+
+### Exibir HTML
+
+![Página HTML com o código à esquerda e a visualização à direita](img/s44-html-preview.png)
+
+Com um documento **.html** ou **.htm** ativo, **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) mostra a página ao lado do código. A visualização acompanha a digitação (**{{htmlPreview.auto}}**, com um pequeno atraso ajustável em **{{menu.preferences}} → {{prefs.title}}**); desligada, o painel avisa quando fica desatualizado e **{{menu.view.htmlRefresh}}** atualiza na hora. **{{menu.view.htmlSplit}}** alterna entre código e página lado a lado e só a página. O mesmo comando fecha a visualização.
+
+A página roda isolada do aplicativo. CSS, imagens e fontes com caminho relativo são carregados da pasta do documento (ou da pasta aberta no Explorador que o contém); nada fora dela é lido, e a barra inferior do painel conta os recursos não encontrados ou bloqueados. Recursos da internet ficam bloqueados: quando a página usa algum, o painel oferece **{{htmlPreview.allowRemote}}** (só imagens, estilos, fontes e mídia, e só até fechar a visualização). Um documento ainda não salvo mostra só o próprio HTML.
+
+Por padrão os scripts não rodam. **{{menu.view.htmlInteractive}}** liga o JavaScript da página, com uma faixa de aviso permanente e o botão **{{htmlPreview.backToSafe}}**; mesmo assim a página não acessa a internet, os arquivos nem o aplicativo. Use esse modo só com páginas em que você confia.
 
 ### Arquivos grandes
 

@@ -26,8 +26,13 @@ import { registerApiHandlers } from './api/ipc'
 import { registerAiHandlers } from './ai/aiIpc'
 import { registerTransferHandlers } from './ipc/transfer'
 import { initTransfer, shutdownTransfers } from './transfer'
+import { registerHtmlPreviewHandlers } from './ipc/htmlPreview'
+import { installPreviewProtocol, isPreviewUrl, registerPreviewScheme } from './htmlPreview/service'
 
 log.initialize()
+
+// Exibir HTML: o esquema do preview precisa ser registrado antes do `ready`.
+registerPreviewScheme()
 
 // Uma única instância: duas janelas gravariam a mesma sessão e os mesmos arquivos de dados.
 const isPrimaryInstance = app.requestSingleInstanceLock()
@@ -89,8 +94,12 @@ function createWindow(): void {
   win.webContents.on('will-navigate', (event, url) => {
     if (url !== win.webContents.getURL()) event.preventDefault()
   })
-  // Subquadros (iframes) também não navegam para fora.
-  win.webContents.on('will-frame-navigate', (event) => event.preventDefault())
+  // Subquadros (iframes) também não navegam para fora; a única exceção são os links do Exibir HTML que ficam
+  // dentro de uma sessão de preview existente (o próprio protocolo confere a raiz de cada recurso).
+  win.webContents.on('will-frame-navigate', (event) => {
+    if (!event.isMainFrame && isPreviewUrl(event.url)) return
+    event.preventDefault()
+  })
 
   // F12 abre as ferramentas de desenvolvimento apenas fora do pacote final.
   if (!app.isPackaged) {
@@ -116,6 +125,7 @@ app.whenReady().then(async () => {
   // Editor de texto: nenhuma permissão (câmera, microfone, notificações, localização...) é concedida.
   session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
+  installPreviewProtocol()
   await loadRecent()
   // Depois dos recentes: o limite de Preferências corta a lista.
   await loadPrefs()
@@ -142,6 +152,7 @@ app.whenReady().then(async () => {
   registerApiHandlers()
   registerAiHandlers()
   registerTransferHandlers()
+  registerHtmlPreviewHandlers()
   createWindow()
 
   app.on('activate', () => {

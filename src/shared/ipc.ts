@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import type { LargeFileApi } from './largeFile'
+import type { HtmlPreviewApi } from './htmlPreview'
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
@@ -469,6 +470,8 @@ export interface EditorApi {
   documentTools: DocumentToolsApi
   /** Arquivos grandes, editados por janelas (src/main/ipc/largeFile.ts). */
   largeFile: LargeFileApi
+  /** Exibir HTML: sessões do preview isolado (protocolo mea-preview, src/main/htmlPreview/). */
+  htmlPreview: HtmlPreviewApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

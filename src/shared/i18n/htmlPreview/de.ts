@@ -1,0 +1,40 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/** Textos de Exibir HTML (alemão). Entram no dicionário principal do idioma. */
+import type { htmlPreviewPtBR as Ref } from './pt-BR'
+
+export const htmlPreviewDe: typeof Ref = {
+  "menu.view.htmlPreview": "HTML anzeigen",
+  "menu.view.htmlRefresh": "Vorschau aktualisieren",
+  "menu.view.htmlSplit": "Geteilte Ansicht",
+  "menu.view.htmlInteractive": "Interaktiver Modus (JavaScript)",
+  "bar.htmlPreview": "HTML anzeigen",
+  "ribbon.tab.html": "HTML",
+  "ribbon.group.htmlPreview": "HTML-Vorschau",
+  "htmlPreview.panel": "HTML-Vorschau",
+  "htmlPreview.toolbar": "Symbolleiste der HTML-Vorschau",
+  "htmlPreview.title": "HTML anzeigen",
+  "htmlPreview.refresh": "Aktualisieren",
+  "htmlPreview.auto": "Automatisch aktualisieren",
+  "htmlPreview.split": "Geteilte Ansicht",
+  "htmlPreview.previewOnly": "Nur Vorschau",
+  "htmlPreview.mode.safe": "Sicherer Modus",
+  "htmlPreview.mode.interactive": "Interaktiver Modus",
+  "htmlPreview.stale": "Vorschau veraltet",
+  "htmlPreview.loading": "Wird geladen…",
+  "htmlPreview.close": "Vorschau schließen",
+  "htmlPreview.interactiveWarning": "Interaktiver Modus: Das JavaScript der Seite läuft, isoliert vom Editor und ohne Netzwerkzugriff.",
+  "htmlPreview.backToSafe": "Zurück zum sicheren Modus",
+  "htmlPreview.remoteBlocked": "Externe Ressourcen blockiert: Die Seite versucht, Bilder, Stile oder Schriften aus dem Internet zu laden.",
+  "htmlPreview.allowRemote": "Für diese Sitzung erlauben",
+  "htmlPreview.unsaved": "Dokument noch nicht gespeichert: Bilder, Stile und andere relative Dateien erscheinen erst nach dem Speichern.",
+  "htmlPreview.missing": "Lokale Ressourcen nicht gefunden: {n}",
+  "htmlPreview.blocked": "Blockierte Ressourcen (außerhalb des erlaubten Ordners oder nicht zulässiger Typ): {n}",
+  "htmlPreview.frameTitle": "Vorschau von {name}",
+  "htmlPreview.err.notHtml": "Dieses Dokument ist kein HTML.",
+  "htmlPreview.err.tooLarge": "Das Dokument ist zu groß für die Vorschau.",
+  "htmlPreview.err.notAuthorized": "Auf die Datei konnte für die Vorschau nicht zugegriffen werden.",
+  "htmlPreview.err.failed": "Fehler beim Darstellen der Vorschau.",
+  "prefs.htmlPreview": "HTML anzeigen",
+  "prefs.htmlPreview.auto": "Vorschau beim Bearbeiten automatisch aktualisieren",
+  "prefs.htmlPreview.debounce": "Pause vor dem Aktualisieren (ms)"
+}

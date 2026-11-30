@@ -34,7 +34,7 @@ What you will find in it:
 
 The **{{menu.view.topBarRibbon}}** brings together nearly every feature of the app in tabs: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** and **{{ribbon.tab.integrations}}**. Each tab has groups with their name underneath; the large buttons are the most used ones, and buttons with an arrow open a list. Hover over a button to see its full name and shortcut.
 
-Some tabs only appear when they apply to the active document and are highlighted in blue: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** and **{{ribbon.tab.remote}}** (a file opened from a Transfers server).
+Some tabs only appear when they apply to the active document and are highlighted in blue: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** and **{{ribbon.tab.remote}}** (a file opened from a Transfers server).
 
 ![{{ribbon.tab.csv}} contextual tab of the ribbon](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ In **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** jum
 ### Insert HTML
 
 In HTML, PHP and template documents (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** builds links, images, tables, lists, headings and other elements in a small window, already indented like the current line. The selected text goes inside the element. `javascript:` and `vbscript:` addresses are refused.
+
+### View HTML
+
+![HTML page with the code on the left and the preview on the right](img/s44-html-preview.png)
+
+With an **.html** or **.htm** document active, **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) shows the page next to the code. The preview follows your typing (**{{htmlPreview.auto}}**, with a short delay you can adjust in **{{menu.preferences}} → {{prefs.title}}**); when it is off, the panel says when it is out of date and **{{menu.view.htmlRefresh}}** updates it right away. **{{menu.view.htmlSplit}}** switches between code and page side by side and the page only. The same command closes the preview.
+
+The page runs isolated from the app. CSS, images and fonts with relative paths are loaded from the document's folder (or from the folder open in the Explorer that contains it); nothing outside it is read, and the bar at the bottom of the panel counts resources that were not found or were blocked. Internet resources are blocked: when the page uses any, the panel offers **{{htmlPreview.allowRemote}}** (images, styles, fonts and media only, and only until you close the preview). A document that has not been saved yet shows only its own HTML.
+
+By default, scripts do not run. **{{menu.view.htmlInteractive}}** turns on the page's JavaScript, with a permanent warning strip and the **{{htmlPreview.backToSafe}}** button; even then the page cannot reach the internet, your files or the app. Use this mode only with pages you trust.
 
 ### Large files
 

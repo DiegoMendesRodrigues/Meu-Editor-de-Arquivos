@@ -563,6 +563,26 @@ async function captureLocale(locale: Locale): Promise<void> {
     await sleep(400)
     await shotDialog(page, img('s32-compare'))
     rmSync(compareDir, { recursive: true, force: true })
+    await page.keyboard.press('Escape')
+    await sleep(200)
+
+    // --- Exibir HTML: página com CSS local, código e visualização lado a lado
+    const htmlDir = join(work, 'pagina') // fora da pasta de exemplo
+    mkdirSync(join(htmlDir, 'css'), { recursive: true })
+    writeFileSync(join(htmlDir, 'css', 'estilo.css'), 'body{font-family:system-ui,sans-serif;margin:24px;color:#1f2937}h1{color:#2563eb;margin:0 0 8px}.card{border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;background:#f8fafc}li{margin:4px 0}')
+    const htmlFile = join(htmlDir, 'index.html')
+    writeFileSync(htmlFile, `<!doctype html>\n<html>\n<head>\n  <meta charset="utf-8">\n  <link rel="stylesheet" href="css/estilo.css">\n</head>\n<body>\n  <h1>Meu Editor de Arquivos</h1>\n  <div class="card">\n    <ul>\n      <li>Markdown</li>\n      <li>JSON</li>\n      <li>HTML</li>\n    </ul>\n  </div>\n</body>\n</html>\n`)
+    await stubOpen(app, [htmlFile])
+    await page.keyboard.press('Control+O')
+    await page.getByRole('tab', { name: /index\.html/ }).waitFor()
+    await page.keyboard.press('Control+Shift+V')
+    await page.getByTestId('html-preview').locator('iframe').waitFor()
+    await sleep(1200)
+    await shot(page, img('s44-html-preview'))
+    await page.keyboard.press('Control+Shift+V')
+    await page.keyboard.press('Control+W')
+    await sleep(200)
+    rmSync(htmlDir, { recursive: true, force: true })
 
     // --- Dados tabulares: consulta SQL sobre um CSV e painel Problemas com o resultado da validação
     const csvDir = join(work, 'tabelas') // fora da pasta de exemplo (não aparece no explorador)

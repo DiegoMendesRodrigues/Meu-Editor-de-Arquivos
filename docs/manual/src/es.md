@@ -34,7 +34,7 @@ Lo que encontrarás en él:
 
 La **{{menu.view.topBarRibbon}}** reúne casi todas las funciones de la aplicación en pestañas: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** y **{{ribbon.tab.integrations}}**. Cada pestaña tiene grupos con el nombre debajo; los botones grandes son los más usados y los botones con flecha abren una lista. Pasa el ratón sobre un botón para ver el nombre completo y el atajo.
 
-Algunas pestañas solo aparecen cuando sirven para el documento activo y se destacan en azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** y **{{ribbon.tab.remote}}** (archivo abierto desde un servidor de Transferencias).
+Algunas pestañas solo aparecen cuando sirven para el documento activo y se destacan en azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** y **{{ribbon.tab.remote}}** (archivo abierto desde un servidor de Transferencias).
 
 ![Pestaña contextual {{ribbon.tab.csv}} de la cinta de opciones](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ En **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** sal
 ### Insertar HTML
 
 En documentos HTML, PHP y plantillas (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** crea enlaces, imágenes, tablas, listas, títulos y otros elementos en una pequeña ventana, ya con la sangría de la línea. El texto seleccionado va dentro del elemento. Las direcciones `javascript:` y `vbscript:` se rechazan.
+
+### Ver HTML
+
+![Página HTML con el código a la izquierda y la vista previa a la derecha](img/s44-html-preview.png)
+
+Con un documento **.html** o **.htm** activo, **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) muestra la página junto al código. La vista acompaña lo que escribe (**{{htmlPreview.auto}}**, con un pequeño retraso ajustable en **{{menu.preferences}} → {{prefs.title}}**); desactivada, el panel avisa cuando queda desactualizada y **{{menu.view.htmlRefresh}}** la actualiza al momento. **{{menu.view.htmlSplit}}** alterna entre código y página lado a lado y solo la página. El mismo comando cierra la vista.
+
+La página se ejecuta aislada de la aplicación. CSS, imágenes y fuentes con ruta relativa se cargan desde la carpeta del documento (o desde la carpeta abierta en el Explorador que lo contiene); no se lee nada fuera de ella, y la barra inferior del panel cuenta los recursos no encontrados o bloqueados. Los recursos de internet quedan bloqueados: cuando la página usa alguno, el panel ofrece **{{htmlPreview.allowRemote}}** (solo imágenes, estilos, fuentes y multimedia, y solo hasta cerrar la vista). Un documento aún no guardado muestra solo su propio HTML.
+
+De forma predeterminada, los scripts no se ejecutan. **{{menu.view.htmlInteractive}}** activa el JavaScript de la página, con una franja de aviso permanente y el botón **{{htmlPreview.backToSafe}}**; aun así la página no accede a internet, a sus archivos ni a la aplicación. Use este modo solo con páginas de confianza.
 
 ### Archivos grandes
 

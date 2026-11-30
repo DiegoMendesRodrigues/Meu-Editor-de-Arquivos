@@ -35,6 +35,10 @@ import { useDocTools } from '@/docTools/store'
 import { useTheme } from '@/theme'
 import { usePrefs } from '@/store/prefs'
 import { editorFontFamily } from '@/applyStyles'
+import { Group, Panel, Separator } from 'react-resizable-panels'
+import { HtmlPreviewPanel } from '@/htmlPreview/HtmlPreviewPanel'
+import { isHtmlPreviewable } from '@/htmlPreview/availability'
+import { useHtmlPreview } from '@/htmlPreview/store'
 
 registerSpellcheck()
 
@@ -197,10 +201,18 @@ export function EditorPane() {
   const setMode = useDocuments((s) => s.setMode)
   const updateContent = useDocuments((s) => s.updateContent)
   const hex = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
+  const htmlOk = isHtmlPreviewable(doc) && !hex
+  const htmlView = useHtmlPreview((s) => (doc && htmlOk ? s.docs[doc.id]?.view ?? 'off' : 'off'))
+
+  // Exibir HTML: o comando e as barras sabem qual documento HTML está ativo; documentos fechados são esquecidos.
+  useEffect(() => {
+    useHtmlPreview.getState().setActiveHtmlDoc(doc && htmlOk ? doc.id : null)
+  }, [doc, htmlOk])
 
   // Descarta os modelos dos documentos fechados para liberar memória (e fecha as sessões de arquivos grandes).
   useEffect(() => {
     closeLargeSessions(new Set(documents.map((d) => d.id)))
+    useHtmlPreview.getState().retain(new Set(documents.map((d) => d.id)))
     const open = new Set(documents.map((d) => modelPath(d)))
     for (const model of monaco.editor.getModels()) {
       if (model.uri.scheme === 'inmemory' && model.uri.authority === 'doc' && !open.has(model.uri.toString(true))) {
@@ -252,6 +264,25 @@ export function EditorPane() {
     }
     // key: cada documento tem o seu editor formatado (e o seu histórico de desfazer).
     return <MarkdownWysiwyg key={doc.id} content={doc.content} onChange={(markdown) => updateContent(doc.id, markdown)} />
+  }
+  // Exibir HTML: código e página lado a lado (redimensionável) ou só a página. O painel do preview fica na mesma
+  // posição nos dois modos, para não reabrir a sessão ao alternar.
+  if (htmlView !== 'off') {
+    return (
+      <Group key={doc.id} orientation="horizontal" className="h-full">
+        {htmlView === 'split' && (
+          <>
+            <Panel id="html-code-pane" minSize={160}>
+              <CodeEditor doc={doc} />
+            </Panel>
+            <Separator className="w-px bg-border transition-colors data-[separator]:hover:bg-accent" />
+          </>
+        )}
+        <Panel id="html-preview-pane" minSize={160}>
+          <HtmlPreviewPanel doc={doc} />
+        </Panel>
+      </Group>
+    )
   }
   return <CodeEditor doc={doc} />
 }

@@ -23,6 +23,7 @@ import { useGitHub } from '@/store/github'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
+import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
 import { useTransfer } from '@/store/transfer'
 import { runToolCommand, TOOL_COMMAND_BY_ID } from '@/docTools/commands'
 import { useDocTools } from '@/docTools/store'
@@ -366,6 +367,8 @@ export function MenuBar() {
       title: t('menu.view'),
       items: [
         { label: t('menu.view.togglePreview'), id: 'view.togglePreview', shortcut: k('view.togglePreview'), action: cmd.togglePreview },
+        // Exibir HTML: habilitado/marcado pelas regras do catálogo (só com um HTML ativo e o preview aberto).
+        ...HTML_PREVIEW_COMMANDS.map((c) => ({ label: t(c.label), id: c.id, shortcut: k(c.id), action: c.run })),
         'separator',
         { label: t('menu.view.toolbar'), id: 'view.toolbar', shortcut: k('view.toolbar'), checked: view.toolbarVisible, action: () => view.toggle('toolbarVisible') },
         {

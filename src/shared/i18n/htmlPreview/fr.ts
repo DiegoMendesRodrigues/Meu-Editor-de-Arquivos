@@ -1,0 +1,40 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+/** Textos de Exibir HTML (francês). Entram no dicionário principal do idioma. */
+import type { htmlPreviewPtBR as Ref } from './pt-BR'
+
+export const htmlPreviewFr: typeof Ref = {
+  "menu.view.htmlPreview": "Afficher le HTML",
+  "menu.view.htmlRefresh": "Actualiser l’aperçu",
+  "menu.view.htmlSplit": "Vue partagée",
+  "menu.view.htmlInteractive": "Mode interactif (JavaScript)",
+  "bar.htmlPreview": "Afficher HTML",
+  "ribbon.tab.html": "HTML",
+  "ribbon.group.htmlPreview": "Aperçu HTML",
+  "htmlPreview.panel": "Aperçu du HTML",
+  "htmlPreview.toolbar": "Barre de l’aperçu HTML",
+  "htmlPreview.title": "Afficher le HTML",
+  "htmlPreview.refresh": "Actualiser",
+  "htmlPreview.auto": "Actualisation automatique",
+  "htmlPreview.split": "Vue partagée",
+  "htmlPreview.previewOnly": "Aperçu seul",
+  "htmlPreview.mode.safe": "Mode sécurisé",
+  "htmlPreview.mode.interactive": "Mode interactif",
+  "htmlPreview.stale": "Aperçu obsolète",
+  "htmlPreview.loading": "Chargement…",
+  "htmlPreview.close": "Fermer l’aperçu",
+  "htmlPreview.interactiveWarning": "Mode interactif : le JavaScript de la page s’exécute, isolé de l’éditeur et sans accès au réseau.",
+  "htmlPreview.backToSafe": "Revenir au mode sécurisé",
+  "htmlPreview.remoteBlocked": "Ressources distantes bloquées : la page essaie de charger des images, des styles ou des polices depuis Internet.",
+  "htmlPreview.allowRemote": "Autoriser pour cette session",
+  "htmlPreview.unsaved": "Document pas encore enregistré : les images, styles et autres fichiers relatifs n’apparaissent qu’après l’enregistrement.",
+  "htmlPreview.missing": "Ressources locales introuvables : {n}",
+  "htmlPreview.blocked": "Ressources bloquées (hors du dossier autorisé ou de type non accepté) : {n}",
+  "htmlPreview.frameTitle": "Aperçu de {name}",
+  "htmlPreview.err.notHtml": "Ce document n’est pas du HTML.",
+  "htmlPreview.err.tooLarge": "Le document est trop volumineux pour l’aperçu.",
+  "htmlPreview.err.notAuthorized": "Impossible d’accéder au fichier pour l’aperçu.",
+  "htmlPreview.err.failed": "Erreur lors du rendu de l’aperçu.",
+  "prefs.htmlPreview": "Afficher le HTML",
+  "prefs.htmlPreview.auto": "Actualiser l’aperçu automatiquement pendant l’édition",
+  "prefs.htmlPreview.debounce": "Pause avant l’actualisation (ms)"
+}

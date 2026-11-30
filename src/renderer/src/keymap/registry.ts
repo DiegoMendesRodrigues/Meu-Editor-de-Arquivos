@@ -15,6 +15,7 @@ import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { TOOL_COMMANDS } from '@/docTools/commands'
+import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
 import { runRequestAction } from '@/api/requestActions'
 
 type Translate = (key: MessageKey, params?: Params) => string
@@ -123,6 +124,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
 
   // Exibir
   { id: 'view.togglePreview', group: 'menu.view', label: label('menu.view.togglePreview'), keys: ['Ctrl+Shift+E'], run: cmd.togglePreview },
+  ...HTML_PREVIEW_COMMANDS.map((c) => ({ ...c, group: 'menu.view' as MessageKey, label: plain(c.label) })),
   { id: 'view.toolbar', group: 'menu.view', label: label('menu.view.toolbar'), run: () => useView.getState().toggle('toolbarVisible') },
   { id: 'view.sidebar', group: 'menu.view', label: label('menu.view.sidebar'), keys: ['Ctrl+Shift+B'], run: () => useView.getState().toggle('sidebarVisible') },
   { id: 'view.bottomPanel', group: 'menu.view', label: label('menu.view.bottomPanel'), run: () => useView.getState().toggle('bottomPanelVisible') },

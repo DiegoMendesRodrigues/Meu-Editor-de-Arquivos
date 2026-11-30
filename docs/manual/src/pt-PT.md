@@ -34,7 +34,7 @@ O que vai encontrar:
 
 O **{{menu.view.topBarRibbon}}** reúne praticamente todas as funções da aplicação em separadores: **{{ribbon.tab.home}}**, **{{ribbon.tab.insert}}**, **{{ribbon.tab.edit}}**, **{{ribbon.tab.search}}**, **{{ribbon.tab.view}}**, **{{ribbon.tab.data}}**, **{{ribbon.tab.code}}** e **{{ribbon.tab.integrations}}**. Cada separador tem grupos com o nome por baixo; os botões grandes são os mais usados e os botões com seta abrem uma lista. Passe o rato sobre um botão para ver o nome completo e o atalho.
 
-Alguns separadores só aparecem quando servem para o documento ativo e ficam destacados a azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}** e **{{ribbon.tab.remote}}** (ficheiro aberto a partir de um servidor das Transferências).
+Alguns separadores só aparecem quando servem para o documento ativo e ficam destacados a azul: **{{ribbon.tab.markdown}}**, **{{ribbon.tab.json}}**, **{{ribbon.tab.csv}}**, **{{ribbon.tab.api}}**, **{{ribbon.tab.hex}}**, **{{ribbon.tab.html}}** e **{{ribbon.tab.remote}}** (ficheiro aberto a partir de um servidor das Transferências).
 
 ![Separador contextual {{ribbon.tab.csv}} do friso](img/s40-ribbon-csv.png)
 
@@ -167,6 +167,16 @@ Em **{{menu.edit}} → {{menu.edit.brackets}}**, **{{menu.brackets.match}}** sal
 ### Inserir HTML
 
 Em documentos HTML, PHP e modelos (Handlebars, Twig, Razor, Liquid), **{{menu.edit}} → {{menu.edit.html}}** monta ligações, imagens, tabelas, listas, títulos e outros elementos numa pequena janela, já com o recuo da linha. O texto selecionado vai para dentro do elemento. Endereços `javascript:` e `vbscript:` são recusados.
+
+### Exibir HTML
+
+![Página HTML com o código à esquerda e a visualização à direita](img/s44-html-preview.png)
+
+Com um documento **.html** ou **.htm** ativo, **{{menu.view}} → {{menu.view.htmlPreview}}** (**Ctrl+Shift+V**) mostra a página ao lado do código. A visualização acompanha a escrita (**{{htmlPreview.auto}}**, com um pequeno atraso ajustável em **{{menu.preferences}} → {{prefs.title}}**); desligada, o painel avisa quando fica desatualizado e **{{menu.view.htmlRefresh}}** atualiza de imediato. **{{menu.view.htmlSplit}}** alterna entre código e página lado a lado e só a página. O mesmo comando fecha a visualização.
+
+A página corre isolada da aplicação. CSS, imagens e tipos de letra com caminho relativo são carregados da pasta do documento (ou da pasta aberta no Explorador que o contém); nada fora dela é lido, e a barra inferior do painel conta os recursos não encontrados ou bloqueados. Recursos da Internet ficam bloqueados: quando a página usa algum, o painel oferece **{{htmlPreview.allowRemote}}** (só imagens, estilos, tipos de letra e multimédia, e só até fechar a visualização). Um documento ainda não guardado mostra só o próprio HTML.
+
+Por predefinição os scripts não correm. **{{menu.view.htmlInteractive}}** liga o JavaScript da página, com uma faixa de aviso permanente e o botão **{{htmlPreview.backToSafe}}**; mesmo assim a página não acede à Internet, aos ficheiros nem à aplicação. Use este modo só com páginas em que confia.
 
 ### Ficheiros grandes
 
