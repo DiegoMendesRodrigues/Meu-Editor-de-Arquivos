@@ -9,7 +9,8 @@
  *   mesma conexão e fechada quando a fila dela esvazia. Cancelar uma transferência não derruba a navegação.
  * - As confirmações (chave SSH, certificado, FTP sem criptografia, substituir, excluir) ficam no IPC.
  */
-import { lstat, mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises'
+import { lstat, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { tmpdir } from 'node:os'
 import { basename, join, relative, sep } from 'node:path'
 import { randomBytes } from 'node:crypto'
@@ -569,7 +570,7 @@ export class TransferManager {
     const part = `${localPath}.${randomBytes(4).toString('hex')}.part`
     try {
       await provider.download(remotePath, part, options)
-      await rename(part, localPath)
+      await renameWithRetry(part, localPath)
     } catch (err) {
       await rm(part, { force: true }).catch(() => {})
       throw err

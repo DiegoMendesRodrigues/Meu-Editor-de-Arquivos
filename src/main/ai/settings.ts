@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app } from 'electron'
 import { aiSettingsSchema, DEFAULT_AI_SETTINGS, type AiSettings } from '@shared/ai'
@@ -24,5 +25,5 @@ export async function writeAiSettings(settings: AiSettings): Promise<void> {
   await mkdir(app.getPath('userData'), { recursive: true })
   const tmp = `${file()}.tmp`
   await writeFile(tmp, JSON.stringify(settings, null, 2), 'utf8')
-  await rename(tmp, file())
+  await renameWithRetry(tmp, file())
 }

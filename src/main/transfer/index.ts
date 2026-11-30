@@ -4,7 +4,8 @@
  * reais e envio dos eventos à janela que usa o módulo.
  */
 import { readFileSync } from 'node:fs'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { dirname, join } from 'node:path'
 import { app, type WebContents } from 'electron'
 import log from 'electron-log/main'
@@ -34,7 +35,7 @@ async function writeAtomic(path: string, text: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true })
   const tmp = `${path}.tmp`
   await writeFile(tmp, text, 'utf8')
-  await rename(tmp, path)
+  await renameWithRetry(tmp, path)
 }
 
 const fileStorage = (name: string) => ({

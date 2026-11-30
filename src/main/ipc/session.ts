@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app } from 'electron'
 import log from 'electron-log/main'
@@ -69,7 +70,7 @@ async function persist(data: SessionData): Promise<void> {
   const target = sessionPath()
   const tmp = `${target}.tmp`
   await writeFile(tmp, JSON.stringify(data), 'utf8')
-  await rename(tmp, target)
+  await renameWithRetry(tmp, target)
 }
 
 /** A sessão só autoriza caminhos uma vez, ao abrir o app (ver sessionLoad). */

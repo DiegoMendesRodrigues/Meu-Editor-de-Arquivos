@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { randomUUID } from 'node:crypto'
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app } from 'electron'
 import log from 'electron-log/main'
@@ -167,7 +168,7 @@ function persist(): Promise<void> {
     .then(async () => {
       const tmp = `${historyPath()}.tmp`
       await writeFile(tmp, text, 'utf8')
-      await rename(tmp, historyPath())
+      await renameWithRetry(tmp, historyPath())
     })
     .catch(() => log.warn('Cliente de API: falha ao gravar o histórico'))
   return writing

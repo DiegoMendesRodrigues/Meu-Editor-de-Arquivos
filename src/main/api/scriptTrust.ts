@@ -1,7 +1,8 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { lstat, readdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { lstat, readdir, readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { dirname, join, resolve } from 'node:path'
 import { app } from 'electron'
 import log from 'electron-log/main'
@@ -70,7 +71,7 @@ function persist(): Promise<void> {
     .then(async () => {
       const tmp = `${trustPath()}.tmp`
       await writeFile(tmp, text, 'utf8')
-      await rename(tmp, trustPath())
+      await renameWithRetry(tmp, trustPath())
     })
     .catch(() => log.warn('Cliente de API: falha ao gravar os scripts confiáveis'))
   return writing

@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app, safeStorage } from 'electron'
 import log from 'electron-log/main'
@@ -32,7 +33,7 @@ export function createFileVault(fileName: string, label: string): SecretVault {
       write: async (text) => {
         const tmp = `${vaultPath()}.tmp`
         await writeFile(tmp, text, 'utf8')
-        await rename(tmp, vaultPath())
+        await renameWithRetry(tmp, vaultPath())
       }
     },
     (message) => log.warn(`${label}: ${message}`)

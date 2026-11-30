@@ -4,7 +4,8 @@
  * No app empacotado os endereços são sempre os oficiais; só em desenvolvimento a variável MEA_TEST_GITHUB_URL
  * (loopback) troca github.com e api.github.com por um servidor de teste.
  */
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../../fsRetry'
 import { join } from 'node:path'
 import { clientIdSchema, type GitHubSettings } from '@shared/github'
 
@@ -60,5 +61,5 @@ export async function setGitHubSettings(next: GitHubSettings): Promise<void> {
   if (!settingsFile) return
   const tmp = `${settingsFile}.tmp`
   await writeFile(tmp, JSON.stringify(settings, null, 2), 'utf8')
-  await rename(tmp, settingsFile)
+  await renameWithRetry(tmp, settingsFile)
 }

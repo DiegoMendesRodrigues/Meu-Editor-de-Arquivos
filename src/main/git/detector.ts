@@ -4,7 +4,8 @@
  * de instalação padrão (assim um Git recém-instalado no Windows é achado sem reiniciar o app).
  * Nada fica rodando: o resultado é guardado até alguém pedir para procurar de novo.
  */
-import { access, readFile, rename, writeFile } from 'node:fs/promises'
+import { access, readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { basename, join } from 'node:path'
 import { app } from 'electron'
 import { z } from 'zod'
@@ -31,7 +32,7 @@ export async function setGitSettings(next: GitSettings): Promise<void> {
   settings = settingsSchema.parse(next)
   const tmp = `${settingsPath()}.tmp`
   await writeFile(tmp, JSON.stringify(settings, null, 2), 'utf8')
-  await rename(tmp, settingsPath())
+  await renameWithRetry(tmp, settingsPath())
   cached = null
 }
 

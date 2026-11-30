@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app, BrowserWindow, safeStorage, shell } from 'electron'
 import log from 'electron-log/main'
@@ -71,7 +72,7 @@ async function persistNow(): Promise<void> {
   try {
     const tmp = `${storePath()}.tmp`
     await writeFile(tmp, JSON.stringify(data), 'utf8')
-    await rename(tmp, storePath())
+    await renameWithRetry(tmp, storePath())
   } catch (err) {
     log.warn(`Não foi possível gravar os dados da conta: ${String(err)}`)
   }

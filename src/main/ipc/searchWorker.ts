@@ -6,7 +6,8 @@
  * A autorização dos caminhos é feita no processo principal, antes de chegar aqui.
  */
 import { parentPort } from 'node:worker_threads'
-import { chmod, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { chmod, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { randomBytes } from 'node:crypto'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import type { SearchFileResult, SearchResponse } from '@shared/ipc'
@@ -67,7 +68,7 @@ async function writeAtomic(path: string, data: Uint8Array): Promise<void> {
   try {
     await writeFile(tmp, data, { flag: 'wx' })
     await chmod(tmp, info.mode & 0o7777).catch(() => undefined)
-    await rename(tmp, alvo)
+    await renameWithRetry(tmp, alvo)
   } catch (err) {
     await rm(tmp, { force: true }).catch(() => undefined)
     throw err

@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
 import { app } from 'electron'
 import log from 'electron-log/main'
@@ -57,7 +58,7 @@ export function registerLibraryHandlers(): void {
     writing[kind] = (writing[kind] ?? Promise.resolve())
       .then(async () => {
         await writeFile(`${target}.tmp`, JSON.stringify(data, null, 2), 'utf8')
-        await rename(`${target}.tmp`, target)
+        await renameWithRetry(`${target}.tmp`, target)
       })
       .catch((err) => log.error(`Falha ao gravar ${kind}: ${String(err)}`))
     await writing[kind]
