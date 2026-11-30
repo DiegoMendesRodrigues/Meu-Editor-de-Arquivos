@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import mysql, { type Pool, type PoolConnection, type ResultSetHeader, type RowDataPacket } from 'mysql2/promise'
 import { ADMIN_UPSERT_SQL, adminSeed } from './admin.js'
-import { APP_LOCALES, PURGE_SINCE, PURGED_LAST_ACCESS } from './store.js'
+import { APP_LOCALES, MAX_SESSIONS, PURGE_SINCE, PURGED_LAST_ACCESS } from './store.js'
 import type { AppLocale, DeleteFolderResult, FileMeta, PlanExpiryEmail, MoveResult, PutWorkspaceResult, RemoteFile, RenameFolderResult, Store, Subscription, SubscriptionUpdate, UpsertResult, User, Workspace } from './store.js'
 
 /**
@@ -81,6 +81,8 @@ export function createMysqlStore(uri: string): Store {
       await pool.execute('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, id])
       // Senha nova: códigos de redefinição pendentes deixam de valer.
       await pool.execute('DELETE FROM password_resets WHERE user_id = ?', [id])
+      // Links de assinatura pendentes também.
+      await pool.execute('DELETE FROM manage_tokens WHERE user_id = ?', [id])
     },
 
     async touchLastAccess(userId, at) {
@@ -89,6 +91,13 @@ export function createMysqlStore(uri: string): Store {
 
     async createSession(userId, tokenHash, expiresAt) {
       await pool.execute('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)', [tokenHash, userId, expiresAt])
+      // No máximo MAX_SESSIONS por usuário: as mais antigas saem (logins repetidos não enchem a tabela).
+      const [rows] = await pool.execute<RowDataPacket[]>(
+        'SELECT token_hash FROM sessions WHERE user_id = ? ORDER BY expires_at DESC LIMIT 1000',
+        [userId]
+      )
+      const extra = rows.slice(MAX_SESSIONS).map((r) => r.token_hash as string)
+      if (extra.length > 0) await pool.query('DELETE FROM sessions WHERE token_hash IN (?)', [extra])
     },
     async findSession(tokenHash) {
       const [rows] = await pool.execute<RowDataPacket[]>('SELECT user_id, expires_at FROM sessions WHERE token_hash = ?', [tokenHash])

@@ -10,10 +10,39 @@ const R = 8
 const P = 1
 const KEY_LEN = 64
 
+/** Servidor ocupado demais para calcular mais senhas agora (vira 429 na API). */
+export class ScryptBusyError extends Error {}
+
+/**
+ * Cada scrypt usa ~32 MB: no máximo 4 ao mesmo tempo e 64 na fila. Um volume de logins (de muitos IPs, ou com
+ * X-Forwarded-For forjado) não esgota a memória; o excedente recebe 429.
+ */
+const MAX_ACTIVE = 4
+const MAX_QUEUED = 64
+let active = 0
+const queue: (() => void)[] = []
+
+async function slot<T>(task: () => Promise<T>): Promise<T> {
+  if (active >= MAX_ACTIVE) {
+    if (queue.length >= MAX_QUEUED) throw new ScryptBusyError('busy')
+    await new Promise<void>((resolve) => queue.push(resolve))
+  }
+  active++
+  try {
+    return await task()
+  } finally {
+    active--
+    queue.shift()?.()
+  }
+}
+
 function scryptAsync(password: string, salt: Buffer, opts: ScryptOptions): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    scrypt(password, salt, KEY_LEN, opts, (err, key) => (err ? reject(err) : resolve(key)))
-  })
+  return slot(
+    () =>
+      new Promise((resolve, reject) => {
+        scrypt(password, salt, KEY_LEN, opts, (err, key) => (err ? reject(err) : resolve(key)))
+      })
+  )
 }
 
 const options = (n: number, r: number, p: number): ScryptOptions => ({ N: n, r, p, maxmem: 128 * n * r * 2 })

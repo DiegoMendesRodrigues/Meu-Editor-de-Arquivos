@@ -240,9 +240,12 @@ describe('executeRequest', () => {
     expect(same.ok && same.redirects).toHaveLength(1)
     expect(last.method).toBe('GET')
     expect(last.headers.authorization).toBe('Bearer tok')
-    const cross = await run(make({}, { url: `${base}/c`, auth }))
+    const cross = await run(make({}, { url: `${base}/c`, auth, headers: [{ key: 'X-Auth-Token', value: 'abc' }, { key: 'Accept', value: 'text/plain' }] }))
     expect(cross.ok && cross.body.text).toBe('fim')
     expect(last.headers.authorization).toBeUndefined()
+    // Cabeçalho personalizado (pode ser credencial) fica no host original; os genéricos seguem.
+    expect(last.headers['x-auth-token']).toBeUndefined()
+    expect(last.headers.accept).toBe('text/plain')
     other.closeAllConnections()
     other.close()
     handlers.set('/loop', (_q, res) => {

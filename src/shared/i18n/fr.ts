@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingFr } from './encoding/fr'
+import { languagesFr } from './languages/fr'
 import { toolsFr } from './tools/fr'
 import { barFr } from './bar/fr'
 import { largeFr } from './large/fr'
@@ -1578,7 +1579,13 @@ export const fr: Messages = {
   "keymap.resetAll": "Tout rétablir par défaut",
   "keymap.empty": "Aucune commande trouvée.",
   "keymap.changed": "modifié",
-  "git.confirm.title": "Contrôle de version",
+  "git.confirm.title": "Contrôle de version",
+  "git.trust.message": "Ce dépôt contient des programmes que Git exécute de lui-même",
+  "git.trust.detail": "Dossier : {root}\n\n{items}\n\nFaites-lui confiance uniquement si vous connaissez l'origine de ce dépôt. Sinon, Git y travaille sans ces programmes (hooks, filtres, commandes SSH et assistants d'identifiants).",
+  "git.trust.trust": "Faire confiance à ce dépôt",
+  "git.trust.restrict": "Utiliser sans ces programmes",
+  "git.trust.hooks": "Hooks : {list}",
+  "git.trust.keys": "Paramètres : {list}",
   "git.confirm.discard": "Abandonner les modifications de ces fichiers ? Les nouveaux fichiers seront supprimés. Cette action est irréversible.",
   "git.confirm.discardAction": "Abandonner",
   "git.confirm.deleteBranch": "Supprimer ce branch ?",
@@ -2122,6 +2129,7 @@ export const fr: Messages = {
   "transfer.err.storageUnavailable": "Impossible de lire ou d’écrire les paramètres de transfert.",
   "transfer.err.failed": "L’opération n’a pas abouti.",
   ...encodingFr,
+  ...languagesFr,
   ...toolsFr,
   ...barFr,
   ...largeFr,

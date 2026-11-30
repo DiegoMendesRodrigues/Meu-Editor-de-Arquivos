@@ -8,7 +8,7 @@ import { isDirty, useDocuments, type EditorDocument } from '@/store/documents'
 import { useDialogs } from '@/store/dialogs'
 import { useNotice } from '@/store/notice'
 import { useSidebarLayout } from '@/store/sidebarLayout'
-import { pathKey, useTransfer } from '@/store/transfer'
+import { useTransfer } from '@/store/transfer'
 import { showSection } from '@/sidebarVisibility'
 import { workCopyFor } from './hooks'
 
@@ -242,5 +242,3 @@ export async function compareWithRemote(): Promise<void> {
   })
 }
 
-/** O documento é cópia de trabalho com alterações salvas e ainda não publicadas? */
-export const isUnpublished = (path: string | null): boolean => !!path && !!st().unpublished[pathKey(path)]

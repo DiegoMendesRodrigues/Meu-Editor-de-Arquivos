@@ -2,6 +2,7 @@
 import type { Encoding } from './textEncoding'
 import type { LargeFileApi } from './largeFile'
 import type { HtmlPreviewApi } from './htmlPreview'
+import type { LanguagesApi } from './languagePack'
 import type { RemoteApi } from './remote'
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
@@ -346,8 +347,8 @@ export interface SessionData {
     insertSpaces?: boolean
     fontSize?: number
     tabSize?: number
-    /** Idioma escolhido pelo usuário; ausente = idioma do sistema. */
-    locale?: Locale
+    /** Idioma escolhido pelo usuário (embutido ou pacote); ausente = idioma do sistema. */
+    locale?: string
     /** Tema escolhido pelo usuário; ausente = o do sistema operacional. */
     theme?: Theme
   }
@@ -477,6 +478,8 @@ export interface EditorApi {
   largeFile: LargeFileApi
   /** Exibir HTML: sessões do preview isolado (protocolo mea-preview, src/main/htmlPreview/). */
   htmlPreview: HtmlPreviewApi
+  /** Pacotes de idioma (docs/pacotes-de-idioma.md). */
+  languages: LanguagesApi
   /** Console SSH/Telnet (src/main/remote/, src/main/ipc/remote.ts). */
   remote: RemoteApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
@@ -563,7 +566,8 @@ export interface EditorApi {
   onCloudStorageChanged(listener: (usage: CloudUsageChange) => void): () => void
 
   /** Avisa o processo principal do idioma da interface (diálogos nativos e mensagens de erro). */
-  setLocale(locale: Locale): Promise<void>
+  /** Idioma da interface: embutido ou código de pacote instalado. */
+  setLocale(locale: string): Promise<void>
   /** Abre o manual do usuário, no idioma atual, numa janela própria. */
   openManual(): Promise<void>
   /** Abre a página de suporte técnico do site no navegador, no idioma da interface. */

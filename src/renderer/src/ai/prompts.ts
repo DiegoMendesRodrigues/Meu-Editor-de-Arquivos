@@ -1,5 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import type { Locale } from '@shared/i18n'
+import { packInfo, type Locale, type UiLocale } from '@shared/i18n'
 
 /**
  * Textos enviados ao modelo. Ficam em inglês (os modelos locais seguem melhor) e pedem a resposta no
@@ -22,9 +22,10 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
   de: 'German'
 }
 
-export const languageName = (locale: Locale): string => LANGUAGE_NAMES[locale]
+/** Nome em inglês do idioma da interface (pacote: o englishName do manifest, já validado). */
+export const languageName = (locale: UiLocale): string => LANGUAGE_NAMES[locale as Locale] ?? packInfo(locale)?.englishName ?? 'English'
 
-export const systemPrompt = (locale: Locale): string =>
+export const systemPrompt = (locale: UiLocale): string =>
   `You are an assistant built into a text and code editor. Answer in ${languageName(locale)}, concisely and accurately. ` +
   'Put code and file content in fenced code blocks that carry the language name. Do not invent facts about the content you were given.'
 
@@ -60,7 +61,7 @@ const INSTRUCTIONS: Record<QuickAction, (subject: string, uiLanguage: string) =>
 }
 
 /** Pedido de uma ação rápida sobre a seleção ou o documento (com o nome e a linguagem no contexto). */
-export function buildQuickPrompt(action: QuickAction, ctx: DocContext, locale: Locale): string {
+export function buildQuickPrompt(action: QuickAction, ctx: DocContext, locale: UiLocale): string {
   const subject = ctx.scope === 'selection' ? 'the selected excerpt below' : 'the document below'
   const head = `${INSTRUCTIONS[action](subject, languageName(locale))}\n\nFile: ${ctx.name || 'untitled'}\nLanguage: ${ctx.language || 'plain text'}\nContent:`
   const tail = ctx.truncated ? `\n\n(The content was cut to the first ${QUICK_CONTEXT_CHARS} characters.)` : ''
@@ -122,7 +123,7 @@ export function buildApiTestsPrompt(x: ApiExchange): string {
 }
 
 /** Documentação de uma coleção: parte do Markdown que o app já gera. */
-export function buildCollectionDocPrompt(markdown: string, locale: Locale): string {
+export function buildCollectionDocPrompt(markdown: string, locale: UiLocale): string {
   const { text, truncated } = limitText(markdown, QUICK_CONTEXT_CHARS)
   return (
     `Below is the reference of an API collection generated from its requests. Write clear user documentation in ${languageName(locale)}, in Markdown: ` +

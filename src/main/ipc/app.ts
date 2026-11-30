@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { BrowserWindow, clipboard, nativeTheme, shell } from 'electron'
 import { EDIT_COMMANDS, HASH_ALGORITHMS, IpcChannels, type AppInfo, type UpdateInfo } from '@shared/ipc'
 import { z } from 'zod'
-import { LOCALES, type Locale } from '@shared/i18n'
+import { isUiLocale } from '@shared/i18n'
 import { currentLocale, setMainLocale } from '../i18n'
 import { reportAccountLocale } from './account'
 import { SITE_URL, cloudPlansUrl, siteUrl, supportUrl, versionUrl } from '@shared/support'
@@ -40,7 +40,8 @@ const hashSchema = z.enum(HASH_ALGORITHMS)
 /** Mesmo limite dos arquivos abertos (50 MB) com folga para UTF-16. */
 const textSchema = z.string().max(64 * 1024 * 1024)
 
-const localeSchema = z.enum(LOCALES.map((l) => l.code) as [Locale, ...Locale[]])
+/** Idioma embutido ou pacote instalado (registrado na abertura ou ao instalar). */
+const localeSchema = z.string().max(20).refine(isUiLocale)
 
 /** Só os campos usados; o link só é aceito se for do próprio site. */
 const versionSchema = z.object({

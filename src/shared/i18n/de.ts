@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingDe } from './encoding/de'
+import { languagesDe } from './languages/de'
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
@@ -1578,7 +1579,13 @@ export const de: Messages = {
   "keymap.resetAll": "Alle Standards wiederherstellen",
   "keymap.empty": "Kein Befehl gefunden.",
   "keymap.changed": "geändert",
-  "git.confirm.title": "Versionskontrolle",
+  "git.confirm.title": "Versionskontrolle",
+  "git.trust.message": "Dieses Repository enthält Programme, die Git selbstständig ausführt",
+  "git.trust.detail": "Ordner: {root}\n\n{items}\n\nVertrauen Sie ihm nur, wenn Sie die Herkunft dieses Repositorys kennen. Andernfalls arbeitet Git darin ohne diese Programme (Hooks, Filter, SSH-Befehle und Anmeldehilfen).",
+  "git.trust.trust": "Diesem Repository vertrauen",
+  "git.trust.restrict": "Ohne diese Programme verwenden",
+  "git.trust.hooks": "Hooks: {list}",
+  "git.trust.keys": "Einstellungen: {list}",
   "git.confirm.discard": "Änderungen an diesen Dateien verwerfen? Neue Dateien werden gelöscht. Dies kann nicht rückgängig gemacht werden.",
   "git.confirm.discardAction": "Verwerfen",
   "git.confirm.deleteBranch": "Diesen Branch löschen?",
@@ -2122,6 +2129,7 @@ export const de: Messages = {
   "transfer.err.storageUnavailable": "Die Übertragungseinstellungen konnten nicht gelesen oder geschrieben werden.",
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
   ...encodingDe,
+  ...languagesDe,
   ...toolsDe,
   ...barDe,
   ...largeDe,

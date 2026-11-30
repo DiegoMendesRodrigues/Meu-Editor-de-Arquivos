@@ -16,10 +16,3 @@ export async function credentialsFor(remoteUrl: string): Promise<Record<string, 
   return provider ? provider.credentialEnv(remoteUrl) : null
 }
 
-export const providerFor = (remoteUrl: string): RemoteProvider | undefined => providers.find((p) => p.matches(remoteUrl))
-
-/** Só para testes. */
-export function clearProviders(): void {
-  providers.length = 0
-  setRemoteCredentials(null)
-}

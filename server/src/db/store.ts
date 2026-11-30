@@ -46,6 +46,9 @@ export interface PlanExpiryEmail extends PlanExpiry {
 }
 
 /** Data marcada em last_access depois da limpeza (fica fora da próxima verificação). */
+/** Sessões abertas por usuário (logins em computadores diferentes). */
+export const MAX_SESSIONS = 20
+
 export const PURGED_LAST_ACCESS = new Date('2000-01-01T01:01:01.000Z')
 /** Só contas com last_access depois desta data entram na verificação de inatividade. */
 export const PURGE_SINCE = new Date('2026-01-01T01:01:01.000Z')
@@ -135,6 +138,7 @@ export interface Store {
   /** Grava o instante do último acesso do usuário. */
   touchLastAccess(userId: string, at: Date): Promise<void>
 
+  /** Cria a sessão; o usuário fica com no máximo MAX_SESSIONS (as mais antigas saem). */
   createSession(userId: string, tokenHash: string, expiresAt: Date): Promise<void>
   findSession(tokenHash: string): Promise<{ userId: string; expiresAt: Date } | null>
   deleteSession(tokenHash: string): Promise<void>

@@ -12,6 +12,8 @@ import type { LargeFileApi } from '@shared/largeFile'
 import { LargeFileChannels } from '@shared/largeFileChannels'
 import type { HtmlPreviewApi } from '@shared/htmlPreview'
 import { HtmlPreviewChannels } from '@shared/htmlPreviewChannels'
+import type { LanguagesApi } from '@shared/languagePack'
+import { LanguageChannels } from '@shared/languageChannels'
 import type { RemoteApi, RemoteEvent } from '@shared/remote'
 import { RemoteChannels, RemoteEventChannels } from '@shared/remoteChannels'
 
@@ -80,8 +82,14 @@ const remote: RemoteApi = {
   }
 }
 
+/** Pacotes de idioma: listar, instalar e desinstalar (o Main baixa, confere e grava). */
+const languages = Object.fromEntries(
+  Object.entries(LanguageChannels).map(([name, channel]) => [name, (arg?: unknown) => ipcRenderer.invoke(channel, arg)])
+) as unknown as LanguagesApi
+
 const api: EditorApi = {
   largeFile,
+  languages,
   htmlPreview,
   remote,
   git,

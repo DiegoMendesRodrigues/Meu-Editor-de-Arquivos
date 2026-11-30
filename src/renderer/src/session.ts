@@ -11,6 +11,7 @@ import { SESSION_MAX_UNSAVED_CHARS, type SessionData, type SessionDocument } fro
 import { languageFromName } from '@/editor/languages'
 import { isDirty, useDocuments, type EditorDocument } from '@/store/documents'
 import { applyLocale, useLocale } from '@/i18n'
+import { isUiLocale } from '@shared/i18n'
 import { useView } from '@/store/view'
 import { useSpelling } from '@/store/spelling'
 import { useFolderColors } from '@/store/folderColors'
@@ -155,7 +156,7 @@ export async function restoreSession(): Promise<{ restored: boolean }> {
     // O idioma escolhido antes volta; sem escolha salva, vale o do sistema (já aplicado ao iniciar).
     const { locale, ...viewValues } = data.view
     useView.getState().setAll(viewValues)
-    if (locale) applyLocale(locale)
+    if (locale && isUiLocale(locale)) applyLocale(locale)
     if (data.spelling) {
       const { enabled, locale: spellLocale, words } = data.spelling
       useSpelling.getState().setAll({ enabled, locale: spellLocale ?? null, words })

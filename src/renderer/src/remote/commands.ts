@@ -16,7 +16,7 @@ export interface RemoteCommand {
 }
 
 /** "Abrir o console SSH/Telnet" fica logo depois de "Abrir o terminal"; os demais só no mapeador e na barra. */
-export const REMOTE_CONSOLE_COMMAND: RemoteCommand = { id: 'tools.sshConsole', label: 'menu.tools.sshConsole', keys: ['Ctrl+Shift+`'], run: lazy((a) => a.openConsole()) }
+export const REMOTE_CONSOLE_COMMAND: RemoteCommand = { id: 'tools.sshConsole', label: 'menu.tools.sshConsole', keys: ['Ctrl+Shift+J'], run: lazy((a) => a.openConsole()) }
 
 export const REMOTE_COMMANDS: RemoteCommand[] = [
   REMOTE_CONSOLE_COMMAND,

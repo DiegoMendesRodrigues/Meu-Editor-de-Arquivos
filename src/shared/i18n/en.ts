@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingEn } from './encoding/en'
+import { languagesEn } from './languages/en'
 import { toolsEn } from './tools/en'
 import { barEn } from './bar/en'
 import { largeEn } from './large/en'
@@ -1578,7 +1579,13 @@ export const en: Messages = {
   "keymap.resetAll": "Restore all defaults",
   "keymap.empty": "No command found.",
   "keymap.changed": "changed",
-  "git.confirm.title": "Version control",
+  "git.confirm.title": "Version control",
+  "git.trust.message": "This repository has programs that Git runs on its own",
+  "git.trust.detail": "Folder: {root}\n\n{items}\n\nTrust it only if you know where this repository came from. If you don't, Git works in it without those programs (hooks, filters, SSH commands and credential helpers).",
+  "git.trust.trust": "Trust this repository",
+  "git.trust.restrict": "Use without those programs",
+  "git.trust.hooks": "Hooks: {list}",
+  "git.trust.keys": "Settings: {list}",
   "git.confirm.discard": "Discard the changes to these files? New files will be deleted. This cannot be undone.",
   "git.confirm.discardAction": "Discard",
   "git.confirm.deleteBranch": "Delete this branch?",
@@ -2122,6 +2129,7 @@ export const en: Messages = {
   "transfer.err.storageUnavailable": "The transfer settings could not be read or written.",
   "transfer.err.failed": "The operation did not complete.",
   ...encodingEn,
+  ...languagesEn,
   ...toolsEn,
   ...barEn,
   ...largeEn,

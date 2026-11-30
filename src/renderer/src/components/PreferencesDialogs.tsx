@@ -6,13 +6,13 @@
  */
 import { useEffect, useId, useState } from 'react'
 import { Check } from 'lucide-react'
-import { applyLocale, useLocale, useT } from '@/i18n'
+import { applyLocale, sortedLocales, useLocale, useT } from '@/i18n'
 import { useDialogs } from '@/store/dialogs'
 import { usePrefs } from '@/store/prefs'
 import { useView, DEFAULT_FONT_SIZE } from '@/store/view'
 import { useWorkspace } from '@/store/workspace'
 import { editorFontFamily, readableOn } from '@/applyStyles'
-import { LOCALES, type Locale, type MessageKey } from '@shared/i18n'
+import type { MessageKey } from '@shared/i18n'
 import {
   DEFAULT_PREFS,
   DIALOG_DIR_MODES,
@@ -59,6 +59,7 @@ export function PreferencesDialog() {
   const prefs = usePrefs((s) => s.prefs)
   const update = usePrefs((s) => s.update)
   const locale = useLocale((s) => s.locale)
+  useLocale((s) => s.packs) // lista de idiomas com os pacotes instalados
   const ids = { locale: useId(), recent: useId(), debounce: useId() }
 
   const setRecentMax = async (recentMax: number): Promise<void> => {
@@ -78,8 +79,8 @@ export function PreferencesDialog() {
           <label htmlFor={ids.locale} className="mb-1 block">
             {t('prefs.language.label')}
           </label>
-          <select id={ids.locale} value={locale} onChange={(e) => applyLocale(e.target.value as Locale)} className={`${fieldClass} max-w-xs`}>
-            {LOCALES.map((l) => (
+          <select id={ids.locale} value={locale} onChange={(e) => applyLocale(e.target.value)} className={`${fieldClass} max-w-xs`}>
+            {sortedLocales().map((l) => (
               <option key={l.code} value={l.code}>
                 {l.name}
               </option>

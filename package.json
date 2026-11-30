@@ -23,6 +23,7 @@
     "typecheck:e2e": "tsc --noEmit -p e2e/tsconfig.json",
     "manual:capture": "tsx scripts/capture-manual.mts",
     "manual:build": "tsx scripts/build-manual.mts",
+    "langpack": "tsx scripts/build-langpack.mts",
     "manual": "npm run build && npm run manual:capture && npm run manual:build",
     "dist:win": "npm run build && electron-builder --win",
     "dist:linux": "npm run build && electron-builder --linux",

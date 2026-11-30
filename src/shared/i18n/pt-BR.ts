@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingPtBR } from './encoding/pt-BR'
+import { languagesPtBR } from './languages/pt-BR'
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
@@ -1577,7 +1578,13 @@ export const ptBR = {
   "keymap.resetAll": "Restaurar todos os padrões",
   "keymap.empty": "Nenhum comando encontrado.",
   "keymap.changed": "alterado",
-  "git.confirm.title": "Controle de versão",
+  "git.confirm.title": "Controle de versão",
+  "git.trust.message": "Este repositório tem programas que o Git executa sozinho",
+  "git.trust.detail": "Pasta: {root}\n\n{items}\n\nConfie só se você conhece a origem deste repositório. Sem confiar, o Git trabalha nele sem esses programas (ganchos, filtros, comandos SSH e auxiliares de credencial).",
+  "git.trust.trust": "Confiar neste repositório",
+  "git.trust.restrict": "Usar sem esses programas",
+  "git.trust.hooks": "Ganchos: {list}",
+  "git.trust.keys": "Configurações: {list}",
   "git.confirm.discard": "Descartar as alterações destes arquivos? Arquivos novos serão apagados. Isso não pode ser desfeito.",
   "git.confirm.discardAction": "Descartar",
   "git.confirm.deleteBranch": "Excluir este branch?",
@@ -2121,6 +2128,7 @@ export const ptBR = {
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as configurações de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
   ...encodingPtBR,
+  ...languagesPtBR,
   ...toolsPtBR,
   ...barPtBR,
   ...largePtBR,

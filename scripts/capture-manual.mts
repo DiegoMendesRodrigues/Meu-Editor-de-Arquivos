@@ -6,17 +6,25 @@
  * idioma correspondente e salva as imagens em docs/manual/<idioma>/img.
  *
  * Uso: npx tsx scripts/capture-manual.mts [idioma ...]     (sem argumentos, gera os seis idiomas)
+ *      npx tsx scripts/capture-manual.mts it-IT          (pacote de idioma: langpacks/it-IT, telas em langpacks/it-IT/manual/img)
  */
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer as createHttpServer } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join, parse, resolve } from 'node:path'
 import { _electron as electron, expect, type ElectronApplication, type Locator, type Page } from '@playwright/test'
-import { translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
+import { LOCALES, registerPack, translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
+import { cleanMessages, manifestSchema } from '../src/shared/languagePack.ts'
+import { ptBR } from '../src/shared/i18n/pt-BR.ts'
 import { startSftpServer } from '../src/main/transfer/testing/sftpServer.ts'
 import { FAKE_APP_ID, startFakeGitLab } from '../e2e/fakeGitlab.ts'
+
+/** Idiomas embutidos e os pacotes com dados de exemplo aqui (pacote só quando pedido pelo nome). */
+type CapLocale = Locale | 'it-IT'
+const PACKS: CapLocale[] = ['it-IT']
 
 interface Demo {
   /** Idioma do sistema passado ao Chromium. */
@@ -36,7 +44,26 @@ interface Demo {
   typo: { text: string; word: string }
 }
 
-const DEMOS: Record<Locale, Demo> = {
+const DEMOS: Record<CapLocale, Demo> = {
+  'it-IT': {
+    system: 'it-IT',
+    folder: 'miei-documenti',
+    md: {
+      name: 'benvenuto.md',
+      text: (edit) => `# Benvenuto in Meu Editor de Arquivos\n\nQuesto è un **documento di esempio** in Markdown.\n\n## Elenco delle attività\n\n- [x] Aprire una cartella\n- [ ] Rivedere il verbale della riunione\n- [ ] Inviare il rapporto\n\n> Suggerimento: fai clic su **${edit}** per modificare questo documento.\n`
+    },
+    json: { name: 'cliente.json', data: { nome: 'Anna Rossi', citta: 'Bologna', attivo: true, ordini: [{ id: 1, totale: 120.5 }, { id: 2, totale: 89.9 }] } },
+    badJson: { name: 'con-errore.json', text: '{\n  "nome": "Anna Rossi",\n  "citta": "Bologna",\n}\n' },
+    txt: { name: 'note.txt', text: 'Lunedì: riunione con il team\nMartedì: preparare la riunione sui risultati\nMercoledì: inviare il verbale della riunione\n' },
+    term: 'riunione',
+    replacement: 'incontro',
+    cloudPath: 'lavoro/verbale-riunione.md',
+    cloudText: '# Verbale della riunione\n\nPartecipanti: Anna e Marco.\n',
+    user: { email: 'anna.rossi@esempio.it', name: 'Anna Rossi', password: 'la-mia-password-sicura-1' },
+    scratch: 'Bozza: idee per la presentazione.\n\tPrimo punto   \n\tSecondo punto',
+    // Sem dicionário italiano embutido: o corretor usa o do idioma base (inglês).
+    typo: { text: 'Meeting with the cliant on Friday.', word: 'cliant' }
+  },
   'pt-BR': {
     system: 'pt-BR',
     folder: 'meus-documentos',
@@ -148,7 +175,12 @@ const DEMOS: Record<Locale, Demo> = {
 }
 
 /** Conversa de exemplo do Assistente de IA (respondida por um Ollama falso local) e arquivos extras na nuvem. */
-const EXTRAS: Record<Locale, { question: string; answer: string; cloud: { path: string; text: string }[] }> = {
+const EXTRAS: Record<CapLocale, { question: string; answer: string; cloud: { path: string; text: string }[] }> = {
+  'it-IT': {
+    question: 'Riassumi questo documento in tre punti.',
+    answer: 'Riepilogo del documento:\n\n1. **Benvenuto** in Meu Editor de Arquivos, con un esempio in Markdown.\n2. **Elenco delle attività**: la cartella è aperta; restano da rivedere il verbale e inviare il rapporto.\n3. **Suggerimento**: il pulsante di modifica passa al testo Markdown.',
+    cloud: [{ path: 'lavoro/rapporto-mensile.md', text: '# Rapporto mensile\n\nVendite: +12%.\n' }, { path: 'personale/lista-della-spesa.txt', text: 'Caffè\nPane\nFrutta\n' }, { path: 'progetti/api/config.json', text: '{\n  "ambiente": "collaudo"\n}\n' }]
+  },
   'pt-BR': {
     question: 'Resuma este documento em três tópicos.',
     answer: 'Resumo do documento:\n\n1. **Boas-vindas** ao Meu Editor de Arquivos, com um exemplo em Markdown.\n2. **Lista de tarefas**: a pasta já foi aberta; faltam revisar a ata e enviar o relatório.\n3. **Dica**: o botão de edição troca para o texto Markdown.',
@@ -201,8 +233,29 @@ function startFakeOllama(answer: string): Promise<{ port: number; close(): void 
 
 const OUT = resolve('docs/manual')
 let API_PORT = 0
+/** Site falso dos pacotes de idioma (só o index.json): a janela "Instalar um novo idioma" lista o italiano. */
+let LANGUAGES_URL = ''
+
+async function startFakeLanguages(): Promise<{ close: () => void }> {
+  const index = {
+    format: 1,
+    packs: [{ code: 'it-IT', name: 'Italiano', englishName: 'Italian', version: '1.0.0', appVersion: '1.2.0', file: 'meu-editor-idioma-it-IT-1.0.0.zip', size: 2_900_000, sha256: '0'.repeat(64), coverage: 100 }]
+  }
+  const server = createHttpServer((req, res) => {
+    if (req.url === '/languages/index.json') {
+      res.setHeader('Content-Type', 'application/json')
+      return void res.end(JSON.stringify(index))
+    }
+    res.statusCode = 404
+    res.end()
+  })
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
+  LANGUAGES_URL = `http://127.0.0.1:${(server.address() as { port: number }).port}`
+  return { close: () => server.close() }
+}
 /** Controle de versão: mensagem do primeiro commit, linha nova no arquivo de notas e a mensagem do próximo commit. */
-const GIT_DEMO: Record<Locale, { first: string; line: string; message: string }> = {
+const GIT_DEMO: Record<CapLocale, { first: string; line: string; message: string }> = {
+  'it-IT': { first: 'Prima versione', line: 'Giovedì: rivedere il rapporto\n', message: 'Aggiunge la revisione del rapporto' },
   'pt-BR': { first: 'Primeira versão', line: 'Quinta: revisar o relatório\n', message: 'Inclui a revisão do relatório' },
   'pt-PT': { first: 'Primeira versão', line: 'Quinta: rever o relatório\n', message: 'Inclui a revisão do relatório' },
   en: { first: 'First version', line: 'Thursday: review the report\n', message: 'Add the report review' },
@@ -262,8 +315,12 @@ async function stubMessageBox(app: ElectronApplication): Promise<void> {
   })
 }
 
-async function launch(locale: Locale, userData: string): Promise<{ app: ElectronApplication; page: Page }> {
-  const app = await electron.launch({ args: [resolve('out/main/index.js'), `--user-data-dir=${userData}`, `--lang=${DEMOS[locale].system}`], colorScheme: 'light' }) // telas no tema claro, qualquer que seja o do sistema
+async function launch(locale: CapLocale, userData: string): Promise<{ app: ElectronApplication; page: Page }> {
+  const app = await electron.launch({
+    args: [resolve('out/main/index.js'), `--user-data-dir=${userData}`, `--lang=${DEMOS[locale].system}`],
+    env: { ...process.env, MEA_TEST_LANGUAGES_URL: LANGUAGES_URL } as Record<string, string>,
+    colorScheme: 'light' // telas no tema claro, qualquer que seja o do sistema
+  })
   const page = await app.firstWindow()
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1120, 720))
   await page.waitForSelector('[role=tab]')
@@ -336,7 +393,8 @@ async function shotDialog(page: Page, file: string): Promise<void> {
 }
 
 /** CSV de exemplo das capturas de Dados tabulares (nome do arquivo, colunas e linhas). */
-const CSV_DEMO: Record<Locale, { file: string; columns: string[]; rows: (string | number)[][] }> = {
+const CSV_DEMO: Record<CapLocale, { file: string; columns: string[]; rows: (string | number)[][] }> = {
+  'it-IT': { file: 'inventario', columns: ['prodotto', 'categoria', 'quantita'], rows: [['Penna', 'Cancelleria', 120], ['Quaderno', 'Cancelleria', 45], ['Mouse', 'Informatica', 30], ['Tastiera', 'Informatica', 18], ['Spillatrice', 'Ufficio', 12]] },
   'pt-BR': { file: 'estoque', columns: ['produto', 'categoria', 'quantidade'], rows: [['Caneta', 'Papelaria', 120], ['Caderno', 'Papelaria', 45], ['Mouse', 'Informática', 30], ['Teclado', 'Informática', 18], ['Grampeador', 'Escritório', 12]] },
   'pt-PT': { file: 'stock', columns: ['produto', 'categoria', 'quantidade'], rows: [['Caneta', 'Papelaria', 120], ['Caderno', 'Papelaria', 45], ['Rato', 'Informática', 30], ['Teclado', 'Informática', 18], ['Agrafador', 'Escritório', 12]] },
   en: { file: 'inventory', columns: ['product', 'category', 'quantity'], rows: [['Pen', 'Stationery', 120], ['Notebook', 'Stationery', 45], ['Mouse', 'Computers', 30], ['Keyboard', 'Computers', 18], ['Stapler', 'Office', 12]] },
@@ -346,7 +404,8 @@ const CSV_DEMO: Record<Locale, { file: string; columns: string[]; rows: (string 
 }
 
 /** Nome da conexão de exemplo da Transferência de Arquivos. */
-const TRANSFER_DEMO: Record<Locale, string> = {
+const TRANSFER_DEMO: Record<CapLocale, string> = {
+  'it-IT': 'Sito aziendale',
   'pt-BR': 'Site da empresa',
   'pt-PT': 'Site da empresa',
   en: 'Company website',
@@ -355,10 +414,29 @@ const TRANSFER_DEMO: Record<Locale, string> = {
   de: 'Firmenwebsite'
 }
 
-async function captureLocale(locale: Locale): Promise<void> {
+/**
+ * Pacote de idioma: registra os textos aqui (para `t`) e grava o pacote em userData/languages/<código>, como o
+ * aplicativo instalado pelo site (manifesto com o SHA-256 de messages.json; o manual ainda não existe).
+ */
+function stagePack(locale: CapLocale, userData: string): void {
+  const dir = resolve('langpacks', locale)
+  const messagesRaw = readFileSync(join(dir, 'messages.json'))
+  const manifest = manifestSchema.omit({ files: true }).parse(JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')))
+  const { messages } = cleanMessages(JSON.parse(messagesRaw.toString('utf8')), ptBR)
+  registerPack({ code: manifest.code, name: manifest.name, englishName: manifest.englishName, baseLocale: manifest.baseLocale, monaco: manifest.monaco }, messages)
+  const target = join(userData, 'languages', locale)
+  mkdirSync(target, { recursive: true })
+  writeFileSync(join(target, 'messages.json'), messagesRaw)
+  const files = { 'messages.json': createHash('sha256').update(messagesRaw).digest('hex') }
+  writeFileSync(join(target, 'manifest.json'), JSON.stringify({ ...manifest, files }, null, 2))
+}
+
+async function captureLocale(locale: CapLocale): Promise<void> {
   const demo = DEMOS[locale]
   const t = (key: MessageKey, params?: Record<string, string | number>): string => translate(locale, key, params)
-  const img = (name: string): string => join(OUT, locale, 'img', `${name}.png`)
+  const isPack = PACKS.includes(locale)
+  const imgDir = isPack ? resolve('langpacks', locale, 'manual', 'img') : join(OUT, locale, 'img')
+  const img = (name: string): string => join(imgDir, `${name}.png`)
 
   // A pasta de exemplo fica na raiz do disco (ex.: C:/Manual/de): o caminho aparece na lista de recentes
   // e não pode mostrar o nome do usuário do computador onde as telas foram geradas.
@@ -366,6 +444,8 @@ async function captureLocale(locale: Locale): Promise<void> {
   rmSync(work, { recursive: true, force: true })
   const folder = join(work, demo.folder)
   mkdirSync(folder, { recursive: true })
+  // Pacote: textos registrados antes de qualquer `t(...)` dos arquivos de exemplo.
+  if (isPack) stagePack(locale, join(work, 'dados'))
   writeFileSync(join(folder, demo.md.name), demo.md.text(t('toolbar.editText')))
   writeFileSync(join(folder, demo.json.name), JSON.stringify(demo.json.data, null, 2))
   writeFileSync(join(folder, demo.badJson.name), demo.badJson.text)
@@ -477,6 +557,13 @@ async function captureLocale(locale: Locale): Promise<void> {
     await shotSubmenu(page, img('s36-menu-recent'), MENU.file, [t('menu.file.recent')])
     await shotSubmenu(page, img('s35-sidebar-areas'), MENU.view, [t('menu.view.sidebarAreas'), t('sidebar.area.files')])
     await shotSubmenu(page, img('s08-language-menu'), MENU.preferences, [t('menu.prefs.language')])
+
+    // --- Preferências → Idioma → Instalar um novo idioma (lista do site falso)
+    await openMenu(page, MENU.preferences)
+    await page.getByRole('menuitem', { name: t('menu.prefs.language'), exact: true }).hover()
+    await page.getByRole('menuitem', { name: t('menu.prefs.installLanguage'), exact: true }).click()
+    await page.getByTestId('language-available').first().waitFor()
+    await shotDialog(page, img('s70-languages'))
 
     // --- Caracteres invisíveis num documento de texto
     await page.getByRole('button', { name: t('toolbar.newTypeChoose') }).click()
@@ -852,7 +939,7 @@ async function captureLocale(locale: Locale): Promise<void> {
     await page.getByRole('menuitem', { name: t('menu.tools.apiSubmenu') }).click()
     await page.getByRole('menuitem', { name: t('menu.tools.apiEnvironments') }).click()
     await page.getByTestId('api-environment').waitFor()
-    await page.getByLabel(t('apiClient.env.name'), { exact: true }).fill(locale.startsWith('pt') ? 'Homologação' : 'Staging')
+    await page.getByLabel(t('apiClient.env.name'), { exact: true }).fill(locale.startsWith('pt') ? 'Homologação' : locale === 'it-IT' ? 'Collaudo' : 'Staging')
     await page.getByRole('button', { name: t('apiClient.env.add') }).click()
     await page.getByLabel(t('apiClient.env.keyN', { n: 1 })).fill('baseUrl')
     await page.getByLabel(t('apiClient.env.valueN', { n: 1 })).fill('https://api.example.com')
@@ -958,8 +1045,11 @@ async function captureLocale(locale: Locale): Promise<void> {
 }
 
 const wanted = process.argv.slice(2)
-const all = Object.keys(DEMOS) as Locale[]
+const languagesSite = await startFakeLanguages()
+const all: CapLocale[] = [...LOCALES.map((l) => l.code as Locale), ...PACKS]
 for (const locale of all) {
-  if (wanted.length === 0 || wanted.includes(locale)) await captureLocale(locale)
+  // Pacotes de idioma só quando pedidos pelo nome (npm run langpack).
+  if (wanted.length === 0 ? !PACKS.includes(locale) : wanted.includes(locale)) await captureLocale(locale)
 }
-console.log('\nTelas geradas em', OUT)
+languagesSite.close()
+console.log('\nTelas geradas em', wanted.length === 1 && PACKS.includes(wanted[0] as CapLocale) ? resolve('langpacks', wanted[0]!, 'manual', 'img') : OUT)

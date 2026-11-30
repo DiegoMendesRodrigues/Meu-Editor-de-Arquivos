@@ -4,7 +4,7 @@ import { Check, ChevronRight } from 'lucide-react'
 import * as cmd from '@/commands'
 import { CONVERT_ITEMS, ENCODE_IN_ITEMS, itemChecked, itemEnabled, itemLabel, runEncodingItem, type EncodingItem } from '@/encoding/menu'
 import { languageLabel, languageMenu } from '@/editor/languages'
-import { applyLocale, useLocale, useT } from '@/i18n'
+import { applyLocale, sortedLocales, useLocale, useT } from '@/i18n'
 import { useActiveDocument } from '@/store/documents'
 import { API_NEW_TYPES, NEW_TYPE_GROUPS, newTypeLabel } from '@/newTypes'
 import { useAccount } from '@/store/account'
@@ -67,7 +67,6 @@ const fileName = (path: string): string => path.split(/[\\/]/).pop() ?? path
 const parentDir = (path: string): string => path.split(/[\\/]/).slice(0, -1).join('/')
 
 /** Idiomas do app em ordem alfabética crescente pelo nome (Preferências → Idioma do Meu Editor de Arquivos). */
-export const sortedLocales = (): (typeof LOCALES)[number][] => [...LOCALES].sort((a, b) => a.name.localeCompare(b.name))
 
 /** Arquivo → Arquivos recentes: um item por arquivo; sem recentes, um item desabilitado. */
 export function recentMenu(recentFiles: string[], t: ReturnType<typeof useT>): Entry[] {
@@ -177,6 +176,7 @@ export function MenuBar() {
   const transferConnected = useTransfer((s) => Object.values(s.statuses).some((x) => x.state === 'connected'))
   const recentFiles = useWorkspace((s) => s.recentFiles)
   const locale = useLocale((s) => s.locale)
+  useLocale((s) => s.packs) // redesenha o submenu de idiomas ao instalar/desinstalar
   const hexOn = useDocTools((s) => !!doc && s.hexDocs.includes(doc.id))
   const largeStatus = useLargeEntry(doc?.large ? doc.id : undefined)?.status
   /** Item de um comando das ferramentas de documento (precisa de um documento aberto). */
@@ -571,7 +571,11 @@ export function MenuBar() {
         { label: t('menu.view.toggleTheme'), id: 'view.toggleTheme', shortcut: k('view.toggleTheme'), action: cmd.toggleTheme },
         {
           label: t('menu.prefs.language'),
-          items: sortedLocales().map((l) => ({ label: l.name, checked: locale === l.code, action: () => applyLocale(l.code) }))
+          items: [
+            ...sortedLocales().map((l) => ({ label: l.name, checked: locale === l.code, action: () => applyLocale(l.code) })),
+            'separator',
+            { label: t('menu.prefs.installLanguage'), id: 'prefs.installLanguage', shortcut: k('prefs.installLanguage'), action: cmd.openLanguages }
+          ]
         },
         { label: t('menu.prefs.keymap'), id: 'prefs.keymap', shortcut: k('prefs.keymap'), action: cmd.openKeymap },
         'separator',

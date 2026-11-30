@@ -464,6 +464,8 @@ export const openShortcuts = (): void => useDialogs.getState().show('shortcuts')
 export const openPreferences = (): void => useDialogs.getState().show('preferences')
 export const openStyles = (): void => useDialogs.getState().show('styles')
 export const openKeymap = (): void => useDialogs.getState().show('keymap')
+/** Preferências → Idioma → "Instalar um novo idioma..." (pacotes do site). */
+export const openLanguages = (): void => useDialogs.getState().show('languages')
 
 /** Recortar, copiar e colar (barra de ferramentas): age no elemento com foco, com a área de transferência do sistema. */
 export const editCommand = (command: EditCommand): void => void window.api.editCommand(command)

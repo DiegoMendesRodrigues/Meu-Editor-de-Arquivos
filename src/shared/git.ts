@@ -142,17 +142,6 @@ export interface GitInstallPlan {
   url?: string
 }
 
-export interface GitOperationResult {
-  ok: boolean
-  code?: GitErrorCode
-  /** Texto curto do próprio Git (sem caminhos de usuário/senha), para detalhar o erro. */
-  detail?: string
-  repositoryPath?: string
-  state?: GitRepositoryState
-  /** Hash do commit criado. */
-  commit?: string
-}
-
 /** Chaves de configuração que o app lê e grava (nenhuma executa programas). */
 export const GIT_CONFIG_KEYS = ['user.name', 'user.email', 'init.defaultBranch', 'pull.rebase', 'push.autoSetupRemote', 'core.autocrlf', 'fetch.prune'] as const
 export type GitConfigKey = (typeof GIT_CONFIG_KEYS)[number]

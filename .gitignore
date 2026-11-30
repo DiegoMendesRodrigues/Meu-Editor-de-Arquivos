@@ -49,3 +49,7 @@ website/
 
 # Instruções locais do Claude Code
 CLAUDE.md
+
+# Pacotes de idioma gerados (npm run langpack)
+dist-langpacks/
+langpacks/*/manual/

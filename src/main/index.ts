@@ -29,6 +29,8 @@ import { registerAiHandlers } from './ai/aiIpc'
 import { registerTransferHandlers } from './ipc/transfer'
 import { initTransfer, shutdownTransfers } from './transfer'
 import { registerHtmlPreviewHandlers } from './ipc/htmlPreview'
+import { registerLanguageHandlers } from './ipc/languages'
+import { loadInstalledPacks } from './languages/service'
 import { registerRemoteHandlers, shutdownRemoteSessions } from './ipc/remote'
 import { installPreviewProtocol, isPreviewUrl, registerPreviewScheme } from './htmlPreview/service'
 
@@ -159,6 +161,9 @@ app.whenReady().then(async () => {
   registerTransferHandlers()
   registerHtmlPreviewHandlers()
   registerRemoteHandlers()
+  registerLanguageHandlers()
+  // Pacotes de idioma instalados: conferidos e registrados antes da janela (o Renderer pede a lista ao abrir).
+  await loadInstalledPacks()
   createWindow()
 
   app.on('activate', () => {

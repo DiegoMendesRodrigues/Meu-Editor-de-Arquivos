@@ -33,6 +33,7 @@ import { GIT_DOWNLOAD_URL, installPlan } from '../git/installer'
 import { cancelOperation, endOperation, startOperation } from '../git/lock'
 import { GitError } from '../git/run'
 import * as git from '../git/service'
+import { setTrustPrompt, type RepoFindings } from '../git/trust'
 
 async function respond<T>(task: () => Promise<T>): Promise<GitResponse<T>> {
   try {
@@ -92,7 +93,32 @@ export function cloneFolderName(url: string): string {
   return name && name !== '.' && name !== '..' ? name : 'repositorio'
 }
 
+/** Lista curta para a janela (no máximo 12 itens por linha). */
+const short = (items: string[]): string => (items.length > 12 ? `${items.slice(0, 12).join(', ')}, …` : items.join(', '))
+
+/** Janela nativa: confiar no repositório que traz ganchos ou programas na configuração local? (Usar sem eles é o padrão.) */
+async function askTrust(root: string, findings: RepoFindings): Promise<boolean> {
+  const win = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0] ?? null
+  const items = [
+    ...(findings.hooks.length > 0 ? [tm('git.trust.hooks', { list: short(findings.hooks) })] : []),
+    ...(findings.keys.length > 0 ? [tm('git.trust.keys', { list: short(findings.keys) })] : [])
+  ].join('\n')
+  const options: Electron.MessageBoxOptions = {
+    type: 'warning',
+    title: tm('git.confirm.title'),
+    message: tm('git.trust.message'),
+    detail: tm('git.trust.detail', { root, items }),
+    buttons: [tm('git.trust.restrict'), tm('git.trust.trust')],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  }
+  const answer = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options)
+  return answer.response === 1
+}
+
 export function registerGitHandlers(): void {
+  setTrustPrompt(askTrust)
   handle(GitChannels.detect, async (_e, force: unknown) => detectGit(force === true))
   handle(GitChannels.installPlan, async (_e, raw: unknown) => {
     const methods = await installMethods(process.platform)

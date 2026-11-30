@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingPtPT } from './encoding/pt-PT'
+import { languagesPtPT } from './languages/pt-PT'
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
 import { largePtPT } from './large/pt-PT'
@@ -1578,7 +1579,13 @@ export const ptPT: Messages = {
   "keymap.resetAll": "Repor todos os padrões",
   "keymap.empty": "Nenhum comando encontrado.",
   "keymap.changed": "alterado",
-  "git.confirm.title": "Controlo de versões",
+  "git.confirm.title": "Controlo de versões",
+  "git.trust.message": "Este repositório tem programas que o Git executa sozinho",
+  "git.trust.detail": "Pasta: {root}\n\n{items}\n\nConfie apenas se conhece a origem deste repositório. Sem confiar, o Git trabalha nele sem esses programas (hooks, filtros, comandos SSH e auxiliares de credenciais).",
+  "git.trust.trust": "Confiar neste repositório",
+  "git.trust.restrict": "Utilizar sem esses programas",
+  "git.trust.hooks": "Hooks: {list}",
+  "git.trust.keys": "Definições: {list}",
   "git.confirm.discard": "Descartar as alterações a estes ficheiros? Os ficheiros novos serão eliminados. Isto não pode ser anulado.",
   "git.confirm.discardAction": "Descartar",
   "git.confirm.deleteBranch": "Eliminar este branch?",
@@ -2122,6 +2129,7 @@ export const ptPT: Messages = {
   "transfer.err.storageUnavailable": "Não foi possível ler ou gravar as definições de transferência.",
   "transfer.err.failed": "A operação não foi concluída.",
   ...encodingPtPT,
+  ...languagesPtPT,
   ...toolsPtPT,
   ...barPtPT,
   ...largePtPT,

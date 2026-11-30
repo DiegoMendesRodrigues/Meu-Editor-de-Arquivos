@@ -11,7 +11,7 @@ import { basename, join, resolve } from 'node:path'
 import { app, BrowserWindow, dialog, type IpcMainInvokeEvent, type WebContents } from 'electron'
 import log from 'electron-log/main'
 import { z } from 'zod'
-import { LARGE_OP_TIMEOUT_MS, type LargeOpResult, type LargeSaveResult, type LargeStatus } from '@shared/largeFile'
+import { LARGE_OP_TIMEOUT_MS, WINDOW_MAX_BYTES, type LargeOpResult, type LargeSaveResult, type LargeStatus } from '@shared/largeFile'
 import { LargeFileChannels } from '@shared/largeFileChannels'
 import { assertAuthorized, authorizeFile } from './access'
 import { addRecent } from './recent'
@@ -175,7 +175,7 @@ export function registerLargeFileHandlers(): void {
   )
   handle(LargeFileChannels.commitWindow, (e, raw: unknown) =>
     guarded(async () => {
-      const req = z.object({ id: idSchema, fromLine: lineSchema, toLine: lineSchema, version: z.number().int().min(0), text: z.string().max(64 * 1024 * 1024) }).parse(raw)
+      const req = z.object({ id: idSchema, fromLine: lineSchema, toLine: lineSchema, version: z.number().int().min(0), text: z.string().max(WINDOW_MAX_BYTES) }).parse(raw)
       const s = own(e, req.id)
       await s.commitWindow(req.fromLine, req.toLine, req.version, req.text)
       return s.status()

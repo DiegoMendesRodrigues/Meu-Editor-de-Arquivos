@@ -345,7 +345,8 @@ test.describe('idiomas', () => {
 
     const menu = await openLanguageMenu(page)
     const items = menu.getByRole('menuitem')
-    expect((await items.allInnerTexts()).map((t) => t.trim())).toEqual(['Deutsch', 'English', 'Español', 'Français', 'Português (Brasil)', 'Português (Portugal)'])
+    // Os idiomas em ordem alfabética e, no fim, "Instalar um novo idioma...".
+    expect((await items.allInnerTexts()).map((t) => t.trim())).toEqual(['Deutsch', 'English', 'Español', 'Français', 'Português (Brasil)', 'Português (Portugal)', 'Instalar um novo idioma...'])
     // Só o idioma atual tem o check.
     await expect(menu.getByRole('menuitem', { name: 'Português (Brasil)', exact: true }).locator('svg')).toHaveCount(1)
     await expect(menu.locator('svg')).toHaveCount(1)
@@ -420,7 +421,7 @@ test.describe('manual do usuário', () => {
       await expect(manual.locator('main h2')).toHaveCount(19)
       // todas as telas do manual carregam (e estão no idioma do manual: cada idioma tem a sua pasta de imagens)
       const images = await manual.evaluate(() => [...document.images].map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })))
-      expect(images.length).toBe(47)
+      expect(images.length).toBe(48)
       expect(images.filter((i) => !i.ok), `imagens quebradas em ${locale}`).toEqual([])
       // os rótulos do aplicativo citados no texto são os desta tela
       await expect(manual.locator('.ui').first()).toHaveText(translate(locale, 'menu.file'))

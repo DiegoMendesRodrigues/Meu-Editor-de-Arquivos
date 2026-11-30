@@ -82,12 +82,6 @@ export async function closeSession(sessionId: string): Promise<void> {
   await window.api.remote.close(sessionId).catch(() => {})
 }
 
-/** Fecha a aba ativa. */
-export async function closeActive(): Promise<void> {
-  const s = activeSession()
-  if (s) await closeSession(s.sessionId)
-}
-
 /** Liga ou desliga o registro local da aba ativa (a primeira vez o Main mostra um aviso). */
 export async function toggleLog(): Promise<void> {
   const s = activeSession()

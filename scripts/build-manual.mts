@@ -8,24 +8,33 @@
  * - confere se todas as imagens existem e se os seis manuais têm a mesma estrutura.
  *
  * Uso: npx tsx scripts/build-manual.mts      (antes, as telas: npx tsx scripts/capture-manual.mts)
+ *      npx tsx scripts/build-manual.mts --pack it-IT   (manual de um pacote de idioma: docs/manual/src/it-IT.md
+ *      → langpacks/it-IT/manual/index.html, com as telas de langpacks/it-IT/manual/img)
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { Marked } from 'marked'
 import { shortcutGroups } from '../src/renderer/src/shortcuts.ts'
-import { LOCALES, translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
+import { LOCALES, registerPack, translate, type Locale, type MessageKey, type UiLocale } from '../src/shared/i18n/index.ts'
+import { cleanMessages, manifestSchema } from '../src/shared/languagePack.ts'
+import { ptBR } from '../src/shared/i18n/pt-BR.ts'
 
 const ROOT = resolve('docs/manual')
 const VERSION = (JSON.parse(readFileSync(resolve('package.json'), 'utf8')) as { version: string }).version
 
-const TOC_TITLE: Record<Locale, string> = {
-  'pt-BR': 'Neste manual',
-  en: 'In this manual',
-  de: 'In diesem Handbuch',
-  es: 'En este manual',
-  fr: 'Dans ce manuel',
-  'pt-PT': 'Neste manual'
+/** Pacote de idioma pedido (--pack código): o manual vai para langpacks/<código>/manual. */
+const packArg = process.argv.indexOf('--pack')
+const PACK = packArg >= 0 ? process.argv[packArg + 1] : undefined
+
+if (PACK) {
+  const dir = resolve('langpacks', PACK)
+  const manifest = manifestSchema.omit({ files: true }).parse(JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')))
+  const { messages } = cleanMessages(JSON.parse(readFileSync(join(dir, 'messages.json'), 'utf8')), ptBR)
+  registerPack({ code: manifest.code, name: manifest.name, englishName: manifest.englishName, baseLocale: manifest.baseLocale }, messages)
 }
+
+/** Pasta de saída (index.html e img/) de cada idioma. */
+const outDir = (locale: UiLocale): string => (locale === PACK ? resolve('langpacks', locale, 'manual') : join(ROOT, locale))
 
 const escapeHtml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 /** O marked devolve texto com entidades (&#39;, &amp;...); o sumário precisa do texto puro. */
@@ -72,7 +81,7 @@ strong{font-weight:650}
 @media print{nav.toc{display:none}.layout{display:block;padding:0}figure{break-inside:avoid}h2{break-after:avoid}}
 `
 
-function shortcutsHtml(locale: Locale): string {
+function shortcutsHtml(locale: UiLocale): string {
   const t = (key: MessageKey, params?: Record<string, string | number>): string => translate(locale, key, params)
   return shortcutGroups(t)
     .map((group) => {
@@ -85,7 +94,7 @@ function shortcutsHtml(locale: Locale): string {
 }
 
 /** Substitui {{chave}} pelo texto da interface; devolve o texto e as chaves que não existem. */
-function fillPlaceholders(markdown: string, locale: Locale): { text: string; missing: string[] } {
+function fillPlaceholders(markdown: string, locale: UiLocale): { text: string; missing: string[] } {
   const missing: string[] = []
   const text = markdown.replace(/\{\{([\w.]+)\}\}/g, (_all, key: string) => {
     if (key === 'shortcuts') return `\n\n<!--SHORTCUTS-->\n\n`
@@ -102,9 +111,12 @@ function fillPlaceholders(markdown: string, locale: Locale): { text: string; mis
 }
 
 const problems: string[] = []
-const structure = new Map<Locale, { headings: number; images: string[] }>()
+const structure = new Map<UiLocale, { headings: number; images: string[] }>()
 
-for (const { code: locale } of LOCALES) {
+// Pacote: compara com a estrutura do pt-BR (gerado também, mas sem gravar).
+const targets: UiLocale[] = PACK ? ['pt-BR', PACK] : LOCALES.map((l) => l.code as Locale)
+
+for (const locale of targets) {
   const file = join(ROOT, 'src', `${locale}.md`)
   if (!existsSync(file)) {
     problems.push(`${locale}: falta ${file}`)
@@ -120,7 +132,7 @@ for (const { code: locale } of LOCALES) {
     renderer: {
       image({ href, text: alt }) {
         images.push(href)
-        if (!existsSync(join(ROOT, locale, href))) problems.push(`${locale}: imagem ausente ${href}`)
+        if (!existsSync(join(outDir(locale), href))) problems.push(`${locale}: imagem ausente ${href}`)
         return `<figure><img src="${escapeHtml(href)}" alt="${escapeHtml(alt)}"><figcaption>${escapeHtml(alt)}</figcaption></figure>`
       },
       paragraph({ tokens }) {
@@ -158,8 +170,8 @@ for (const { code: locale } of LOCALES) {
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="${escapeHtml(TOC_TITLE[locale])}">
-<h2>${escapeHtml(TOC_TITLE[locale])}</h2>
+<nav class="toc" aria-label="${escapeHtml(translate(locale, 'manual.toc'))}">
+<h2>${escapeHtml(translate(locale, 'manual.toc'))}</h2>
 <ol>${toc}</ol>
 </nav>
 <main>
@@ -169,7 +181,7 @@ ${body}
 </body>
 </html>
 `
-  writeFileSync(join(ROOT, locale, 'index.html'), html, 'utf8')
+  if (!PACK || locale === PACK) writeFileSync(join(outDir(locale), 'index.html'), html, 'utf8')
   structure.set(locale, { headings: headings.length, images })
   console.log(`${locale}: ${headings.length} seções, ${images.length} imagens`)
 }
@@ -187,4 +199,4 @@ if (problems.length > 0) {
   console.error('\nProblemas encontrados:\n- ' + problems.join('\n- '))
   process.exit(1)
 }
-console.log('\nManuais gerados em', ROOT)
+console.log('\nManuais gerados em', PACK ? outDir(PACK) : ROOT)

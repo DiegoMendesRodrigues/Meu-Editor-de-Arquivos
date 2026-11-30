@@ -10,6 +10,7 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { BrowserWindow, session } from 'electron'
 import { z } from 'zod'
 import { IpcChannels, type PrintResult } from '../../shared/ipc'
@@ -24,11 +25,31 @@ let printing = false
 const ISOLATED_PARTITION = 'mea-print'
 let networkBlocked = false
 
-/** Nenhuma requisição de rede sai dessas janelas (a CSP da página já proíbe; esta é a segunda barreira). */
+/** Páginas (file:) que essas janelas podem abrir: só o arquivo temporário de cada impressão. */
+const allowedPages = new Set<string>()
+
+/** CSP fixa do Main, somada à da página: nada de scripts, quadros nem arquivos locais, imagens só data:. */
+const PRINT_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">`
+
+/** Coloca a CSP do Main no começo do <head> (ou do documento), antes de qualquer marcação vinda do Renderer. */
+export function withPrintCsp(html: string): string {
+  const head = /<head(\s[^>]*)?>/i.exec(html)
+  if (head) return html.slice(0, head.index + head[0].length) + PRINT_CSP + html.slice(head.index + head[0].length)
+  return PRINT_CSP + html
+}
+
+/**
+ * Nenhuma requisição de rede sai dessas janelas e nenhum arquivo local além da própria página é lido (a CSP da
+ * página já proíbe; esta é a segunda barreira).
+ */
 function blockNetwork(): void {
   if (networkBlocked) return
   networkBlocked = true
-  session.fromPartition(ISOLATED_PARTITION).webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_details, callback) => callback({ cancel: true }))
+  session.fromPartition(ISOLATED_PARTITION).webRequest.onBeforeRequest({ urls: ['<all_urls>'] }, (details, callback) => {
+    const url = details.url
+    if (url.startsWith('data:') || url.startsWith('devtools:')) return callback({})
+    callback({ cancel: !(url.startsWith('file:') && allowedPages.has(url.split(/[?#]/, 1)[0]!)) })
+  })
 }
 
 /**
@@ -44,15 +65,19 @@ export async function withIsolatedPage<T>(parent: BrowserWindow | null, html: st
     webPreferences: { partition: ISOLATED_PARTITION, sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false, webSecurity: true, spellcheck: false }
   })
   blockNetwork()
+  let page = ''
   try {
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
     win.webContents.on('will-navigate', (event) => event.preventDefault())
     win.webContents.on('will-frame-navigate', (event) => event.preventDefault())
     const file = join(dir, 'imprimir.html')
-    await writeFile(file, html, 'utf8')
+    await writeFile(file, withPrintCsp(html), 'utf8')
+    page = pathToFileURL(file).href
+    allowedPages.add(page)
     await win.loadFile(file)
     return await use(win)
   } finally {
+    if (page) allowedPages.delete(page)
     if (!win.isDestroyed()) win.destroy()
     await rm(dir, { recursive: true, force: true }).catch(() => undefined)
   }

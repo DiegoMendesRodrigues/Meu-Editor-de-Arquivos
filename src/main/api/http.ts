@@ -369,6 +369,15 @@ async function readBody(raw: RawResponse, o: HttpOptions, ctx: Ctx): Promise<Bod
 
 const REDIRECTS = new Set([301, 302, 303, 307, 308])
 const sensitive = ['authorization', 'cookie', 'proxy-authorization', 'x-api-key']
+/**
+ * Cabeçalhos que seguem num redirecionamento para outro host. Os demais (inclusive os personalizados, como
+ * X-Auth-Token ou Api-Key, que podem levar credenciais com qualquer nome) ficam no host original.
+ */
+const CROSS_HOST_SAFE = new Set([
+  'accept', 'accept-encoding', 'accept-language', 'user-agent', 'content-type', 'content-length', 'content-encoding',
+  'content-language', 'transfer-encoding', 'cache-control', 'pragma', 'range', 'if-match', 'if-none-match',
+  'if-modified-since', 'if-unmodified-since', 'if-range', 'expect', 'connection', 'dnt'
+])
 
 /** Envia a requisição (com redirecionamentos) e devolve a resposta. Falhas chegam como ApiFail ou erro do Node. */
 export async function sendHttp(o: HttpOptions): Promise<HttpResult> {
@@ -443,8 +452,11 @@ async function run(o: HttpOptions, ctx: Ctx): Promise<HttpResult> {
       if (next.protocol !== 'http:' && next.protocol !== 'https:') throw new ApiFail('schemeNotAllowed')
       redirects.push({ status: raw.status, url: next.href })
       const otherHost = next.host !== url.host || (url.protocol === 'https:' && next.protocol === 'http:')
-      // Outro host: Authorization e Cookie não vão junto (não vazar credenciais para terceiros).
-      if (otherHost) headers = without(headers, ...sensitive, ...(o.stripOnRedirect ?? []))
+      // Outro host: só os cabeçalhos genéricos vão junto (não vazar credenciais para terceiros).
+      if (otherHost) {
+        const strip = new Set([...sensitive, ...(o.stripOnRedirect ?? []).map((n) => n.toLowerCase())])
+        headers = headers.filter(([k]) => CROSS_HOST_SAFE.has(k.toLowerCase()) && !strip.has(k.toLowerCase()))
+      }
       if ((raw.status === 303 && method !== 'HEAD') || ((raw.status === 301 || raw.status === 302) && method === 'POST')) {
         method = 'GET'
         body = undefined

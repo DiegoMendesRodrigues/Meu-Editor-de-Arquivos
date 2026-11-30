@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { encodingEs } from './encoding/es'
+import { languagesEs } from './languages/es'
 import { toolsEs } from './tools/es'
 import { barEs } from './bar/es'
 import { largeEs } from './large/es'
@@ -1578,7 +1579,13 @@ export const es: Messages = {
   "keymap.resetAll": "Restaurar todos los predeterminados",
   "keymap.empty": "No se encontró ningún comando.",
   "keymap.changed": "modificado",
-  "git.confirm.title": "Control de versiones",
+  "git.confirm.title": "Control de versiones",
+  "git.trust.message": "Este repositorio tiene programas que Git ejecuta por su cuenta",
+  "git.trust.detail": "Carpeta: {root}\n\n{items}\n\nConfíe solo si conoce el origen de este repositorio. Si no confía, Git trabaja en él sin esos programas (hooks, filtros, comandos SSH y asistentes de credenciales).",
+  "git.trust.trust": "Confiar en este repositorio",
+  "git.trust.restrict": "Usar sin esos programas",
+  "git.trust.hooks": "Hooks: {list}",
+  "git.trust.keys": "Configuración: {list}",
   "git.confirm.discard": "¿Descartar los cambios de estos archivos? Los archivos nuevos se eliminarán. Esto no se puede deshacer.",
   "git.confirm.discardAction": "Descartar",
   "git.confirm.deleteBranch": "¿Eliminar este branch?",
@@ -2122,6 +2129,7 @@ export const es: Messages = {
   "transfer.err.storageUnavailable": "No se pudo leer ni escribir la configuración de transferencia.",
   "transfer.err.failed": "La operación no se completó.",
   ...encodingEs,
+  ...languagesEs,
   ...toolsEs,
   ...barEs,
   ...largeEs,

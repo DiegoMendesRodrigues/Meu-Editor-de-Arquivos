@@ -100,8 +100,8 @@ Building the Windows installer or portable version yourself is described in [INS
 
 ### Integrated terminal
 
-- Terminal below the document (PowerShell on Windows, the user's shell on Linux), opened in the home folder, with up to 10 terminals
-- SSH/Telnet console (Tools → Open the SSH/Telnet console, Ctrl+Shift+`): saved connections with password, private key or SSH agent, optional HTTP/SOCKS proxy, server key fingerprint confirmed on first use and blocked if it changes, several sessions in tabs, optional local session log, and "Open server SFTP" for editing remote files that are published on save. Telnet is off by default
+- Terminal below the document (Tools → Open the terminal, Ctrl+Shift+Y; PowerShell on Windows, the user's shell on Linux), opened in the home folder, with up to 10 terminals
+- SSH/Telnet console (Tools → Open the SSH/Telnet console, Ctrl+Shift+J): saved connections with password, private key or SSH agent, optional HTTP/SOCKS proxy, server key fingerprint confirmed on first use and blocked if it changes, several sessions in tabs, optional local session log, and "Open server SFTP" for editing remote files that are published on save. Telnet is off by default
 
 ### API client
 
@@ -150,7 +150,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 
 ### Interface
 
-- Six languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; Preferences → Meu Editor de Arquivos language switches it)
+- Six languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; Preferences → Meu Editor de Arquivos language switches it). More languages, such as Italian, can be downloaded from the website with Preferences → Meu Editor de Arquivos language → Install a new language...: each pack brings the interface texts and the translated manual, is checked (SHA-256) before installing and can be uninstalled. The pack format is described in [docs/pacotes-de-idioma.md](docs/pacotes-de-idioma.md)
 - Light and dark modes (follows the system until the user chooses in Preferences)
 - Resizable, hideable sidebar and bottom panel
 - Built-in user manual in each language, with screenshots of the application (Help → User manual), and Help → Technical Support

@@ -33,13 +33,6 @@ export const LARGE_OP_TIMEOUT_MS = 15 * 60_000
 
 export type LargeTier = 'normal' | 'light' | 'large'
 
-export const tierForSize = (size: number): LargeTier => (size > LARGE_FILE_BYTES ? 'large' : size > LIGHT_EDIT_BYTES ? 'light' : 'normal')
-
-export interface LargeFileMeta {
-  size: number
-  mtimeMs: number
-}
-
 /** Situação do documento grande no Main. */
 export interface LargeStatus {
   id: string

@@ -113,7 +113,7 @@ describe('contas', () => {
     const real = await ctx.call('POST', '/v1/auth/password-reset/request', { body: { email: 'ana@exemplo.com' } })
     expect(ghost.status).toBe(202)
     expect(real.status).toBe(202)
-    expect(ctx.sent).toHaveLength(1)
+    await vi.waitFor(() => expect(ctx.sent).toHaveLength(1))
     const code = ctx.sent[0].token
     const novo = 'senha-redefinida-789'
     expect((await ctx.call('POST', '/v1/auth/password-reset/confirm', { body: { token: 'codigo-invalido-xyz', newPassword: novo } })).status).toBe(400)
@@ -481,7 +481,7 @@ describe('proteções de segurança', () => {
     const ctx = setup()
     await ctx.register()
     for (let i = 0; i < 5; i++) expect((await ctx.call('POST', '/v1/auth/password-reset/request', { body: { email: 'ana@exemplo.com' } })).status).toBe(202)
-    expect(ctx.sent).toHaveLength(3)
+    await vi.waitFor(() => expect(ctx.sent).toHaveLength(3))
     const novo = 'senha-redefinida-789'
     expect((await ctx.call('POST', '/v1/auth/password-reset/confirm', { body: { token: ctx.sent[0].token, newPassword: novo } })).status).toBe(400)
     expect((await ctx.call('POST', '/v1/auth/password-reset/confirm', { body: { token: ctx.sent[2].token, newPassword: novo } })).status).toBe(204)

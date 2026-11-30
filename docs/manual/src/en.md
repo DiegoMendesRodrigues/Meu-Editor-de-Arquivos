@@ -207,7 +207,7 @@ Removed lines are shown in red and added lines in green, with the changed parts 
 
 ### Terminal
 
-In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
+In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+Shift+Y), a terminal opens right below the document, in your home folder: PowerShell on Windows and your shell (usually bash) on Linux. Type commands and see the results right there; the document stays open above, and you can drag the divider between them.
 
 - Each click opens another terminal in its own tab (Terminal 1, Terminal 2…). The tab's **×** closes the terminal; so does the `exit` command.
 - With text selected in the terminal, Ctrl+C copies it; with no selection, Ctrl+C interrupts the running command. Ctrl+V pastes.
@@ -216,7 +216,7 @@ In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), a terminal open
 
 ### SSH/Telnet console
 
-In **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), a console opens below the document for working on remote servers over SSH. Click **{{remote.newConnection}}**, enter a name, server, port and user and choose the authentication: password, private key (picked on the computer, with or without a passphrase) or SSH agent. You can also go through an HTTP, SOCKS4 or SOCKS5 proxy.
+In **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+J), a console opens below the document for working on remote servers over SSH. Click **{{remote.newConnection}}**, enter a name, server, port and user and choose the authentication: password, private key (picked on the computer, with or without a passphrase) or SSH agent. You can also go through an HTTP, SOCKS4 or SOCKS5 proxy.
 
 ![SSH console with a session open below the document](img/s45-ssh-console.png)
 
@@ -562,6 +562,12 @@ If the same document is changed on two computers before they sync, each computer
 ![Preferences → Meu Editor de Arquivos language submenu](img/s08-language-menu.png)
 
 The application is available in **German, Spanish, French, English, Portuguese (Brazil) and Portuguese (Portugal)**. It opens in your system's language; if there is no translation, it opens in English. To switch, use **{{menu.preferences}} → {{menu.prefs.language}}**: the languages are listed in alphabetical order and the current one is checked. The change is immediate and remembered for next time. This manual opens in the language currently in use.
+
+### Installing a new language
+
+![Languages window](img/s70-languages.png)
+
+Other languages can be downloaded from the app's website. In **{{menu.preferences}} → {{menu.prefs.language}} → {{menu.prefs.installLanguage}}**, the **{{languages.title}}** window lists the installed languages and the ones available on the website. **{{languages.install}}** downloads the pack, checks its integrity and switches the interface to the new language; **{{languages.update}}** appears when the website has a newer version. Each pack contains the interface texts and the translated manual. **{{languages.uninstall}}** removes the pack; if it was in use, the app goes back to the system language or, if there is no translation for it, to English. Texts missing from a pack appear in its base language (usually English).
 
 ## 16. Preferences
 

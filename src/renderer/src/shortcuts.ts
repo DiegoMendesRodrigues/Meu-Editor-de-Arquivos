@@ -107,7 +107,8 @@ export function shortcutGroups(t: Translate): ShortcutGroup[] {
         { keys: 'Ctrl+Shift+R', action: t('sc.macroRecord') },
         { keys: 'Ctrl+Shift+M', action: t('menu.tools.macroRunLast') },
         { keys: 'Ctrl+Shift+I', action: t('menu.tools.ai') },
-        { keys: 'Ctrl+`', action: t('menu.tools.openTerminal') }
+        { keys: 'Ctrl+Shift+Y', action: t('menu.tools.openTerminal') },
+        { keys: 'Ctrl+Shift+J', action: t('menu.tools.sshConsole') }
       ]
     },
     {

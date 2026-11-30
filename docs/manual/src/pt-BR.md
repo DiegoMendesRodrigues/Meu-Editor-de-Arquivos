@@ -207,7 +207,7 @@ Em **{{menu.view}} → {{menu.view.compare}}** também estão **{{menu.compare.w
 
 ### Terminal
 
-Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), um terminal abre logo abaixo do documento, na sua pasta pessoal: o PowerShell no Windows e o seu shell (normalmente o bash) no Linux. Digite os comandos e veja os resultados ali mesmo; o documento continua aberto acima, e o divisor entre os dois pode ser arrastado.
+Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+Shift+Y), um terminal abre logo abaixo do documento, na sua pasta pessoal: o PowerShell no Windows e o seu shell (normalmente o bash) no Linux. Digite os comandos e veja os resultados ali mesmo; o documento continua aberto acima, e o divisor entre os dois pode ser arrastado.
 
 - Cada clique abre mais um terminal, numa aba própria (Terminal 1, Terminal 2…). O **×** da aba fecha o terminal; o comando `exit` também.
 - Com um texto selecionado no terminal, Ctrl+C copia; sem seleção, Ctrl+C interrompe o comando em execução. Ctrl+V cola.
@@ -216,7 +216,7 @@ Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), um terminal abr
 
 ### Console SSH/Telnet
 
-Em **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), um console abre abaixo do documento para trabalhar em servidores remotos por SSH. Clique em **{{remote.newConnection}}**, informe nome, servidor, porta e usuário e escolha a autenticação: senha, chave privada (escolhida no computador, com ou sem frase secreta) ou agente SSH. Também é possível passar por um proxy HTTP, SOCKS4 ou SOCKS5.
+Em **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+J), um console abre abaixo do documento para trabalhar em servidores remotos por SSH. Clique em **{{remote.newConnection}}**, informe nome, servidor, porta e usuário e escolha a autenticação: senha, chave privada (escolhida no computador, com ou sem frase secreta) ou agente SSH. Também é possível passar por um proxy HTTP, SOCKS4 ou SOCKS5.
 
 ![Console SSH com uma sessão aberta abaixo do documento](img/s45-ssh-console.png)
 
@@ -562,6 +562,12 @@ Se o mesmo documento for alterado em dois computadores antes de sincronizar, cad
 ![Submenu Preferências → Idioma do Meu Editor de Arquivos](img/s08-language-menu.png)
 
 O aplicativo está disponível em **alemão, espanhol, francês, inglês, português (Brasil) e português (Portugal)**. Ele abre no idioma do seu sistema; se não houver tradução, abre em inglês. Para trocar, use **{{menu.preferences}} → {{menu.prefs.language}}**: os idiomas aparecem em ordem alfabética e o atual fica marcado. A escolha vale na hora e fica guardada para a próxima vez. Este manual abre no idioma que estiver em uso.
+
+### Instalar um novo idioma
+
+![Janela de idiomas](img/s70-languages.png)
+
+Outros idiomas podem ser baixados do site do aplicativo. Em **{{menu.preferences}} → {{menu.prefs.language}} → {{menu.prefs.installLanguage}}**, a janela **{{languages.title}}** mostra os idiomas instalados e os disponíveis no site. **{{languages.install}}** baixa o pacote, confere a integridade e já troca a interface para o idioma novo; **{{languages.update}}** aparece quando o site tiver uma versão mais nova. Cada pacote traz os textos da interface e o manual traduzido. **{{languages.uninstall}}** remove o pacote; se ele estava em uso, o aplicativo volta para o idioma do sistema ou, se não houver tradução, para o inglês. Textos que faltarem num pacote aparecem no idioma base dele (normalmente o inglês).
 
 ## 16. Preferências
 

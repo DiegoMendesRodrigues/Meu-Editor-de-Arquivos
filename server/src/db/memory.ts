@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import { randomUUID } from 'node:crypto'
-import { PURGE_SINCE, PURGED_LAST_ACCESS } from './store.js'
+import { MAX_SESSIONS, PURGE_SINCE, PURGED_LAST_ACCESS } from './store.js'
 import type { AppLocale, CloudPurgeNotice, FileMeta, PlanExpiry, PlanExpiryEmail, RemoteFile, Store, Subscription, Usage, User, Workspace } from './store.js'
 
 const meta = ({ content: _c, ...m }: RemoteFile): FileMeta => m
@@ -82,6 +82,9 @@ export function createMemoryStore(): Store {
     async setPassword(id, passwordHash) {
       const u = users.get(id)
       if (u) u.passwordHash = passwordHash
+      // Senha nova: códigos de redefinição e links de assinatura pendentes deixam de valer.
+      for (const [h, r] of resets) if (r.userId === id) resets.delete(h)
+      for (const [h, t] of manageTokens) if (t.userId === id) manageTokens.delete(h)
     },
 
     async touchLastAccess(userId, at) {
@@ -90,6 +93,9 @@ export function createMemoryStore(): Store {
     },
 
     async createSession(userId, tokenHash, expiresAt) {
+      // No máximo MAX_SESSIONS por usuário: a mais antiga sai.
+      const own = [...sessions].filter(([, s]) => s.userId === userId)
+      for (const [hash] of own.slice(0, Math.max(0, own.length - MAX_SESSIONS + 1))) sessions.delete(hash)
       sessions.set(tokenHash, { userId, expiresAt })
     },
     async findSession(tokenHash) {

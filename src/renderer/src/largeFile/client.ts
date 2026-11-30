@@ -276,11 +276,6 @@ export async function goToLargeMatch(line: number, column: number, length: numbe
   if (doc) await handles.get(doc.id)?.goTo(line, column, length)
 }
 
-export async function largeGoToLine(line: number): Promise<void> {
-  const doc = activeLargeDoc()
-  if (doc) await handles.get(doc.id)?.goTo(Math.max(0, line), 1)
-}
-
 export async function largeConvertEol(doc: EditorDocument, eol: Eol): Promise<void> {
   const r = await runOp(doc.id, (id, opId) => window.api.largeFile.convertEol({ id, opId, eol }))
   if (r !== undefined) await handles.get(doc.id)?.reload()

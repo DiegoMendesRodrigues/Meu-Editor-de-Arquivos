@@ -11,7 +11,7 @@ import { normalizeWord, SPELL_LANGUAGES, isSpellLanguage } from './text'
 import type { SpellRequest, SpellResponse } from './protocol'
 import SpellWorker from './spell.worker?worker'
 import { useSpelling } from '@/store/spelling'
-import type { Locale } from '@shared/i18n'
+import { baseLocale, type Locale } from '@shared/i18n'
 
 const OWNER = 'spell'
 /** Textos maiores que isso não são verificados (o editor continua leve em arquivos enormes). */
@@ -41,8 +41,8 @@ function request<T extends SpellResponse['type']>(req: NoId<SpellRequest>): Prom
   })
 }
 
-/** Idioma da verificação: o escolhido no menu ou, sem escolha, o da interface. */
-export const spellLocale = (): Locale => useSpelling.getState().locale ?? useLocale.getState().locale
+/** Idioma da verificação: o escolhido no menu ou, sem escolha, o da interface (pacote: o idioma base dele). */
+export const spellLocale = (): Locale => useSpelling.getState().locale ?? baseLocale(useLocale.getState().locale)
 
 function shouldCheck(model: editor.ITextModel): boolean {
   if (!useSpelling.getState().enabled || !isSpellLanguage(model.getLanguageId())) return false

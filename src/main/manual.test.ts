@@ -29,6 +29,16 @@ describe('manual do usuário', () => {
     }
   })
 
+  it('manuais dos pacotes de idioma (docs/manual/src/<código>.md) seguem a mesma estrutura do pt-BR', () => {
+    const reference = source('pt-BR')
+    for (const code of ['it-IT']) {
+      const md = source(code)
+      expect(headings(md), code).toHaveLength(headings(reference).length)
+      expect(images(md), code).toEqual(images(reference))
+      expect(placeholders(md).sort(), code).toEqual(placeholders(reference).sort())
+    }
+  })
+
   it('todo {{rótulo}} citado existe no dicionário e todas as telas existem em cada idioma', () => {
     for (const { code } of LOCALES) {
       const md = source(code)

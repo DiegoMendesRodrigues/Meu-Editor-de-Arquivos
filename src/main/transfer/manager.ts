@@ -12,7 +12,7 @@
 import { lstat, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
 import { renameWithRetry } from '../fsRetry'
 import { tmpdir } from 'node:os'
-import { basename, join, relative, sep } from 'node:path'
+import { basename, join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import {
   TRANSFER_LIMITS,
@@ -718,8 +718,3 @@ const snapshotFields = (entry: TransferRemoteEntry | null): Pick<TransferWorkCop
   ...(entry?.modifiedAt !== undefined ? { remoteModifiedAt: entry.modifiedAt } : {})
 })
 
-/** Caminho relativo para mostrar em confirmações (evita caminhos enormes). */
-export const shortLocal = (root: string, path: string): string => {
-  const rel = relative(root, path)
-  return rel && !rel.startsWith('..') ? rel.split(sep).join('/') : path
-}

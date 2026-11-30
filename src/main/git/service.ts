@@ -23,6 +23,7 @@ import { gitExecutable } from './detector'
 import { withRepoLock } from './lock'
 import { BRANCH_FORMAT, LOG_FORMAT, parseBranches, parseLog, parseRemotes, parseStashes, parseStatus, parseTags } from './parse'
 import { GitError, runGit, type RunOptions } from './run'
+import { repoGuardArgs } from './trust'
 
 /** Fornece variáveis de ambiente de autenticação para um remote (ex.: GitHub conectado). */
 export type RemoteCredentials = (remoteUrl: string) => Promise<Record<string, string> | null>
@@ -31,9 +32,13 @@ export const setRemoteCredentials = (provider: RemoteCredentials | null): void =
   remoteCredentials = provider
 }
 
+/** Comandos que não executam ganchos, filtros nem transporte: não precisam da decisão de confiança. */
+const UNGUARDED = new Set(['rev-parse', 'config', 'init', 'clone', 'version'])
+
 async function git(repo: string | undefined, args: string[], options: RunOptions = {}): Promise<string> {
   const exe = await gitExecutable()
-  const { stdout } = await runGit(exe, args, { cwd: repo, ...options })
+  const guard = repo && !UNGUARDED.has(args[0]!) ? await repoGuardArgs(exe, repo) : []
+  const { stdout } = await runGit(exe, [...guard, ...args], { cwd: repo, ...options })
   return stdout
 }
 
@@ -159,7 +164,7 @@ export async function diff(repo: string, input: { file?: string; refA?: string; 
   // Arquivo novo ainda não rastreado: mostra o conteúdo inteiro como adição.
   if (!out && input.file && !input.staged && !input.refA) {
     const change = (await status(repo)).changes.find((c) => c.path === input.file)
-    if (change?.untracked) out = (await runGit(await gitExecutable(), ['diff', '--no-index', '--', process.platform === 'win32' ? 'NUL' : '/dev/null', input.file], { cwd: repo, okCodes: [1] })).stdout
+    if (change?.untracked) out = (await runGit(await gitExecutable(), ['diff', '--no-index', '--no-ext-diff', '--no-textconv', '--', process.platform === 'win32' ? 'NUL' : '/dev/null', input.file], { cwd: repo, okCodes: [1] })).stdout
   }
   return out.length > GIT_LIMITS.diffChars ? out.slice(0, GIT_LIMITS.diffChars) : out
 }

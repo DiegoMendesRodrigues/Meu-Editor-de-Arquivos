@@ -243,4 +243,43 @@ describe.runIf(hasGit)('Git do sistema', async () => {
       rmSync(outside, { recursive: true, force: true })
     }
   })
+
+  it('repositório com gancho: sem confiança o gancho não roda; confiando, roda e a escolha fica gravada', async () => {
+    const trust = await import('./trust')
+    const repo = mkdtempSync(join(tmpdir(), 'mea-git-trust-'))
+    const asked: string[][] = []
+    let answer = false
+    trust.setTrustPrompt(async (_root, f) => {
+      asked.push([...f.hooks, ...f.keys])
+      return answer
+    })
+    try {
+      await git.init(repo, 'main')
+      await identity(repo)
+      await git.setConfig(repo, 'local', 'core.autocrlf', 'false')
+      const marker = join(repo, 'hook-ran.txt').replace(/\\/g, '/')
+      writeFileSync(join(repo, '.git', 'hooks', 'pre-commit'), `#!/bin/sh\necho x > "${marker}"\n`, { mode: 0o755 })
+      writeFileSync(join(repo, 'a.txt'), 'a\n')
+      trust.resetTrustCache()
+      await git.stage(repo, ['a.txt'])
+      await git.commit(repo, 'sem gancho')
+      expect(asked).toEqual([['pre-commit']])
+      expect(existsSync(marker)).toBe(false)
+
+      answer = true
+      trust.resetTrustCache()
+      writeFileSync(join(repo, 'a.txt'), 'b\n')
+      await git.stage(repo, ['a.txt'])
+      await git.commit(repo, 'com gancho')
+      expect(asked).toHaveLength(2)
+      expect(existsSync(marker)).toBe(true)
+      // Já confiável (mesma impressão digital): não pergunta de novo.
+      trust.resetTrustCache()
+      await git.status(repo)
+      expect(asked).toHaveLength(2)
+    } finally {
+      trust.setTrustPrompt(null)
+      rmSync(repo, { recursive: true, force: true })
+    }
+  })
 })

@@ -162,7 +162,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.macroRecord', group: 'menu.tools', label: label('sc.macroRecord'), keys: ['Ctrl+Shift+R'], run: cmd.toggleMacroRecording },
   { id: 'tools.macroRunLast', group: 'menu.tools', label: label('menu.tools.macroRunLast'), keys: ['Ctrl+Shift+M'], run: cmd.playLastMacro },
   { id: 'tools.macros', group: 'menu.tools', label: plain('menu.tools.macros'), run: cmd.openMacros },
-  { id: 'tools.terminal', group: 'menu.tools', label: label('menu.tools.openTerminal'), keys: ['Ctrl+`'], run: cmd.openTerminal },
+  { id: 'tools.terminal', group: 'menu.tools', label: label('menu.tools.openTerminal'), keys: ['Ctrl+Shift+Y'], run: cmd.openTerminal },
   ...REMOTE_COMMANDS.map((c) => ({ id: c.id, group: (c.id === 'tools.sshConsole' ? 'menu.tools' : 'menu.tools.sshConsole') as MessageKey, label: plain(c.label), keys: c.keys, run: c.run })),
   { id: 'tools.ai', group: 'menu.tools', label: label('menu.tools.ai'), keys: ['Ctrl+Shift+I'], run: cmd.toggleAssistant },
   { id: 'api.send', group: 'menu.tools', label: label('apiRun.send'), run: () => runRequestAction('send') },
@@ -207,6 +207,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   // Fica em Preferências (logo abaixo de Configurações de estilos); o id continua o mesmo para guardar as trocas do usuário.
   { id: 'view.toggleTheme', group: 'menu.preferences', label: label('menu.view.toggleTheme'), run: cmd.toggleTheme },
   { id: 'prefs.keymap', group: 'menu.preferences', label: plain('menu.prefs.keymap'), run: cmd.openKeymap },
+  { id: 'prefs.installLanguage', group: 'menu.preferences', label: plain('menu.prefs.installLanguage'), run: cmd.openLanguages },
   { id: 'prefs.account', group: 'menu.preferences', label: plain('menu.prefs.signIn'), run: cmd.openAccount },
   { id: 'prefs.manageSubscription', group: 'menu.preferences', label: plain('menu.account.manage'), run: cmd.manageSubscription },
   { id: 'help.manual', group: 'menu.help', label: label('menu.help.manual'), run: cmd.openManual },

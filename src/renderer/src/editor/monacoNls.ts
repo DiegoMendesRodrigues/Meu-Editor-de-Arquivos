@@ -4,13 +4,39 @@
  * O Monaco lê as traduções uma única vez, ao carregar; por isso elas são escolhidas antes de ele ser
  * importado. Se o idioma mudar com o app aberto, os textos internos acompanham na próxima abertura.
  */
-import type { Locale } from '@shared/i18n'
+import { isLocale, packInfo, type Locale, type UiLocale } from '@shared/i18n'
+import { MONACO_LANGUAGES, type MonacoLanguageCode } from '@shared/languagePack'
 
-type MonacoLanguage = 'de' | 'es' | 'fr' | 'pt-br' | null
+type MonacoLanguage = MonacoLanguageCode | null
 
-/** Tradução do Monaco que corresponde a cada idioma do app (inglês é o texto original). */
-const forLocale = (locale: Locale): MonacoLanguage =>
-  locale === 'pt-BR' || locale === 'pt-PT' ? 'pt-br' : locale === 'en' ? null : locale
+const forBuiltin = (locale: Locale): MonacoLanguage => (locale === 'pt-BR' || locale === 'pt-PT' ? 'pt-br' : locale === 'en' ? null : locale)
+
+/**
+ * Tradução do Monaco que corresponde ao idioma do app (inglês é o texto original). Pacote de idioma: a indicada
+ * no manifest (`monaco`) ou a do idioma base dele.
+ */
+const forLocale = (locale: UiLocale): MonacoLanguage => {
+  if (isLocale(locale)) return forBuiltin(locale)
+  const pack = packInfo(locale)
+  if (pack?.monaco && (MONACO_LANGUAGES as readonly string[]).includes(pack.monaco)) return pack.monaco as MonacoLanguageCode
+  return forBuiltin(pack?.baseLocale ?? 'en')
+}
+
+/** Traduções do Monaco (um pedaço do bundle cada, carregado só quando usado). O pt-br vem vazio: ver abaixo. */
+const BUNDLES: Record<Exclude<MonacoLanguageCode, 'pt-br'>, () => Promise<unknown>> = {
+  cs: () => import('monaco-editor/nls/lang/cs'),
+  de: () => import('monaco-editor/nls/lang/de'),
+  es: () => import('monaco-editor/nls/lang/es'),
+  fr: () => import('monaco-editor/nls/lang/fr'),
+  it: () => import('monaco-editor/nls/lang/it'),
+  ja: () => import('monaco-editor/nls/lang/ja'),
+  ko: () => import('monaco-editor/nls/lang/ko'),
+  pl: () => import('monaco-editor/nls/lang/pl'),
+  ru: () => import('monaco-editor/nls/lang/ru'),
+  tr: () => import('monaco-editor/nls/lang/tr'),
+  'zh-cn': () => import('monaco-editor/nls/lang/zh-cn'),
+  'zh-tw': () => import('monaco-editor/nls/lang/zh-tw')
+}
 
 let loaded: MonacoLanguage = null
 
@@ -34,26 +60,17 @@ export const PT_MESSAGES: Record<number, string> = {
 }
 
 /** Carrega as traduções do Monaco; precisa rodar antes da primeira importação do 'monaco-editor'. */
-export async function loadMonacoNls(locale: Locale): Promise<void> {
+export async function loadMonacoNls(locale: UiLocale): Promise<void> {
   const lang = forLocale(locale)
-  switch (lang) {
-    case 'de':
-      await import('monaco-editor/nls/lang/de')
-      break
-    case 'es':
-      await import('monaco-editor/nls/lang/es')
-      break
-    case 'fr':
-      await import('monaco-editor/nls/lang/fr')
-      break
-    case 'pt-br':
-      // O pacote pt-br do Monaco vem vazio: os textos da janela de correções e do balão de erro
-      // são fornecidos aqui (índices das mensagens do monaco-editor 0.57; os demais ficam em inglês).
-      ;(globalThis as { _VSCODE_NLS_MESSAGES?: (string | null)[] })._VSCODE_NLS_MESSAGES = Object.assign([], PT_MESSAGES)
-      break
+  if (lang === 'pt-br') {
+    // O pacote pt-br do Monaco vem vazio: os textos da janela de correções e do balão de erro
+    // são fornecidos aqui (índices das mensagens do monaco-editor 0.57; os demais ficam em inglês).
+    ;(globalThis as { _VSCODE_NLS_MESSAGES?: (string | null)[] })._VSCODE_NLS_MESSAGES = Object.assign([], PT_MESSAGES)
+  } else if (lang) {
+    await BUNDLES[lang]()
   }
   loaded = lang
 }
 
 /** Os textos internos já carregados estão no idioma atual do app? */
-export const monacoSpeaks = (locale: Locale): boolean => forLocale(locale) === loaded
+export const monacoSpeaks = (locale: UiLocale): boolean => forLocale(locale) === loaded

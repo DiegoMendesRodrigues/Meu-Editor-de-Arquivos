@@ -5,6 +5,7 @@ import { Group, Panel, Separator } from 'react-resizable-panels'
 import { MenuBar } from '@/components/MenuBar'
 import { TopBar } from '@/commandBar/TopBar'
 import { CustomizeBarDialog } from '@/commandBar/CustomizeBarDialog'
+import { LanguagesDialog } from '@/languages/LanguagesDialog'
 import { Sidebar } from '@/components/Sidebar'
 import { TabBar } from '@/components/TabBar'
 import { EditorPane } from '@/components/EditorPane'
@@ -172,6 +173,7 @@ export function App() {
       {dialog === 'styles' && <StylesDialog />}
       {dialog === 'keymap' && <KeymapDialog />}
       {dialog === 'customizeBar' && <CustomizeBarDialog />}
+      {dialog === 'languages' && <LanguagesDialog />}
       <ApiDialogs />
       <GitDialogs />
       <GitHubDialogs />

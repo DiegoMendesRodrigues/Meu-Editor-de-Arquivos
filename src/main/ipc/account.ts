@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { baseLocale } from '@shared/i18n'
 import { readFile, writeFile } from 'node:fs/promises'
 import { renameWithRetry } from '../fsRetry'
 import { join } from 'node:path'
@@ -223,9 +224,10 @@ async function startSession(res: { token: string; user: AccountUser }): Promise<
  * Informa ao servidor o idioma do aplicativo (os e-mails da API seguem esse idioma). Ao entrar, na abertura e a
  * cada troca de idioma; sem esperar e sem erro na interface (servidores antigos não têm a rota).
  */
+// Pacote de idioma: o servidor só conhece os seis embutidos; vai o idioma base do pacote.
 export function reportAccountLocale(): void {
   if (!isCloudSignedIn()) return
-  void api('PUT', '/v1/me/locale', { auth: true, body: { locale: currentLocale() } }).catch(() => undefined)
+  void api('PUT', '/v1/me/locale', { auth: true, body: { locale: baseLocale(currentLocale()) } }).catch(() => undefined)
 }
 
 const toMeta = (f: CloudFileMeta): CloudFileMeta => ({ id: f.id, path: f.path, version: f.version, size: f.size, updatedAt: f.updatedAt })

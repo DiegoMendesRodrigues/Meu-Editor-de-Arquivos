@@ -1,12 +1,12 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest, type FastifyServerOptions } from 'fastify'
 import { isIP } from 'node:net'
-import { timingSafeEqual } from 'node:crypto'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { z } from 'zod'
 import { applyStripeEvent, verifyStripeSignature } from './billing.js'
 import { APP_LOCALES, type Store, type Subscription, type User } from './db/store.js'
 import { DEFAULT_SITE_URL, EXPIRY_NOTICE_MS, daysLeft, sendPlanExpiryEmails } from './expiry.js'
-import { hashPassword, hashToken, newToken, verifyPassword } from './security.js'
+import { hashPassword, hashToken, newToken, ScryptBusyError, verifyPassword } from './security.js'
 
 export interface Mailer {
   /** Envia o e-mail de redefinição de senha. Em produção, ligue a um serviço de e-mail real. */
@@ -64,14 +64,17 @@ const cloudPathSchema = z
     (p) =>
       !p.startsWith('/') &&
       !p.includes('\\') &&
+      // Sem controle (C0, DEL, C1) nem caracteres invisíveis/de direção que disfarçam nomes (U+200B–U+200F, U+202A–U+202E, U+2066–U+2069, U+FEFF).
       // eslint-disable-next-line no-control-regex
-      !/[\u0000-\u001f]/.test(p) &&
+      !/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(p) &&
       // Sem espaços nas pontas dos nomes: o banco ignora espaços finais ao comparar e trataria nomes diferentes como iguais.
-      p.split('/').every((seg) => seg !== '' && seg !== '.' && seg !== '..' && seg.trim() === seg),
+      // Sem ponto no fim: o Windows descarta e o nome viraria outro ao gravar no disco.
+      p.split('/').every((seg) => seg !== '' && seg !== '.' && seg !== '..' && seg.trim() === seg && !seg.endsWith('.')),
     'Caminho inválido.'
   )
-  // Mesma forma Unicode (NFC) para o mesmo nome digitado em sistemas diferentes.
+  // Mesma forma Unicode (NFC) para o mesmo nome digitado em sistemas diferentes; o limite vale depois (a coluna tem 512).
   .transform((p) => p.normalize('NFC'))
+  .refine((p) => p.length <= 512, 'Caminho inválido.')
 
 const registerSchema = z.object({ email: emailSchema, name: nameSchema, password: passwordSchema })
 const loginSchema = z.object({ email: emailSchema, password: z.string().min(1).max(200) })
@@ -125,9 +128,9 @@ const publicSubscription = (s: Subscription) => ({
 
 /** Comparação de textos em tempo constante (chave do site). */
 const sameSecret = (a: string, b: string): boolean => {
-  const x = Buffer.from(a, 'utf8')
-  const y = Buffer.from(b, 'utf8')
-  return x.length === y.length && timingSafeEqual(x, y)
+  // Compara os SHA-256 (mesmo tamanho sempre): nem o conteúdo nem o comprimento da chave vazam pelo tempo.
+  const digest = (s: string): Buffer => createHash('sha256').update(s, 'utf8').digest()
+  return timingSafeEqual(digest(a), digest(b))
 }
 
 const fileMeta = (f: { id: string; path: string; encoding: string; version: number; size: number; updatedAt: Date }) => ({
@@ -182,6 +185,7 @@ export function buildApp(opts: AppOptions): FastifyInstance {
   // Padrão de erro: { error: { code, message } }, sem detalhes internos.
   app.setErrorHandler((err, req, reply) => {
     if (err instanceof HttpError) return reply.status(err.status).send({ error: { code: err.code, message: err.message } })
+    if (err instanceof ScryptBusyError) return reply.status(429).send({ error: { code: 'too_many_attempts', message: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' } })
     if (err instanceof z.ZodError) {
       return reply.status(400).send({ error: { code: 'invalid_request', message: err.issues[0]?.message ?? 'Dados inválidos.' } })
     }
@@ -214,7 +218,21 @@ export function buildApp(opts: AppOptions): FastifyInstance {
   const resetRequests = new Map<string, { count: number; resetAt: number }>()
   const siteRequests = new Map<string, { count: number; resetAt: number }>()
   const manageLinks = new Map<string, { count: number; resetAt: number }>()
-  const blocked = (key: string, email: string): boolean => over(failures, key, maxAttempts) || over(emailFailures, email, maxAttempts * 4)
+  // Falhas de chave do site (X-Site-Key errada) por IP real: segura tentativas de adivinhar a chave.
+  const siteKeyFailures = new Map<string, { count: number; resetAt: number }>()
+  // IPs que já entraram em cada conta (30 dias): o limite por e-mail não os bloqueia. Sem isso, qualquer um
+  // trancaria a conta de outra pessoa errando a senha de propósito.
+  const knownIps = new Map<string, Map<string, number>>()
+  const KNOWN_IP_MS = 30 * 24 * 60 * 60 * 1000
+  const isKnownIp = (email: string, ip: string): boolean => (knownIps.get(email)?.get(ip) ?? 0) > Date.now()
+  const rememberIp = (email: string, ip: string): void => {
+    const ips = knownIps.get(email) ?? new Map<string, number>()
+    ips.set(ip, Date.now() + KNOWN_IP_MS)
+    if (ips.size > 20) ips.delete(ips.keys().next().value!)
+    knownIps.set(email, ips)
+  }
+  const blocked = (key: string, email: string, ip: string): boolean =>
+    over(failures, key, maxAttempts) || (over(emailFailures, email, maxAttempts * 4) && !isKnownIp(email, ip))
   const fail = (key: string, email: string): void => {
     count(failures, key)
     count(emailFailures, email)
@@ -231,7 +249,12 @@ export function buildApp(opts: AppOptions): FastifyInstance {
   // Limpa os contadores vencidos (sem isso, a memória cresceria com cada IP/e-mail novo).
   const prune = setInterval(() => {
     const now = Date.now()
-    for (const map of [failures, authRequests, emailFailures, resetRequests, siteRequests, manageLinks]) for (const [key, f] of map) if (f.resetAt < now) map.delete(key)
+    for (const map of [failures, authRequests, emailFailures, resetRequests, siteRequests, manageLinks, siteKeyFailures]) for (const [key, f] of map) if (f.resetAt < now) map.delete(key)
+    for (const [email, ips] of knownIps) {
+      for (const [ip, until] of ips) if (until < now) ips.delete(ip)
+      if (ips.size === 0) knownIps.delete(email)
+    }
+    for (const [id, at] of stripeEvents) if (now - at > 24 * 60 * 60 * 1000) stripeEvents.delete(id)
     for (const [id, at] of lastTouch) if (now - at > 60_000) lastTouch.delete(id)
   }, 60_000)
   prune.unref()
@@ -280,6 +303,8 @@ export function buildApp(opts: AppOptions): FastifyInstance {
 
   /** Registra o último acesso (no máximo uma vez por minuto por usuário). Uma falha não pode derrubar a requisição. */
   const lastTouch = new Map<string, number>()
+  /** Eventos do Stripe já aplicados (id → quando), por 24 h. */
+  const stripeEvents = new Map<string, number>()
   async function touchAccess(userId: string, req: FastifyRequest): Promise<void> {
     const now = Date.now()
     if (now - (lastTouch.get(userId) ?? 0) < 60_000) return
@@ -329,7 +354,7 @@ export function buildApp(opts: AppOptions): FastifyInstance {
     const body = loginSchema.parse(req.body)
     const key = attemptKey(req, body.email)
     const email = body.email.toLowerCase()
-    if (blocked(key, email)) throw tooMany()
+    if (blocked(key, email, req.ip)) throw tooMany()
     // A tentativa conta antes da verificação (que é lenta): pedidos em paralelo não passam do limite.
     fail(key, email)
     const user = await store.findUserByEmail(body.email)
@@ -338,6 +363,7 @@ export function buildApp(opts: AppOptions): FastifyInstance {
     failures.delete(key)
     const byEmail = emailFailures.get(email)
     if (byEmail && byEmail.count > 0) byEmail.count--
+    rememberIp(email, req.ip)
     await touchAccess(user.id, req)
     return { token: await issueSession(user.id), user: publicUser(user) }
   })
@@ -354,12 +380,17 @@ export function buildApp(opts: AppOptions): FastifyInstance {
     // No máximo 3 e-mails por conta a cada janela, de qualquer IP (a resposta continua a mesma).
     const limited = over(resetRequests, email, 3)
     count(resetRequests, email)
-    const user = limited ? null : await store.findUserByEmail(body.email)
-    if (user) {
-      const token = newToken()
-      await store.createReset(user.id, hashToken(token), new Date(Date.now() + resetMs))
-      // Sem esperar o envio: o tempo de resposta não revela se a conta existe.
-      void mailer.sendPasswordReset(user.email, token).catch((err) => req.log.error({ err }, 'Falha ao enviar o e-mail de redefinição'))
+    // Consulta, gravação e envio depois da resposta: o tempo de resposta não revela se a conta existe.
+    if (!limited) {
+      setImmediate(() => {
+        void (async () => {
+          const user = await store.findUserByEmail(body.email)
+          if (!user) return
+          const token = newToken()
+          await store.createReset(user.id, hashToken(token), new Date(Date.now() + resetMs))
+          await mailer.sendPasswordReset(user.email, token)
+        })().catch((err) => req.log.error({ err }, 'Falha ao preparar o e-mail de redefinição'))
+      })
     }
     return reply.status(202).send({ ok: true })
   })
@@ -591,8 +622,13 @@ export function buildApp(opts: AppOptions): FastifyInstance {
   // limite de tentativas valer por visitante (todas as chamadas saem do mesmo servidor).
   const siteAuth = async (req: FastifyRequest): Promise<void> => {
     if (!opts.siteKey) throw new HttpError(503, 'site_signup_disabled', 'Cadastro pelo site indisponível.')
+    // IP real da conexão (não o X-Client-IP, que só vale depois da chave conferida).
+    if (over(siteKeyFailures, req.ip, 10)) throw tooMany()
     const key = req.headers['x-site-key']
-    if (typeof key !== 'string' || !sameSecret(key, opts.siteKey)) throw new HttpError(401, 'unauthorized', 'Não autorizado.')
+    if (typeof key !== 'string' || !sameSecret(key, opts.siteKey)) {
+      count(siteKeyFailures, req.ip)
+      throw new HttpError(401, 'unauthorized', 'Não autorizado.')
+    }
   }
   const visitorIp = (req: FastifyRequest): string => {
     const ip = req.headers['x-client-ip']
@@ -616,7 +652,7 @@ export function buildApp(opts: AppOptions): FastifyInstance {
     if (user) {
       // Conta existente: só com a senha dela (mesmos limites do login).
       const key = `${visitorIp(req)}|${body.email}`
-      if (blocked(key, body.email)) throw tooMany()
+      if (blocked(key, body.email.toLowerCase(), visitorIp(req))) throw tooMany()
       if (!(await verifyPassword(body.password, user.passwordHash))) {
         fail(key, body.email)
         throw new HttpError(401, 'invalid_credentials', 'Este e-mail já tem uma conta e a senha não confere.')
@@ -748,7 +784,14 @@ export function buildApp(opts: AppOptions): FastifyInstance {
       }
       const e = event && typeof event === 'object' ? (event as Record<string, unknown>) : {}
       req.log.info(`Stripe webhook recebido: ${String(e.type ?? '?')} (livemode ${String(e.livemode ?? '?')})`)
+      // Um evento assinado reenviado (repetição dentro da tolerância de 5 min) não é aplicado de novo.
+      const eventId = typeof e.id === 'string' ? e.id : null
+      if (eventId && stripeEvents.has(eventId)) return reply.status(200).send({ received: true, duplicate: true })
       await applyStripeEvent(store, event, req.log)
+      if (eventId) {
+        stripeEvents.set(eventId, Date.now())
+        if (stripeEvents.size > 10_000) stripeEvents.delete(stripeEvents.keys().next().value!)
+      }
       return reply.status(200).send({ received: true })
     })
   })

@@ -62,6 +62,8 @@ function trustProxyFromEnv(value: string | undefined): boolean | number | string
   return value.split(',').map((s) => s.trim()).filter(Boolean)
 }
 
+if (process.env.TRUST_PROXY === 'true')
+  console.warn('TRUST_PROXY=true confia em todo X-Forwarded-For: use só se o proxy substituir esse cabeçalho. Prefira o número de proxies (ex.: TRUST_PROXY=1).')
 if (production && !databaseUrl) throw new Error('Em produção, defina DATABASE_URL.')
 const smtp = smtpConfigFromEnv(process.env)
 if (production && !smtp) throw new Error('Em produção, configure o SMTP (SMTP_HOST, SMTP_USER, SMTP_PASS).')
