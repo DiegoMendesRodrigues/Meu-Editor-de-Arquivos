@@ -4,6 +4,7 @@ import { toolsEn } from './tools/en'
 import { barEn } from './bar/en'
 import { largeEn } from './large/en'
 import { htmlPreviewEn } from './htmlPreview/en'
+import { remoteEn } from './remote/en'
 import type { Messages } from './pt-BR'
 
 export const en: Messages = {
@@ -2123,5 +2124,6 @@ export const en: Messages = {
   ...toolsEn,
   ...barEn,
   ...largeEn,
-  ...htmlPreviewEn
+  ...htmlPreviewEn,
+  ...remoteEn
 }

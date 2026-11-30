@@ -214,6 +214,19 @@ Dans **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), un terminal s
 - Tant que le curseur est dans le terminal, les touches lui sont envoyées (Ctrl+W, Ctrl+R…) au lieu des raccourcis de l’application.
 - Les terminaux ne reviennent pas à la prochaine ouverture de l’application.
 
+### Console SSH/Telnet
+
+Dans **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), une console s'ouvre sous le document pour travailler sur des serveurs distants en SSH. Cliquez sur **{{remote.newConnection}}**, indiquez le nom, le serveur, le port et l'utilisateur et choisissez l'authentification : mot de passe, clé privée (choisie sur l'ordinateur, avec ou sans phrase secrète) ou agent SSH. Il est aussi possible de passer par un proxy HTTP, SOCKS4 ou SOCKS5.
+
+![Console SSH avec une session ouverte sous le document](img/s45-ssh-console.png)
+
+- À la première connexion à un serveur, l'application affiche l'empreinte de sa clé et demande si vous lui faites confiance ; si la clé change ensuite, la connexion est bloquée (ce peut être une attaque). Pour accepter volontairement une nouvelle clé, oubliez l'ancienne identité dans **{{menu.remote.settings}}**.
+- Sans mot de passe enregistré, il est demandé à la connexion. Cochez l'option de mémorisation pour le garder dans le coffre protégé du système ; sinon, il reste seulement en mémoire jusqu'à la fermeture de l'application.
+- **{{remote.newSession}}** ouvre une autre session dans son propre onglet ; **{{menu.remote.reconnect}}** rouvre une session interrompue. Coller plusieurs lignes demande une confirmation avant l'envoi.
+- **{{menu.remote.toggleLog}}** enregistre dans un fichier local ce qui s'affiche à l'écran (il peut contenir des données sensibles, d'où un avertissement la première fois). Le dossier et la durée de conservation sont dans les paramètres de la console.
+- **{{menu.remote.sftp}}** crée (ou réutilise) une connexion SFTP dans Transferts avec les mêmes informations et ouvre le gestionnaire de fichiers du serveur. Les fichiers ouverts par elle sont envoyés au serveur à l'enregistrement (Ctrl+S), après avoir vérifié s'ils y ont changé.
+- Telnet, non chiffré, est désactivé par défaut. Pour du matériel ancien, activez-le dans **{{menu.remote.settings}}** (une confirmation est demandée) ; le mot de passe d'une connexion Telnet n'est jamais enregistré.
+
 ### Correcteur orthographique
 
 ![Mot souligné et suggestions de correction](img/s11a-spelling.png)

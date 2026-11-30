@@ -68,6 +68,8 @@ export interface TransferConnectionProfile {
   tlsPinnedFingerprint?: string
   /** SFTP: chave do servidor aceita pelo usuário (formato OpenSSH, "SHA256:..."). Só o Main grava. */
   sshHostKeyFingerprint?: string
+  /** Ctrl+S num arquivo aberto desta conexão também envia ao servidor (com a mesma verificação de conflito). */
+  publishOnSave?: boolean
   createdAt: number
   updatedAt: number
   lastUsedAt?: number
@@ -225,6 +227,7 @@ export interface TransferProfileInput {
   timeoutMs: number
   maxConcurrentTransfers: number
   tlsMode?: TransferTlsMode
+  publishOnSave?: boolean
 }
 
 export interface TransferCredentialsInput {
@@ -366,7 +369,8 @@ export const profileInputSchema = z
     localDirectory: localPathSchema.optional(),
     timeoutMs: z.number().int().min(1000).max(TRANSFER_LIMITS.timeoutMs),
     maxConcurrentTransfers: z.number().int().min(1).max(TRANSFER_LIMITS.maxConcurrentPerConnection),
-    tlsMode: z.enum(['explicit', 'implicit']).optional()
+    tlsMode: z.enum(['explicit', 'implicit']).optional(),
+    publishOnSave: z.boolean().optional()
   })
   .strict()
   .superRefine((p, ctx) => {

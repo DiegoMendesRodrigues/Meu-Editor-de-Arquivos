@@ -37,6 +37,9 @@ import { useAccount } from '@/store/account'
 import { useLibrary } from '@/store/library'
 import { useApplyTheme } from '@/theme'
 import { TerminalPanel } from '@/terminal/TerminalPanel'
+import { RemoteConsolePanel } from '@/remote/RemoteConsolePanel'
+import { RemoteDialogs } from '@/remote/RemoteDialogs'
+import { useRemote } from '@/remote/store'
 import { useTerminals } from '@/store/terminals'
 import { ApiDialogs } from '@/api/ApiDialogs'
 import { AssistantPanel } from '@/ai/AssistantPanel'
@@ -72,6 +75,7 @@ export function App() {
   const fullScreen = useView((s) => s.fullScreen)
   const toolbarVisible = useView((s) => s.toolbarVisible)
   const hasTerminals = useTerminals((s) => s.tabs.length > 0)
+  const remoteOpen = useRemote((s) => s.panelOpen)
   const assistantOpen = useAi((s) => s.open)
   const dialog = useDialogs((s) => s.open)
   const statusBarHidden = usePrefs((s) => s.prefs.statusBarHidden)
@@ -171,6 +175,7 @@ export function App() {
       <GitDialogs />
       <GitHubDialogs />
       <TransferDialogs />
+      <RemoteDialogs />
     </>
   )
 
@@ -220,6 +225,15 @@ export function App() {
                 <Separator className={`h-px ${separatorClass}`} />
                 <Panel id="terminal" defaultSize={240} minSize={100}>
                   <TerminalPanel />
+                </Panel>
+              </>
+            )}
+            {/* Console SSH/Telnet (Ferramentas → Abrir o console SSH/Telnet). */}
+            {remoteOpen && !fullScreen && (
+              <>
+                <Separator className={`h-px ${separatorClass}`} />
+                <Panel id="remote-console-pane" defaultSize={260} minSize={100}>
+                  <RemoteConsolePanel />
                 </Panel>
               </>
             )}

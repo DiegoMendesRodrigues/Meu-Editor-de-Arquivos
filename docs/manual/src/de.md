@@ -214,6 +214,19 @@ Unter **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`) öffnet sich 
 - Solange der Cursor im Terminal steht, gehen die Tasten an das Terminal (Ctrl+W, Ctrl+R …) statt an die Tastenkürzel der Anwendung.
 - Terminals werden beim nächsten Start der Anwendung nicht wiederhergestellt.
 
+### SSH/Telnet-Konsole
+
+Unter **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`) öffnet sich unter dem Dokument eine Konsole, um per SSH auf entfernten Servern zu arbeiten. Klicken Sie auf **{{remote.newConnection}}**, geben Sie Name, Server, Port und Benutzer ein und wählen Sie die Anmeldung: Passwort, privater Schlüssel (auf dem Computer ausgewählt, mit oder ohne Passphrase) oder SSH-Agent. Auch ein HTTP-, SOCKS4- oder SOCKS5-Proxy ist möglich.
+
+![SSH-Konsole mit einer offenen Sitzung unter dem Dokument](img/s45-ssh-console.png)
+
+- Bei der ersten Verbindung zu einem Server zeigt die Anwendung den Fingerabdruck seines Schlüssels und fragt, ob Sie ihm vertrauen; ändert sich der Schlüssel später, wird die Verbindung blockiert (es könnte ein Angriff sein). Um absichtlich einen neuen Schlüssel anzunehmen, vergessen Sie die alte Identität unter **{{menu.remote.settings}}**.
+- Ohne gespeichertes Passwort wird es beim Verbinden abgefragt. Aktivieren Sie die Merken-Option, um es im geschützten Tresor des Systems zu speichern; sonst bleibt es nur im Speicher, bis die Anwendung geschlossen wird.
+- **{{remote.newSession}}** öffnet eine weitere Sitzung in einem eigenen Tab; **{{menu.remote.reconnect}}** öffnet eine abgebrochene Sitzung erneut. Das Einfügen mehrerer Zeilen erfordert vor dem Senden eine Bestätigung.
+- **{{menu.remote.toggleLog}}** schreibt, was auf dem Bildschirm erscheint, in eine lokale Datei (sie kann sensible Daten enthalten, daher gibt es beim ersten Mal einen Hinweis). Ordner und Aufbewahrung stehen in den Konsoleneinstellungen.
+- **{{menu.remote.sftp}}** legt in Übertragungen eine SFTP-Verbindung mit denselben Daten an (oder verwendet sie wieder) und öffnet die Dateiverwaltung des Servers. Darüber geöffnete Dateien werden beim Speichern (Strg+S) an den Server gesendet, nachdem geprüft wurde, ob sie dort geändert wurden.
+- Telnet ist unverschlüsselt und standardmäßig ausgeschaltet. Für ältere Geräte schalten Sie es unter **{{menu.remote.settings}}** ein (mit Bestätigung); das Passwort einer Telnet-Verbindung wird nie gespeichert.
+
 ### Rechtschreibprüfung
 
 ![Unterstrichenes Wort und Korrekturvorschläge](img/s11a-spelling.png)

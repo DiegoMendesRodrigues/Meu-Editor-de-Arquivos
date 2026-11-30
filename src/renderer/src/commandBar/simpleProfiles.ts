@@ -12,7 +12,7 @@ const S = SEPARATOR
 export const SIMPLE_CORE: readonly string[] = ['new', 'file.open', 'file.save', 'file.saveAll', S, 'edit.undo', 'edit.redo', S, 'search.find', 'search.replace']
 
 export const SIMPLE_PROFILES: Record<DocKind, readonly string[]> = {
-  none: ['file.openFolder', 'file.openCloud', 'recent', S, 'tools.apiClient', 'tools.terminal', 'tools.ai', S, 'tools.compare'],
+  none: ['file.openFolder', 'file.openCloud', 'recent', S, 'tools.apiClient', 'tools.terminal', 'tools.sshConsole', 'tools.ai', S, 'tools.compare'],
   markdown: [
     'md.heading', 'md.bulletList', 'md.numberedList', 'md.outdent', 'md.indent', S,
     'md.bold', 'md.italic', 'md.strike', 'md.link', 'md.table', 'md.clearFormat', S,

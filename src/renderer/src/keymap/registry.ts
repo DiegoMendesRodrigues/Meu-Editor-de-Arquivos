@@ -17,6 +17,7 @@ import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { TOOL_COMMANDS } from '@/docTools/commands'
 import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
+import { REMOTE_COMMANDS } from '@/remote/commands'
 import { runRequestAction } from '@/api/requestActions'
 
 type Translate = (key: MessageKey, params?: Params) => string
@@ -161,6 +162,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.macroRunLast', group: 'menu.tools', label: label('menu.tools.macroRunLast'), keys: ['Ctrl+Shift+M'], run: cmd.playLastMacro },
   { id: 'tools.macros', group: 'menu.tools', label: plain('menu.tools.macros'), run: cmd.openMacros },
   { id: 'tools.terminal', group: 'menu.tools', label: label('menu.tools.openTerminal'), keys: ['Ctrl+`'], run: cmd.openTerminal },
+  ...REMOTE_COMMANDS.map((c) => ({ id: c.id, group: (c.id === 'tools.sshConsole' ? 'menu.tools' : 'menu.tools.sshConsole') as MessageKey, label: plain(c.label), keys: c.keys, run: c.run })),
   { id: 'tools.ai', group: 'menu.tools', label: label('menu.tools.ai'), keys: ['Ctrl+Shift+I'], run: cmd.toggleAssistant },
   { id: 'api.send', group: 'menu.tools', label: label('apiRun.send'), run: () => runRequestAction('send') },
   { id: 'api.cancel', group: 'menu.tools', label: label('apiRun.cancel'), run: () => runRequestAction('cancel') },

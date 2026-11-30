@@ -2,7 +2,8 @@
 /**
  * Servidor SFTP mínimo (ssh2), só para os testes. Escuta apenas em 127.0.0.1, guarda os arquivos numa pasta
  * real, aceita senha ou chave pública e gera a chave do servidor na hora (ou usa a informada, para simular
- * a troca de chave). Não oferece shell nem exec: só o subsistema SFTP.
+ * a troca de chave). Com `shell`, também oferece um shell de eco (console SSH): devolve o que recebe, avisa o
+ * tamanho da janela, `flood` envia muitos dados (contrapressão) e `exit` encerra. Sem exec.
  */
 import { createHash, generateKeyPairSync } from 'node:crypto'
 import { mkdir, open, readdir, rename, rm, rmdir, stat, type FileHandle } from 'node:fs/promises'
@@ -22,6 +23,12 @@ export interface SftpServerOptions {
   authorizedKey?: string
   /** Chave do servidor (PEM); sem ela, uma nova é gerada. */
   hostKey?: string
+  /** Oferece um shell de eco (testes do console SSH). */
+  shell?: boolean
+  /** Primeira linha do shell (padrão: "bem-vindo ao servidor de teste"). */
+  shellBanner?: string
+  /** Não escreve "[janela CxR]" ao redimensionar (capturas do manual). */
+  quietResize?: boolean
 }
 
 export interface RunningSftpServer {
@@ -81,6 +88,39 @@ export async function startSftpServer(options: SftpServerOptions): Promise<Runni
     client.on('ready', () => {
       client.on('session', (acceptSession) => {
         const session = acceptSession()
+        if (options.shell) {
+          session.on('pty', (accept) => accept?.())
+          let shellStream: { write(d: string | Buffer): boolean } | null = null
+          session.on('window-change', (accept, _reject, info) => {
+            accept?.()
+            if (!options.quietResize) shellStream?.write(`\r\n[janela ${info.cols}x${info.rows}]\r\n`)
+          })
+          session.on('shell', (accept) => {
+            const stream = accept()
+            shellStream = stream
+            stream.write(`${options.shellBanner ?? 'bem-vindo ao servidor de teste'}\r\n$ `)
+            let line = ''
+            stream.on('data', (data: Buffer) => {
+              const text = data.toString('utf8')
+              stream.write(text.replace(/\r/g, '\r\n'))
+              line += text
+              if (!/[\r\n]/.test(line)) return
+              const cmd = line.trim()
+              line = ''
+              if (cmd === 'exit') {
+                stream.exit(0)
+                stream.end()
+                return
+              }
+              if (cmd === 'flood') {
+                const block = `${'x'.repeat(1023)}\n`
+                for (let i = 0; i < 3 * 1024; i++) stream.write(block)
+                stream.write('fim-do-flood\r\n')
+              } else if (cmd) stream.write(`eco: ${cmd}\r\n`)
+              stream.write('$ ')
+            })
+          })
+        }
         session.on('sftp', (acceptSftp) => {
           const sftp = acceptSftp()
           const handles = new Map<number, { file?: FileHandle; dir?: { path: string; done: boolean } }>()

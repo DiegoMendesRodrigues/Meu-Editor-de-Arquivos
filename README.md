@@ -101,6 +101,7 @@ Building the Windows installer or portable version yourself is described in [INS
 ### Integrated terminal
 
 - Terminal below the document (PowerShell on Windows, the user's shell on Linux), opened in the home folder, with up to 10 terminals
+- SSH/Telnet console (Tools → Open the SSH/Telnet console, Ctrl+Shift+`): saved connections with password, private key or SSH agent, optional HTTP/SOCKS proxy, server key fingerprint confirmed on first use and blocked if it changes, several sessions in tabs, optional local session log, and "Open server SFTP" for editing remote files that are published on save. Telnet is off by default
 
 ### API client
 

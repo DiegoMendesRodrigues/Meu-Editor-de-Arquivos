@@ -101,6 +101,7 @@ Para gerar você mesmo o instalador ou a versão portátil do Windows, veja [INS
 ### Terminal integrado
 
 - Terminal abaixo do documento (PowerShell no Windows, o shell do usuário no Linux), aberto na pasta pessoal, com até 10 terminais
+- Console SSH/Telnet (Ferramentas → Abrir o console SSH/Telnet, Ctrl+Shift+`): conexões salvas com senha, chave privada ou agente SSH, proxy HTTP/SOCKS opcional, impressão digital da chave do servidor confirmada no primeiro uso e bloqueio se mudar, várias sessões em abas, registro local opcional e "Abrir SFTP do servidor" para editar arquivos remotos publicados ao salvar. Telnet vem desligado
 
 ### Cliente de API
 

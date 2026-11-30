@@ -11,6 +11,8 @@ import type { LargeFileApi } from '@shared/largeFile'
 import { LargeFileChannels } from '@shared/largeFileChannels'
 import type { HtmlPreviewApi } from '@shared/htmlPreview'
 import { HtmlPreviewChannels } from '@shared/htmlPreviewChannels'
+import type { RemoteApi, RemoteEvent } from '@shared/remote'
+import { RemoteChannels, RemoteEventChannels } from '@shared/remoteChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
@@ -60,9 +62,23 @@ const htmlPreview = Object.fromEntries(
   Object.entries(HtmlPreviewChannels).map(([name, channel]) => [name, (arg: unknown) => ipcRenderer.invoke(channel, arg)])
 ) as unknown as HtmlPreviewApi
 
+/** Console SSH/Telnet: um método por canal de chamada e a assinatura de eventos (saída e estado das sessões). */
+const remoteInvoke = Object.fromEntries(
+  Object.entries(RemoteChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
+) as unknown as Omit<RemoteApi, 'onEvent'>
+const remote: RemoteApi = {
+  ...remoteInvoke,
+  onEvent: (listener) => {
+    const handler = (_e: IpcRendererEvent, event: RemoteEvent): void => listener(event)
+    ipcRenderer.on(RemoteEventChannels.event, handler)
+    return () => void ipcRenderer.off(RemoteEventChannels.event, handler)
+  }
+}
+
 const api: EditorApi = {
   largeFile,
   htmlPreview,
+  remote,
   git,
   github,
   transfer,

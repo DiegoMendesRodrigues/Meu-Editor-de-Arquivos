@@ -183,24 +183,37 @@ async function currentWorkCopy(): Promise<{ doc: EditorDocument; copy: TransferW
   return { doc, copy }
 }
 
-/** Publicar no servidor: salva, confere se o arquivo remoto mudou e envia (com confirmação no Main). */
-export async function publishCurrent(force = false): Promise<void> {
-  const current = await currentWorkCopy()
-  if (!current) return
-  const path = await savedPath(current.doc)
-  if (!path) return
+/** Envia uma cópia de trabalho já salva: confere se o arquivo remoto mudou e envia (com confirmação no Main). */
+async function publishPath(path: string, name: string, copy: TransferWorkCopy, force: boolean, retry: () => Promise<void>): Promise<void> {
   const res = await window.api.transfer.publish(path, force)
   if (!res.ok) {
-    if (res.code === 'remoteChanged') return st().show('conflict', { conflict: { localPath: path, name: current.doc.name } })
-    if (res.code === 'credentialsMissing') return st().show('credentials', { credentialsFor: current.copy.connectionId, credentialsRetry: () => publishCurrent(force) })
+    if (res.code === 'remoteChanged') return st().show('conflict', { conflict: { localPath: path, name } })
+    if (res.code === 'credentialsMissing') return st().show('credentials', { credentialsFor: copy.connectionId, credentialsRetry: retry })
     if (res.code !== 'cancelled') st().setError({ code: res.code, ...(res.detail ? { detail: res.detail } : {}) })
     if (res.code !== 'cancelled') notice('transfer.remoteEdit.publishFailed')
     return
   }
   if (!res.data.published) return
   st().markUnpublished(path, false)
-  st().setLastUsed(current.copy.connectionId)
+  st().setLastUsed(copy.connectionId)
   notice(res.data.limitedCheck ? 'transfer.remoteEdit.publishedLimited' : 'transfer.remoteEdit.published')
+}
+
+/** Publicar no servidor: salva, confere se o arquivo remoto mudou e envia (com confirmação no Main). */
+export async function publishCurrent(force = false): Promise<void> {
+  const current = await currentWorkCopy()
+  if (!current) return
+  const path = await savedPath(current.doc)
+  if (!path) return
+  await publishPath(path, current.doc.name, current.copy, force, () => publishCurrent(force))
+}
+
+/** Depois de Ctrl+S numa conexão com "enviar ao salvar": publica a cópia que acabou de ser salva. */
+export async function publishSaved(localPath: string): Promise<void> {
+  const copy = await workCopyFor(localPath)
+  if (!copy) return
+  const name = localPath.split(/[\/]/).pop() ?? localPath
+  await publishPath(localPath, name, copy, false, () => publishSaved(localPath))
 }
 
 /** Baixar versão atualizada do servidor: sobrescreve a cópia de trabalho (o editor recarrega o documento). */

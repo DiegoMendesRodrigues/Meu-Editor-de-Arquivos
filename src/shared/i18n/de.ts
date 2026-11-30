@@ -4,6 +4,7 @@ import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
 import { htmlPreviewDe } from './htmlPreview/de'
+import { remoteDe } from './remote/de'
 import type { Messages } from './pt-BR'
 
 export const de: Messages = {
@@ -2123,5 +2124,6 @@ export const de: Messages = {
   ...toolsDe,
   ...barDe,
   ...largeDe,
-  ...htmlPreviewDe
+  ...htmlPreviewDe,
+  ...remoteDe
 }

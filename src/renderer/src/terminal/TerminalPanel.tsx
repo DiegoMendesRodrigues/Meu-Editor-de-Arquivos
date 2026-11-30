@@ -10,7 +10,7 @@ import { useView } from '@/store/view'
 import { useTheme } from '@/theme'
 import { closeTerminal, connect } from './terminalBus'
 
-const THEMES: Record<'light' | 'dark', ITheme> = {
+export const THEMES: Record<'light' | 'dark', ITheme> = {
   // No fundo branco, as cores claras do padrão (o amarelo do PowerShell, por exemplo) ficam ilegíveis.
   light: {
     background: '#ffffff',

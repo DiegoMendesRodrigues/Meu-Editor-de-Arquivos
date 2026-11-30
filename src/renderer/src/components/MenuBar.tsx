@@ -24,6 +24,7 @@ import { useGitHub } from '@/store/github'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
+import { REMOTE_CONSOLE_COMMAND } from '@/remote/commands'
 import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
 import { useTransfer } from '@/store/transfer'
 import { runToolCommand, TOOL_COMMAND_BY_ID } from '@/docTools/commands'
@@ -468,6 +469,7 @@ export function MenuBar() {
           ]
         },
         { label: t('menu.tools.openTerminal'), id: 'tools.terminal', shortcut: k('tools.terminal'), action: cmd.openTerminal },
+        { label: t(REMOTE_CONSOLE_COMMAND.label), id: REMOTE_CONSOLE_COMMAND.id, shortcut: k(REMOTE_CONSOLE_COMMAND.id), action: () => void REMOTE_CONSOLE_COMMAND.run() },
         { label: t('menu.tools.ai'), id: 'tools.ai', shortcut: k('tools.ai'), action: cmd.toggleAssistant },
         'separator',
         {

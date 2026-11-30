@@ -39,6 +39,7 @@ const storedSchema = z.object({
   tlsPinnedFingerprint: z.string().max(128).optional(),
   tlsPinnedChain: z.array(z.string().max(16_384)).max(5).optional(),
   sshHostKeyFingerprint: z.string().max(256).optional(),
+  publishOnSave: z.boolean().optional(),
   createdAt: z.number(),
   updatedAt: z.number(),
   lastUsedAt: z.number().optional()
@@ -147,6 +148,7 @@ export class ProfilesRepository {
     } else {
       profile = { id: newConnectionId(), ...fields, createdAt: now, updatedAt: now }
     }
+    if (!profile.publishOnSave) delete profile.publishOnSave
     if (profile.protocol !== 'sftp') profile.passiveMode = true
     else delete profile.passiveMode
     this.profiles = existing ? list.map((p) => (p.id === profile.id ? profile : p)) : [...list, profile]

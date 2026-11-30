@@ -214,6 +214,19 @@ Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), abre-se um term
 - Enquanto o cursor está no terminal, as teclas vão para ele (Ctrl+W, Ctrl+R…), e não para os atalhos da aplicação.
 - Os terminais não regressam na abertura seguinte da aplicação.
 
+### Consola SSH/Telnet
+
+Em **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), abre-se uma consola por baixo do documento para trabalhar em servidores remotos por SSH. Clique em **{{remote.newConnection}}**, indique nome, servidor, porta e utilizador e escolha a autenticação: palavra-passe, chave privada (escolhida no computador, com ou sem frase secreta) ou agente SSH. Também é possível passar por um proxy HTTP, SOCKS4 ou SOCKS5.
+
+![Consola SSH com uma sessão aberta por baixo do documento](img/s45-ssh-console.png)
+
+- Na primeira ligação a um servidor, a aplicação mostra a impressão digital da chave dele e pergunta se confia; se a chave mudar depois, a ligação é bloqueada (pode ser um ataque). Para aceitar uma chave nova de propósito, esqueça a identidade antiga em **{{menu.remote.settings}}**.
+- Sem palavra-passe guardada, ela é pedida ao ligar. Marque a opção de lembrar para a guardar no cofre protegido do sistema; sem marcar, fica só na memória até fechar a aplicação.
+- **{{remote.newSession}}** abre mais uma sessão, num separador próprio; **{{menu.remote.reconnect}}** reabre a sessão caída. Colar várias linhas pede confirmação antes de enviar.
+- **{{menu.remote.toggleLog}}** grava num ficheiro local o que aparece no ecrã (pode conter dados sensíveis, por isso há um aviso na primeira vez). A pasta e a retenção ficam nas configurações da consola.
+- **{{menu.remote.sftp}}** cria (ou reaproveita) uma ligação SFTP nas Transferências com os mesmos dados e abre o gestor de ficheiros do servidor. Os ficheiros abertos por ela são enviados ao servidor ao guardar (Ctrl+S), verificando antes se mudaram lá.
+- O Telnet, sem cifragem, vem desligado. Para equipamentos antigos, ligue-o em **{{menu.remote.settings}}** (há uma confirmação); a palavra-passe de uma ligação Telnet nunca é guardada.
+
 ### Corretor ortográfico
 
 ![Palavra sublinhada e as sugestões de correção](img/s11a-spelling.png)

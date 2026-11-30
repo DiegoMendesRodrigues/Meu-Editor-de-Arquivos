@@ -50,6 +50,7 @@ import {
   FileOutput,
   FilePlus,
   FileSearch,
+  Cable,
   FileText,
   FileType,
   Fingerprint,
@@ -111,6 +112,7 @@ import {
   SearchCode,
   Send,
   Server,
+  RotateCw,
   Settings2,
   ShieldAlert,
   ShieldCheck,
@@ -490,6 +492,12 @@ const ACTIONS: BarAction[] = [
 
   // Integrações
   reg('tools.terminal', SquareTerminal),
+  reg('tools.sshConsole', Cable, { short: fromKey('bar.sshConsole') }),
+  reg('remote.connections', Server),
+  reg('remote.reconnect', RotateCw, { enabled: (c) => c.sshConsole.active }),
+  reg('remote.toggleLog', FileText, { enabled: (c) => c.sshConsole.connected, checked: (c) => c.sshConsole.logging }),
+  reg('remote.sftp', FolderTree, { enabled: (c) => c.sshConsole.ssh }),
+  reg('remote.settings', Settings2),
   reg('tools.ai', Bot),
   // Tela do documento de API (.apireq, .apiws, .apigrpc): cada uma diz o que pode agora.
   reg('api.send', Send, { label: (t) => `${t('apiRun.send')} (Ctrl+Enter)`, short: fromKey('apiClient.send'), enabled: (c) => !!c.request?.canSend, kinds: ['api'] }),

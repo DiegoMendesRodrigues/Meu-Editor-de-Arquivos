@@ -744,6 +744,35 @@ async function captureLocale(locale: Locale): Promise<void> {
       rmSync(remoteRoot, { recursive: true, force: true })
     }
 
+    // --- Console SSH: servidor local de teste com shell de eco, uma sessão aberta abaixo do documento
+    const sshRoot = join(work, 'ssh')
+    const ssh = await startSftpServer({ root: sshRoot, user: 'deploy', password: 'senha-de-exemplo', shell: true, quietResize: true, shellBanner: 'web-01 · Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-45-generic x86_64)' })
+    try {
+      await stubMessageBox(app) // confiar na chave do servidor (confirmação nativa)
+      await page.locator('nav button').nth(MENU.tools).click()
+      await page.getByRole('menuitem', { name: new RegExp(`^${t('menu.tools.sshConsole').replace(/[/]/g, '\\/')}`) }).click()
+      const consolePanel = page.getByTestId('remote-console')
+      await consolePanel.getByRole('button', { name: t('remote.newConnection') }).click()
+      const form = page.getByTestId('remote-form')
+      await form.getByLabel(t('remote.form.name'), { exact: true }).fill('web-01')
+      await form.getByLabel(t('remote.form.host'), { exact: true }).fill('127.0.0.1')
+      await form.getByLabel(t('remote.form.port'), { exact: true }).fill(String(ssh.port))
+      await form.getByLabel(t('remote.form.username'), { exact: true }).fill('deploy')
+      await form.getByRole('button', { name: t('remote.form.save') }).click()
+      await page.getByTestId('remote-connections').getByRole('button', { name: t('remote.connect'), exact: true }).click()
+      const ask = page.getByTestId('remote-credentials')
+      await ask.getByRole('textbox').fill('senha-de-exemplo')
+      await ask.getByRole('button', { name: t('remote.connect'), exact: true }).click()
+      const rows = page.locator('[data-remote-terminal]:visible .xterm-rows')
+      await rows.filter({ hasText: 'Ubuntu' }).waitFor()
+      await sleep(400)
+      await shot(page, img('s45-ssh-console'))
+      await consolePanel.getByRole('button', { name: t('remote.closePanel') }).click()
+    } finally {
+      await ssh.close()
+      rmSync(sshRoot, { recursive: true, force: true })
+    }
+
     // --- Modo escuro: a janela inteira, e depois volta ao claro
     await page.locator('nav button').nth(MENU.preferences).click()
     await page.getByRole('menuitem', { name: t('menu.view.toggleTheme') }).click()

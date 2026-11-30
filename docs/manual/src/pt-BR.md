@@ -214,6 +214,19 @@ Em **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), um terminal abr
 - Enquanto o cursor está no terminal, as teclas vão para ele (Ctrl+W, Ctrl+R…), e não para os atalhos do aplicativo.
 - Os terminais não voltam na próxima abertura do aplicativo.
 
+### Console SSH/Telnet
+
+Em **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), um console abre abaixo do documento para trabalhar em servidores remotos por SSH. Clique em **{{remote.newConnection}}**, informe nome, servidor, porta e usuário e escolha a autenticação: senha, chave privada (escolhida no computador, com ou sem frase secreta) ou agente SSH. Também é possível passar por um proxy HTTP, SOCKS4 ou SOCKS5.
+
+![Console SSH com uma sessão aberta abaixo do documento](img/s45-ssh-console.png)
+
+- Na primeira conexão com um servidor, o aplicativo mostra a impressão digital da chave dele e pergunta se você confia; se a chave mudar depois, a conexão é bloqueada (pode ser um ataque). Para aceitar uma chave nova de propósito, esqueça a identidade antiga em **{{menu.remote.settings}}**.
+- Sem senha salva, ela é pedida ao conectar. Marque a opção de lembrar para guardá-la no cofre protegido do sistema; sem marcar, ela fica só na memória até fechar o aplicativo.
+- **{{remote.newSession}}** abre mais uma sessão, numa aba própria; **{{menu.remote.reconnect}}** reabre a sessão caída. Colar várias linhas pede confirmação antes de enviar.
+- **{{menu.remote.toggleLog}}** grava num arquivo local o que aparece na tela (pode conter dados sensíveis, por isso há um aviso na primeira vez). A pasta e a retenção ficam nas configurações do console.
+- **{{menu.remote.sftp}}** cria (ou reaproveita) uma conexão SFTP nas Transferências com os mesmos dados e abre o gerenciador de arquivos do servidor. Os arquivos abertos por ela são enviados ao servidor ao salvar (Ctrl+S), conferindo antes se mudaram lá.
+- Telnet, sem criptografia, vem desligado. Para equipamentos antigos, ligue-o em **{{menu.remote.settings}}** (há uma confirmação); a senha de uma conexão Telnet nunca é guardada.
+
 ### Corretor ortográfico
 
 ![Palavra sublinhada e as sugestões de correção](img/s11a-spelling.png)

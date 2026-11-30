@@ -48,6 +48,7 @@ export function TransferConnectionForm({ profile, onDone }: { profile?: Transfer
   const [localDirectory, setLocalDirectory] = useState(profile?.localDirectory)
   const [timeout, setTimeoutSec] = useState(String(Math.round((profile?.timeoutMs ?? 20_000) / 1000)))
   const [concurrent, setConcurrent] = useState(String(profile?.maxConcurrentTransfers ?? 1))
+  const [publishOnSave, setPublishOnSave] = useState(!!profile?.publishOnSave)
   const [message, setMessage] = useState<'saved' | 'tested' | null>(null)
   const busy = useTransfer((s) => s.busy)
   const error = useTransfer((s) => s.error)
@@ -73,7 +74,8 @@ export function TransferConnectionForm({ profile, onDone }: { profile?: Transfer
     remoteDirectory: remoteDirectory.trim(),
     ...(localDirectory ? { localDirectory } : {}),
     timeoutMs: Math.max(1, Math.min(600, Number(timeout) || 20)) * 1000,
-    maxConcurrentTransfers: Math.max(1, Math.min(TRANSFER_LIMITS.maxConcurrentPerConnection, Number(concurrent) || 1))
+    maxConcurrentTransfers: Math.max(1, Math.min(TRANSFER_LIMITS.maxConcurrentPerConnection, Number(concurrent) || 1)),
+    ...(publishOnSave ? { publishOnSave: true } : {})
   })
 
   const valid = name.trim() && host.trim() && username && Number(port) >= 1 && Number(port) <= 65535
@@ -197,6 +199,10 @@ export function TransferConnectionForm({ profile, onDone }: { profile?: Transfer
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={remember} disabled={!persistent} onChange={(e) => setRemember(e.target.checked)} />
         {t('transfer.form.remember')}
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={publishOnSave} onChange={(e) => setPublishOnSave(e.target.checked)} />
+        {t('transfer.form.publishOnSave')}
       </label>
       {!persistent && <p className="text-[12px] text-amber-800">{t('transfer.security.noVault')}</p>}
       <div className="grid grid-cols-2 gap-3">

@@ -4,6 +4,7 @@ import { toolsEs } from './tools/es'
 import { barEs } from './bar/es'
 import { largeEs } from './large/es'
 import { htmlPreviewEs } from './htmlPreview/es'
+import { remoteEs } from './remote/es'
 import type { Messages } from './pt-BR'
 
 export const es: Messages = {
@@ -2123,5 +2124,6 @@ export const es: Messages = {
   ...toolsEs,
   ...barEs,
   ...largeEs,
-  ...htmlPreviewEs
+  ...htmlPreviewEs,
+  ...remoteEs
 }

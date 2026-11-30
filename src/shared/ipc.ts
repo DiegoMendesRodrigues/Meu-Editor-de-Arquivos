@@ -2,6 +2,7 @@
 import type { Encoding } from './textEncoding'
 import type { LargeFileApi } from './largeFile'
 import type { HtmlPreviewApi } from './htmlPreview'
+import type { RemoteApi } from './remote'
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
@@ -473,6 +474,8 @@ export interface EditorApi {
   largeFile: LargeFileApi
   /** Exibir HTML: sessões do preview isolado (protocolo mea-preview, src/main/htmlPreview/). */
   htmlPreview: HtmlPreviewApi
+  /** Console SSH/Telnet (src/main/remote/, src/main/ipc/remote.ts). */
+  remote: RemoteApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

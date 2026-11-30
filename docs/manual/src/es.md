@@ -214,6 +214,19 @@ En **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), se abre un term
 - Mientras el cursor está en el terminal, las teclas van a él (Ctrl+W, Ctrl+R…) y no a los atajos de la aplicación.
 - Los terminales no vuelven la próxima vez que abra la aplicación.
 
+### Consola SSH/Telnet
+
+En **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), se abre una consola debajo del documento para trabajar en servidores remotos por SSH. Haga clic en **{{remote.newConnection}}**, indique nombre, servidor, puerto y usuario y elija la autenticación: contraseña, clave privada (elegida en el equipo, con o sin frase de contraseña) o agente SSH. También se puede pasar por un proxy HTTP, SOCKS4 o SOCKS5.
+
+![Consola SSH con una sesión abierta debajo del documento](img/s45-ssh-console.png)
+
+- En la primera conexión con un servidor, la aplicación muestra la huella de su clave y pregunta si confía en ella; si la clave cambia después, la conexión se bloquea (puede ser un ataque). Para aceptar una clave nueva a propósito, olvide la identidad anterior en **{{menu.remote.settings}}**.
+- Sin contraseña guardada, se pide al conectar. Marque la opción de recordar para guardarla en el almacén protegido del sistema; sin marcarla, queda solo en memoria hasta cerrar la aplicación.
+- **{{remote.newSession}}** abre otra sesión en su propia pestaña; **{{menu.remote.reconnect}}** reabre la sesión caída. Pegar varias líneas pide confirmación antes de enviar.
+- **{{menu.remote.toggleLog}}** graba en un archivo local lo que aparece en pantalla (puede contener datos sensibles, por eso hay un aviso la primera vez). La carpeta y la retención están en la configuración de la consola.
+- **{{menu.remote.sftp}}** crea (o reutiliza) una conexión SFTP en Transferencias con los mismos datos y abre el gestor de archivos del servidor. Los archivos abiertos por ella se envían al servidor al guardar (Ctrl+S), comprobando antes si cambiaron allí.
+- Telnet, sin cifrado, viene desactivado. Para equipos antiguos, actívelo en **{{menu.remote.settings}}** (hay una confirmación); la contraseña de una conexión Telnet nunca se guarda.
+
 ### Corrector ortográfico
 
 ![Palabra subrayada y las sugerencias de corrección](img/s11a-spelling.png)

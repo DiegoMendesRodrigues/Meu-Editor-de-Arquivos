@@ -123,6 +123,7 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
     label: 'ribbon.tab.integrations',
     groups: [
       { id: 'assist', label: 'ribbon.group.assist', large: ['tools.terminal', 'tools.ai'] },
+      { id: 'sshConsole', label: 'ribbon.group.sshConsole', large: ['tools.sshConsole'], small: ['remote.connections', 'remote.reconnect', 'remote.toggleLog', 'remote.sftp', 'remote.settings'] },
       { id: 'api', label: 'ribbon.group.api', large: ['tools.apiClient'], small: ['tools.apiWebSocket', 'tools.apiGrpc', 'tools.apiImport', 'tools.apiEnvironments', 'tools.apiMock', 'tools.apiHistory'] },
       { id: 'git', label: 'ribbon.group.git', large: ['git.changes'], small: ['git.commit', 'git.pull', 'git.push', 'git.fetch', 'git.branches', 'git.history'] },
       { id: 'github', label: 'ribbon.group.github', small: ['github.connect', 'github.repositories', 'github.pullRequests', 'github.issues', 'github.actions'] },

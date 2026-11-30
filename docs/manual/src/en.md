@@ -214,6 +214,19 @@ In **{{menu.tools}} → {{menu.tools.openTerminal}}** (Ctrl+\`), a terminal open
 - While the cursor is in the terminal, keys go to it (Ctrl+W, Ctrl+R…) instead of the app's shortcuts.
 - Terminals do not come back the next time you open the app.
 
+### SSH/Telnet console
+
+In **{{menu.tools}} → {{menu.tools.sshConsole}}** (Ctrl+Shift+\`), a console opens below the document for working on remote servers over SSH. Click **{{remote.newConnection}}**, enter a name, server, port and user and choose the authentication: password, private key (picked on the computer, with or without a passphrase) or SSH agent. You can also go through an HTTP, SOCKS4 or SOCKS5 proxy.
+
+![SSH console with a session open below the document](img/s45-ssh-console.png)
+
+- On the first connection to a server, the app shows its key fingerprint and asks whether you trust it; if the key changes later, the connection is blocked (it may be an attack). To accept a new key on purpose, forget the old identity in **{{menu.remote.settings}}**.
+- Without a saved password, it is asked for when connecting. Tick the remember option to keep it in the system's protected vault; otherwise it stays in memory only until the app closes.
+- **{{remote.newSession}}** opens another session in its own tab; **{{menu.remote.reconnect}}** reopens a dropped session. Pasting several lines asks for confirmation before sending.
+- **{{menu.remote.toggleLog}}** writes what appears on screen to a local file (it may contain sensitive data, so there is a warning the first time). The folder and retention are in the console settings.
+- **{{menu.remote.sftp}}** creates (or reuses) an SFTP connection in Transfers with the same details and opens the server's file manager. Files opened through it are sent to the server on save (Ctrl+S), after checking whether they changed there.
+- Telnet, which is unencrypted, is off by default. For old equipment, turn it on in **{{menu.remote.settings}}** (there is a confirmation); a Telnet connection's password is never stored.
+
 ### Spell checker
 
 ![Underlined word and the suggested corrections](img/s11a-spelling.png)

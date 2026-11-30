@@ -27,6 +27,7 @@ import { registerAiHandlers } from './ai/aiIpc'
 import { registerTransferHandlers } from './ipc/transfer'
 import { initTransfer, shutdownTransfers } from './transfer'
 import { registerHtmlPreviewHandlers } from './ipc/htmlPreview'
+import { registerRemoteHandlers, shutdownRemoteSessions } from './ipc/remote'
 import { installPreviewProtocol, isPreviewUrl, registerPreviewScheme } from './htmlPreview/service'
 
 log.initialize()
@@ -153,6 +154,7 @@ app.whenReady().then(async () => {
   registerAiHandlers()
   registerTransferHandlers()
   registerHtmlPreviewHandlers()
+  registerRemoteHandlers()
   createWindow()
 
   app.on('activate', () => {
@@ -172,7 +174,7 @@ app.on('before-quit', (event) => {
   if (transfersClosed) return
   event.preventDefault()
   transfersClosed = true
-  void shutdownTransfers().finally(() => app.quit())
+  void Promise.allSettled([shutdownTransfers(), shutdownRemoteSessions()]).finally(() => app.quit())
 })
 
 app.on('window-all-closed', () => {

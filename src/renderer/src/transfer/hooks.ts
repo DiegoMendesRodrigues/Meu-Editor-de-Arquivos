@@ -18,12 +18,23 @@ export async function workCopyFor(localPath: string | null | undefined): Promise
   return null
 }
 
-/** Depois de salvar: uma cópia de trabalho fica marcada como "não publicada" (o envio é sempre explícito). */
+/**
+ * Depois de salvar: uma cópia de trabalho fica marcada como "não publicada". Se a conexão tiver "enviar ao salvar"
+ * (as abertas pelo console SSH, por exemplo), o envio começa em seguida, com a mesma verificação de conflito.
+ */
 export function transferAfterSave(localPath: string | null): void {
   if (!localPath) return
-  void workCopyFor(localPath).then((copy) => {
+  void workCopyFor(localPath).then(async (copy) => {
     if (!copy) return
-    useTransfer.getState().markUnpublished(localPath, true)
+    const store = useTransfer.getState()
+    store.markUnpublished(localPath, true)
+    if (!store.connections.length) await store.load().catch(() => {})
+    const profile = useTransfer.getState().connections.find((c) => c.id === copy.connectionId)
+    if (profile?.publishOnSave) {
+      const { publishSaved } = await import('./actions')
+      await publishSaved(localPath)
+      return
+    }
     useNotice.getState().show(translate(useLocale.getState().locale, 'transfer.remoteEdit.savedLocally'))
   })
 }
