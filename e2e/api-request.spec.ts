@@ -20,6 +20,22 @@ test.afterAll(() => {
 })
 
 test.describe('Cliente de API: requisição e resposta', () => {
+  test('a aba Requisição de API da faixa envia, gera código e só libera Cancelar durante o envio', async ({ page }) => {
+    await page.keyboard.press('Control+Shift+A')
+    const view = page.getByTestId('api-request')
+    await view.getByLabel('URL da requisição').fill(`${base}/pela-faixa`)
+    const ribbon = page.getByTestId('ribbon')
+    await ribbon.getByRole('radio', { name: 'Requisição de API', exact: true }).click()
+    const panel = page.getByTestId('ribbon-panel')
+    await expect(panel.locator('[data-action="api.cancel"]')).toBeDisabled()
+    await panel.getByRole('button', { name: 'Enviar requisição (Ctrl+Enter)' }).click()
+    await expect(page.getByTestId('api-status')).toContainText('200')
+    await expect(page.getByTestId('api-response').getByText('/pela-faixa')).toBeVisible()
+
+    await panel.locator('[data-action="api.code"]').click()
+    await expect(page.getByTestId('codegen-code')).toBeVisible()
+  })
+
   test('envia, mostra status, tempo, árvore, testes e salva a resposta', async ({ page }) => {
     await page.keyboard.press('Control+Shift+A')
     const view = page.getByTestId('api-request')

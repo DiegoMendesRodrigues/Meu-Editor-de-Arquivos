@@ -30,7 +30,7 @@ export const SIMPLE_PROFILES: Record<DocKind, readonly string[]> = {
   latex: ['edit.comment', 'tools.spellCheck', 'wrap', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
   config: ['encoding.autoFormat', 'edit.comment', 'lint.document', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
   sql: ['encoding.autoFormat', 'edit.comment', 'case', S, 'view.foldAll', 'view.unfoldAll', S, 'tools.compare'],
-  api: ['tools.apiEnvironments', 'tools.apiImport', 'tools.apiHistory', 'tools.apiCookies', S, 'tools.apiMock', 'tools.apiMonitor', S, 'tools.ai'],
+  api: ['api.send', 'api.cancel', 'api.code', S, 'tools.apiEnvironments', 'tools.apiImport', 'tools.apiHistory', 'tools.apiCookies', S, 'tools.apiMock', 'tools.apiMonitor', S, 'tools.ai'],
   hex: ['hex.toggle', 'search.goTo', S, 'tools.compare']
 }
 

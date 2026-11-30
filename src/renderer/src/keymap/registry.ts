@@ -15,6 +15,7 @@ import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { TOOL_COMMANDS } from '@/docTools/commands'
+import { runRequestAction } from '@/api/requestActions'
 
 type Translate = (key: MessageKey, params?: Params) => string
 
@@ -154,6 +155,9 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.macros', group: 'menu.tools', label: plain('menu.tools.macros'), run: cmd.openMacros },
   { id: 'tools.terminal', group: 'menu.tools', label: label('menu.tools.openTerminal'), keys: ['Ctrl+`'], run: cmd.openTerminal },
   { id: 'tools.ai', group: 'menu.tools', label: label('menu.tools.ai'), keys: ['Ctrl+Shift+I'], run: cmd.toggleAssistant },
+  { id: 'api.send', group: 'menu.tools', label: label('apiRun.send'), run: () => runRequestAction('send') },
+  { id: 'api.cancel', group: 'menu.tools', label: label('apiRun.cancel'), run: () => runRequestAction('cancel') },
+  { id: 'api.code', group: 'menu.tools', label: label('apiRun.code'), run: () => runRequestAction('code') },
   { id: 'tools.apiClient', group: 'menu.tools', label: label('menu.tools.apiClient'), keys: ['Ctrl+Shift+A'], run: cmd.openApiClient },
   { id: 'tools.apiWebSocket', group: 'menu.tools', label: label('menu.tools.apiWebSocket'), run: cmd.newWebSocketDocument },
   { id: 'tools.apiGrpc', group: 'menu.tools', label: label('menu.tools.apiGrpc'), run: cmd.newGrpcDocument },

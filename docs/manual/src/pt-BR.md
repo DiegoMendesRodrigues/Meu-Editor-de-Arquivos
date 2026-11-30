@@ -38,6 +38,8 @@ Algumas abas só aparecem quando servem para o documento ativo e ficam destacada
 
 ![Aba contextual {{ribbon.tab.csv}} da faixa de opções](img/s40-ribbon-csv.png)
 
+Na aba **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** e **{{apiRun.code}}** agem sobre a requisição aberta, como Ctrl+Enter e Esc no construtor. Os menus seguem as mesmas regras da barra: o que fica indisponível num também fica no outro.
+
 Em janelas estreitas a faixa encolhe aos poucos: os botões pequenos perdem o texto, depois os grandes ficam pequenos e, por fim, os grupos da direita viram um botão com a lista dos comandos. Para ganhar espaço, dê um duplo clique numa aba, use **Ctrl+F1** ou a seta no canto direito: a faixa fica recolhida, só com as abas, e clicar numa aba abre o painel por cima do editor. A escolha fica guardada.
 
 Em **{{menu.view}} → {{menu.view.topBar}}** (ou em **{{menu.preferences}} → {{prefs.title}}**) você troca para a barra **{{menu.view.topBarSimple}}**: só ícones, numa linha. Ela começa sempre com novo, abrir, salvar, salvar todos, desfazer, refazer, buscar e substituir e depois mostra os ícones do tipo de documento aberto: formatação no Markdown, ferramentas de JSON, de CSV, de código, de XML, de HTML e assim por diante. O que não couber na largura da janela vai para o botão **⋯** ({{bar.more}}).

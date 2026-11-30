@@ -98,5 +98,10 @@ export const barPtBR = {
   "customizeBar.down": "Mover para baixo",
   "customizeBar.addSeparator": "Incluir separador",
   "customizeBar.restore": "Restaurar padrão deste tipo",
-  "customizeBar.separator": "Separador"
+  "customizeBar.separator": "Separador",
+  "apiRun.send": "Enviar requisição",
+  "apiRun.cancel": "Cancelar requisição",
+  "apiRun.code": "Gerar código da requisição",
+  "ribbon.group.request": "Requisição",
+  "bar.short.comment": "Comentar"
 }

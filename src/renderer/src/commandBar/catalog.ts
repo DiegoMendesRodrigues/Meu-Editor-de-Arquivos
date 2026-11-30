@@ -253,7 +253,7 @@ const ACTIONS: BarAction[] = [
   reg('edit.columnSelection', SquareDashedMousePointer, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.duplicate', CopyPlus, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.deleteLine', ListMinus, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('edit.comment', Code, { enabled: inText, kinds: CODE_KINDS }),
+  reg('edit.comment', Code, { short: fromKey('bar.short.comment'), enabled: inText, kinds: CODE_KINDS }),
   reg('edit.moveLineUp', MoveUp, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.moveLineDown', MoveDown, { enabled: inText, kinds: TEXT_KINDS }),
   reg('edit.joinLines', ArrowUpFromLine, { enabled: inText, kinds: TEXT_KINDS }),
@@ -280,6 +280,7 @@ const ACTIONS: BarAction[] = [
     id: 'eol',
     icon: Pilcrow,
     label: fromKey('menu.edit.eol'),
+    short: fromKey('ribbon.group.eol'),
     enabled: hasDoc,
     menu: (t, c) => [
       { label: t('menu.edit.eolWindows'), checked: c.doc?.eol === 'CRLF', action: () => cmd.convertEol('CRLF') },
@@ -379,7 +380,7 @@ const ACTIONS: BarAction[] = [
   reg('view.fontReset', ALargeSmall, { label: fromKey('toolbar.fontReset') }),
   reg('view.foldAll', ChevronsDownUp, { enabled: inText, kinds: TEXT_KINDS }),
   reg('view.unfoldAll', ChevronsUpDown, { enabled: inText, kinds: TEXT_KINDS }),
-  reg('view.toggleTheme', Moon),
+  reg('view.toggleTheme', Moon, { short: fromKey('ribbon.group.theme') }),
   {
     id: 'topBar',
     icon: PanelTop,
@@ -467,6 +468,10 @@ const ACTIONS: BarAction[] = [
   // Integrações
   reg('tools.terminal', SquareTerminal),
   reg('tools.ai', Bot),
+  // Construtor da requisição (.apireq) na tela.
+  reg('api.send', Send, { label: (t) => `${t('apiRun.send')} (Ctrl+Enter)`, short: fromKey('apiClient.send'), enabled: (c) => c.doc?.language === 'apireq' && c.previewing && !c.apiRunning, kinds: ['api'] }),
+  reg('api.cancel', CircleStop, { label: (t) => `${t('apiRun.cancel')} (Esc)`, short: fromKey('apiClient.cancel'), enabled: (c) => c.apiRunning, kinds: ['api'] }),
+  reg('api.code', Code, { enabled: (c) => c.doc?.language === 'apireq' && c.previewing, kinds: ['api'] }),
   reg('tools.apiClient', Send),
   reg('tools.apiWebSocket', Radio),
   reg('tools.apiGrpc', Network),

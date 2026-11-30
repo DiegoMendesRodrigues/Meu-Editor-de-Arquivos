@@ -126,3 +126,22 @@ test.describe('Barra simples', () => {
     await expect.poll(() => page.evaluate(async () => (await window.api.prefsGet()).simpleBarCustom)).toEqual({})
   })
 })
+
+test.describe('Menus e barra com as mesmas regras', () => {
+  test('o que a barra desabilita o menu também desabilita', async ({ app, page, workspace }) => {
+    // Markdown formatado: as operações sobre o texto do editor ficam indisponíveis nos dois lugares.
+    await openWith(app, page, workspace.file('leia-me.md'), null, 'Título do documento')
+    await page.getByRole('button', { name: 'Pesquisar', exact: true }).click()
+    await expect(page.getByRole('menuitem', { name: /^Ir para linha/ })).toBeDisabled()
+    await page.keyboard.press('Escape')
+    await ribbonTab(page, 'Pesquisar').click()
+    await expect(panel(page).locator('[data-action="search.goToLine"]')).toBeDisabled()
+
+    // No texto (Editar texto), os dois liberam.
+    await page.getByRole('button', { name: 'Editar texto' }).click()
+    await expect(panel(page).locator('[data-action="search.goToLine"]')).toBeEnabled()
+    await page.getByRole('button', { name: 'Pesquisar', exact: true }).click()
+    await expect(page.getByRole('menuitem', { name: /^Ir para linha/ })).toBeEnabled()
+    await page.keyboard.press('Escape')
+  })
+})

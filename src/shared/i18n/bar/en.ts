@@ -100,5 +100,10 @@ export const barEn: typeof barPtBR = {
   "customizeBar.down": "Move down",
   "customizeBar.addSeparator": "Add separator",
   "customizeBar.restore": "Restore this type’s default",
-  "customizeBar.separator": "Separator"
+  "customizeBar.separator": "Separator",
+  "apiRun.send": "Send request",
+  "apiRun.cancel": "Cancel request",
+  "apiRun.code": "Generate request code",
+  "ribbon.group.request": "Request",
+  "bar.short.comment": "Comment"
 }

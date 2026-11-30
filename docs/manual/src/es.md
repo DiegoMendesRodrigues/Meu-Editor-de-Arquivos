@@ -38,6 +38,8 @@ Algunas pestañas solo aparecen cuando sirven para el documento activo y se dest
 
 ![Pestaña contextual {{ribbon.tab.csv}} de la cinta de opciones](img/s40-ribbon-csv.png)
 
+En la pestaña **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** y **{{apiRun.code}}** actúan sobre la solicitud abierta, como Ctrl+Enter y Esc en el constructor. Los menús siguen las mismas reglas que la barra: lo que no está disponible en uno tampoco lo está en el otro.
+
 En ventanas estrechas la cinta se reduce poco a poco: los botones pequeños pierden el texto, después los grandes pasan a pequeños y, por último, los grupos de la derecha se convierten en un botón con la lista de comandos. Para ganar espacio, haz doble clic en una pestaña, usa **Ctrl+F1** o la flecha de la esquina derecha: la cinta queda contraída, solo con las pestañas, y al hacer clic en una pestaña el panel se abre sobre el editor. La elección se guarda.
 
 En **{{menu.view}} → {{menu.view.topBar}}** (o en **{{menu.preferences}} → {{prefs.title}}**) puedes cambiar a la barra **{{menu.view.topBarSimple}}**: solo iconos, en una línea. Siempre empieza con nuevo, abrir, guardar, guardar todo, deshacer, rehacer, buscar y reemplazar, y después muestra los iconos del tipo de documento abierto: formato en Markdown, herramientas de JSON, de CSV, de código, de XML, de HTML, etc. Lo que no quepa en el ancho de la ventana pasa al botón **⋯** ({{bar.more}}).

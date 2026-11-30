@@ -14,6 +14,7 @@ import { usePrefs } from '@/store/prefs'
 import { useSpelling } from '@/store/spelling'
 import { useLibrary } from '@/store/library'
 import { useAccount } from '@/store/account'
+import { useResponses } from '@/api/responses'
 import { docKind, type DocKind } from './docKind'
 
 export interface BarContext {
@@ -39,6 +40,8 @@ export interface BarContext {
   recording: boolean
   hasMacro: boolean
   account: boolean
+  /** A requisição de API do documento ativo está em andamento. */
+  apiRunning: boolean
 }
 
 export function useBarContext(): BarContext {
@@ -62,6 +65,7 @@ export function useBarContext(): BarContext {
   const recording = useLibrary((s) => s.recording)
   const hasMacro = useLibrary((s) => s.steps.length > 0)
   const account = useAccount((s) => !!s.status.user)
+  const apiRunning = useResponses((s) => (doc ? !!s.byDoc[doc.id]?.runId : false))
   const hasPreview = canPreview(doc ?? undefined)
   return {
     doc,
@@ -77,6 +81,7 @@ export function useBarContext(): BarContext {
     spellOn,
     recording,
     hasMacro,
-    account
+    account,
+    apiRunning
   }
 }

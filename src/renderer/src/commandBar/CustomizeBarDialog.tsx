@@ -107,7 +107,7 @@ export function CustomizeBarDialog() {
             <label htmlFor={availId} className="font-medium">
               {t('customizeBar.available')}
             </label>
-            <select id={availId} size={14} value={available} onChange={(e) => setAvailable(e.target.value)} onDoubleClick={add} className={`${fieldClass} h-72`}>
+            <select id={availId} size={14} value={available} onChange={(e) => setAvailable(e.target.value)} onDoubleClick={add} className={`${fieldClass} h-[min(18rem,40vh)]`}>
               {offered.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.label}
@@ -133,7 +133,7 @@ export function CustomizeBarDialog() {
               value={selected >= 0 ? String(selected) : ''}
               onChange={(e) => setSelected(Number(e.target.value))}
               onDoubleClick={remove}
-              className={`${fieldClass} h-72`}
+              className={`${fieldClass} h-[min(18rem,40vh)]`}
             >
               {list.map((id, i) => (
                 <option key={`${id}-${i}`} value={String(i)}>

@@ -168,6 +168,7 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
     label: 'ribbon.tab.api',
     contextual: (c) => c.kind === 'api',
     groups: [
+      { id: 'apiRun', label: 'ribbon.group.request', large: ['api.send', 'api.cancel'], small: ['api.code'] },
       { id: 'apiSetup', label: 'ribbon.group.api', large: ['tools.apiEnvironments', 'tools.apiImport'], small: ['tools.apiHistory', 'tools.apiCookies'] },
       { id: 'apiServe', label: 'ribbon.group.apiTools', small: ['tools.apiMock', 'tools.apiMonitor'] },
       { id: 'apiAssist', label: 'ribbon.group.assist', large: ['tools.ai', 'view.togglePreview'] }

@@ -38,6 +38,8 @@ Einige Registerkarten erscheinen nur, wenn sie zum aktiven Dokument passen, und 
 
 ![Kontextregisterkarte {{ribbon.tab.csv}} des Menübands](img/s40-ribbon-csv.png)
 
+Auf der Registerkarte **{{ribbon.tab.api}}** wirken **{{apiRun.send}}**, **{{apiRun.cancel}}** und **{{apiRun.code}}** auf die geöffnete Anfrage, wie Strg+Eingabe und Esc im Editor der Anfrage. Die Menüs folgen denselben Regeln wie die Leiste: Was in einem nicht verfügbar ist, ist es auch im anderen nicht.
+
 In schmalen Fenstern schrumpft das Menüband schrittweise: Kleine Schaltflächen verlieren ihren Text, dann werden große Schaltflächen klein und schließlich werden die Gruppen rechts zu einer Schaltfläche mit der Liste der Befehle. Um Platz zu sparen, doppelklicken Sie auf eine Registerkarte, drücken **Strg+F1** oder verwenden den Pfeil in der rechten Ecke: Das Menüband wird auf die Registerkarten minimiert, und ein Klick auf eine Registerkarte öffnet den Bereich über dem Editor. Die Auswahl wird gespeichert.
 
 Unter **{{menu.view}} → {{menu.view.topBar}}** (oder unter **{{menu.preferences}} → {{prefs.title}}**) wechseln Sie zur Leiste **{{menu.view.topBarSimple}}**: nur Symbole in einer Zeile. Sie beginnt immer mit Neu, Öffnen, Speichern, Alle speichern, Rückgängig, Wiederholen, Suchen und Ersetzen und zeigt danach die Symbole für den Typ des geöffneten Dokuments: Formatierung bei Markdown, JSON-, CSV-, Code-, XML-, HTML-Werkzeuge usw. Was nicht in die Fensterbreite passt, landet in der Schaltfläche **⋯** ({{bar.more}}).

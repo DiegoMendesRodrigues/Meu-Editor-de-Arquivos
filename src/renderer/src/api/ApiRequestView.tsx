@@ -31,6 +31,7 @@ import { TestsEditor } from './TestsEditor'
 import { ScriptsEditor, ScriptTrustBanner, hasScripts, scriptsOf, type ScriptPair } from './ScriptsEditor'
 import { findCollection, isCloudDir } from './collections'
 import { useDocResponse, useResponses } from './responses'
+import { registerRequestActions, type RequestAction } from './requestActions'
 import { effectiveRequest, isPathParam, paramsFromUrl, urlFromParams, withPathParams } from '@shared/api/urlParams'
 
 /** Cor do método no seletor, nas abas e na barra lateral (as cores têm versão escura no styles.css). */
@@ -185,6 +186,11 @@ export function ApiRequestView({ doc }: { doc: EditorDocument }) {
     }
   }, [doc.path, doc.cloud?.path]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Ações da requisição para a barra superior e a paleta de comandos (as funções atuais ficam na referência).
+  const actionsRef = useRef<Record<RequestAction, () => void> | null>(null)
+  useEffect(() => registerRequestActions(doc.id, actionsRef), [doc.id])
+  actionsRef.current = null
+
   if (!parsed.ok) return <InvalidRequest error={parsed.error} onEdit={() => setMode(doc.id, 'edit')} />
   const request = parsed.request
 
@@ -277,6 +283,7 @@ export function ApiRequestView({ doc }: { doc: EditorDocument }) {
     tests: request.tests.filter((a) => a.enabled).length + request.extract.filter((x) => x.enabled).length
   }
   const scripts = scriptsOf(request)
+  actionsRef.current = { send: () => void send(), cancel, code: () => setCodeOpen(true) }
   const scriptTarget = { requestKey: doc.path ?? doc.id, collectionDir }
   const methods: string[] = HTTP_METHODS.includes(request.method as (typeof HTTP_METHODS)[number]) ? [...HTTP_METHODS] : [...HTTP_METHODS, request.method]
 

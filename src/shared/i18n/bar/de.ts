@@ -100,5 +100,10 @@ export const barDe: typeof barPtBR = {
   "customizeBar.down": "Nach unten",
   "customizeBar.addSeparator": "Trennlinie hinzufügen",
   "customizeBar.restore": "Standard dieses Typs wiederherstellen",
-  "customizeBar.separator": "Trennlinie"
+  "customizeBar.separator": "Trennlinie",
+  "apiRun.send": "Anfrage senden",
+  "apiRun.cancel": "Anfrage abbrechen",
+  "apiRun.code": "Code der Anfrage erzeugen",
+  "ribbon.group.request": "Anfrage",
+  "bar.short.comment": "Kommentieren"
 }

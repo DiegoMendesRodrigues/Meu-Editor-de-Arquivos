@@ -38,6 +38,8 @@ Certains onglets n'apparaissent que lorsqu'ils s'appliquent au document actif et
 
 ![Onglet contextuel {{ribbon.tab.csv}} du ruban](img/s40-ribbon-csv.png)
 
+Dans l'onglet **{{ribbon.tab.api}}**, **{{apiRun.send}}**, **{{apiRun.cancel}}** et **{{apiRun.code}}** agissent sur la requête ouverte, comme Ctrl+Entrée et Échap dans le constructeur. Les menus suivent les mêmes règles que la barre : ce qui est indisponible dans l'un l'est aussi dans l'autre.
+
 Dans les fenêtres étroites, le ruban se réduit progressivement : les petits boutons perdent leur texte, puis les grands deviennent petits et, enfin, les groupes de droite deviennent un bouton avec la liste des commandes. Pour gagner de la place, double-cliquez sur un onglet, appuyez sur **Ctrl+F1** ou utilisez la flèche dans le coin droit : le ruban est réduit aux onglets, et un clic sur un onglet ouvre le panneau par-dessus l'éditeur. Votre choix est conservé.
 
 Dans **{{menu.view}} → {{menu.view.topBar}}** (ou dans **{{menu.preferences}} → {{prefs.title}}**), vous pouvez passer à la barre **{{menu.view.topBarSimple}}** : uniquement des icônes, sur une ligne. Elle commence toujours par nouveau, ouvrir, enregistrer, tout enregistrer, annuler, rétablir, rechercher et remplacer, puis affiche les icônes du type de document ouvert : mise en forme pour le Markdown, outils JSON, CSV, de code, XML, HTML, etc. Ce qui ne tient pas dans la largeur de la fenêtre passe dans le bouton **⋯** ({{bar.more}}).
