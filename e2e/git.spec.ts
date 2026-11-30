@@ -78,7 +78,7 @@ test.describe('controle de versão (Git local)', () => {
     expect(git(workspace.dir, 'branch', '--show-current')).toBe('feature/teste')
   })
 
-  test('Ferramentas: "Utilizar Git", "Utilizar GitHub" e "Transferências (SFTP, FTPS ou FTP)", nessa ordem, antes de um divisor e de "Verificar ortografia"', async ({ page }) => {
+  test('Ferramentas: "Utilizar Git", "Utilizar GitHub", "Utilizar GitLab" e "Transferências (SFTP, FTPS ou FTP)", nessa ordem, antes de um divisor e de "Verificar ortografia"', async ({ page }) => {
     await page.getByRole('button', { name: 'Ferramentas', exact: true }).click()
     const entries = await page.locator('[role=menu]').first().evaluate((menu) =>
       [...menu.children].map((el) => (el.getAttribute('role') === 'separator' ? '---' : (el.textContent ?? '').trim()))
@@ -87,9 +87,10 @@ test.describe('controle de versão (Git local)', () => {
     expect(git).toBeGreaterThan(0)
     expect(entries[git - 1]).toBe('---')
     expect(entries[git + 1]).toMatch(/^Utilizar GitHub/)
-    expect(entries[git + 2]).toMatch(/^Transferências \(SFTP, FTPS ou FTP\)/)
-    expect(entries[git + 3]).toBe('---')
-    expect(entries[git + 4]).toMatch(/^Verificar ortografia/)
+    expect(entries[git + 2]).toMatch(/^Utilizar GitLab/)
+    expect(entries[git + 3]).toMatch(/^Transferências \(SFTP, FTPS ou FTP\)/)
+    expect(entries[git + 4]).toBe('---')
+    expect(entries[git + 5]).toMatch(/^Verificar ortografia/)
 
     await page.getByRole('menuitem', { name: 'Utilizar Git', exact: true }).hover()
     const sub = page.locator('[role=menu]').nth(1)

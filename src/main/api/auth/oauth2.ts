@@ -276,7 +276,7 @@ async function passwordGrant(scope: string, auth: OAuth2Auth, cfg: Resolved, opt
 
 const escapeHtml = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
-function callbackPage(title: string, message: string): string {
+export function callbackPage(title: string, message: string): string {
   return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#27272a}h1{font-size:1.25rem}</style></head><body><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p></body></html>`
 }
 

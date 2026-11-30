@@ -129,6 +129,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - Branches, history with diffs, compare versions, fetch/pull/push (cancellable), stash, tags, merge conflict resolution and Git settings (local or global, with consent)
 - The status bar shows the branch and the number of changes. Uses the Git installed on the system, works offline and never polls the repository; when Git is missing, an assisted install (winget on Windows, the distribution's package manager on Linux) types the command in the terminal for you to confirm
 - Tools → Use GitHub: connects through a GitHub App with Device Flow (no password in the app; the token stays in the main process, protected by the system vault), repositories, create and publish a repository, Pull Requests, Issues, Releases and GitHub Actions
+- Tools → Use GitLab: GitLab.com and GitLab Self-Managed instances (OAuth with Device Flow or browser authorization with PKCE; the token stays in the main process, protected by the system vault), projects and clone, Merge Requests, Issues, Releases, pipelines and jobs with logs
 - Maintainers can regenerate the Windows and Linux installers of a release: the app dispatches the known workflows, follows the runs and checks the checksums; the release files are replaced only when everything succeeds
 
 ### File Transfer (FTP, FTPS and SFTP)
@@ -161,6 +162,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 - The API client keeps all network traffic in the main process and never returns secrets to the interface
 - File Transfer keeps all network traffic in the main process; passwords and keys never reach the interface, the connections file or the logs, and only error codes are shown
 - Git runs without a shell, with fixed safe options and timeouts; the GitHub token goes to Git only through temporary environment variables, never in arguments, URLs, logs or `.git/config`
+- GitLab: all network access in the main process, https only (http only with an explicit advanced option and a native confirmation), redirects to other hosts refused; merging, deleting releases, cancelling jobs and running pipelines ask for confirmation
 - The account server uses scrypt, stores tokens only as hashes, uses parameterized SQL, per-IP rate limits and security headers
 
 ## Technologies

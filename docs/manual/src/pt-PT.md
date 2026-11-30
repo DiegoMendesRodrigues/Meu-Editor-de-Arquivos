@@ -449,7 +449,7 @@ Os **snippets** são excertos de texto já prontos. Abra **{{menu.tools}} → {{
 
 As **macros** repetem uma sequência que fez. Prima **Ctrl+Shift+R** para começar a gravar, escreva ou edite o que quiser e prima **Ctrl+Shift+R** de novo para parar. Depois, **Ctrl+Shift+M** executa a última gravação. Em **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** escolhe quantas vezes repetir e pode guardar a macro com um nome. É gravado o texto escrito, o texto colado, as teclas de seta, Início, Fim, Retrocesso, Delete, Tab, Enter e os comandos dos menus. Os cliques do rato e o Ctrl+Z não são gravados.
 
-## 12. Controlo de versões (Git e GitHub)
+## 12. Controlo de versões (Git, GitHub e GitLab)
 
 ![Área Controlo de versões com um ficheiro alterado e a mensagem do commit](img/s28-git-panel.png)
 
@@ -484,6 +484,19 @@ Depois de ligar, o mesmo menu oferece:
 - **{{menu.github.actions}}**: os workflows e as execuções; um workflow manual pode ser executado (com confirmação).
 
 Os mantenedores e administradores do repositório também podem, nos releases, usar **{{github.installers.title}}**: a aplicação dispara os workflows de instaladores do Windows e do Linux para a tag escolhida, acompanha as execuções e verifica os ficheiros de checksums. Os ficheiros do release só são substituídos se tudo correr bem; em caso de falha, os atuais mantêm-se.
+
+### GitLab
+
+![Janela do GitLab com o pipeline de um projeto, os jobs e o registo de um job](img/s46-gitlab.png)
+
+Em **{{menu.tools}} → {{menu.tools.gitlab}}**, **{{menu.gitlab.connect}}** mostra as instâncias: o GitLab.com já vem registado e **{{gitlab.instance.add}}** regista um GitLab Self-Managed (nome, endereço https e o Application ID de uma aplicação OAuth criada na instância). Ligar usa o código de dispositivo, quando a instância o oferece, ou a página de autorização no navegador; o token fica no cofre de palavras-passe do sistema e só é usado pelo processo principal (na clonagem, vai apenas no cabeçalho do pedido do Git, nunca no `.git/config`). Endereços http só são aceites com **{{gitlab.instance.allowHttp}}**, em redes de teste.
+
+Ligado, os separadores da janela oferecem:
+
+- **{{menu.gitlab.projects}}**: pesquisa os projetos a que tem acesso, para clonar ou escolher o projeto dos outros separadores (com uma pasta aberta cujo remoto é do GitLab, este é escolhido automaticamente).
+- **{{menu.gitlab.mergeRequests}}** e **{{menu.gitlab.issues}}**: listar, criar, comentar, aprovar, integrar (com confirmação), fechar e reabrir.
+- **{{menu.gitlab.releases}}**: as releases do projeto; criar e eliminar (com confirmação) exige permissão de programador.
+- **{{menu.gitlab.pipelines}}**: os pipelines, os jobs de cada um e o registo de um job; repetir, cancelar ou iniciar jobs manuais e executar um pipeline (com confirmação).
 
 ## 13. Transferência de Ficheiros (FTP, FTPS e SFTP)
 

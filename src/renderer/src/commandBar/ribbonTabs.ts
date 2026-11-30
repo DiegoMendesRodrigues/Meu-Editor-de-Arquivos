@@ -127,6 +127,7 @@ export const RIBBON_TABS: readonly RibbonTab[] = [
       { id: 'api', label: 'ribbon.group.api', large: ['tools.apiClient'], small: ['tools.apiWebSocket', 'tools.apiGrpc', 'tools.apiImport', 'tools.apiEnvironments', 'tools.apiMock', 'tools.apiHistory'] },
       { id: 'git', label: 'ribbon.group.git', large: ['git.changes'], small: ['git.commit', 'git.pull', 'git.push', 'git.fetch', 'git.branches', 'git.history'] },
       { id: 'github', label: 'ribbon.group.github', small: ['github.connect', 'github.repositories', 'github.pullRequests', 'github.issues', 'github.actions'] },
+      { id: 'gitlab', label: 'ribbon.group.gitlab', small: ['gitlab.connect', 'gitlab.projects', 'gitlab.mergeRequests', 'gitlab.issues', 'gitlab.pipelines'] },
       { id: 'transfer', label: 'ribbon.group.transfer', large: ['transfer.manager'], small: ['transfer.connect', 'transfer.disconnect', 'transfer.uploadCurrent', 'transfer.uploadFiles', 'transfer.downloadFiles', 'transfer.connections'] },
       { id: 'spelling', label: 'ribbon.group.spelling', large: ['tools.spellCheck', 'spellLanguage'] }
     ]

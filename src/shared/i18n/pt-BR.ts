@@ -5,6 +5,7 @@ import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
 import { htmlPreviewPtBR } from './htmlPreview/pt-BR'
 import { remotePtBR } from './remote/pt-BR'
+import { gitlabPtBR } from './gitlab/pt-BR'
 /** Português do Brasil: idioma de referência. As chaves daqui definem o que os demais idiomas precisam ter. */
 export const ptBR = {
   "dlg.openFiles": "Abrir arquivos",
@@ -2124,7 +2125,8 @@ export const ptBR = {
   ...barPtBR,
   ...largePtBR,
   ...htmlPreviewPtBR,
-  ...remotePtBR
+  ...remotePtBR,
+  ...gitlabPtBR
 }
 
 export type Messages = typeof ptBR

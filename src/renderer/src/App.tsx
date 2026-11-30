@@ -46,6 +46,7 @@ import { AssistantPanel } from '@/ai/AssistantPanel'
 import { startAiBridge, useAi } from '@/ai/store'
 import { GitDialogs } from '@/git/GitDialogs'
 import { GitHubDialogs } from '@/github/GitHubDialogs'
+import { GitLabDialogs } from '@/gitlab/GitLabDialogs'
 import { useGitHub } from '@/store/github'
 import { startVersionControl } from '@/git/actions'
 import { TransferDialogs } from '@/transfer/TransferDialogs'
@@ -174,6 +175,7 @@ export function App() {
       <ApiDialogs />
       <GitDialogs />
       <GitHubDialogs />
+      <GitLabDialogs />
       <TransferDialogs />
       <RemoteDialogs />
     </>

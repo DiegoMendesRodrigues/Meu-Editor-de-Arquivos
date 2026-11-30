@@ -7,6 +7,7 @@ import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
 import type { GitHubApi } from './github'
+import type { GitLabApi } from './gitlab'
 import type { TransferApi } from './transfer'
 import type { Locale } from './i18n'
 import type { SearchMatch, SearchOptions } from './search'
@@ -466,6 +467,8 @@ export interface EditorApi {
   /** Controle de versão (Git do sistema, no Main). */
   git: GitApi
   github: GitHubApi
+  /** GitLab (src/main/providers/gitlab/, src/main/ipc/gitlab.ts). */
+  gitlab: GitLabApi
   /** Transferência de Arquivos (FTP, FTPS, SFTP): rede e segredos só no Main. */
   transfer: TransferApi
   /** Ferramentas de documento que precisam do Main: bytes (hexadecimal), exportação e análise da pasta. */

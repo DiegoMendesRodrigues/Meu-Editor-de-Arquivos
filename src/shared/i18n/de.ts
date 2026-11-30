@@ -5,6 +5,7 @@ import { barDe } from './bar/de'
 import { largeDe } from './large/de'
 import { htmlPreviewDe } from './htmlPreview/de'
 import { remoteDe } from './remote/de'
+import { gitlabDe } from './gitlab/de'
 import type { Messages } from './pt-BR'
 
 export const de: Messages = {
@@ -2125,5 +2126,6 @@ export const de: Messages = {
   ...barDe,
   ...largeDe,
   ...htmlPreviewDe,
-  ...remoteDe
+  ...remoteDe,
+  ...gitlabDe
 }

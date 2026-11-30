@@ -23,6 +23,7 @@ import { useShortcutText } from '@/keymap/dispatch'
 import { useGitHub } from '@/store/github'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
+import { GITLAB_COMMANDS } from '@/gitlab/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { REMOTE_CONSOLE_COMMAND } from '@/remote/commands'
 import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
@@ -493,6 +494,13 @@ export function MenuBar() {
           items: GITHUB_COMMANDS.flatMap((c): Entry[] => [
             ...(c.separatorBefore ? (['separator'] as const) : []),
             { label: t(c.label), shortcut: k(c.id), action: c.id === 'github.disconnect' && !githubAccount ? undefined : () => void c.run() }
+          ])
+        },
+        {
+          label: t('menu.tools.gitlab'),
+          items: GITLAB_COMMANDS.flatMap((c): Entry[] => [
+            ...(c.separatorBefore ? (['separator'] as const) : []),
+            { label: t(c.label), shortcut: k(c.id), action: () => void c.run() }
           ])
         },
         {

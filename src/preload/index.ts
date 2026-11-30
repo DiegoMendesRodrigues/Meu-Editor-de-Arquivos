@@ -3,7 +3,8 @@ import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'ele
 import { IpcChannels, type CloudUsageChange, type EditorApi, type FileChange } from '@shared/ipc'
 import type { GitApi } from '@shared/git'
 import type { GitHubApi } from '@shared/github'
-import { GitChannels, GitHubChannels } from '@shared/vcsChannels'
+import type { GitLabApi } from '@shared/gitlab'
+import { GitChannels, GitHubChannels, GitLabChannels } from '@shared/vcsChannels'
 import type { TransferApi, TransferEvent } from '@shared/transfer'
 import type { DocumentToolsApi } from '@shared/documentTools/api'
 import { TransferChannels, TransferEventChannels } from '@shared/transferChannels'
@@ -26,6 +27,10 @@ const git = Object.fromEntries(
 const github = Object.fromEntries(
   Object.entries(GitHubChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
 ) as unknown as GitHubApi
+/** GitLab: idem; os tokens nunca passam por aqui. */
+const gitlab = Object.fromEntries(
+  Object.entries(GitLabChannels).map(([name, channel]) => [name, (...args: unknown[]) => ipcRenderer.invoke(channel, ...args)])
+) as unknown as GitLabApi
 
 /** Transferência de Arquivos: um método por canal de chamada e a assinatura de eventos (sem expor o evento do Electron). */
 const transferInvoke = Object.fromEntries(
@@ -81,6 +86,7 @@ const api: EditorApi = {
   remote,
   git,
   github,
+  gitlab,
   transfer,
   documentTools,
   openFiles: (documentPath) => ipcRenderer.invoke(IpcChannels.openFiles, documentPath),

@@ -449,7 +449,7 @@ A codificação e a quebra de linha atuais aparecem na barra de status.
 
 **Macros** repetem uma sequência que você fez. Aperte **Ctrl+Shift+R** para começar a gravar, escreva ou edite o que quiser e aperte **Ctrl+Shift+R** de novo para parar. Depois, **Ctrl+Shift+M** executa a última gravação. Em **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** você escolhe quantas vezes repetir e pode salvar a macro com um nome. São gravados o texto digitado, o que você cola, as teclas de seta, Home, End, Backspace, Delete, Tab, Enter e os comandos dos menus. Cliques do mouse e Ctrl+Z não são gravados.
 
-## 12. Controle de versão (Git e GitHub)
+## 12. Controle de versão (Git, GitHub e GitLab)
 
 ![Área Controle de versão com um arquivo alterado e a mensagem do commit](img/s28-git-panel.png)
 
@@ -484,6 +484,19 @@ Conectado, o mesmo menu oferece:
 - **{{menu.github.actions}}**: os workflows e as execuções; um workflow manual pode ser executado (com confirmação).
 
 Os mantenedores e administradores do repositório também podem, nos releases, **{{github.installers.title}}**: o aplicativo dispara os workflows de instaladores do Windows e do Linux para a tag escolhida, acompanha as execuções e confere os arquivos de checksums. Os arquivos do release só são substituídos se tudo der certo; em caso de falha, os atuais continuam lá.
+
+### GitLab
+
+![Janela do GitLab com o pipeline de um projeto, os jobs e o log de um job](img/s46-gitlab.png)
+
+Em **{{menu.tools}} → {{menu.tools.gitlab}}**, **{{menu.gitlab.connect}}** mostra as instâncias: o GitLab.com já vem cadastrado e **{{gitlab.instance.add}}** cadastra um GitLab Self-Managed (nome, endereço https e o Application ID de um aplicativo OAuth criado na instância). Conectar usa o código de dispositivo, quando a instância oferece, ou a página de autorização no navegador; o token fica no cofre de senhas do sistema e só é usado pelo processo principal (no clone, ele vai só no cabeçalho da requisição do Git, nunca no `.git/config`). Endereços http só são aceitos com **{{gitlab.instance.allowHttp}}**, em redes de teste.
+
+Conectado, as abas da janela oferecem:
+
+- **{{menu.gitlab.projects}}**: pesquisa os projetos a que você tem acesso, para clonar ou escolher o projeto das outras abas (com uma pasta aberta cujo remoto é do GitLab, ele é escolhido sozinho).
+- **{{menu.gitlab.mergeRequests}}** e **{{menu.gitlab.issues}}**: listar, criar, comentar, aprovar, mesclar (com confirmação), fechar e reabrir.
+- **{{menu.gitlab.releases}}**: os releases do projeto; criar e excluir (com confirmação) exige permissão de desenvolvedor.
+- **{{menu.gitlab.pipelines}}**: os pipelines, os jobs de cada um e o log de um job; repetir, cancelar ou iniciar jobs manuais e executar um pipeline (com confirmação).
 
 ## 13. Transferência de Arquivos (FTP, FTPS e SFTP)
 

@@ -14,6 +14,7 @@ import { HASH_ALGORITHMS } from '@shared/ipc'
 import type { MessageKey, Params } from '@shared/i18n'
 import { GIT_COMMANDS } from '@/git/commands'
 import { GITHUB_COMMANDS } from '@/github/commands'
+import { GITLAB_COMMANDS } from '@/gitlab/commands'
 import { TRANSFER_COMMANDS } from '@/transfer/commands'
 import { TOOL_COMMANDS } from '@/docTools/commands'
 import { HTML_PREVIEW_COMMANDS } from '@/htmlPreview/commands'
@@ -178,6 +179,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   { id: 'tools.apiHistory', group: 'menu.tools', label: label('menu.tools.apiHistory'), run: cmd.showApiHistory },
   ...GIT_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.git' as MessageKey, label: plain(c.label), run: c.run })),
   ...GITHUB_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.github' as MessageKey, label: plain(c.label), run: c.run })),
+  ...GITLAB_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.gitlab' as MessageKey, label: plain(c.label), run: c.run })),
   ...TRANSFER_COMMANDS.map((c) => ({ id: c.id, group: 'menu.tools.transfer' as MessageKey, label: plain(c.label), run: c.run })),
   { id: 'tools.compare', group: 'menu.view', label: plain('menu.tools.compare'), keys: ['Ctrl+Alt+C'], run: cmd.openCompare },
   ...TOOL_COMMANDS.map(({ label: key, ...c }) => ({ ...c, label: plain(key) })),

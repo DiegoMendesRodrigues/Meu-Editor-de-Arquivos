@@ -1,9 +1,10 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 /**
- * Nomes dos canais IPC do Git e do GitHub, sem dependências (o preload roda em sandbox e não carrega o zod).
+ * Nomes dos canais IPC do Git, do GitHub e do GitLab, sem dependências (o preload roda em sandbox e não carrega o zod).
  */
 import type { GitApi } from './git'
 import type { GitHubApi } from './github'
+import type { GitLabApi } from './gitlab'
 
 export const GitChannels = {
   detect: 'git:detect',
@@ -73,3 +74,36 @@ export const GitHubChannels = {
   regenerateInstallers: 'github:installers:regenerate',
   validateInstallers: 'github:installers:validate'
 } as const satisfies Record<keyof GitHubApi, string>
+
+export const GitLabChannels = {
+  status: 'gitlab:status',
+  saveInstance: 'gitlab:instances:save',
+  removeInstance: 'gitlab:instances:remove',
+  startAuth: 'gitlab:auth:start',
+  pollAuth: 'gitlab:auth:poll',
+  cancelAuth: 'gitlab:auth:cancel',
+  openVerification: 'gitlab:auth:open',
+  disconnect: 'gitlab:auth:disconnect',
+  openPage: 'gitlab:open',
+  projects: 'gitlab:projects:list',
+  context: 'gitlab:context',
+  mergeRequests: 'gitlab:mrs:list',
+  createMergeRequest: 'gitlab:mrs:create',
+  approveMergeRequest: 'gitlab:mrs:approve',
+  mergeMergeRequest: 'gitlab:mrs:merge',
+  commentMergeRequest: 'gitlab:mrs:comment',
+  issues: 'gitlab:issues:list',
+  createIssue: 'gitlab:issues:create',
+  setIssueState: 'gitlab:issues:state',
+  commentIssue: 'gitlab:issues:comment',
+  releases: 'gitlab:releases:list',
+  createRelease: 'gitlab:releases:create',
+  deleteRelease: 'gitlab:releases:delete',
+  pipelines: 'gitlab:pipelines:list',
+  jobs: 'gitlab:pipelines:jobs',
+  jobLog: 'gitlab:jobs:log',
+  retryJob: 'gitlab:jobs:retry',
+  cancelJob: 'gitlab:jobs:cancel',
+  playJob: 'gitlab:jobs:play',
+  runPipeline: 'gitlab:pipelines:run'
+} as const satisfies Record<keyof GitLabApi, string>

@@ -129,6 +129,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - Branches, histórico com diferenças, comparar versões, fetch/pull/push (canceláveis), stash, tags, resolução de conflitos de merge e configurações do Git (locais ou globais, com consentimento)
 - O rodapé mostra o branch e a quantidade de alterações. Usa o Git instalado no sistema, funciona sem internet e não fica consultando o repositório; sem Git, a instalação assistida (winget no Windows, gerenciador de pacotes da distribuição no Linux) digita o comando no terminal para você confirmar
 - Ferramentas → Utilizar GitHub: conexão por GitHub App com Device Flow (sem senha no aplicativo; o token fica no processo principal, protegido pelo cofre do sistema), repositórios, criar e publicar repositório, Pull Requests, Issues, Releases e GitHub Actions
+- Ferramentas → Utilizar GitLab: instâncias GitLab.com e GitLab Self-Managed (OAuth com Device Flow ou autorização no navegador com PKCE; o token fica no processo principal, protegido pelo cofre do sistema), projetos e clone, Merge Requests, Issues, Releases, pipelines e jobs com log
 - Mantenedores podem regenerar os instaladores Windows e Linux de um release: o aplicativo dispara os workflows conhecidos, acompanha as execuções e confere os checksums; os arquivos do release só são substituídos se tudo der certo
 
 ### Transferência de Arquivos (FTP, FTPS e SFTP)
@@ -161,6 +162,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 - O Cliente de API mantém toda a rede no processo principal e nunca devolve segredos à interface
 - A Transferência de Arquivos mantém toda a rede no processo principal; senhas e chaves nunca chegam à interface, ao arquivo das conexões nem aos logs, e só códigos de erro aparecem
 - O Git roda sem shell, com opções seguras fixas e tempo limite; o token do GitHub vai ao Git só por variáveis de ambiente temporárias, nunca por argumentos, URLs, logs ou `.git/config`
+- GitLab: toda a rede no processo principal, só https (http só com opção avançada explícita e confirmação nativa), redirecionamentos para outros hosts recusados; mesclar, excluir release, cancelar job e executar pipeline pedem confirmação
 - O servidor de contas usa scrypt, guarda tokens só como hash, SQL parametrizado, limites por IP e cabeçalhos de segurança
 
 ## Tecnologias

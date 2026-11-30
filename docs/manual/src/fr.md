@@ -449,7 +449,7 @@ Les **snippets** sont des extraits de texte tout prêts. Ouvrez **{{menu.tools}}
 
 Les **macros** répètent une séquence que vous avez effectuée. Appuyez sur **Ctrl+Shift+R** pour commencer l'enregistrement, saisissez ou modifiez ce que vous voulez, puis appuyez de nouveau sur **Ctrl+Shift+R** pour l'arrêter. Ensuite, **Ctrl+Shift+M** exécute le dernier enregistrement. Dans **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}**, vous choisissez le nombre de répétitions et pouvez enregistrer la macro sous un nom. Sont enregistrés : le texte saisi, le texte collé, les touches fléchées, Début, Fin, Retour arrière, Suppr, Tab, Entrée et les commandes des menus. Les clics de souris et Ctrl+Z ne sont pas enregistrés.
 
-## 12. Contrôle de version (Git et GitHub)
+## 12. Contrôle de version (Git, GitHub et GitLab)
 
 ![Zone Contrôle de version avec un fichier modifié et le message du commit](img/s28-git-panel.png)
 
@@ -484,6 +484,19 @@ Une fois connecté, le même menu propose :
 - **{{menu.github.actions}}** : les workflows et leurs exécutions ; un workflow manuel peut être lancé (avec confirmation).
 
 Les mainteneurs et administrateurs du dépôt peuvent aussi, dans les releases, utiliser **{{github.installers.title}}** : l'application déclenche les workflows d'installateurs Windows et Linux pour le tag choisi, suit les exécutions et vérifie les fichiers de checksums. Les fichiers de la release ne sont remplacés que si tout réussit ; en cas d'échec, les fichiers actuels restent en place.
+
+### GitLab
+
+![Fenêtre GitLab avec le pipeline d’un projet, ses jobs et le journal d’un job](img/s46-gitlab.png)
+
+Dans **{{menu.tools}} → {{menu.tools.gitlab}}**, **{{menu.gitlab.connect}}** affiche les instances : GitLab.com est déjà configuré et **{{gitlab.instance.add}}** ajoute un GitLab Self-Managed (nom, adresse https et l’Application ID d’une application OAuth créée sur l’instance). La connexion utilise le code d’appareil, quand l’instance le propose, ou la page d’autorisation dans le navigateur ; le jeton est conservé dans le coffre de mots de passe du système et n’est utilisé que par le processus principal (lors d’un clonage, il passe uniquement dans l’en-tête de la requête Git, jamais dans `.git/config`). Les adresses http ne sont acceptées qu’avec **{{gitlab.instance.allowHttp}}**, sur des réseaux de test.
+
+Une fois connecté, les onglets de la fenêtre proposent :
+
+- **{{menu.gitlab.projects}}** : recherche les projets auxquels vous avez accès, pour les cloner ou choisir le projet des autres onglets (avec un dossier ouvert dont le dépôt distant est sur GitLab, il est choisi automatiquement).
+- **{{menu.gitlab.mergeRequests}}** et **{{menu.gitlab.issues}}** : lister, créer, commenter, approuver, fusionner (avec confirmation), fermer et rouvrir.
+- **{{menu.gitlab.releases}}** : les releases du projet ; créer et supprimer (avec confirmation) exige la permission de développeur.
+- **{{menu.gitlab.pipelines}}** : les pipelines, leurs jobs et le journal d’un job ; relancer, annuler ou démarrer des jobs manuels et exécuter un pipeline (avec confirmation).
 
 ## 13. Transfert de fichiers (FTP, FTPS et SFTP)
 

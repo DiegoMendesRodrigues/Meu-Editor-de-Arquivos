@@ -142,7 +142,9 @@ import {
   AArrowUp,
   AArrowDown,
   ALargeSmall,
-  CircleStop
+  CircleStop,
+  FolderGit2,
+  GitMerge
 } from 'lucide-react'
 import * as cmd from '@/commands'
 import { CONVERT_ITEMS, ENCODE_IN_ITEMS, itemChecked, itemEnabled, itemLabel, runEncodingItem } from '@/encoding/menu'
@@ -525,6 +527,12 @@ const ACTIONS: BarAction[] = [
   reg('github.pullRequests', GitPullRequest),
   reg('github.issues', TriangleAlert),
   reg('github.actions', Workflow),
+  reg('gitlab.connect', LogIn),
+  reg('gitlab.projects', FolderGit2),
+  reg('gitlab.mergeRequests', GitMerge),
+  reg('gitlab.issues', TriangleAlert),
+  reg('gitlab.releases', Tag),
+  reg('gitlab.pipelines', Workflow),
   reg('transfer.connect', Plug),
   reg('transfer.disconnect', LogOut),
   reg('transfer.connections', Server),

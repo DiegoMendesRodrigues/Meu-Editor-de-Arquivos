@@ -20,6 +20,8 @@ export interface LoopbackOptions {
   signal?: AbortSignal
   /** Páginas HTML mostradas ao usuário no navegador (já traduzidas pelo chamador). */
   pages: { success: string; failure: string }
+  /** Porta fixa (provedores que exigem o endereço de retorno exato, como o GitLab); sem ela, uma porta livre. */
+  port?: number
 }
 
 const html = (res: ServerResponse, status: number, body: string): void => {
@@ -34,7 +36,7 @@ const html = (res: ServerResponse, status: number, body: string): void => {
 }
 
 /**
- * Servidor de redirecionamento do OAuth 2.0 para aplicativos nativos: só em 127.0.0.1, porta aleatória,
+ * Servidor de redirecionamento do OAuth 2.0 para aplicativos nativos: só em 127.0.0.1, porta aleatória (ou fixa),
  * aceita uma única chamada em /callback, confere o state e se fecha (também no tempo limite e no cancelamento).
  */
 export async function startLoopback(opts: LoopbackOptions): Promise<Loopback> {
@@ -87,7 +89,7 @@ export async function startLoopback(opts: LoopbackOptions): Promise<Loopback> {
 
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject)
-    server.listen(0, '127.0.0.1', () => resolve())
+    server.listen(opts.port ?? 0, '127.0.0.1', () => resolve())
   })
   const port = (server.address() as AddressInfo).port
 

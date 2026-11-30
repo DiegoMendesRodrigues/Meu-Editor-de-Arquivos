@@ -22,6 +22,8 @@ import { registerGitHandlers } from './ipc/git'
 import { loadGitSettings } from './git/detector'
 import { registerGitHubHandlers } from './ipc/github'
 import { initGitHub } from './providers/github'
+import { registerGitLabHandlers } from './ipc/gitlab'
+import { initGitLab } from './providers/gitlab'
 import { registerApiHandlers } from './api/ipc'
 import { registerAiHandlers } from './ai/aiIpc'
 import { registerTransferHandlers } from './ipc/transfer'
@@ -132,6 +134,7 @@ app.whenReady().then(async () => {
   await loadPrefs()
   await loadGitSettings()
   await initGitHub()
+  await initGitLab()
   await loadAccount()
   await initTransfer()
   registerFileHandlers()
@@ -150,6 +153,7 @@ app.whenReady().then(async () => {
   registerPrefsHandlers()
   registerGitHandlers()
   registerGitHubHandlers()
+  registerGitLabHandlers()
   registerApiHandlers()
   registerAiHandlers()
   registerTransferHandlers()

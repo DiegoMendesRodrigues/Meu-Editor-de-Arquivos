@@ -449,7 +449,7 @@ Kodierung und Zeilenenden werden in der Statusleiste angezeigt.
 
 **Makros** wiederholen eine Abfolge, die Sie ausgeführt haben. Mit **Ctrl+Shift+R** starten Sie die Aufzeichnung, schreiben oder bearbeiten, was Sie möchten, und beenden sie mit **Ctrl+Shift+R**. Danach führt **Ctrl+Shift+M** die letzte Aufzeichnung aus. Unter **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** legen Sie fest, wie oft sie wiederholt wird, und können das Makro unter einem Namen speichern. Aufgezeichnet werden eingegebener Text, eingefügter Text, die Pfeiltasten, Pos1, Ende, Rücktaste, Entf, Tab, die Eingabetaste und Menübefehle. Mausklicks und Ctrl+Z werden nicht aufgezeichnet.
 
-## 12. Versionskontrolle (Git und GitHub)
+## 12. Versionskontrolle (Git, GitHub und GitLab)
 
 ![Bereich Versionskontrolle mit einer geänderten Datei und der Commit-Nachricht](img/s28-git-panel.png)
 
@@ -484,6 +484,19 @@ Nach der Verbindung bietet dasselbe Menü:
 - **{{menu.github.actions}}**: die workflows und ihre Ausführungen; ein manueller workflow kann ausgeführt werden (mit Bestätigung).
 
 Maintainer und Administratoren des Repositorys können in den releases außerdem **{{github.installers.title}}** nutzen: Die Anwendung startet die Installer-workflows für Windows und Linux für den gewählten tag, verfolgt die Ausführungen und prüft die Dateien mit den Prüfsummen. Die Dateien des release werden nur ersetzt, wenn alles gelingt; bei einem Fehler bleiben die aktuellen erhalten.
+
+### GitLab
+
+![GitLab-Fenster mit der Pipeline eines Projekts, ihren Jobs und dem Protokoll eines Jobs](img/s46-gitlab.png)
+
+Unter **{{menu.tools}} → {{menu.tools.gitlab}}** zeigt **{{menu.gitlab.connect}}** die Instanzen: GitLab.com ist bereits eingetragen, und **{{gitlab.instance.add}}** fügt eine GitLab-Self-Managed-Instanz hinzu (Name, https-Adresse und die Application ID einer auf der Instanz angelegten OAuth-Anwendung). Die Verbindung nutzt den Gerätecode, wenn die Instanz ihn anbietet, oder die Autorisierungsseite im Browser; das Token liegt im Kennworttresor des Systems und wird nur vom Hauptprozess verwendet (beim Klonen nur im Header der Git-Anfrage, nie in `.git/config`). http-Adressen werden nur mit **{{gitlab.instance.allowHttp}}** akzeptiert, in Testnetzen.
+
+Nach der Verbindung bieten die Registerkarten des Fensters:
+
+- **{{menu.gitlab.projects}}**: durchsucht die Projekte, auf die Sie Zugriff haben, zum Klonen oder um das Projekt der anderen Registerkarten zu wählen (bei einem geöffneten Ordner mit GitLab-Remote wird es automatisch gewählt).
+- **{{menu.gitlab.mergeRequests}}** und **{{menu.gitlab.issues}}**: auflisten, erstellen, kommentieren, genehmigen, zusammenführen (mit Bestätigung), schließen und wieder öffnen.
+- **{{menu.gitlab.releases}}**: die Releases des Projekts; Erstellen und Löschen (mit Bestätigung) erfordert Entwicklerrechte.
+- **{{menu.gitlab.pipelines}}**: die Pipelines, ihre Jobs und das Protokoll eines Jobs; manuelle Jobs wiederholen, abbrechen oder starten und eine Pipeline ausführen (mit Bestätigung).
 
 ## 13. Dateiübertragung (FTP, FTPS und SFTP)
 

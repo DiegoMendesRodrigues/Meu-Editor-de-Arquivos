@@ -5,6 +5,7 @@ import { barEn } from './bar/en'
 import { largeEn } from './large/en'
 import { htmlPreviewEn } from './htmlPreview/en'
 import { remoteEn } from './remote/en'
+import { gitlabEn } from './gitlab/en'
 import type { Messages } from './pt-BR'
 
 export const en: Messages = {
@@ -2125,5 +2126,6 @@ export const en: Messages = {
   ...barEn,
   ...largeEn,
   ...htmlPreviewEn,
-  ...remoteEn
+  ...remoteEn,
+  ...gitlabEn
 }

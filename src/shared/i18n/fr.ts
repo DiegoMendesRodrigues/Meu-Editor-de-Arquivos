@@ -5,6 +5,7 @@ import { barFr } from './bar/fr'
 import { largeFr } from './large/fr'
 import { htmlPreviewFr } from './htmlPreview/fr'
 import { remoteFr } from './remote/fr'
+import { gitlabFr } from './gitlab/fr'
 import type { Messages } from './pt-BR'
 
 export const fr: Messages = {
@@ -2125,5 +2126,6 @@ export const fr: Messages = {
   ...barFr,
   ...largeFr,
   ...htmlPreviewFr,
-  ...remoteFr
+  ...remoteFr,
+  ...gitlabFr
 }

@@ -449,7 +449,7 @@ The current encoding and line ending appear in the status bar.
 
 **Macros** repeat a sequence you performed. Press **Ctrl+Shift+R** to start recording, type or edit whatever you like, and press **Ctrl+Shift+R** again to stop. After that, **Ctrl+Shift+M** runs the last recording. In **{{menu.tools}} → {{menu.tools.macroSubmenu}} → {{menu.tools.macros}}** you choose how many times to repeat it and can save the macro with a name. What gets recorded: typed text, pasted text, the arrow keys, Home, End, Backspace, Delete, Tab, Enter and menu commands. Mouse clicks and Ctrl+Z are not recorded.
 
-## 12. Source control (Git and GitHub)
+## 12. Source control (Git, GitHub and GitLab)
 
 ![Source control area with a changed file and the commit message](img/s28-git-panel.png)
 
@@ -484,6 +484,19 @@ Once connected, the same menu offers:
 - **{{menu.github.actions}}**: the workflows and their runs; a manual workflow can be run (with confirmation).
 
 Repository maintainers and administrators can also, in the releases, use **{{github.installers.title}}**: the app triggers the Windows and Linux installer workflows for the chosen tag, follows the runs and checks the checksum files. The release files are only replaced if everything succeeds; on failure, the current ones stay in place.
+
+### GitLab
+
+![GitLab window with a project's pipeline, its jobs and the log of a job](img/s46-gitlab.png)
+
+In **{{menu.tools}} → {{menu.tools.gitlab}}**, **{{menu.gitlab.connect}}** lists the instances: GitLab.com comes preconfigured and **{{gitlab.instance.add}}** adds a GitLab Self-Managed instance (name, https address and the Application ID of an OAuth application created on the instance). Connecting uses the device code when the instance offers it, or the authorization page in the browser; the token is kept in the system password vault and is used only by the main process (when cloning, it goes only in the Git request header, never in `.git/config`). http addresses are only accepted with **{{gitlab.instance.allowHttp}}**, on test networks.
+
+Once connected, the window tabs offer:
+
+- **{{menu.gitlab.projects}}**: search the projects you can access, to clone them or pick the project for the other tabs (with an open folder whose remote is on GitLab, it is picked automatically).
+- **{{menu.gitlab.mergeRequests}}** and **{{menu.gitlab.issues}}**: list, create, comment, approve, merge (with confirmation), close and reopen.
+- **{{menu.gitlab.releases}}**: the project releases; creating and deleting (with confirmation) requires developer permission.
+- **{{menu.gitlab.pipelines}}**: the pipelines, their jobs and the log of a job; retry, cancel or start manual jobs and run a pipeline (with confirmation).
 
 ## 13. File Transfer (FTP, FTPS and SFTP)
 

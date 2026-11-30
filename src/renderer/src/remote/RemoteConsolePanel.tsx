@@ -125,7 +125,7 @@ function RemoteTerminalView({ session, active }: { session: RemoteSessionInfo; a
   const offline = session.state !== 'connected'
   return (
     <div className={`absolute inset-0 ${active ? '' : 'invisible'}`}>
-      <div ref={hostRef} data-remote-terminal={id} className="absolute inset-0 px-2 pt-1" />
+      <div ref={hostRef} data-remote-terminal={id} className="absolute inset-0 overflow-hidden px-2 pt-1" />
       {offline && (
         <div data-testid="remote-session-status" className="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-border bg-chrome/95 px-3 py-1.5 text-[12px]">
           <span className="flex-1">
@@ -202,7 +202,7 @@ export function RemoteConsolePanel() {
 
   return (
     <section aria-label={t('remote.panel')} data-testid="remote-console" className="flex h-full flex-col bg-surface">
-      <div className="flex h-9 shrink-0 items-stretch border-b border-border bg-chrome">
+      <div className="flex h-[30px] shrink-0 items-stretch border-b border-border bg-chrome">
         <div role="tablist" aria-label={t('remote.panel')} className="flex min-w-0 flex-1 overflow-x-auto">
           {sessions.map((s) => {
             const selected = s.sessionId === activeId

@@ -16,6 +16,7 @@ import { join, parse, resolve } from 'node:path'
 import { _electron as electron, expect, type ElectronApplication, type Locator, type Page } from '@playwright/test'
 import { translate, type Locale, type MessageKey } from '../src/shared/i18n/index.ts'
 import { startSftpServer } from '../src/main/transfer/testing/sftpServer.ts'
+import { FAKE_APP_ID, startFakeGitLab } from '../e2e/fakeGitlab.ts'
 
 interface Demo {
   /** Idioma do sistema passado ao Chromium. */
@@ -771,6 +772,38 @@ async function captureLocale(locale: Locale): Promise<void> {
     } finally {
       await ssh.close()
       rmSync(sshRoot, { recursive: true, force: true })
+    }
+
+    // --- GitLab: instância Self-Managed de teste (http em loopback), conectada pelo Device Flow; pipeline com o log de um job
+    const gitlab = await startFakeGitLab()
+    try {
+      await stubMessageBox(app) // aceitar http (confirmação nativa)
+      await page.locator('nav button').nth(MENU.tools).click()
+      await page.getByRole('menuitem', { name: t('menu.tools.gitlab'), exact: true }).hover()
+      await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.gitlab.connect') }).click()
+      const glDialog = page.getByTestId('gitlab-dialog')
+      await glDialog.getByRole('button', { name: t('gitlab.instance.add') }).click()
+      const glForm = glDialog.getByTestId('gitlab-instance-form')
+      await glForm.getByLabel(t('gitlab.instance.name'), { exact: true }).fill('GitLab Self-Managed')
+      await glForm.getByLabel(t('gitlab.instance.url'), { exact: true }).fill(gitlab.url)
+      await glForm.getByLabel(t('gitlab.instance.applicationId'), { exact: true }).fill(FAKE_APP_ID)
+      await glForm.getByText(t('gitlab.instance.advanced')).click()
+      await glForm.getByLabel(t('gitlab.instance.allowHttp')).check()
+      await glForm.getByRole('button', { name: t('common.save') }).click()
+      const glRow = glDialog.getByTestId('gitlab-instance').filter({ hasText: 'GitLab Self-Managed' })
+      await glRow.getByRole('button', { name: t('gitlab.connect'), exact: true }).click()
+      await glRow.getByRole('button', { name: t('gitlab.disconnect'), exact: true }).waitFor({ timeout: 20_000 })
+      await glDialog.getByRole('tab', { name: t('gitlab.view.projects') }).click()
+      await glDialog.getByTestId('gitlab-project-row').getByRole('button', { name: t('gitlab.projects.use') }).click()
+      await glDialog.getByRole('tab', { name: t('gitlab.view.pipelines') }).click()
+      await glDialog.getByTestId('gitlab-pipeline').getByRole('button', { name: t('gitlab.pipelines.jobs') }).click()
+      await glDialog.getByTestId('gitlab-job').filter({ hasText: 'testar' }).getByRole('button', { name: t('gitlab.jobs.log') }).click()
+      await glDialog.getByTestId('gitlab-job-log').waitFor()
+      await sleep(400)
+      await shotDialog(page, img('s46-gitlab'))
+      await page.keyboard.press('Escape')
+    } finally {
+      await gitlab.close()
     }
 
     // --- Modo escuro: a janela inteira, e depois volta ao claro
