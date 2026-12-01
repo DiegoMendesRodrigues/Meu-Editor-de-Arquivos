@@ -1,0 +1,110 @@
+{
+  "system": "ur-PK",
+  "demo": {
+    "folder": "mere-dastavezat",
+    "md": {
+      "name": "khush-amdeed.md",
+      "text": "# Meu Editor de Arquivos میں خوش آمدید\n\nیہ Markdown میں ایک **نمونہ دستاویز** ہے۔\n\n## کاموں کی فہرست\n\n- [x] ایک فولڈر کھولیں\n- [ ] اجلاس کی روداد کا جائزہ لیں\n- [ ] رپورٹ بھیجیں\n\n> مشورہ: اس دستاویز میں ترمیم کے لیے **{edit}** پر کلک کریں۔\n"
+    },
+    "json": {
+      "name": "gahak.json",
+      "data": {
+        "naam": "احمد خان",
+        "shehar": "لاہور",
+        "faal": true,
+        "orders": [
+          {
+            "id": 1,
+            "kul": 120.5
+          },
+          {
+            "id": 2,
+            "kul": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "ghalti-wala.json",
+      "text": "{\n  \"naam\": \"احمد خان\",\n  \"shehar\": \"لاہور\",\n}\n"
+    },
+    "txt": {
+      "name": "notes.txt",
+      "text": "پیر: ٹیم کے ساتھ اجلاس\nمنگل: نتائج کے اجلاس کی تیاری\nبدھ: اجلاس کی روداد بھیجنا\n"
+    },
+    "term": "اجلاس",
+    "replacement": "میٹنگ",
+    "cloudPath": "kaam/ijlas-ki-rudad.md",
+    "cloudText": "# اجلاس کی روداد\n\nشرکاء: احمد اور بلال۔\n",
+    "user": {
+      "email": "ahmad.khan@example.com",
+      "name": "احمد خان",
+      "password": "meri-mehfooz-password-1"
+    },
+    "scratch": "مسودہ: پیشکش کے لیے خیالات۔\n\tپہلا نکتہ   \n\tدوسرا نکتہ",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "اس دستاویز کا خلاصہ تین نکات میں بیان کریں۔",
+    "answer": "دستاویز کا خلاصہ:\n\n1. Meu Editor de Arquivos میں **خوش آمدید**، Markdown کی ایک مثال کے ساتھ۔\n2. **کاموں کی فہرست**: فولڈر کھلا ہے؛ روداد کا جائزہ اور رپورٹ بھیجنا باقی ہے۔\n3. **مشورہ**: ترمیم کا بٹن Markdown متن پر لے جاتا ہے۔",
+    "cloud": [
+      {
+        "path": "kaam/mahana-report.md",
+        "text": "# ماہانہ رپورٹ\n\nفروخت: +12%۔\n"
+      },
+      {
+        "path": "zati/saudey-ki-fehrist.txt",
+        "text": "چائے\nروٹی\nپھل\n"
+      },
+      {
+        "path": "mansoobay/api/config.json",
+        "text": "{\n  \"mahaul\": \"jaanch\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "پہلا ورژن",
+    "line": "جمعرات: رپورٹ کا جائزہ لینا\n",
+    "message": "رپورٹ کے جائزے کا اضافہ"
+  },
+  "csv": {
+    "file": "zakheera",
+    "columns": [
+      "masnoo",
+      "qism",
+      "miqdar"
+    ],
+    "rows": [
+      [
+        "قلم",
+        "اسٹیشنری",
+        120
+      ],
+      [
+        "کاپی",
+        "اسٹیشنری",
+        45
+      ],
+      [
+        "ماؤس",
+        "کمپیوٹر",
+        30
+      ],
+      [
+        "کی بورڈ",
+        "کمپیوٹر",
+        18
+      ],
+      [
+        "اسٹیپلر",
+        "دفتر",
+        12
+      ]
+    ]
+  },
+  "transfer": "کمپنی کی ویب سائٹ",
+  "environment": "جانچ"
+}

@@ -1,0 +1,33 @@
+{
+  "system": "it-IT",
+  "demo": {
+    "folder": "miei-documenti",
+    "md": {
+      "name": "benvenuto.md",
+      "text": "# Benvenuto in Meu Editor de Arquivos\n\nQuesto è un **documento di esempio** in Markdown.\n\n## Elenco delle attività\n\n- [x] Aprire una cartella\n- [ ] Rivedere il verbale della riunione\n- [ ] Inviare il rapporto\n\n> Suggerimento: fai clic su **{edit}** per modificare questo documento.\n"
+    },
+    "json": { "name": "cliente.json", "data": { "nome": "Anna Rossi", "citta": "Bologna", "attivo": true, "ordini": [{ "id": 1, "totale": 120.5 }, { "id": 2, "totale": 89.9 }] } },
+    "badJson": { "name": "con-errore.json", "text": "{\n  \"nome\": \"Anna Rossi\",\n  \"citta\": \"Bologna\",\n}\n" },
+    "txt": { "name": "note.txt", "text": "Lunedì: riunione con il team\nMartedì: preparare la riunione sui risultati\nMercoledì: inviare il verbale della riunione\n" },
+    "term": "riunione",
+    "replacement": "incontro",
+    "cloudPath": "lavoro/verbale-riunione.md",
+    "cloudText": "# Verbale della riunione\n\nPartecipanti: Anna e Marco.\n",
+    "user": { "email": "anna.rossi@esempio.it", "name": "Anna Rossi", "password": "la-mia-password-sicura-1" },
+    "scratch": "Bozza: idee per la presentazione.\n\tPrimo punto   \n\tSecondo punto",
+    "typo": { "text": "Meeting with the cliant on Friday.", "word": "cliant" }
+  },
+  "extras": {
+    "question": "Riassumi questo documento in tre punti.",
+    "answer": "Riepilogo del documento:\n\n1. **Benvenuto** in Meu Editor de Arquivos, con un esempio in Markdown.\n2. **Elenco delle attività**: la cartella è aperta; restano da rivedere il verbale e inviare il rapporto.\n3. **Suggerimento**: il pulsante di modifica passa al testo Markdown.",
+    "cloud": [
+      { "path": "lavoro/rapporto-mensile.md", "text": "# Rapporto mensile\n\nVendite: +12%.\n" },
+      { "path": "personale/lista-della-spesa.txt", "text": "Caffè\nPane\nFrutta\n" },
+      { "path": "progetti/api/config.json", "text": "{\n  \"ambiente\": \"collaudo\"\n}\n" }
+    ]
+  },
+  "git": { "first": "Prima versione", "line": "Giovedì: rivedere il rapporto\n", "message": "Aggiunge la revisione del rapporto" },
+  "csv": { "file": "inventario", "columns": ["prodotto", "categoria", "quantita"], "rows": [["Penna", "Cancelleria", 120], ["Quaderno", "Cancelleria", 45], ["Mouse", "Informatica", 30], ["Tastiera", "Informatica", 18], ["Spillatrice", "Ufficio", 12]] },
+  "transfer": "Sito aziendale",
+  "environment": "Collaudo"
+}

@@ -1,0 +1,110 @@
+{
+  "system": "ja-JP",
+  "demo": {
+    "folder": "watashi-no-bunsho",
+    "md": {
+      "name": "yokoso.md",
+      "text": "# Meu Editor de Arquivos へようこそ\n\nこれは Markdown の**サンプルドキュメント**です。\n\n## タスク一覧\n\n- [x] フォルダーを開く\n- [ ] 会議の議事録を確認する\n- [ ] レポートを送信する\n\n> ヒント: **{edit}** をクリックすると、このドキュメントを編集できます。\n"
+    },
+    "json": {
+      "name": "kokyaku.json",
+      "data": {
+        "namae": "田中 花子",
+        "toshi": "横浜",
+        "yuko": true,
+        "chumon": [
+          {
+            "id": 1,
+            "gokei": 12050
+          },
+          {
+            "id": 2,
+            "gokei": 8990
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "error-ari.json",
+      "text": "{\n  \"namae\": \"田中 花子\",\n  \"toshi\": \"横浜\",\n}\n"
+    },
+    "txt": {
+      "name": "memo.txt",
+      "text": "月曜日: チームと会議\n火曜日: 成果報告の会議を準備\n水曜日: 会議の議事録を送付\n"
+    },
+    "term": "会議",
+    "replacement": "ミーティング",
+    "cloudPath": "shigoto/gijiroku-kaigi.md",
+    "cloudText": "# 会議の議事録\n\n出席者: 田中さんと佐藤さん。\n",
+    "user": {
+      "email": "hanako.tanaka@example.com",
+      "name": "田中 花子",
+      "password": "watashi-no-anzen-na-pasuwado-1"
+    },
+    "scratch": "下書き: プレゼンテーションのアイデア。\n\t最初の項目   \n\t2 番目の項目",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "このドキュメントを 3 点で要約してください。",
+    "answer": "ドキュメントの要約:\n\n1. **ようこそ**: Meu Editor de Arquivos の紹介と、Markdown のサンプルです。\n2. **タスク一覧**: フォルダーは開いています。議事録の確認とレポートの送信が残っています。\n3. **ヒント**: 編集ボタンで Markdown のテキスト表示に切り替わります。",
+    "cloud": [
+      {
+        "path": "shigoto/getsuji-repoto.md",
+        "text": "# 月次レポート\n\n売上: +12%。\n"
+      },
+      {
+        "path": "puraibeto/kaimono-risuto.txt",
+        "text": "コーヒー\nパン\n果物\n"
+      },
+      {
+        "path": "purojekuto/api/config.json",
+        "text": "{\n  \"kankyo\": \"tesuto\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "最初のバージョン",
+    "line": "木曜日: レポートを確認\n",
+    "message": "レポートの確認を追加"
+  },
+  "csv": {
+    "file": "zaiko",
+    "columns": [
+      "shohin",
+      "kategori",
+      "suryo"
+    ],
+    "rows": [
+      [
+        "ペン",
+        "文房具",
+        120
+      ],
+      [
+        "ノート",
+        "文房具",
+        45
+      ],
+      [
+        "マウス",
+        "パソコン周辺機器",
+        30
+      ],
+      [
+        "キーボード",
+        "パソコン周辺機器",
+        18
+      ],
+      [
+        "ホチキス",
+        "事務用品",
+        12
+      ]
+    ]
+  },
+  "transfer": "会社のサイト",
+  "environment": "テスト"
+}

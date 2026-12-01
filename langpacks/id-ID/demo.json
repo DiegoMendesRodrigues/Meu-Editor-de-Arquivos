@@ -1,0 +1,110 @@
+{
+  "system": "id-ID",
+  "demo": {
+    "folder": "dokumen-saya",
+    "md": {
+      "name": "selamat-datang.md",
+      "text": "# Selamat datang di Meu Editor de Arquivos\n\nIni adalah **dokumen contoh** dalam Markdown.\n\n## Daftar tugas\n\n- [x] Membuka sebuah folder\n- [ ] Meninjau notulen rapat\n- [ ] Mengirim laporan\n\n> Tips: klik **{edit}** untuk mengedit dokumen ini.\n"
+    },
+    "json": {
+      "name": "pelanggan.json",
+      "data": {
+        "nama": "Budi Santoso",
+        "kota": "Bandung",
+        "aktif": true,
+        "pesanan": [
+          {
+            "id": 1,
+            "total": 120.5
+          },
+          {
+            "id": 2,
+            "total": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "dengan-kesalahan.json",
+      "text": "{\n  \"nama\": \"Budi Santoso\",\n  \"kota\": \"Bandung\",\n}\n"
+    },
+    "txt": {
+      "name": "catatan.txt",
+      "text": "Senin: rapat dengan tim\nSelasa: menyiapkan rapat hasil kerja\nRabu: mengirim notulen rapat\n"
+    },
+    "term": "rapat",
+    "replacement": "pertemuan",
+    "cloudPath": "kerja/notulen-rapat.md",
+    "cloudText": "# Notulen rapat\n\nPeserta: Budi dan Siti.\n",
+    "user": {
+      "email": "budi.santoso@example.com",
+      "name": "Budi Santoso",
+      "password": "kata-sandi-aman-saya-1"
+    },
+    "scratch": "Draf: ide untuk presentasi.\n\tPoin pertama   \n\tPoin kedua",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "Ringkas dokumen ini dalam tiga poin.",
+    "answer": "Ringkasan dokumen:\n\n1. **Selamat datang** di Meu Editor de Arquivos, dengan contoh dalam Markdown.\n2. **Daftar tugas**: folder sudah terbuka; masih perlu meninjau notulen dan mengirim laporan.\n3. **Tips**: tombol edit beralih ke teks Markdown.",
+    "cloud": [
+      {
+        "path": "kerja/laporan-bulanan.md",
+        "text": "# Laporan bulanan\n\nPenjualan: +12%.\n"
+      },
+      {
+        "path": "pribadi/daftar-belanja.txt",
+        "text": "Kopi\nRoti\nBuah\n"
+      },
+      {
+        "path": "proyek/api/config.json",
+        "text": "{\n  \"lingkungan\": \"pengujian\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "Versi pertama",
+    "line": "Kamis: meninjau laporan\n",
+    "message": "Menambahkan tinjauan laporan"
+  },
+  "csv": {
+    "file": "inventaris",
+    "columns": [
+      "produk",
+      "kategori",
+      "jumlah"
+    ],
+    "rows": [
+      [
+        "Pulpen",
+        "Alat tulis",
+        120
+      ],
+      [
+        "Buku tulis",
+        "Alat tulis",
+        45
+      ],
+      [
+        "Mouse",
+        "Komputer",
+        30
+      ],
+      [
+        "Papan ketik",
+        "Komputer",
+        18
+      ],
+      [
+        "Stapler",
+        "Kantor",
+        12
+      ]
+    ]
+  },
+  "transfer": "Situs perusahaan",
+  "environment": "Pengujian"
+}

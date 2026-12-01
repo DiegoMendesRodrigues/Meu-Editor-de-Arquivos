@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "code": "bn",
+  "name": "বাংলা",
+  "englishName": "Bengali",
+  "version": "1.0.0",
+  "appVersion": "1.2.0",
+  "baseLocale": "en",
+  "files": {}
+}

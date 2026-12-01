@@ -1,5 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LOCALES, translate, type MessageKey } from '@shared/i18n'
@@ -31,7 +31,9 @@ describe('manual do usuário', () => {
 
   it('manuais dos pacotes de idioma (docs/manual/src/<código>.md) seguem a mesma estrutura do pt-BR', () => {
     const reference = source('pt-BR')
-    for (const code of ['it-IT']) {
+    const packs = existsSync(resolve('langpacks')) ? readdirSync(resolve('langpacks')).filter((c) => existsSync(join(ROOT, 'src', `${c}.md`))) : []
+    expect(packs.length).toBeGreaterThan(0)
+    for (const code of packs) {
       const md = source(code)
       expect(headings(md), code).toHaveLength(headings(reference).length)
       expect(images(md), code).toEqual(images(reference))

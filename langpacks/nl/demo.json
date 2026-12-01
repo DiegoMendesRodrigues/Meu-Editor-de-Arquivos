@@ -1,0 +1,110 @@
+{
+  "system": "nl-NL",
+  "demo": {
+    "folder": "mijn-documenten",
+    "md": {
+      "name": "welkom.md",
+      "text": "# Welkom bij Meu Editor de Arquivos\n\nDit is een **voorbeelddocument** in Markdown.\n\n## Takenlijst\n\n- [x] Een map openen\n- [ ] De notulen van de vergadering nalezen\n- [ ] Het rapport versturen\n\n> Tip: klik op **{edit}** om dit document te bewerken.\n"
+    },
+    "json": {
+      "name": "klant.json",
+      "data": {
+        "naam": "Anna de Vries",
+        "stad": "Utrecht",
+        "actief": true,
+        "bestellingen": [
+          {
+            "id": 1,
+            "totaal": 120.5
+          },
+          {
+            "id": 2,
+            "totaal": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "met-fout.json",
+      "text": "{\n  \"naam\": \"Anna de Vries\",\n  \"stad\": \"Utrecht\",\n}\n"
+    },
+    "txt": {
+      "name": "notities.txt",
+      "text": "Maandag: vergadering met het team\nDinsdag: de vergadering over de resultaten voorbereiden\nWoensdag: de notulen van de vergadering versturen\n"
+    },
+    "term": "vergadering",
+    "replacement": "bijeenkomst",
+    "cloudPath": "werk/notulen-vergadering.md",
+    "cloudText": "# Notulen van de vergadering\n\nAanwezigen: Anna en Mark.\n",
+    "user": {
+      "email": "anna.devries@example.com",
+      "name": "Anna de Vries",
+      "password": "mijn-veilige-wachtwoord-1"
+    },
+    "scratch": "Concept: ideeën voor de presentatie.\n\tEerste punt   \n\tTweede punt",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "Vat dit document samen in drie punten.",
+    "answer": "Samenvatting van het document:\n\n1. **Welkom** bij Meu Editor de Arquivos, met een voorbeeld in Markdown.\n2. **Takenlijst**: de map is geopend; de notulen moeten nog worden nagelezen en het rapport moet nog worden verstuurd.\n3. **Tip**: de bewerkknop schakelt over naar de Markdown-tekst.",
+    "cloud": [
+      {
+        "path": "werk/maandrapport.md",
+        "text": "# Maandrapport\n\nVerkoop: +12%.\n"
+      },
+      {
+        "path": "prive/boodschappenlijst.txt",
+        "text": "Koffie\nBrood\nFruit\n"
+      },
+      {
+        "path": "projecten/api/config.json",
+        "text": "{\n  \"omgeving\": \"test\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "Eerste versie",
+    "line": "Donderdag: het rapport nalezen\n",
+    "message": "Voegt de beoordeling van het rapport toe"
+  },
+  "csv": {
+    "file": "voorraad",
+    "columns": [
+      "product",
+      "categorie",
+      "aantal"
+    ],
+    "rows": [
+      [
+        "Pen",
+        "Kantoorbenodigdheden",
+        120
+      ],
+      [
+        "Schrift",
+        "Kantoorbenodigdheden",
+        45
+      ],
+      [
+        "Muis",
+        "Computers",
+        30
+      ],
+      [
+        "Toetsenbord",
+        "Computers",
+        18
+      ],
+      [
+        "Nietmachine",
+        "Kantoor",
+        12
+      ]
+    ]
+  },
+  "transfer": "Bedrijfswebsite",
+  "environment": "Test"
+}

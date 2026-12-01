@@ -1,0 +1,110 @@
+{
+  "system": "ru-RU",
+  "demo": {
+    "folder": "moi-dokumenty",
+    "md": {
+      "name": "dobro-pozhalovat.md",
+      "text": "# Добро пожаловать в Meu Editor de Arquivos\n\nЭто **пример документа** в формате Markdown.\n\n## Список задач\n\n- [x] Открыть папку\n- [ ] Просмотреть протокол совещания\n- [ ] Отправить отчёт\n\n> Подсказка: нажмите **{edit}**, чтобы изменить этот документ.\n"
+    },
+    "json": {
+      "name": "klient.json",
+      "data": {
+        "imya": "Анна Иванова",
+        "gorod": "Казань",
+        "aktiven": true,
+        "zakazy": [
+          {
+            "id": 1,
+            "itogo": 120.5
+          },
+          {
+            "id": 2,
+            "itogo": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "s-oshibkoj.json",
+      "text": "{\n  \"imya\": \"Анна Иванова\",\n  \"gorod\": \"Казань\",\n}\n"
+    },
+    "txt": {
+      "name": "zametki.txt",
+      "text": "Понедельник: совещание с командой\nВторник: совещание по итогам\nСреда: совещание и протокол\n"
+    },
+    "term": "совещание",
+    "replacement": "встреча",
+    "cloudPath": "rabota/protokol-soveshchaniya.md",
+    "cloudText": "# Протокол совещания\n\nУчастники: Анна и Михаил.\n",
+    "user": {
+      "email": "anna.ivanova@example.com",
+      "name": "Анна Иванова",
+      "password": "moj-nadezhnyj-parol-1"
+    },
+    "scratch": "Черновик: идеи для презентации.\n\tПервый пункт   \n\tВторой пункт",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "Кратко изложи этот документ в трёх пунктах.",
+    "answer": "Краткое содержание документа:\n\n1. **Приветствие** в Meu Editor de Arquivos с примером в формате Markdown.\n2. **Список задач**: папка открыта; осталось просмотреть протокол и отправить отчёт.\n3. **Подсказка**: кнопка редактирования переключает на текст Markdown.",
+    "cloud": [
+      {
+        "path": "rabota/mesyachnyj-otchet.md",
+        "text": "# Ежемесячный отчёт\n\nПродажи: +12%.\n"
+      },
+      {
+        "path": "lichnoe/spisok-pokupok.txt",
+        "text": "Кофе\nХлеб\nФрукты\n"
+      },
+      {
+        "path": "proekty/api/config.json",
+        "text": "{\n  \"sreda\": \"testovaya\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "Первая версия",
+    "line": "Четверг: просмотреть отчёт\n",
+    "message": "Добавляет просмотр отчёта"
+  },
+  "csv": {
+    "file": "inventarizaciya",
+    "columns": [
+      "tovar",
+      "kategoriya",
+      "kolichestvo"
+    ],
+    "rows": [
+      [
+        "Ручка",
+        "Канцелярия",
+        120
+      ],
+      [
+        "Тетрадь",
+        "Канцелярия",
+        45
+      ],
+      [
+        "Мышь",
+        "Компьютеры",
+        30
+      ],
+      [
+        "Клавиатура",
+        "Компьютеры",
+        18
+      ],
+      [
+        "Степлер",
+        "Офис",
+        12
+      ]
+    ]
+  },
+  "transfer": "Сайт компании",
+  "environment": "Тестовое"
+}

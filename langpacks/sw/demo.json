@@ -1,0 +1,110 @@
+{
+  "system": "sw-KE",
+  "demo": {
+    "folder": "hati-zangu",
+    "md": {
+      "name": "karibu.md",
+      "text": "# Karibu kwenye Meu Editor de Arquivos\n\nHii ni **hati ya mfano** katika Markdown.\n\n## Orodha ya kazi\n\n- [x] Kufungua folda\n- [ ] Kupitia muhtasari wa mkutano\n- [ ] Kutuma ripoti\n\n> Kidokezo: bofya **{edit}** ili kuhariri hati hii.\n"
+    },
+    "json": {
+      "name": "mteja.json",
+      "data": {
+        "jina": "Amina Mwangi",
+        "mji": "Mombasa",
+        "hai": true,
+        "oda": [
+          {
+            "id": 1,
+            "jumla": 120.5
+          },
+          {
+            "id": 2,
+            "jumla": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "na-hitilafu.json",
+      "text": "{\n  \"jina\": \"Amina Mwangi\",\n  \"mji\": \"Mombasa\",\n}\n"
+    },
+    "txt": {
+      "name": "madokezo.txt",
+      "text": "Jumatatu: mkutano na timu\nJumanne: kuandaa mkutano wa matokeo\nJumatano: kutuma muhtasari wa mkutano\n"
+    },
+    "term": "mkutano",
+    "replacement": "kikao",
+    "cloudPath": "kazi/muhtasari-wa-mkutano.md",
+    "cloudText": "# Muhtasari wa mkutano\n\nWaliohudhuria: Amina na Juma.\n",
+    "user": {
+      "email": "amina.mwangi@example.com",
+      "name": "Amina Mwangi",
+      "password": "nenosiri-langu-salama-1"
+    },
+    "scratch": "Rasimu: mawazo ya uwasilishaji.\n\tHoja ya kwanza   \n\tHoja ya pili",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "Fupisha hati hii katika hoja tatu.",
+    "answer": "Muhtasari wa hati:\n\n1. **Karibu** kwenye Meu Editor de Arquivos, pamoja na mfano katika Markdown.\n2. **Orodha ya kazi**: folda imefunguliwa; bado kupitia muhtasari wa mkutano na kutuma ripoti.\n3. **Kidokezo**: kitufe cha kuhariri hubadilisha kwenda maandishi ya Markdown.",
+    "cloud": [
+      {
+        "path": "kazi/ripoti-ya-mwezi.md",
+        "text": "# Ripoti ya mwezi\n\nMauzo: +12%.\n"
+      },
+      {
+        "path": "binafsi/orodha-ya-ununuzi.txt",
+        "text": "Kahawa\nMkate\nMatunda\n"
+      },
+      {
+        "path": "miradi/api/config.json",
+        "text": "{\n  \"mazingira\": \"majaribio\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "Toleo la kwanza",
+    "line": "Alhamisi: kupitia ripoti\n",
+    "message": "Huongeza mapitio ya ripoti"
+  },
+  "csv": {
+    "file": "bidhaa",
+    "columns": [
+      "bidhaa",
+      "aina",
+      "kiasi"
+    ],
+    "rows": [
+      [
+        "Kalamu",
+        "Vifaa vya kuandikia",
+        120
+      ],
+      [
+        "Daftari",
+        "Vifaa vya kuandikia",
+        45
+      ],
+      [
+        "Kipanya",
+        "Kompyuta",
+        30
+      ],
+      [
+        "Kibodi",
+        "Kompyuta",
+        18
+      ],
+      [
+        "Stepla",
+        "Ofisi",
+        12
+      ]
+    ]
+  },
+  "transfer": "Tovuti ya kampuni",
+  "environment": "Majaribio"
+}

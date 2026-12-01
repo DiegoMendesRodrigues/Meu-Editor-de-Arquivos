@@ -56,8 +56,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",sy
 nav.toc{position:sticky;top:16px;align-self:flex-start;width:260px;flex:none;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
 nav.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 nav.toc ol{list-style:none;margin:0;padding:0}nav.toc li{margin:0}
-nav.toc a{display:block;padding:5px 10px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 6px 6px 0}
-nav.toc a:hover{background:var(--soft);border-left-color:var(--accent)}
+nav.toc a{display:block;padding:5px 10px;border-inline-start:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:var(--soft);border-inline-start-color:var(--accent)}
 main{min-width:0;flex:1;max-width:860px}
 h1{font-size:2rem;line-height:1.25;margin:.2em 0 .1em}
 main>p:first-of-type{color:var(--muted);margin-top:0}
@@ -67,7 +67,7 @@ p,li{max-width:70ch}li{margin:.3em 0}
 a{color:var(--accent)}
 code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.05em .35em;font:.92em Consolas,"Cascadia Mono",monospace}
 .ui{font-weight:600;color:#0f4c92;background:#e8f1fc;border-radius:4px;padding:0 .3em}
-blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);color:var(--muted)}
+blockquote{margin:1em 0;padding:.2em 1em;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--muted)}
 figure{margin:1.2em 0 1.6em}
 figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(15,40,70,.12)}
 figcaption{margin-top:.5em;font-size:.88rem;color:var(--muted)}
@@ -144,7 +144,9 @@ for (const locale of targets) {
         const inner = this.parser.parseInline(tokens)
         const plain = decodeEntities(inner.replace(/<[^>]+>/g, ''))
         if (depth === 2) {
-          const id = slug(plain)
+          // Títulos sem letras latinas (japonês, russo...) viram "secao-N"; nunca dois ids iguais.
+          const base = slug(plain)
+          const id = base && !headings.some((h) => h.id === base) ? base : `secao-${headings.length + 1}`
           headings.push({ id, text: plain })
           return `<h2 id="${id}">${inner}</h2>\n`
         }
@@ -160,7 +162,7 @@ for (const locale of targets) {
   const toc = headings.map((h) => `<li><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`).join('')
 
   const html = `<!doctype html>
-<html lang="${locale}">
+<html lang="${locale}"${/^(ar|fa|he|ur)(-|$)/.test(locale) ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

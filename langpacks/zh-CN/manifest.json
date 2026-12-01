@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "code": "zh-CN",
+  "name": "简体中文",
+  "englishName": "Chinese (Simplified)",
+  "version": "1.0.0",
+  "appVersion": "1.2.0",
+  "baseLocale": "en",
+  "monaco": "zh-cn",
+  "files": {}
+}

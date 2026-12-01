@@ -1,0 +1,110 @@
+{
+  "system": "vi-VN",
+  "demo": {
+    "folder": "tai-lieu-cua-toi",
+    "md": {
+      "name": "chao-mung.md",
+      "text": "# Chào mừng đến với Meu Editor de Arquivos\n\nĐây là một **tài liệu mẫu** bằng Markdown.\n\n## Danh sách công việc\n\n- [x] Mở một thư mục\n- [ ] Xem lại biên bản cuộc họp\n- [ ] Gửi báo cáo\n\n> Mẹo: nhấp vào **{edit}** để chỉnh sửa tài liệu này.\n"
+    },
+    "json": {
+      "name": "khach-hang.json",
+      "data": {
+        "ten": "Nguyễn Văn An",
+        "thanh_pho": "Đà Nẵng",
+        "hoat_dong": true,
+        "don_hang": [
+          {
+            "ma": 1,
+            "tong": 120.5
+          },
+          {
+            "ma": 2,
+            "tong": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "co-loi.json",
+      "text": "{\n  \"ten\": \"Nguyễn Văn An\",\n  \"thanh_pho\": \"Đà Nẵng\",\n}\n"
+    },
+    "txt": {
+      "name": "ghi-chu.txt",
+      "text": "Thứ Hai: cuộc họp với nhóm\nThứ Ba: chuẩn bị cuộc họp về kết quả\nThứ Tư: gửi biên bản cuộc họp\n"
+    },
+    "term": "cuộc họp",
+    "replacement": "buổi họp",
+    "cloudPath": "cong-viec/bien-ban-hop.md",
+    "cloudText": "# Biên bản cuộc họp\n\nThành phần tham dự: An và Bình.\n",
+    "user": {
+      "email": "van.an.nguyen@example.com",
+      "name": "Nguyễn Văn An",
+      "password": "mat-khau-an-toan-cua-toi-1"
+    },
+    "scratch": "Bản nháp: ý tưởng cho bài thuyết trình.\n\tĐiểm thứ nhất   \n\tĐiểm thứ hai",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "Hãy tóm tắt tài liệu này trong ba ý.",
+    "answer": "Tóm tắt tài liệu:\n\n1. **Chào mừng** đến với Meu Editor de Arquivos, kèm một ví dụ bằng Markdown.\n2. **Danh sách công việc**: thư mục đã mở; còn lại là xem lại biên bản và gửi báo cáo.\n3. **Mẹo**: nút chỉnh sửa chuyển sang văn bản Markdown.",
+    "cloud": [
+      {
+        "path": "cong-viec/bao-cao-hang-thang.md",
+        "text": "# Báo cáo hàng tháng\n\nDoanh số: +12%.\n"
+      },
+      {
+        "path": "ca-nhan/danh-sach-mua-sam.txt",
+        "text": "Cà phê\nBánh mì\nTrái cây\n"
+      },
+      {
+        "path": "du-an/api/config.json",
+        "text": "{\n  \"moi_truong\": \"thu-nghiem\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "Phiên bản đầu tiên",
+    "line": "Thứ Năm: xem lại báo cáo\n",
+    "message": "Thêm phần xem lại báo cáo"
+  },
+  "csv": {
+    "file": "ton-kho",
+    "columns": [
+      "san_pham",
+      "danh_muc",
+      "so_luong"
+    ],
+    "rows": [
+      [
+        "Bút",
+        "Văn phòng phẩm",
+        120
+      ],
+      [
+        "Vở",
+        "Văn phòng phẩm",
+        45
+      ],
+      [
+        "Chuột",
+        "Tin học",
+        30
+      ],
+      [
+        "Bàn phím",
+        "Tin học",
+        18
+      ],
+      [
+        "Dập ghim",
+        "Văn phòng",
+        12
+      ]
+    ]
+  },
+  "transfer": "Trang web công ty",
+  "environment": "Thử nghiệm"
+}

@@ -145,6 +145,7 @@ Regras:
 
 1. Crie `langpacks/<código>/manifest.json` (sem `files`; eles são calculados) e `langpacks/<código>/messages.json` com todas as chaves de `src/shared/i18n` (o teste `languagePack.test.ts` mostra as que faltam e as variáveis erradas).
 2. Escreva o manual em `docs/manual/src/<código>.md`, com a mesma estrutura de seções e imagens do `pt-BR.md`.
+   Crie também `langpacks/<código>/demo.json` com os dados de exemplo das telas (documentos, nomes, CSV, mensagens do Git), no modelo de `langpacks/it-IT/demo.json`. Ele não entra no ZIP.
 3. Rode `npm run langpack -- <código>`. Ele:
    - confere os textos;
    - compila o aplicativo;
@@ -154,3 +155,7 @@ Regras:
 4. Envie o ZIP e o `index.json` para a pasta `languages/` do site.
 
 Para só montar o ZIP com telas já capturadas: `npm run langpack -- <código> --no-capture`.
+
+Para capturar as telas de vários pacotes de uma vez: `npx tsx scripts/capture-manual.mts <código> <código>...`, depois `npm run langpack -- <código> --no-capture` para cada um.
+
+Pacotes disponíveis em `langpacks/`: italiano (`it-IT`), japonês (`ja-JP`), chinês simplificado (`zh-CN`), chinês tradicional (`zh-TW`), hindi (`hi-IN`), bengali (`bn-BD` e `bn`), indonésio (`id-ID` e `id`), urdu (`ur-PK`, manual da direita para a esquerda), vietnamita (`vi-VN`), russo (`ru-RU`), suaíli (`sw`) e neerlandês (`nl`).

@@ -1,0 +1,110 @@
+{
+  "system": "zh-TW",
+  "demo": {
+    "folder": "wode-wenjian",
+    "md": {
+      "name": "huanying.md",
+      "text": "# 歡迎使用 Meu Editor de Arquivos\n\n這是一份 Markdown **範例文件**。\n\n## 待辦事項清單\n\n- [x] 開啟資料夾\n- [ ] 檢閱會議記錄\n- [ ] 寄出報告\n\n> 提示：按一下 **{edit}** 即可編輯這份文件。\n"
+    },
+    "json": {
+      "name": "kehu.json",
+      "data": {
+        "xingming": "陳怡君",
+        "chengshi": "台北",
+        "qiyong": true,
+        "dingdan": [
+          {
+            "bianhao": 1,
+            "zongji": 120.5
+          },
+          {
+            "bianhao": 2,
+            "zongji": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "youcuowu.json",
+      "text": "{\n  \"xingming\": \"陳怡君\",\n  \"chengshi\": \"台北\",\n}\n"
+    },
+    "txt": {
+      "name": "biji.txt",
+      "text": "星期一：與團隊召開會議\n星期二：準備成果會議\n星期三：寄出會議記錄\n"
+    },
+    "term": "會議",
+    "replacement": "聚會",
+    "cloudPath": "gongzuo/huiyi-jilu.md",
+    "cloudText": "# 會議記錄\n\n出席者：怡君與志明。\n",
+    "user": {
+      "email": "yijun.chen@example.com",
+      "name": "陳怡君",
+      "password": "wode-anquan-mima-1"
+    },
+    "scratch": "草稿：簡報的構想。\n\t第一點   \n\t第二點",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "請用三個重點摘要這份文件。",
+    "answer": "文件摘要：\n\n1. **歡迎使用** Meu Editor de Arquivos，並附有 Markdown 範例。\n2. **待辦事項清單**：資料夾已開啟；尚待檢閱會議記錄並寄出報告。\n3. **提示**：編輯按鈕可切換為 Markdown 文字。",
+    "cloud": [
+      {
+        "path": "gongzuo/yuebao.md",
+        "text": "# 月報\n\n銷售額：+12%。\n"
+      },
+      {
+        "path": "geren/gouwu-qingdan.txt",
+        "text": "咖啡\n麵包\n水果\n"
+      },
+      {
+        "path": "zhuanan/api/config.json",
+        "text": "{\n  \"huanjing\": \"測試\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "第一版",
+    "line": "星期四：檢閱報告\n",
+    "message": "新增報告檢閱"
+  },
+  "csv": {
+    "file": "kucun",
+    "columns": [
+      "chanpin",
+      "leibie",
+      "shuliang"
+    ],
+    "rows": [
+      [
+        "原子筆",
+        "文具",
+        120
+      ],
+      [
+        "筆記本",
+        "文具",
+        45
+      ],
+      [
+        "滑鼠",
+        "資訊設備",
+        30
+      ],
+      [
+        "鍵盤",
+        "資訊設備",
+        18
+      ],
+      [
+        "釘書機",
+        "辦公用品",
+        12
+      ]
+    ]
+  },
+  "transfer": "公司網站",
+  "environment": "測試"
+}

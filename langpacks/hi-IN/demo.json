@@ -1,0 +1,110 @@
+{
+  "system": "hi-IN",
+  "demo": {
+    "folder": "mere-dastavez",
+    "md": {
+      "name": "swagat.md",
+      "text": "# Meu Editor de Arquivos में आपका स्वागत है\n\nयह Markdown में एक **नमूना दस्तावेज़** है।\n\n## कार्यों की सूची\n\n- [x] एक फ़ोल्डर खोलना\n- [ ] बैठक का कार्यवृत्त देखना\n- [ ] रिपोर्ट भेजना\n\n> सुझाव: इस दस्तावेज़ को संपादित करने के लिए **{edit}** पर क्लिक करें।\n"
+    },
+    "json": {
+      "name": "grahak.json",
+      "data": {
+        "naam": "अनिता शर्मा",
+        "shahar": "जयपुर",
+        "sakriya": true,
+        "order": [
+          {
+            "id": 1,
+            "kul": 120.5
+          },
+          {
+            "id": 2,
+            "kul": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "truti-sahit.json",
+      "text": "{\n  \"naam\": \"अनिता शर्मा\",\n  \"shahar\": \"जयपुर\",\n}\n"
+    },
+    "txt": {
+      "name": "tippani.txt",
+      "text": "सोमवार: टीम के साथ बैठक\nमंगलवार: परिणामों की बैठक की तैयारी\nबुधवार: बैठक का कार्यवृत्त भेजना\n"
+    },
+    "term": "बैठक",
+    "replacement": "मीटिंग",
+    "cloudPath": "karyalay/baithak-karyavritt.md",
+    "cloudText": "# बैठक का कार्यवृत्त\n\nउपस्थित: अनिता और राहुल।\n",
+    "user": {
+      "email": "anita.sharma@example.com",
+      "name": "अनिता शर्मा",
+      "password": "meraa-surakshit-password-1"
+    },
+    "scratch": "मसौदा: प्रस्तुति के लिए विचार।\n\tपहला बिंदु   \n\tदूसरा बिंदु",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "इस दस्तावेज़ का सार तीन बिंदुओं में बताइए।",
+    "answer": "दस्तावेज़ का सार:\n\n1. **स्वागत**: Meu Editor de Arquivos में Markdown का एक उदाहरण।\n2. **कार्यों की सूची**: फ़ोल्डर खुला है; बैठक का कार्यवृत्त देखना और रिपोर्ट भेजना बाकी है।\n3. **सुझाव**: संपादन बटन Markdown टेक्स्ट पर ले जाता है।",
+    "cloud": [
+      {
+        "path": "karyalay/masik-report.md",
+        "text": "# मासिक रिपोर्ट\n\nबिक्री: +12%।\n"
+      },
+      {
+        "path": "niji/kharidari-suchi.txt",
+        "text": "चाय\nरोटी\nफल\n"
+      },
+      {
+        "path": "pariyojana/api/config.json",
+        "text": "{\n  \"parivesh\": \"pariksha\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "पहला संस्करण",
+    "line": "गुरुवार: रिपोर्ट की समीक्षा\n",
+    "message": "रिपोर्ट की समीक्षा जोड़ी"
+  },
+  "csv": {
+    "file": "list-saamagri",
+    "columns": [
+      "utpad",
+      "shreni",
+      "matra"
+    ],
+    "rows": [
+      [
+        "कलम",
+        "स्टेशनरी",
+        120
+      ],
+      [
+        "कॉपी",
+        "स्टेशनरी",
+        45
+      ],
+      [
+        "माउस",
+        "कंप्यूटर",
+        30
+      ],
+      [
+        "कीबोर्ड",
+        "कंप्यूटर",
+        18
+      ],
+      [
+        "स्टेपलर",
+        "कार्यालय",
+        12
+      ]
+    ]
+  },
+  "transfer": "कंपनी की वेबसाइट",
+  "environment": "परीक्षण"
+}

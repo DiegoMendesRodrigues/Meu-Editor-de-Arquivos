@@ -1,0 +1,110 @@
+{
+  "system": "bn-BD",
+  "demo": {
+    "folder": "amar-nothi",
+    "md": {
+      "name": "shagotom.md",
+      "text": "# Meu Editor de Arquivos-এ স্বাগতম\n\nএটি Markdown-এ লেখা একটি **নমুনা নথি**।\n\n## কাজের তালিকা\n\n- [x] একটি ফোল্ডার খোলা\n- [ ] সভার কার্যবিবরণী পর্যালোচনা করা\n- [ ] প্রতিবেদন পাঠানো\n\n> পরামর্শ: এই নথি সম্পাদনা করতে **{edit}** ক্লিক করুন।\n"
+    },
+    "json": {
+      "name": "kroyta.json",
+      "data": {
+        "nam": "আনিকা রহমান",
+        "shohor": "ঢাকা",
+        "shokriyo": true,
+        "orderguli": [
+          {
+            "id": 1,
+            "mot": 120.5
+          },
+          {
+            "id": 2,
+            "mot": 89.9
+          }
+        ]
+      }
+    },
+    "badJson": {
+      "name": "bhul-ache.json",
+      "text": "{\n  \"nam\": \"আনিকা রহমান\",\n  \"shohor\": \"ঢাকা\",\n}\n"
+    },
+    "txt": {
+      "name": "totthyo.txt",
+      "text": "সোমবার: দলের সাথে সভা\nমঙ্গলবার: ফলাফলের সভার প্রস্তুতি\nবুধবার: সভার কার্যবিবরণী পাঠানো\n"
+    },
+    "term": "সভা",
+    "replacement": "বৈঠক",
+    "cloudPath": "kaj/sova-karjobiboroni.md",
+    "cloudText": "# সভার কার্যবিবরণী\n\nউপস্থিত: আনিকা ও রাফি।\n",
+    "user": {
+      "email": "anika.rahman@example.com",
+      "name": "আনিকা রহমান",
+      "password": "amar-nirapod-password-1"
+    },
+    "scratch": "খসড়া: উপস্থাপনার জন্য ধারণা।\n\tপ্রথম পয়েন্ট   \n\tদ্বিতীয় পয়েন্ট",
+    "typo": {
+      "text": "Meeting with the cliant on Friday.",
+      "word": "cliant"
+    }
+  },
+  "extras": {
+    "question": "এই নথিটি তিনটি পয়েন্টে সংক্ষেপে বলুন।",
+    "answer": "নথির সারসংক্ষেপ:\n\n1. **স্বাগতম**: Meu Editor de Arquivos-এ Markdown-এর একটি উদাহরণসহ।\n2. **কাজের তালিকা**: ফোল্ডার খোলা হয়েছে; কার্যবিবরণী পর্যালোচনা ও প্রতিবেদন পাঠানো বাকি।\n3. **পরামর্শ**: সম্পাদনার বোতাম Markdown টেক্সটে নিয়ে যায়।",
+    "cloud": [
+      {
+        "path": "kaj/masik-protibedon.md",
+        "text": "# মাসিক প্রতিবেদন\n\nবিক্রয়: +১২%।\n"
+      },
+      {
+        "path": "byaktigoto/bazar-talika.txt",
+        "text": "চা\nরুটি\nফল\n"
+      },
+      {
+        "path": "prokolpo/api/config.json",
+        "text": "{\n  \"poribesh\": \"porikkha\"\n}\n"
+      }
+    ]
+  },
+  "git": {
+    "first": "প্রথম সংস্করণ",
+    "line": "বৃহস্পতিবার: প্রতিবেদন পর্যালোচনা\n",
+    "message": "প্রতিবেদনের পর্যালোচনা যোগ করা হলো"
+  },
+  "csv": {
+    "file": "mojud-talika",
+    "columns": [
+      "ponno",
+      "bibhag",
+      "poriman"
+    ],
+    "rows": [
+      [
+        "কলম",
+        "স্টেশনারি",
+        120
+      ],
+      [
+        "খাতা",
+        "স্টেশনারি",
+        45
+      ],
+      [
+        "মাউস",
+        "কম্পিউটার",
+        30
+      ],
+      [
+        "কিবোর্ড",
+        "কম্পিউটার",
+        18
+      ],
+      [
+        "স্ট্যাপলার",
+        "অফিস",
+        12
+      ]
+    ]
+  },
+  "transfer": "কোম্পানির ওয়েবসাইট",
+  "environment": "পরীক্ষা"
+}
