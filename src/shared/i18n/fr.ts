@@ -2,6 +2,7 @@
 import { detachFr } from './detach/fr'
 import { encodingFr } from './encoding/fr'
 import { languagesFr } from './languages/fr'
+import { fileAssocFr } from './fileAssoc/fr'
 import { toolsFr } from './tools/fr'
 import { barFr } from './bar/fr'
 import { largeFr } from './large/fr'
@@ -2131,6 +2132,7 @@ export const fr: Messages = {
   "transfer.err.failed": "L’opération n’a pas abouti.",
   ...encodingFr,
   ...languagesFr,
+  ...fileAssocFr,
   ...toolsFr,
   ...barFr,
   ...largeFr,

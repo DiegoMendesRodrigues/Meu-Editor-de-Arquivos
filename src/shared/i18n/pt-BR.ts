@@ -2,6 +2,7 @@
 import { detachPtBR } from './detach/pt-BR'
 import { encodingPtBR } from './encoding/pt-BR'
 import { languagesPtBR } from './languages/pt-BR'
+import { fileAssocPtBR } from './fileAssoc/pt-BR'
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
@@ -2130,6 +2131,7 @@ export const ptBR = {
   "transfer.err.failed": "A operação não foi concluída.",
   ...encodingPtBR,
   ...languagesPtBR,
+  ...fileAssocPtBR,
   ...toolsPtBR,
   ...barPtBR,
   ...largePtBR,

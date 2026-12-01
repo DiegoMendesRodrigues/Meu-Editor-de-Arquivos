@@ -339,8 +339,8 @@ test.describe('idiomas', () => {
     await page.getByRole('button', { name: 'Preferências', exact: true }).click()
     const prefs = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
     const styles = prefs.findIndex((t) => t.startsWith('Configurações de estilos'))
-    expect(prefs[styles + 1]).toMatch(/^Alterar entre o modo claro e escuro/)
-    expect(prefs[styles + 2]).toBe('Idioma do Meu Editor de Arquivos')
+    expect(prefs[styles + 2]).toMatch(/^Alterar entre o modo claro e escuro/)
+    expect(prefs[styles + 3]).toBe('Idioma do Meu Editor de Arquivos')
     await page.keyboard.press('Escape')
 
     const menu = await openLanguageMenu(page)
@@ -1175,7 +1175,7 @@ test.describe('menu Preferências', () => {
   test('o menu tem os itens pedidos e a barra de ferramentas os botões novos', async ({ page }) => {
     await page.getByRole('button', { name: 'Preferências', exact: true }).click()
     const items = (await page.getByRole('menu').first().getByRole('menuitem').allInnerTexts()).map((t) => t.trim())
-    const labels = ['Preferências...', 'Configurações de estilos...', 'Alterar entre o modo claro e escuro', 'Idioma do Meu Editor de Arquivos', 'Mapeador de atalhos do teclado...', 'Entrar ou criar conta...', 'Arquivos armazenados na nuvem...', 'Gerenciar assinatura...']
+    const labels = ['Preferências...', 'Configurações de estilos...', 'Associar com as seguintes extensões...', 'Alterar entre o modo claro e escuro', 'Idioma do Meu Editor de Arquivos', 'Mapeador de atalhos do teclado...', 'Entrar ou criar conta...', 'Arquivos armazenados na nuvem...', 'Gerenciar assinatura...']
     expect(items.map((text, i) => text.startsWith(labels[i]!))).toEqual(labels.map(() => true))
     await page.keyboard.press('Escape')
 

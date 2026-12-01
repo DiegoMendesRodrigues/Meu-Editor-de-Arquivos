@@ -204,6 +204,7 @@ export const KEY_COMMANDS: KeyCommand[] = [
   // Preferências e Ajuda
   { id: 'prefs.preferences', group: 'menu.preferences', label: plain('menu.prefs.preferences'), run: cmd.openPreferences },
   { id: 'prefs.styles', group: 'menu.preferences', label: plain('menu.prefs.styles'), run: cmd.openStyles },
+  { id: 'prefs.fileAssoc', group: 'menu.preferences', label: plain('menu.prefs.fileAssoc'), run: cmd.openFileAssoc },
   // Fica em Preferências (logo abaixo de Configurações de estilos); o id continua o mesmo para guardar as trocas do usuário.
   { id: 'view.toggleTheme', group: 'menu.preferences', label: label('menu.view.toggleTheme'), run: cmd.toggleTheme },
   { id: 'prefs.keymap', group: 'menu.preferences', label: plain('menu.prefs.keymap'), run: cmd.openKeymap },

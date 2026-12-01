@@ -568,6 +568,7 @@ export function MenuBar() {
       items: [
         { label: t('menu.prefs.preferences'), id: 'prefs.preferences', shortcut: k('prefs.preferences'), action: cmd.openPreferences },
         { label: t('menu.prefs.styles'), id: 'prefs.styles', shortcut: k('prefs.styles'), action: cmd.openStyles },
+        { label: t('menu.prefs.fileAssoc'), id: 'prefs.fileAssoc', shortcut: k('prefs.fileAssoc'), action: cmd.openFileAssoc },
         { label: t('menu.view.toggleTheme'), id: 'view.toggleTheme', shortcut: k('view.toggleTheme'), action: cmd.toggleTheme },
         {
           label: t('menu.prefs.language'),

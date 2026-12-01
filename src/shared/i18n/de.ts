@@ -2,6 +2,7 @@
 import { detachDe } from './detach/de'
 import { encodingDe } from './encoding/de'
 import { languagesDe } from './languages/de'
+import { fileAssocDe } from './fileAssoc/de'
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
@@ -2131,6 +2132,7 @@ export const de: Messages = {
   "transfer.err.failed": "Der Vorgang wurde nicht abgeschlossen.",
   ...encodingDe,
   ...languagesDe,
+  ...fileAssocDe,
   ...toolsDe,
   ...barDe,
   ...largeDe,

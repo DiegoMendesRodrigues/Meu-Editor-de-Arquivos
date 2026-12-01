@@ -14,6 +14,8 @@ import type { HtmlPreviewApi } from '@shared/htmlPreview'
 import { HtmlPreviewChannels } from '@shared/htmlPreviewChannels'
 import type { LanguagesApi } from '@shared/languagePack'
 import { LanguageChannels } from '@shared/languageChannels'
+import type { FileAssocApi } from '@shared/fileAssociations'
+import { FileAssocChannels, LaunchChannels } from '@shared/fileAssocChannels'
 import type { RemoteApi, RemoteEvent } from '@shared/remote'
 import { RemoteChannels, RemoteEventChannels } from '@shared/remoteChannels'
 import type { DetachApi, DetachPayload } from '@shared/detach'
@@ -108,7 +110,17 @@ const detach: DetachApi = {
   onForeignPaths: (listener) => onEvent<[string[]]>(DetachEventChannels.foreignPaths, listener)
 }
 
+/** Associação de extensões: a lista é conferida no Main. */
+const fileAssoc: FileAssocApi = {
+  status: () => ipcRenderer.invoke(FileAssocChannels.status),
+  apply: (extensions) => ipcRenderer.invoke(FileAssocChannels.apply, extensions),
+  openDefaultApps: () => ipcRenderer.invoke(FileAssocChannels.openDefaultApps)
+}
+
 const api: EditorApi = {
+  fileAssoc,
+  takeLaunchFiles: () => ipcRenderer.invoke(LaunchChannels.take),
+  onLaunchFiles: (listener) => onEvent<[string[]]>(LaunchChannels.files, listener),
   detach,
   largeFile,
   languages,

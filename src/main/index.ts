@@ -27,6 +27,8 @@ import { registerTransferHandlers } from './ipc/transfer'
 import { initTransfer, shutdownTransfers } from './transfer'
 import { registerHtmlPreviewHandlers } from './ipc/htmlPreview'
 import { registerLanguageHandlers } from './ipc/languages'
+import { registerFileAssocHandlers } from './ipc/fileAssoc'
+import { collectLaunchFiles, receiveSecondInstance, registerLaunchHandlers } from './launchFiles'
 import { loadInstalledPacks } from './languages/service'
 import { registerRemoteHandlers, shutdownRemoteSessions } from './ipc/remote'
 import { installPreviewProtocol, registerPreviewScheme } from './htmlPreview/service'
@@ -43,8 +45,9 @@ const isPrimaryInstance = app.requestSingleInstanceLock()
 if (!isPrimaryInstance) {
   app.quit()
 } else {
-  app.on('second-instance', () => {
+  app.on('second-instance', (_e, argv, cwd) => {
     const win = primaryWindow()
+    void receiveSecondInstance(argv, cwd, win)
     if (win) {
       if (win.isMinimized()) win.restore()
       win.focus()
@@ -100,6 +103,9 @@ app.whenReady().then(async () => {
   registerHtmlPreviewHandlers()
   registerRemoteHandlers()
   registerLanguageHandlers()
+  registerFileAssocHandlers()
+  registerLaunchHandlers()
+  await collectLaunchFiles()
   registerDetachHandlers()
   // Pacotes de idioma instalados: conferidos e registrados antes da janela (o Renderer pede a lista ao abrir).
   await loadInstalledPacks()

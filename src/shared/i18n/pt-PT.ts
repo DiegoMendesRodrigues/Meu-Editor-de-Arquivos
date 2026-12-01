@@ -2,6 +2,7 @@
 import { detachPtPT } from './detach/pt-PT'
 import { encodingPtPT } from './encoding/pt-PT'
 import { languagesPtPT } from './languages/pt-PT'
+import { fileAssocPtPT } from './fileAssoc/pt-PT'
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
 import { largePtPT } from './large/pt-PT'
@@ -2131,6 +2132,7 @@ export const ptPT: Messages = {
   "transfer.err.failed": "A operação não foi concluída.",
   ...encodingPtPT,
   ...languagesPtPT,
+  ...fileAssocPtPT,
   ...toolsPtPT,
   ...barPtPT,
   ...largePtPT,

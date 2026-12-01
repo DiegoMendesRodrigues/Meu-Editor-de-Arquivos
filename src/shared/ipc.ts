@@ -47,6 +47,7 @@ import type {
   ApiScriptTrustInput
 } from './api/protocol'
 import type { DocumentToolsApi } from './documentTools/api'
+import type { FileAssocApi } from './fileAssociations'
 export type { SearchMatch, SearchOptions } from './search'
 
 /**
@@ -468,6 +469,12 @@ export interface AppInfo {
 
 /** API exposta ao Renderer via contextBridge (window.api). */
 export interface EditorApi {
+  /** Associação das extensões com o aplicativo (Preferências). */
+  fileAssoc: FileAssocApi
+  /** Arquivos recebidos na linha de comando ainda não abertos (associação, "Abrir com"). */
+  takeLaunchFiles(): Promise<string[]>
+  /** Arquivos abertos pelo sistema com o aplicativo já aberto. */
+  onLaunchFiles(listener: (paths: string[]) => void): () => void
   /** Controle de versão (Git do sistema, no Main). */
   git: GitApi
   github: GitHubApi

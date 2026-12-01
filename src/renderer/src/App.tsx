@@ -6,6 +6,7 @@ import { MenuBar } from '@/components/MenuBar'
 import { TopBar } from '@/commandBar/TopBar'
 import { CustomizeBarDialog } from '@/commandBar/CustomizeBarDialog'
 import { LanguagesDialog } from '@/languages/LanguagesDialog'
+import { FileAssocDialog } from '@/fileAssoc/FileAssocDialog'
 import { Sidebar } from '@/components/Sidebar'
 import { TabBar } from '@/components/TabBar'
 import { EditorPane } from '@/components/EditorPane'
@@ -119,6 +120,14 @@ export function App() {
       // Com a conta conectada, as abas e os textos não salvos também ficam na nuvem.
       stopSync = startWorkspaceSync()
       stopDetach = startDetachBridge(cmd.openPath)
+      // Arquivos recebidos do sistema (associação de extensões, "Abrir com"): na abertura e depois.
+      const stopLaunch = window.api.onLaunchFiles((paths) => paths.forEach((p) => void cmd.openPath(p)))
+      const prevStop = stopDetach
+      stopDetach = () => {
+        prevStop()
+        stopLaunch()
+      }
+      void window.api.takeLaunchFiles().then((paths) => paths.forEach((p) => void cmd.openPath(p)))
     })
     void useWorkspace.getState().refreshRecent()
     return () => {
@@ -189,6 +198,7 @@ export function App() {
       {dialog === 'keymap' && <KeymapDialog />}
       {dialog === 'customizeBar' && <CustomizeBarDialog />}
       {dialog === 'languages' && <LanguagesDialog />}
+      {dialog === 'fileAssoc' && <FileAssocDialog />}
       <ApiDialogs />
       <GitDialogs />
       <GitHubDialogs />

@@ -470,6 +470,7 @@ export async function printDocument(): Promise<void> {
 export const openShortcuts = (): void => useDialogs.getState().show('shortcuts')
 export const openPreferences = (): void => useDialogs.getState().show('preferences')
 export const openStyles = (): void => useDialogs.getState().show('styles')
+export const openFileAssoc = (): void => useDialogs.getState().show('fileAssoc')
 export const openKeymap = (): void => useDialogs.getState().show('keymap')
 /** Preferências → Idioma → "Instalar um novo idioma..." (pacotes do site). */
 export const openLanguages = (): void => useDialogs.getState().show('languages')

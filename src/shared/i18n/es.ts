@@ -2,6 +2,7 @@
 import { detachEs } from './detach/es'
 import { encodingEs } from './encoding/es'
 import { languagesEs } from './languages/es'
+import { fileAssocEs } from './fileAssoc/es'
 import { toolsEs } from './tools/es'
 import { barEs } from './bar/es'
 import { largeEs } from './large/es'
@@ -2131,6 +2132,7 @@ export const es: Messages = {
   "transfer.err.failed": "La operación no se completó.",
   ...encodingEs,
   ...languagesEs,
+  ...fileAssocEs,
   ...toolsEs,
   ...barEs,
   ...largeEs,
