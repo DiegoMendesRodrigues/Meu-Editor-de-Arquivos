@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "Standaard-apps openen",
   "fileAssoc.err.failed": "De bestandskoppelingen konden niet worden gewijzigd.",
   "fileAssoc.err.store": "In de Microsoft Store-versie worden de koppelingen door het app-pakket bepaald.",
-  "fileAssoc.err.unsupported": "Extensies koppelen is op dit systeem niet beschikbaar."
+  "fileAssoc.err.unsupported": "Extensies koppelen is op dit systeem niet beschikbaar.",
+  "cli.help.title": "Opdrachtregelargumenten",
+  "cli.help.usage": "Gebruik: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nRegel] [-cKolom] [-pPositie] [-alwaysOnTop] [-quickPrint] [-openFolder] bestandspad",
+  "cli.help.body": "-help: toont deze lijst met argumenten\n-multiInst: opent een andere instantie van de app (zonder de sessie van de eerste op te slaan)\n-nRegel: schuift naar de opgegeven regel\n-cKolom: schuift naar de opgegeven kolom\n-pPositie: schuift naar de opgegeven positie (in tekens, vanaf 0)\n-alwaysOnTop: houdt het venster altijd bovenaan\n-quickPrint: drukt het bestand af en sluit de app\n-openFolder: opent het pad als map in de Verkenner (bij een bestand de map ervan)"
 }

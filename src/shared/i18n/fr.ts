@@ -3,6 +3,7 @@ import { detachFr } from './detach/fr'
 import { encodingFr } from './encoding/fr'
 import { languagesFr } from './languages/fr'
 import { fileAssocFr } from './fileAssoc/fr'
+import { cliFr } from './cli/fr'
 import { toolsFr } from './tools/fr'
 import { barFr } from './bar/fr'
 import { largeFr } from './large/fr'
@@ -2133,6 +2134,7 @@ export const fr: Messages = {
   ...encodingFr,
   ...languagesFr,
   ...fileAssocFr,
+  ...cliFr,
   ...toolsFr,
   ...barFr,
   ...largeFr,

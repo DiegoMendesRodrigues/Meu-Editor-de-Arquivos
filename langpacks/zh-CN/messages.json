@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "打开默认应用",
   "fileAssoc.err.failed": "无法更改文件关联。",
   "fileAssoc.err.store": "在 Microsoft Store 版本中，关联由应用包定义。",
-  "fileAssoc.err.unsupported": "此系统不支持扩展名关联。"
+  "fileAssoc.err.unsupported": "此系统不支持扩展名关联。",
+  "cli.help.title": "命令行参数",
+  "cli.help.usage": "用法: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-n行号] [-c列号] [-p位置] [-alwaysOnTop] [-quickPrint] [-openFolder] 文件路径",
+  "cli.help.body": "-help: 显示此参数列表\n-multiInst: 打开应用的另一个实例（不保存第一个实例的会话）\n-n行号: 滚动到指定行\n-c列号: 滚动到指定列\n-p位置: 滚动到指定位置（以字符计，从 0 开始）\n-alwaysOnTop: 窗口始终置顶\n-quickPrint: 打印文件并关闭应用\n-openFolder: 在资源管理器中将路径作为文件夹打开（若为文件，则打开其所在文件夹）"
 }

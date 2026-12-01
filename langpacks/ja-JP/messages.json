@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "既定のアプリを開く",
   "fileAssoc.err.failed": "ファイルの関連付けを変更できませんでした。",
   "fileAssoc.err.store": "Microsoft Store 版では、関連付けはアプリのパッケージで定義されます。",
-  "fileAssoc.err.unsupported": "このシステムでは拡張子の関連付けを利用できません。"
+  "fileAssoc.err.unsupported": "このシステムでは拡張子の関連付けを利用できません。",
+  "cli.help.title": "コマンドライン引数",
+  "cli.help.usage": "使い方: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-n行] [-c列] [-p位置] [-alwaysOnTop] [-quickPrint] [-openFolder] ファイルパス",
+  "cli.help.body": "-help: この引数の一覧を表示します\n-multiInst: アプリの別インスタンスを開きます (最初のセッションは保存しません)\n-n行: 指定した行までスクロールします\n-c列: 指定した列までスクロールします\n-p位置: 指定した位置までスクロールします (文字数、0 から)\n-alwaysOnTop: ウィンドウを常に手前に表示します\n-quickPrint: ファイルを印刷してアプリを終了します\n-openFolder: パスをエクスプローラーでフォルダーとして開きます (ファイルの場合はそのフォルダー)"
 }

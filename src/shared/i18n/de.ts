@@ -3,6 +3,7 @@ import { detachDe } from './detach/de'
 import { encodingDe } from './encoding/de'
 import { languagesDe } from './languages/de'
 import { fileAssocDe } from './fileAssoc/de'
+import { cliDe } from './cli/de'
 import { toolsDe } from './tools/de'
 import { barDe } from './bar/de'
 import { largeDe } from './large/de'
@@ -2133,6 +2134,7 @@ export const de: Messages = {
   ...encodingDe,
   ...languagesDe,
   ...fileAssocDe,
+  ...cliDe,
   ...toolsDe,
   ...barDe,
   ...largeDe,

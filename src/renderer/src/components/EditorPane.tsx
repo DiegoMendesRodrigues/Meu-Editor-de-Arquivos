@@ -57,6 +57,10 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
   const autocomplete = usePrefs((s) => s.prefs.autocomplete)
   const theme = useTheme()
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
+  // Documento atual: o Monaco pode montar depois de a aba trocar (arquivo aberto durante a carga), e o
+  // onMount guardado seria o da renderização antiga.
+  const docRef = useRef(doc)
+  docRef.current = doc
   const spellRef = useRef<IDisposable | null>(null)
   const transferRef = useRef<IDisposable | null>(null)
   const toolsRef = useRef<IDisposable | null>(null)
@@ -73,8 +77,9 @@ function CodeEditor({ doc }: { doc: EditorDocument }) {
     // O modelo é mantido entre as trocas de modo; se o texto mudou na visualização editável,
     // traz a mudança para cá (como uma edição: Ctrl+Z volta ao texto anterior).
     const model = ed.getModel()
-    if (model && model.getValue() !== doc.content) {
-      model.pushEditOperations([], [{ range: model.getFullModelRange(), text: doc.content }], () => null)
+    const current = docRef.current
+    if (model && model.uri.path.startsWith(`/${current.id}/`) && model.getValue() !== current.content) {
+      model.pushEditOperations([], [{ range: model.getFullModelRange(), text: current.content }], () => null)
     }
     setActiveEditor(ed)
     registerMarkdownKeybindings(ed)

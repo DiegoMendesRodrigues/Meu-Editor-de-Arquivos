@@ -19,6 +19,7 @@ import { startFileSync } from '@/fileSync'
 import { restoreSession, startSessionAutosave } from '@/session'
 import { startWorkspaceSync } from '@/workspaceSync'
 import * as cmd from '@/commands'
+import { handleLaunch } from '@/launch'
 import { AboutDialog, ShortcutsDialog, UpdateDialog } from '@/components/AboutDialogs'
 import { AccountDialog } from '@/components/AccountDialog'
 import { AccountNoticesDialog, CloudLimitAlert, CloudOpenDialog, CloudSaveDialog } from '@/components/CloudDialogs'
@@ -113,21 +114,25 @@ export function App() {
         stopDetach()
       }
     }
-    void restoreSession().then(({ restored }) => {
+    void restoreSession().then(async ({ restored }) => {
+      if (cancelled) return
+      // Pedidos da linha de comando (associação de extensões, "Abrir com", -n/-c/-p, -openFolder, -quickPrint).
+      const launch = await window.api.takeLaunchFiles()
       if (cancelled) return
       if (!restored) useDocuments.getState().newDocument()
-      stopAutosave = startSessionAutosave()
-      // Com a conta conectada, as abas e os textos não salvos também ficam na nuvem.
-      stopSync = startWorkspaceSync()
-      stopDetach = startDetachBridge(cmd.openPath)
-      // Arquivos recebidos do sistema (associação de extensões, "Abrir com"): na abertura e depois.
-      const stopLaunch = window.api.onLaunchFiles((paths) => paths.forEach((p) => void cmd.openPath(p)))
-      const prevStop = stopDetach
+      // Instância extra (-multiInst): não grava a sessão nem a área de trabalho da principal.
+      if (!launch.secondary) {
+        stopAutosave = startSessionAutosave()
+        // Com a conta conectada, as abas e os textos não salvos também ficam na nuvem.
+        stopSync = startWorkspaceSync()
+      }
+      const stopBridge = startDetachBridge(cmd.openPath)
+      const stopLaunch = window.api.onLaunchFiles((req) => void handleLaunch(req))
       stopDetach = () => {
-        prevStop()
+        stopBridge()
         stopLaunch()
       }
-      void window.api.takeLaunchFiles().then((paths) => paths.forEach((p) => void cmd.openPath(p)))
+      for (const req of launch.requests) await handleLaunch(req)
     })
     void useWorkspace.getState().refreshRecent()
     return () => {

@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "ডিফল্ট অ্যাপস খুলুন",
   "fileAssoc.err.failed": "ফাইল সংযুক্তি পরিবর্তন করা যায়নি।",
   "fileAssoc.err.store": "Microsoft Store সংস্করণে সংযুক্তি অ্যাপ প্যাকেজ নির্ধারণ করে।",
-  "fileAssoc.err.unsupported": "এই সিস্টেমে এক্সটেনশন সংযুক্তি উপলব্ধ নয়।"
+  "fileAssoc.err.unsupported": "এই সিস্টেমে এক্সটেনশন সংযুক্তি উপলব্ধ নয়।",
+  "cli.help.title": "কমান্ড-লাইন আর্গুমেন্ট",
+  "cli.help.usage": "ব্যবহার: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nলাইন] [-cকলাম] [-pঅবস্থান] [-alwaysOnTop] [-quickPrint] [-openFolder] ফাইলপাথ",
+  "cli.help.body": "-help: আর্গুমেন্টের এই তালিকা দেখায়\n-multiInst: অ্যাপের আরেকটি ইনস্ট্যান্স খোলে (প্রথমটির সেশন সংরক্ষণ না করে)\n-nলাইন: নির্দিষ্ট লাইনে স্ক্রোল করে\n-cকলাম: নির্দিষ্ট কলামে স্ক্রোল করে\n-pঅবস্থান: নির্দিষ্ট অবস্থানে স্ক্রোল করে (অক্ষরে, 0 থেকে)\n-alwaysOnTop: উইন্ডো সবসময় উপরে রাখে\n-quickPrint: ফাইল প্রিন্ট করে অ্যাপ বন্ধ করে\n-openFolder: পাথটি এক্সপ্লোরারে ফোল্ডার হিসেবে খোলে (ফাইল হলে তার ফোল্ডার)"
 }

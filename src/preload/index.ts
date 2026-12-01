@@ -15,6 +15,7 @@ import { HtmlPreviewChannels } from '@shared/htmlPreviewChannels'
 import type { LanguagesApi } from '@shared/languagePack'
 import { LanguageChannels } from '@shared/languageChannels'
 import type { FileAssocApi } from '@shared/fileAssociations'
+import type { LaunchRequest } from '@shared/cliArgs'
 import { FileAssocChannels, LaunchChannels } from '@shared/fileAssocChannels'
 import type { RemoteApi, RemoteEvent } from '@shared/remote'
 import { RemoteChannels, RemoteEventChannels } from '@shared/remoteChannels'
@@ -120,7 +121,7 @@ const fileAssoc: FileAssocApi = {
 const api: EditorApi = {
   fileAssoc,
   takeLaunchFiles: () => ipcRenderer.invoke(LaunchChannels.take),
-  onLaunchFiles: (listener) => onEvent<[string[]]>(LaunchChannels.files, listener),
+  onLaunchFiles: (listener) => onEvent<[LaunchRequest]>(LaunchChannels.files, listener),
   detach,
   largeFile,
   languages,

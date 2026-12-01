@@ -3,6 +3,7 @@ import { detachPtBR } from './detach/pt-BR'
 import { encodingPtBR } from './encoding/pt-BR'
 import { languagesPtBR } from './languages/pt-BR'
 import { fileAssocPtBR } from './fileAssoc/pt-BR'
+import { cliPtBR } from './cli/pt-BR'
 import { toolsPtBR } from './tools/pt-BR'
 import { barPtBR } from './bar/pt-BR'
 import { largePtBR } from './large/pt-BR'
@@ -2132,6 +2133,7 @@ export const ptBR = {
   ...encodingPtBR,
   ...languagesPtBR,
   ...fileAssocPtBR,
+  ...cliPtBR,
   ...toolsPtBR,
   ...barPtBR,
   ...largePtBR,

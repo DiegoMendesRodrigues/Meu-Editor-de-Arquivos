@@ -11,6 +11,7 @@ import { LOCALES, type Locale } from '@shared/i18n'
 import { IpcChannels, SESSION_MAX_UNSAVED_CHARS, type SessionData } from '@shared/ipc'
 import { authorizeFile, authorizeRoot, isAuthorized, isAuthorizedRoot } from './access'
 import { handle } from './secure'
+import { isSecondaryInstance } from '../instance'
 
 /**
  * Sessão do editor: abas abertas, pasta, preferências e textos não salvos.
@@ -81,6 +82,8 @@ let loadedOnce = false
 
 export function registerSessionHandlers(): void {
   handle(IpcChannels.sessionLoad, async (): Promise<SessionData | null> => {
+    // -multiInst: começa vazia (a sessão é da instância principal).
+    if (isSecondaryInstance()) return null
     let data: SessionData
     try {
       data = sessionSchema.parse(JSON.parse(await readFile(sessionPath(), 'utf8')))
@@ -99,6 +102,7 @@ export function registerSessionHandlers(): void {
   })
 
   handle(IpcChannels.sessionSave, async (_e, raw: unknown): Promise<void> => {
+    if (isSecondaryInstance()) return
     const data = sessionSchema.parse(raw)
     // Só entram na sessão caminhos que o usuário já autorizou (diálogo, recentes ou pasta aberta):
     // assim, a sessão não serve para o Renderer conseguir acesso a outros arquivos na próxima abertura.

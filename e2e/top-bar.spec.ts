@@ -63,7 +63,12 @@ test.describe('Faixa de opções', () => {
   })
 
   test('encolhe os grupos em janela estreita sem esconder os comandos', async ({ app, page }) => {
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(760, 700))
+    await app.evaluate(({ BrowserWindow }) => {
+      // A janela abre maximizada: sem tirar do maximizado, setSize não muda nada.
+      const win = BrowserWindow.getAllWindows()[0]!
+      win.unmaximize()
+      win.setSize(760, 700)
+    })
     await expect.poll(() => panel(page).getAttribute('data-level').then(Number)).toBeGreaterThan(0)
     const overflow = await panel(page).evaluate((el) => el.scrollWidth - el.clientWidth)
     expect(overflow).toBeLessThanOrEqual(1)
@@ -94,7 +99,12 @@ test.describe('Barra simples', () => {
     // Em janela estreita (a largura mínima), o que não cabe do Markdown vai para "Mais opções".
     await page.getByRole('tab', { name: /leia-me\.md/ }).click()
     await expect(bar).toHaveAttribute('data-kind', 'markdown')
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(800, 700))
+    await app.evaluate(({ BrowserWindow }) => {
+      // A janela abre maximizada: sem tirar do maximizado, setSize não muda nada.
+      const win = BrowserWindow.getAllWindows()[0]!
+      win.unmaximize()
+      win.setSize(800, 700)
+    })
     await expect(bar.locator('[data-action="tools.compare"]')).toHaveCount(0)
     await bar.getByRole('button', { name: 'Mais opções' }).click()
     await page.getByRole('menuitem', { name: /^Comparar arquivos/ }).click()
@@ -148,7 +158,12 @@ test.describe('Menus e barra com as mesmas regras', () => {
 
 test.describe('Faixa de opções: áreas liberadas só quando servem', () => {
   test('HTML, alinhamento, marcadores, símbolos, JSON e XML conforme o documento', async ({ app, page, workspace }) => {
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(1700, 900))
+    await app.evaluate(({ BrowserWindow }) => {
+      // A janela abre maximizada: sem tirar do maximizado, setSize não muda nada.
+      const win = BrowserWindow.getAllWindows()[0]!
+      win.unmaximize()
+      win.setSize(1700, 900)
+    })
     const action = (id: string) => panel(page).locator(`[data-action="${id}"]`)
     const showTab = async (name: string): Promise<void> => {
       await ribbonTab(page, name).click()

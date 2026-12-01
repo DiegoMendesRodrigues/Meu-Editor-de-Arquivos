@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "Buka Aplikasi default",
   "fileAssoc.err.failed": "Tidak dapat mengubah asosiasi file.",
   "fileAssoc.err.store": "Pada versi Microsoft Store, asosiasi ditentukan oleh paket aplikasi.",
-  "fileAssoc.err.unsupported": "Asosiasi ekstensi tidak tersedia di sistem ini."
+  "fileAssoc.err.unsupported": "Asosiasi ekstensi tidak tersedia di sistem ini.",
+  "cli.help.title": "Argumen baris perintah",
+  "cli.help.usage": "Penggunaan: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nBaris] [-cKolom] [-pPosisi] [-alwaysOnTop] [-quickPrint] [-openFolder] jalurFile",
+  "cli.help.body": "-help: menampilkan daftar argumen ini\n-multiInst: membuka instans lain aplikasi (tanpa menyimpan sesi yang pertama)\n-nBaris: menggulir ke baris yang ditentukan\n-cKolom: menggulir ke kolom yang ditentukan\n-pPosisi: menggulir ke posisi yang ditentukan (dalam karakter, mulai 0)\n-alwaysOnTop: menjaga jendela selalu di atas\n-quickPrint: mencetak file lalu menutup aplikasi\n-openFolder: membuka jalur sebagai folder di Penjelajah (untuk file, foldernya)"
 }

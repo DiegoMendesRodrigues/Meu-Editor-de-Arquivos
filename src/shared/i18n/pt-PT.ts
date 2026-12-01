@@ -3,6 +3,7 @@ import { detachPtPT } from './detach/pt-PT'
 import { encodingPtPT } from './encoding/pt-PT'
 import { languagesPtPT } from './languages/pt-PT'
 import { fileAssocPtPT } from './fileAssoc/pt-PT'
+import { cliPtPT } from './cli/pt-PT'
 import { toolsPtPT } from './tools/pt-PT'
 import { barPtPT } from './bar/pt-PT'
 import { largePtPT } from './large/pt-PT'
@@ -2133,6 +2134,7 @@ export const ptPT: Messages = {
   ...encodingPtPT,
   ...languagesPtPT,
   ...fileAssocPtPT,
+  ...cliPtPT,
   ...toolsPtPT,
   ...barPtPT,
   ...largePtPT,

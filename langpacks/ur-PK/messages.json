@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "ڈیفالٹ ایپس کھولیں",
   "fileAssoc.err.failed": "فائل وابستگیاں تبدیل نہیں ہو سکیں۔",
   "fileAssoc.err.store": "Microsoft Store ورژن میں وابستگیاں ایپ پیکیج طے کرتا ہے۔",
-  "fileAssoc.err.unsupported": "اس سسٹم پر ایکسٹینشن وابستگی دستیاب نہیں۔"
+  "fileAssoc.err.unsupported": "اس سسٹم پر ایکسٹینشن وابستگی دستیاب نہیں۔",
+  "cli.help.title": "کمانڈ لائن آرگیومنٹس",
+  "cli.help.usage": "استعمال: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nلائن] [-cکالم] [-pمقام] [-alwaysOnTop] [-quickPrint] [-openFolder] فائل‌پاتھ",
+  "cli.help.body": "-help: آرگیومنٹس کی یہ فہرست دکھاتا ہے\n-multiInst: ایپ کا ایک اور انسٹینس کھولتا ہے (پہلے کا سیشن محفوظ کیے بغیر)\n-nلائن: دی گئی لائن تک اسکرول کرتا ہے\n-cکالم: دیے گئے کالم تک اسکرول کرتا ہے\n-pمقام: دیے گئے مقام تک اسکرول کرتا ہے (حروف میں، 0 سے)\n-alwaysOnTop: ونڈو کو ہمیشہ سب سے اوپر رکھتا ہے\n-quickPrint: فائل پرنٹ کر کے ایپ بند کرتا ہے\n-openFolder: پاتھ کو ایکسپلورر میں فولڈر کے طور پر کھولتا ہے (فائل ہو تو اس کا فولڈر)"
 }

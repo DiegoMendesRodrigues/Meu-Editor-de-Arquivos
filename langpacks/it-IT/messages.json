@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "Apri App predefinite",
   "fileAssoc.err.failed": "Impossibile modificare le associazioni dei file.",
   "fileAssoc.err.store": "Nella versione Microsoft Store le associazioni sono definite dal pacchetto dell'app.",
-  "fileAssoc.err.unsupported": "L'associazione delle estensioni non è disponibile su questo sistema."
+  "fileAssoc.err.unsupported": "L'associazione delle estensioni non è disponibile su questo sistema.",
+  "cli.help.title": "Argomenti della riga di comando",
+  "cli.help.usage": "Uso: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nRiga] [-cColonna] [-pPosizione] [-alwaysOnTop] [-quickPrint] [-openFolder] percorsoDelFile",
+  "cli.help.body": "-help: mostra questo elenco di argomenti\n-multiInst: apre un'altra istanza dell'app (senza salvare la sessione della prima)\n-nRiga: scorre fino alla riga indicata\n-cColonna: scorre fino alla colonna indicata\n-pPosizione: scorre fino alla posizione indicata (in caratteri, da 0)\n-alwaysOnTop: mantiene la finestra sempre in primo piano\n-quickPrint: stampa il file e chiude l'app\n-openFolder: apre il percorso come cartella nell'Esplora (per un file, la sua cartella)"
 }

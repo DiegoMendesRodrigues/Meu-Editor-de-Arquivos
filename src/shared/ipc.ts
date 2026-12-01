@@ -48,6 +48,7 @@ import type {
 } from './api/protocol'
 import type { DocumentToolsApi } from './documentTools/api'
 import type { FileAssocApi } from './fileAssociations'
+import type { LaunchRequest } from './cliArgs'
 export type { SearchMatch, SearchOptions } from './search'
 
 /**
@@ -471,10 +472,10 @@ export interface AppInfo {
 export interface EditorApi {
   /** Associação das extensões com o aplicativo (Preferências). */
   fileAssoc: FileAssocApi
-  /** Arquivos recebidos na linha de comando ainda não abertos (associação, "Abrir com"). */
-  takeLaunchFiles(): Promise<string[]>
-  /** Arquivos abertos pelo sistema com o aplicativo já aberto. */
-  onLaunchFiles(listener: (paths: string[]) => void): () => void
+  /** Pedidos da linha de comando ainda não atendidos e se esta é uma instância extra (-multiInst). */
+  takeLaunchFiles(): Promise<{ requests: LaunchRequest[]; secondary: boolean }>
+  /** Pedidos da linha de comando com o aplicativo já aberto (segunda instância). */
+  onLaunchFiles(listener: (request: LaunchRequest) => void): () => void
   /** Controle de versão (Git do sistema, no Main). */
   git: GitApi
   github: GitHubApi

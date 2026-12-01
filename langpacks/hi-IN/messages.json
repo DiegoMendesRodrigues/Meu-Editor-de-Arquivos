@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "डिफ़ॉल्ट ऐप्स खोलें",
   "fileAssoc.err.failed": "फ़ाइल संबद्धताएँ बदली नहीं जा सकीं।",
   "fileAssoc.err.store": "Microsoft Store संस्करण में संबद्धताएँ ऐप पैकेज द्वारा तय होती हैं।",
-  "fileAssoc.err.unsupported": "इस सिस्टम पर एक्सटेंशन संबद्धता उपलब्ध नहीं है।"
+  "fileAssoc.err.unsupported": "इस सिस्टम पर एक्सटेंशन संबद्धता उपलब्ध नहीं है।",
+  "cli.help.title": "कमांड-लाइन आर्गुमेंट",
+  "cli.help.usage": "उपयोग: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nपंक्ति] [-cकॉलम] [-pस्थिति] [-alwaysOnTop] [-quickPrint] [-openFolder] फ़ाइलपथ",
+  "cli.help.body": "-help: आर्गुमेंट की यह सूची दिखाता है\n-multiInst: ऐप का एक और इंस्टेंस खोलता है (पहले का सत्र सहेजे बिना)\n-nपंक्ति: दी गई पंक्ति तक स्क्रॉल करता है\n-cकॉलम: दिए गए कॉलम तक स्क्रॉल करता है\n-pस्थिति: दी गई स्थिति तक स्क्रॉल करता है (अक्षरों में, 0 से)\n-alwaysOnTop: विंडो को हमेशा सबसे ऊपर रखता है\n-quickPrint: फ़ाइल प्रिंट करता है और ऐप बंद करता है\n-openFolder: पथ को एक्सप्लोरर में फ़ोल्डर के रूप में खोलता है (फ़ाइल हो तो उसका फ़ोल्डर)"
 }

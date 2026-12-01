@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "Fungua Programu chaguo-msingi",
   "fileAssoc.err.failed": "Imeshindwa kubadilisha mahusiano ya faili.",
   "fileAssoc.err.store": "Katika toleo la Microsoft Store, mahusiano yanafafanuliwa na kifurushi cha programu.",
-  "fileAssoc.err.unsupported": "Kuhusisha viendelezi hakupatikani kwenye mfumo huu."
+  "fileAssoc.err.unsupported": "Kuhusisha viendelezi hakupatikani kwenye mfumo huu.",
+  "cli.help.title": "Hoja za mstari wa amri",
+  "cli.help.usage": "Matumizi: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nMstari] [-cSafu] [-pNafasi] [-alwaysOnTop] [-quickPrint] [-openFolder] njiaYaFaili",
+  "cli.help.body": "-help: inaonyesha orodha hii ya hoja\n-multiInst: inafungua nakala nyingine ya programu (bila kuhifadhi kipindi cha ya kwanza)\n-nMstari: inasogeza hadi mstari ulioonyeshwa\n-cSafu: inasogeza hadi safu iliyoonyeshwa\n-pNafasi: inasogeza hadi nafasi iliyoonyeshwa (kwa herufi, kuanzia 0)\n-alwaysOnTop: inaweka dirisha juu kila wakati\n-quickPrint: inachapisha faili na kufunga programu\n-openFolder: inafungua njia kama folda kwenye Kichunguzi (kwa faili, folda yake)"
 }

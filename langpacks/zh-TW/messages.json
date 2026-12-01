@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "開啟預設應用程式",
   "fileAssoc.err.failed": "無法變更檔案關聯。",
   "fileAssoc.err.store": "在 Microsoft Store 版本中，關聯由應用程式套件定義。",
-  "fileAssoc.err.unsupported": "此系統不支援副檔名關聯。"
+  "fileAssoc.err.unsupported": "此系統不支援副檔名關聯。",
+  "cli.help.title": "命令列參數",
+  "cli.help.usage": "用法: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-n行號] [-c欄號] [-p位置] [-alwaysOnTop] [-quickPrint] [-openFolder] 檔案路徑",
+  "cli.help.body": "-help: 顯示此參數清單\n-multiInst: 開啟應用程式的另一個執行個體（不儲存第一個的工作階段）\n-n行號: 捲動到指定行\n-c欄號: 捲動到指定欄\n-p位置: 捲動到指定位置（以字元計，從 0 開始）\n-alwaysOnTop: 視窗永遠置頂\n-quickPrint: 列印檔案並關閉應用程式\n-openFolder: 在檔案總管中將路徑以資料夾開啟（若為檔案，則開啟其所在資料夾）"
 }

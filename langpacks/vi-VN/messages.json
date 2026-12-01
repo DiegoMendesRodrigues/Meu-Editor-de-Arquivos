@@ -3026,5 +3026,8 @@
   "fileAssoc.openDefaultApps": "Mở Ứng dụng mặc định",
   "fileAssoc.err.failed": "Không thể thay đổi liên kết tệp.",
   "fileAssoc.err.store": "Trong phiên bản Microsoft Store, liên kết do gói ứng dụng xác định.",
-  "fileAssoc.err.unsupported": "Liên kết phần mở rộng không khả dụng trên hệ thống này."
+  "fileAssoc.err.unsupported": "Liên kết phần mở rộng không khả dụng trên hệ thống này.",
+  "cli.help.title": "Đối số dòng lệnh",
+  "cli.help.usage": "Cách dùng: 'Meu Editor de Arquivos.exe' [-help] [-multiInst] [-nDòng] [-cCột] [-pVị trí] [-alwaysOnTop] [-quickPrint] [-openFolder] đườngDẫnTệp",
+  "cli.help.body": "-help: hiển thị danh sách đối số này\n-multiInst: mở một phiên bản khác của ứng dụng (không lưu phiên của phiên bản đầu)\n-nDòng: cuộn đến dòng chỉ định\n-cCột: cuộn đến cột chỉ định\n-pVị trí: cuộn đến vị trí chỉ định (theo ký tự, từ 0)\n-alwaysOnTop: giữ cửa sổ luôn ở trên cùng\n-quickPrint: in tệp rồi đóng ứng dụng\n-openFolder: mở đường dẫn dưới dạng thư mục trong Trình khám phá (với tệp, là thư mục chứa nó)"
 }

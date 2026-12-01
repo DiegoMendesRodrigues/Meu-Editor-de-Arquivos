@@ -14,6 +14,8 @@ interface Workspace {
 interface Fixtures {
   /** Variáveis de ambiente extras para o app (ex.: a CA de teste da Transferência de Arquivos). */
   appEnv: Record<string, string>
+  /** Argumentos extras da linha de comando; `{workspace}` vira a pasta de exemplo. */
+  appArgs: string[]
   workspace: Workspace
   app: ElectronApplication
   page: Page
@@ -22,6 +24,7 @@ interface Fixtures {
 /** Abre o app com dados de usuário isolados; os diálogos nativos são trocados por respostas pré-definidas. */
 export const test = base.extend<Fixtures>({
   appEnv: [{}, { option: true }],
+  appArgs: [[], { option: true }],
 
   workspace: async ({}, use) => {
     const dir = mkdtempSync(join(tmpdir(), 'editor-e2e-'))
@@ -35,10 +38,10 @@ export const test = base.extend<Fixtures>({
     rmSync(dir, { recursive: true, force: true })
   },
 
-  app: async ({ workspace: _workspace, appEnv }, use) => {
+  app: async ({ workspace, appEnv, appArgs }, use) => {
     const userData = mkdtempSync(join(tmpdir(), 'editor-e2e-data-'))
     const app = await electron.launch({
-      args: [resolve('out/main/index.js'), `--user-data-dir=${userData}`, '--lang=pt-BR'],
+      args: [resolve('out/main/index.js'), `--user-data-dir=${userData}`, '--lang=pt-BR', ...appArgs.map((a) => a.replace('{workspace}', workspace.dir))],
       ...(Object.keys(appEnv).length ? { env: { ...(process.env as Record<string, string>), ...appEnv } } : {}),
       colorScheme: 'light' // o app segue o tema do sistema; os testes partem sempre do claro
     })

@@ -28,7 +28,9 @@ import { initTransfer, shutdownTransfers } from './transfer'
 import { registerHtmlPreviewHandlers } from './ipc/htmlPreview'
 import { registerLanguageHandlers } from './ipc/languages'
 import { registerFileAssocHandlers } from './ipc/fileAssoc'
-import { collectLaunchFiles, receiveSecondInstance, registerLaunchHandlers } from './launchFiles'
+import { collectLaunchFiles, receiveSecondInstance, registerLaunchHandlers, showCliHelp } from './launchFiles'
+import { setSecondaryInstance } from './instance'
+import { parseCliArgs } from '@shared/cliArgs'
 import { loadInstalledPacks } from './languages/service'
 import { registerRemoteHandlers, shutdownRemoteSessions } from './ipc/remote'
 import { installPreviewProtocol, registerPreviewScheme } from './htmlPreview/service'
@@ -40,14 +42,27 @@ log.initialize()
 // Exibir HTML: o esquema do preview precisa ser registrado antes do `ready`.
 registerPreviewScheme()
 
-// Uma única instância: duas janelas gravariam a mesma sessão e os mesmos arquivos de dados.
-const isPrimaryInstance = app.requestSingleInstanceLock()
-if (!isPrimaryInstance) {
+// Argumentos da linha de comando (-help, -multiInst, -n, -c, -p, -alwaysOnTop, -quickPrint, -openFolder).
+const cli = parseCliArgs(process.argv, !!process.defaultApp)
+
+// Uma única instância: duas janelas gravariam a mesma sessão e os mesmos arquivos de dados. A segunda manda as
+// opções já lidas para a primeira (additionalData) e sai. -help só mostra a ajuda; -multiInst abre outra
+// instância, que não lê nem grava a sessão.
+const instanceMode: 'help' | 'primary' | 'secondary' | 'forward' = cli.help
+  ? 'help'
+  : cli.multiInst
+    ? 'secondary'
+    : app.requestSingleInstanceLock({ cwd: process.cwd(), cli })
+      ? 'primary'
+      : 'forward'
+const isPrimaryInstance = instanceMode === 'primary' || instanceMode === 'secondary'
+setSecondaryInstance(instanceMode === 'secondary')
+if (instanceMode === 'forward') {
   app.quit()
-} else {
-  app.on('second-instance', (_e, argv, cwd) => {
+} else if (instanceMode === 'primary') {
+  app.on('second-instance', (_e, argv, cwd, data) => {
     const win = primaryWindow()
-    void receiveSecondInstance(argv, cwd, win)
+    void receiveSecondInstance(argv, cwd, data, win)
     if (win) {
       if (win.isMinimized()) win.restore()
       win.focus()
@@ -67,6 +82,10 @@ Menu.setApplicationMenu(null)
 
 app.whenReady().then(async () => {
   // Segunda instância: só avisa a primeira (second-instance) e sai, sem abrir janela nem tocar nos dados.
+  if (instanceMode === 'help') {
+    await showCliHelp(null)
+    return app.quit()
+  }
   if (!isPrimaryInstance) return
   // Editor de texto: nenhuma permissão (câmera, microfone, notificações, localização...) é concedida.
   session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
@@ -105,11 +124,12 @@ app.whenReady().then(async () => {
   registerLanguageHandlers()
   registerFileAssocHandlers()
   registerLaunchHandlers()
-  await collectLaunchFiles()
+  await collectLaunchFiles(cli)
   registerDetachHandlers()
   // Pacotes de idioma instalados: conferidos e registrados antes da janela (o Renderer pede a lista ao abrir).
   await loadInstalledPacks()
-  createWindow()
+  const win = createWindow()
+  if (cli.alwaysOnTop) win.setAlwaysOnTop(true)
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
