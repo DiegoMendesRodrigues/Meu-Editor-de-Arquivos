@@ -45,7 +45,11 @@ export function createWindow(options: WindowOptions = {}): BrowserWindow {
     }
   })
 
-  win.once('ready-to-show', () => win.show())
+  // A janela principal abre maximizada; as destacadas mantêm a posição e o tamanho pedidos.
+  win.once('ready-to-show', () => {
+    if (!detached) win.maximize()
+    win.show()
+  })
   guardWindowClose(win)
   reportFullScreen(win)
   if (!detached) {
