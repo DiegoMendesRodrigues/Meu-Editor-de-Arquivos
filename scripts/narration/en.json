@@ -1,0 +1,99 @@
+{
+  "code": [
+    "This is Meu Editor de Arquivos: a complete, lightweight, free code editor.",
+    "Open a folder, and every file gets syntax highlighting. More than sixty languages.",
+    "As you type, autocomplete suggests methods and code snippets.",
+    "Fold functions and classes to focus only on what matters.",
+    "TypeScript, Python and SQL in one editor, with no extensions to install."
+  ],
+  "markdown": [
+    "Markdown files open already formatted, with headings, lists and tables.",
+    "You write right on the formatted page, like in a word processor.",
+    "Bold and italic with the usual shortcuts, and the file stays plain Markdown.",
+    "Need the raw text? One click on Edit text, and another to go back."
+  ],
+  "ai": [
+    "Meet the artificial intelligence assistant that runs on your computer, through Ollama.",
+    "Open the panel with Control, Shift, I, and ask about the open document.",
+    "The answer arrives in seconds, without sending a single word to the internet.",
+    "No subscription, no usage limit, and it even works offline."
+  ],
+  "api": [
+    "Meu Editor de Arquivos is also a complete API client.",
+    "Open a saved request and send it with one click: status, time and body show up instantly.",
+    "Now with automatic tests: each rule shows whether it passed or failed.",
+    "REST, GraphQL, SOAP, WebSocket and gRPC, in simple files in your folder, no account needed."
+  ],
+  "mock": [
+    "Bring the APIs you already have: paste a curl command or pick a Postman, OpenAPI or Insomnia file.",
+    "Check the preview before importing.",
+    "Then start a mock server from an OpenAPI file, right on your computer.",
+    "Your front end can call the API before it's even ready."
+  ],
+  "git": [
+    "Git is built into the editor.",
+    "Edit and save: the change shows up in the Version control area.",
+    "Stage the file, write the message and commit with one click.",
+    "And for advanced commands, the terminal is right below."
+  ],
+  "gitlab": [
+    "Connect GitHub or GitLab, including your company's GitLab Self-Managed.",
+    "Sign-in uses the official authorization, and the token is kept in the system vault.",
+    "See your projects, merge requests and issues without opening the browser.",
+    "And follow the pipelines, down to the log of each job."
+  ],
+  "ssh": [
+    "Open the SSH console below the document.",
+    "Add the server with address, port and user. Passwords go to the system vault.",
+    "On connection, the server's identity is verified.",
+    "Run commands in tabs, with up to ten sessions at once."
+  ],
+  "transfer": [
+    "Transfer files over SFTP, FTPS or FTP.",
+    "Add the connection and connect in seconds.",
+    "Open a server file with a double click and edit it like any document.",
+    "In the manager, upload files through the queue. When you publish, the editor warns you if someone changed the file on the server."
+  ],
+  "large": [
+    "This log has a million lines, and it opens in seconds.",
+    "Jump straight to line seven hundred fifty thousand.",
+    "And search for errors across the whole file, without freezing your computer. Up to four gigabytes per file."
+  ],
+  "data": [
+    "JSON files open as a tree you can expand and collapse.",
+    "In a CSV file, run SQL queries with no database at all.",
+    "Summing sales by region takes just one line."
+  ],
+  "search": [
+    "Search with regular expressions across all files in the folder.",
+    "With multiple replace, several swaps are applied at once.",
+    "And with Control T, you jump to any function or class by name."
+  ],
+  "compare": [
+    "Compare two files and see every difference side by side.",
+    "Prefer a single column? Just tick an option.",
+    "And before saving, compare the document with the version saved on disk."
+  ],
+  "html": [
+    "Open an HTML page and turn on the preview with Control, Shift, V.",
+    "The code on one side and the page on the other.",
+    "Every change shows up as you type, in a safe environment, without scripts."
+  ],
+  "productivity": [
+    "Record a macro while editing one line.",
+    "And repeat it on the other lines with a shortcut.",
+    "With column editing, you change several lines at once.",
+    "Plus: hexadecimal view, hashes and encoding conversion."
+  ],
+  "terminal": [
+    "The terminal lives inside the editor, below the document.",
+    "Run Git, Node and your scripts without switching windows.",
+    "Up to ten terminals in tabs, on Windows and Linux."
+  ],
+  "yourway": [
+    "Make the editor your own.",
+    "Dark or light mode, with one click.",
+    "Ribbon or simple bar.",
+    "Six languages, and shortcuts you can change however you like."
+  ]
+}

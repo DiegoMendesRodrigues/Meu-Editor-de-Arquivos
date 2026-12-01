@@ -1,0 +1,99 @@
+{
+  "code": [
+    "Voici Meu Editor de Arquivos : un éditeur de code complet, léger et gratuit.",
+    "Ouvrez un dossier, et chaque fichier gagne la coloration syntaxique. Plus de soixante langages.",
+    "Pendant que vous tapez, l'autocomplétion suggère des méthodes et des extraits de code.",
+    "Repliez fonctions et classes pour vous concentrer sur l'essentiel.",
+    "TypeScript, Python et SQL dans le même éditeur, sans installer aucune extension."
+  ],
+  "markdown": [
+    "Les fichiers Markdown s'ouvrent déjà mis en forme, avec titres, listes et tableaux.",
+    "Vous écrivez directement dans la page mise en forme, comme dans un traitement de texte.",
+    "Gras et italique avec les raccourcis habituels, et le fichier reste du Markdown pur.",
+    "Besoin du texte brut ? Un clic sur Modifier le texte, et un autre pour revenir."
+  ],
+  "ai": [
+    "Découvrez l'assistant d'intelligence artificielle qui tourne sur votre ordinateur, via Ollama.",
+    "Ouvrez le panneau avec Contrôle, Maj, I, et posez une question sur le document ouvert.",
+    "La réponse arrive en quelques secondes, sans envoyer un mot sur internet.",
+    "Sans abonnement, sans limite d'utilisation, et même hors ligne."
+  ],
+  "api": [
+    "Meu Editor de Arquivos est aussi un client d'API complet.",
+    "Ouvrez une requête enregistrée et envoyez-la d'un clic : statut, durée et corps s'affichent aussitôt.",
+    "Maintenant avec des tests automatiques : chaque règle indique si elle a réussi ou échoué.",
+    "REST, GraphQL, SOAP, WebSocket et gRPC, dans de simples fichiers de votre dossier, sans créer de compte."
+  ],
+  "mock": [
+    "Apportez vos API existantes : collez une commande curl ou choisissez un fichier Postman, OpenAPI ou Insomnia.",
+    "Vérifiez l'aperçu avant d'importer.",
+    "Ensuite, lancez un serveur mock à partir d'un OpenAPI, directement sur votre ordinateur.",
+    "Votre front-end peut déjà appeler l'API avant qu'elle soit prête."
+  ],
+  "git": [
+    "Git est intégré à l'éditeur.",
+    "Modifiez et enregistrez : le changement apparaît dans la zone Contrôle de version.",
+    "Indexez le fichier, écrivez le message et faites le commit d'un clic.",
+    "Et pour les commandes avancées, le terminal est juste en dessous."
+  ],
+  "gitlab": [
+    "Connectez GitHub ou GitLab, y compris le GitLab Self-Managed de votre entreprise.",
+    "La connexion utilise l'autorisation officielle, et le jeton reste dans le coffre du système.",
+    "Consultez vos projets, merge requests et issues sans ouvrir le navigateur.",
+    "Et suivez les pipelines, jusqu'au journal de chaque job."
+  ],
+  "ssh": [
+    "Ouvrez la console SSH sous le document.",
+    "Enregistrez le serveur avec adresse, port et utilisateur. Les mots de passe vont dans le coffre du système.",
+    "À la connexion, l'identité du serveur est vérifiée.",
+    "Lancez des commandes dans des onglets, avec jusqu'à dix sessions simultanées."
+  ],
+  "transfer": [
+    "Transférez des fichiers par SFTP, FTPS ou FTP.",
+    "Enregistrez la connexion et connectez-vous en quelques secondes.",
+    "Ouvrez un fichier du serveur par double-clic et modifiez-le comme n'importe quel document.",
+    "Dans le gestionnaire, envoyez les fichiers via la file. À la publication, l'éditeur vous prévient si le fichier a changé sur le serveur."
+  ],
+  "large": [
+    "Ce journal compte un million de lignes, et s'ouvre en quelques secondes.",
+    "Allez directement à la ligne sept cent cinquante mille.",
+    "Et cherchez les erreurs dans tout le fichier, sans bloquer l'ordinateur. Jusqu'à quatre gigaoctets par fichier."
+  ],
+  "data": [
+    "Les fichiers JSON s'ouvrent en arbre que vous développez et repliez.",
+    "Dans un fichier CSV, faites des requêtes SQL sans aucune base de données.",
+    "Additionner les ventes par région tient en une seule ligne."
+  ],
+  "search": [
+    "Recherchez par expressions régulières dans tous les fichiers du dossier.",
+    "Avec le remplacement multiple, plusieurs changements s'appliquent d'un coup.",
+    "Et avec Contrôle T, sautez à n'importe quelle fonction ou classe par son nom."
+  ],
+  "compare": [
+    "Comparez deux fichiers et voyez chaque différence côte à côte.",
+    "Une seule colonne vous convient mieux ? Cochez simplement une option.",
+    "Et avant d'enregistrer, comparez le document avec la version enregistrée sur le disque."
+  ],
+  "html": [
+    "Ouvrez une page HTML et activez l'aperçu avec Contrôle, Maj, V.",
+    "Le code d'un côté et la page de l'autre.",
+    "Chaque modification apparaît pendant que vous tapez, dans un environnement sûr, sans scripts."
+  ],
+  "productivity": [
+    "Enregistrez une macro en modifiant une ligne.",
+    "Et répétez-la sur les autres lignes avec un raccourci.",
+    "Avec l'édition par colonne, vous modifiez plusieurs lignes d'un coup.",
+    "Et aussi : affichage hexadécimal, hachages et conversion d'encodage."
+  ],
+  "terminal": [
+    "Le terminal se trouve dans l'éditeur, sous le document.",
+    "Lancez Git, Node et vos scripts sans changer de fenêtre.",
+    "Jusqu'à dix terminaux en onglets, sous Windows et Linux."
+  ],
+  "yourway": [
+    "Personnalisez l'éditeur à votre façon.",
+    "Mode sombre ou clair, d'un clic.",
+    "Ruban ou barre simple.",
+    "Six langues, et des raccourcis modifiables comme vous voulez."
+  ]
+}

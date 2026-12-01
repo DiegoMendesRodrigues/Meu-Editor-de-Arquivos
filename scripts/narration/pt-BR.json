@@ -1,0 +1,99 @@
+{
+  "code": [
+    "Este é o Meu Editor de Arquivos: um editor de código completo, leve e gratuito.",
+    "Abra uma pasta, e cada arquivo ganha realce de sintaxe. São mais de sessenta linguagens.",
+    "Enquanto você digita, o autocompletar sugere métodos e trechos de código.",
+    "Recolha funções e classes para focar só no que importa.",
+    "TypeScript, Python e SQL no mesmo editor, sem instalar nenhuma extensão."
+  ],
+  "markdown": [
+    "Arquivos Markdown abrem já formatados, com títulos, listas e tabelas.",
+    "Você escreve direto na página formatada, como num editor de texto.",
+    "Negrito e itálico com os atalhos de sempre, e o arquivo continua sendo Markdown puro.",
+    "Precisa do texto puro? Um clique em Editar texto, e outro para voltar."
+  ],
+  "ai": [
+    "Conheça o assistente de inteligência artificial que roda no seu computador, pelo Ollama.",
+    "Abra o painel com Control, Shift, I, e pergunte sobre o documento aberto.",
+    "A resposta chega em segundos, sem enviar nenhuma palavra para a internet.",
+    "Sem mensalidade, sem limite de uso, e funcionando até offline."
+  ],
+  "api": [
+    "O Meu Editor de Arquivos também é um cliente de API completo.",
+    "Abra uma requisição salva e envie com um clique: status, tempo e corpo aparecem na hora.",
+    "Agora com testes automáticos: cada regra mostra se passou ou falhou.",
+    "REST, GraphQL, SOAP, WebSocket e gRPC, em arquivos simples na sua pasta, sem criar conta."
+  ],
+  "mock": [
+    "Traga as APIs que você já tem: cole um comando curl ou escolha um arquivo do Postman, OpenAPI ou Insomnia.",
+    "Confira a prévia antes de importar.",
+    "Depois, suba um servidor mock a partir de um OpenAPI, direto no seu computador.",
+    "Seu front-end já pode chamar a API antes de ela ficar pronta."
+  ],
+  "git": [
+    "O Git está integrado ao editor.",
+    "Edite e salve: a alteração aparece na área Controle de versão.",
+    "Prepare o arquivo, escreva a mensagem e faça o commit com um clique.",
+    "E para comandos avançados, o terminal fica logo abaixo."
+  ],
+  "gitlab": [
+    "Conecte o GitHub ou o GitLab, inclusive o GitLab Self-Managed da sua empresa.",
+    "O login usa a autorização oficial, e o token fica guardado no cofre do sistema.",
+    "Veja seus projetos, merge requests e issues sem abrir o navegador.",
+    "E acompanhe os pipelines, até o log de cada job."
+  ],
+  "ssh": [
+    "Abra o console SSH abaixo do documento.",
+    "Cadastre o servidor com endereço, porta e usuário. Senhas vão para o cofre do sistema.",
+    "Na conexão, a identidade do servidor é conferida.",
+    "Rode comandos em abas, com até dez sessões ao mesmo tempo."
+  ],
+  "transfer": [
+    "Transfira arquivos por SFTP, FTPS ou FTP.",
+    "Cadastre a conexão e conecte em segundos.",
+    "Abra um arquivo do servidor com dois cliques e edite como qualquer documento.",
+    "No gerenciador, envie arquivos pela fila. Ao publicar, o editor avisa se alguém mudou o arquivo no servidor."
+  ],
+  "large": [
+    "Este log tem um milhão de linhas, e abre em segundos.",
+    "Vá direto para a linha setecentos e cinquenta mil.",
+    "E procure os erros no arquivo inteiro, sem travar o computador. São até quatro gigabytes por arquivo."
+  ],
+  "data": [
+    "Arquivos JSON abrem numa árvore que você expande e recolhe.",
+    "Num arquivo CSV, faça consultas SQL sem banco de dados nenhum.",
+    "Somar as vendas por região leva só uma linha."
+  ],
+  "search": [
+    "Pesquise com expressões regulares em todos os arquivos da pasta.",
+    "Com a substituição múltipla, várias trocas são aplicadas de uma vez.",
+    "E com Control T, você salta para qualquer função ou classe pelo nome."
+  ],
+  "compare": [
+    "Compare dois arquivos e veja cada diferença lado a lado.",
+    "Prefere uma coluna só? Basta marcar uma opção.",
+    "E antes de salvar, compare o documento com a versão salva no disco."
+  ],
+  "html": [
+    "Abra uma página HTML e ligue a visualização com Control, Shift, V.",
+    "O código fica de um lado e a página do outro.",
+    "Cada alteração aparece enquanto você digita, num ambiente seguro, sem scripts."
+  ],
+  "productivity": [
+    "Grave uma macro com a edição de uma linha.",
+    "E repita nas outras linhas com um atalho.",
+    "Com a edição por coluna, você altera várias linhas de uma vez.",
+    "E ainda: visualização hexadecimal, hashes e conversão de codificação."
+  ],
+  "terminal": [
+    "O terminal fica dentro do editor, abaixo do documento.",
+    "Rode o Git, o Node e os seus scripts sem trocar de janela.",
+    "São até dez terminais em abas, no Windows e no Linux."
+  ],
+  "yourway": [
+    "Deixe o editor do seu jeito.",
+    "Modo escuro ou claro, com um clique.",
+    "Faixa de opções ou barra simples.",
+    "Seis idiomas, e atalhos que você pode trocar como quiser."
+  ]
+}

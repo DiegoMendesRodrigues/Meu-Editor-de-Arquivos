@@ -1,0 +1,99 @@
+{
+  "code": [
+    "Das ist Meu Editor de Arquivos: ein vollständiger, schlanker und kostenloser Code-Editor.",
+    "Öffnen Sie einen Ordner, und jede Datei erhält Syntaxhervorhebung. Mehr als sechzig Sprachen.",
+    "Während Sie tippen, schlägt die Autovervollständigung Methoden und Codeschnipsel vor.",
+    "Klappen Sie Funktionen und Klassen ein, um sich auf das Wesentliche zu konzentrieren.",
+    "TypeScript, Python und SQL im selben Editor, ganz ohne Erweiterungen."
+  ],
+  "markdown": [
+    "Markdown-Dateien öffnen sich bereits formatiert, mit Überschriften, Listen und Tabellen.",
+    "Sie schreiben direkt auf der formatierten Seite, wie in einer Textverarbeitung.",
+    "Fett und kursiv mit den gewohnten Tastenkürzeln, und die Datei bleibt reines Markdown.",
+    "Brauchen Sie den reinen Text? Ein Klick auf Text bearbeiten, und einer zurück."
+  ],
+  "ai": [
+    "Lernen Sie den KI-Assistenten kennen, der auf Ihrem Computer läuft, über Ollama.",
+    "Öffnen Sie das Fenster mit Steuerung, Umschalt, I, und fragen Sie zum geöffneten Dokument.",
+    "Die Antwort kommt in Sekunden, ohne ein Wort ins Internet zu senden.",
+    "Ohne Abo, ohne Nutzungslimit, und sogar offline."
+  ],
+  "api": [
+    "Meu Editor de Arquivos ist auch ein vollständiger API-Client.",
+    "Öffnen Sie eine gespeicherte Anfrage und senden Sie sie mit einem Klick: Status, Zeit und Inhalt erscheinen sofort.",
+    "Jetzt mit automatischen Tests: Jede Regel zeigt, ob sie bestanden wurde.",
+    "REST, GraphQL, SOAP, WebSocket und gRPC, in einfachen Dateien in Ihrem Ordner, ohne Konto."
+  ],
+  "mock": [
+    "Bringen Sie Ihre APIs mit: Fügen Sie einen curl-Befehl ein oder wählen Sie eine Postman-, OpenAPI- oder Insomnia-Datei.",
+    "Prüfen Sie die Vorschau vor dem Import.",
+    "Starten Sie dann einen Mock-Server aus einer OpenAPI-Datei, direkt auf Ihrem Computer.",
+    "Ihr Frontend kann die API aufrufen, bevor sie fertig ist."
+  ],
+  "git": [
+    "Git ist in den Editor integriert.",
+    "Bearbeiten und speichern: Die Änderung erscheint im Bereich Versionsverwaltung.",
+    "Datei vormerken, Nachricht schreiben und per Klick committen.",
+    "Und für erweiterte Befehle liegt das Terminal direkt darunter."
+  ],
+  "gitlab": [
+    "Verbinden Sie GitHub oder GitLab, auch das GitLab Self-Managed Ihres Unternehmens.",
+    "Die Anmeldung nutzt die offizielle Autorisierung, und das Token liegt im Systemtresor.",
+    "Sehen Sie Ihre Projekte, Merge Requests und Issues, ohne den Browser zu öffnen.",
+    "Und verfolgen Sie die Pipelines, bis zum Protokoll jedes Jobs."
+  ],
+  "ssh": [
+    "Öffnen Sie die SSH-Konsole unter dem Dokument.",
+    "Legen Sie den Server mit Adresse, Port und Benutzer an. Passwörter kommen in den Systemtresor.",
+    "Beim Verbinden wird die Identität des Servers geprüft.",
+    "Führen Sie Befehle in Tabs aus, mit bis zu zehn Sitzungen gleichzeitig."
+  ],
+  "transfer": [
+    "Übertragen Sie Dateien per SFTP, FTPS oder FTP.",
+    "Verbindung anlegen und in Sekunden verbinden.",
+    "Öffnen Sie eine Serverdatei per Doppelklick und bearbeiten Sie sie wie jedes Dokument.",
+    "Im Manager senden Sie Dateien über die Warteschlange. Beim Veröffentlichen warnt der Editor, falls jemand die Datei auf dem Server geändert hat."
+  ],
+  "large": [
+    "Dieses Protokoll hat eine Million Zeilen und öffnet sich in Sekunden.",
+    "Springen Sie direkt zu Zeile siebenhundertfünfzigtausend.",
+    "Und suchen Sie Fehler in der ganzen Datei, ohne den Computer zu blockieren. Bis zu vier Gigabyte pro Datei."
+  ],
+  "data": [
+    "JSON-Dateien öffnen sich als Baum, den Sie auf- und zuklappen.",
+    "In einer CSV-Datei führen Sie SQL-Abfragen ohne Datenbank aus.",
+    "Die Umsätze pro Region zu summieren, braucht nur eine Zeile."
+  ],
+  "search": [
+    "Suchen Sie mit regulären Ausdrücken in allen Dateien des Ordners.",
+    "Mit dem Mehrfach-Ersetzen werden mehrere Änderungen auf einmal angewendet.",
+    "Und mit Steuerung T springen Sie per Namen zu jeder Funktion oder Klasse."
+  ],
+  "compare": [
+    "Vergleichen Sie zwei Dateien und sehen Sie jeden Unterschied nebeneinander.",
+    "Lieber nur eine Spalte? Einfach eine Option anhaken.",
+    "Und vor dem Speichern vergleichen Sie das Dokument mit der gespeicherten Version."
+  ],
+  "html": [
+    "Öffnen Sie eine HTML-Seite und schalten Sie die Vorschau mit Steuerung, Umschalt, V ein.",
+    "Der Code auf der einen Seite, die Seite auf der anderen.",
+    "Jede Änderung erscheint beim Tippen, in einer sicheren Umgebung, ohne Skripte."
+  ],
+  "productivity": [
+    "Zeichnen Sie ein Makro bei der Bearbeitung einer Zeile auf.",
+    "Und wiederholen Sie es in den anderen Zeilen per Tastenkürzel.",
+    "Mit der Spaltenbearbeitung ändern Sie mehrere Zeilen auf einmal.",
+    "Dazu: Hexadezimalansicht, Hashes und Codierungskonvertierung."
+  ],
+  "terminal": [
+    "Das Terminal steckt im Editor, unter dem Dokument.",
+    "Führen Sie Git, Node und Ihre Skripte aus, ohne das Fenster zu wechseln.",
+    "Bis zu zehn Terminals in Tabs, unter Windows und Linux."
+  ],
+  "yourway": [
+    "Gestalten Sie den Editor nach Ihrem Geschmack.",
+    "Dunkel oder hell, mit einem Klick.",
+    "Menüband oder einfache Leiste.",
+    "Sechs Sprachen und Tastenkürzel, die Sie frei ändern können."
+  ]
+}
