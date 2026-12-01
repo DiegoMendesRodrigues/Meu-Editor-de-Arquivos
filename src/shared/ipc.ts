@@ -4,6 +4,7 @@ import type { LargeFileApi } from './largeFile'
 import type { HtmlPreviewApi } from './htmlPreview'
 import type { LanguagesApi } from './languagePack'
 import type { RemoteApi } from './remote'
+import type { DetachApi } from './detach'
 import type { FolderColor } from './folderColors'
 import type { Prefs } from './prefs'
 import type { GitApi } from './git'
@@ -329,6 +330,8 @@ export interface SessionDocument {
   cloud?: { id: string; path: string; version: number }
   /** Identificador do documento na área de trabalho sincronizada pela nuvem. */
   syncId?: string
+  /** Aba fixada. */
+  pinned?: boolean
   unsavedContent?: string
 }
 
@@ -482,6 +485,8 @@ export interface EditorApi {
   languages: LanguagesApi
   /** Console SSH/Telnet (src/main/remote/, src/main/ipc/remote.ts). */
   remote: RemoteApi
+  /** Abas destacadas em outras janelas. */
+  detach: DetachApi
   /** `documentPath`: arquivo do documento ativo, ponto de partida do diálogo (Preferências → Diretório padrão). */
   openFiles(documentPath?: string): Promise<OpenedFile[]>
   /**

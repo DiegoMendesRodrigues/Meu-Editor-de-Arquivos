@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "プロジェクトでのあなたのロールではこの操作はできません (少なくとも Developer が必要です)。",
   "gitlab.err.portInUse": "コールバック ポートは既に使用されています。使用しているプログラムを閉じるか、別のポートを選択してください (OAuth アプリケーションにも新しいアドレスを登録してください)。",
   "gitlab.err.cancelled": "キャンセルされました。",
-  "gitlab.err.failed": "GitLab の操作を完了できませんでした。"
+  "gitlab.err.failed": "GitLab の操作を完了できませんでした。",
+  "tab.menu.pin": "タブを固定",
+  "tab.menu.unpin": "タブの固定を解除",
+  "tab.menu.rename": "名前の変更",
+  "tab.menu.copy": "クリップボードにコピー",
+  "tab.menu.copyContent": "ファイルの内容",
+  "tab.menu.copyPath": "フルパスをコピー",
+  "tab.menu.copyName": "ファイル名をコピー",
+  "tab.menu.copyFolder": "ファイルのフォルダーのパスをコピー",
+  "tab.pinned": "固定されたタブ",
+  "detach.toWindow": "新しいウィンドウに移動",
+  "detach.bringBack": "元に戻す",
+  "detach.err.open": "別のウィンドウを開けませんでした（分離ウィンドウの上限）。",
+  "detach.err.largeDirty": "元に戻す前に保存してください: {name}。未保存の変更がある大きなファイルはウィンドウを移動できません。"
 }

@@ -25,6 +25,12 @@ export function guardWindowClose(win: BrowserWindow): void {
   })
 }
 
+/** Fecha a janela sem perguntar de novo ao Renderer (ele já resolveu os documentos). */
+export function closeWithoutAsking(win: BrowserWindow): void {
+  closeConfirmed.add(win)
+  win.close()
+}
+
 /** Cor de fundo da janela (vista antes de a página desenhar), conforme o tema em uso. */
 export const windowBackground = (): string => (nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#ffffff')
 

@@ -52,6 +52,7 @@ import { useGitHub } from '@/store/github'
 import { startVersionControl } from '@/git/actions'
 import { TransferDialogs } from '@/transfer/TransferDialogs'
 import { startTransferBridge } from '@/store/transfer'
+import { isDetachedWindow, startDetachBridge } from '@/detach/detach'
 
 /** Ctrl + roda do mouse: aumenta ou diminui o texto (como Ctrl++ e Ctrl+-). Os atalhos de teclado ficam em `keymap/`. */
 function useWheelZoom(): void {
@@ -98,24 +99,38 @@ export function App() {
     applyLocale(useLocale.getState().locale)
     let stopAutosave = () => {}
     let stopSync = () => {}
+    let stopDetach = () => {}
     let cancelled = false
+    // Janela destacada: só a aparência vem da sessão; as abas chegam da janela de origem, e a sessão e a área de
+    // trabalho sincronizada continuam sendo da janela principal.
+    if (isDetachedWindow()) {
+      void restoreSession({ documents: false }).then(() => {
+        if (!cancelled) stopDetach = startDetachBridge(cmd.openPath)
+      })
+      return () => {
+        cancelled = true
+        stopDetach()
+      }
+    }
     void restoreSession().then(({ restored }) => {
       if (cancelled) return
       if (!restored) useDocuments.getState().newDocument()
       stopAutosave = startSessionAutosave()
       // Com a conta conectada, as abas e os textos não salvos também ficam na nuvem.
       stopSync = startWorkspaceSync()
+      stopDetach = startDetachBridge(cmd.openPath)
     })
     void useWorkspace.getState().refreshRecent()
     return () => {
       cancelled = true
       stopAutosave()
       stopSync()
+      stopDetach()
     }
   }, [])
 
   // Monitoramento de alterações externas e confirmação ao fechar a janela.
-  useEffect(() => startFileSync(), [])
+  useEffect(() => (isDetachedWindow() ? undefined : startFileSync()), [])
 
   // Arquivos arrastados do explorador do sistema para qualquer ponto da janela são abertos.
   // Fase de captura: o editor não recebe o arquivo (nem insere o caminho como texto).

@@ -455,6 +455,27 @@ describe('sessões SSH contra o servidor de teste', () => {
     await waitFor(() => sessions.list(owner).length === 0)
   })
 
+  it('aba destacada: a sessão passa para outra janela e só a dona atual a usa', async () => {
+    const p = await profiles.save(sshInput({ port: server.port }))
+    await secrets.set(p.id, { password: 'senha-de-teste' }, true)
+    await known.trust(hostPortOf('127.0.0.1', server.port), 'ssh-rsa', server.fingerprint)
+    const s = await sessions.open(owner, { profileId: p.id, cols: 80, rows: 24 })
+    const other = new FakeOwner()
+    // Só a dona entrega a sessão.
+    expect(sessions.transfer(other, owner, s.sessionId)).toBe(false)
+    expect(sessions.transfer(owner, other, s.sessionId)).toBe(true)
+    expect(sessions.list(owner)).toEqual([])
+    expect(sessions.list(other).map((x) => x.sessionId)).toEqual([s.sessionId])
+    expect(() => sessions.write(owner, s.sessionId, 'x')).toThrow(RemoteError)
+    sessions.write(other, s.sessionId, 'ls\r')
+    await waitFor(() => output(s.sessionId).includes('eco: ls'))
+    // Volta para a principal; a janela destacada fechando não derruba a sessão.
+    expect(sessions.transfer(other, owner, s.sessionId)).toBe(true)
+    other.emit('destroyed')
+    expect(sessions.list(owner)).toHaveLength(1)
+    await sessions.close(owner, s.sessionId)
+  })
+
   it('chave privada com frase secreta: pede a frase e conecta', async () => {
     const encrypted = ssh2.utils.generateKeyPairSync('ed25519', { passphrase: 'frase', cipher: 'aes256-cbc', rounds: 16 }).private
     const p = await profiles.save(sshInput({ port: server.port, authentication: 'private-key' }))

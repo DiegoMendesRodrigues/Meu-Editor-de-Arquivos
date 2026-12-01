@@ -85,6 +85,15 @@ export function shellEnv(env: NodeJS.ProcessEnv = process.env): Record<string, s
   return out
 }
 
+/** Passa o shell para outra janela (aba destacada ou trazida de volta); só a dona atual pode entregar. */
+export function transferTerminal(id: number, from: WebContents, to: WebContents): boolean {
+  const s = sessions.get(id)
+  if (!s || s.owner !== from || to.isDestroyed()) return false
+  s.owner = to
+  watchOwner(to)
+  return true
+}
+
 export function killAllTerminals(): void {
   for (const id of [...sessions.keys()]) kill(id)
 }
@@ -104,12 +113,15 @@ export function registerTerminalHandlers(): void {
       env: { ...shellEnv(), TERM: 'xterm-256color', COLORTERM: 'truecolor' }
     })
     sessions.set(id, { pty: proc, owner })
+    // A dona pode mudar (aba destacada em outra janela): a saída vai sempre para a dona atual.
     proc.onData((data) => {
-      if (!owner.isDestroyed()) owner.send(IpcChannels.terminalData, id, data)
+      const current = sessions.get(id)?.owner
+      if (current && !current.isDestroyed()) current.send(IpcChannels.terminalData, id, data)
     })
     proc.onExit(({ exitCode }) => {
+      const current = sessions.get(id)?.owner ?? owner
       sessions.delete(id)
-      if (!owner.isDestroyed()) owner.send(IpcChannels.terminalExit, id, exitCode)
+      if (!current.isDestroyed()) current.send(IpcChannels.terminalExit, id, exitCode)
     })
     watchOwner(owner)
     log.info(`Terminal ${id} aberto (${file})`)

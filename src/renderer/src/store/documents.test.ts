@@ -1,6 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
-import { beforeEach, describe, expect, it } from 'vitest'
-import { canPreview, isDirty, isLarge, isLight, useDocuments } from './documents'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { canPreview, isDirty, isLarge, isLight, setForeignPaths, useDocuments } from './documents'
 
 const file = { path: '/p/a.md', name: 'a.md', content: 'um\ndois\n', encoding: 'UTF-8' as const, eol: 'LF' as const, size: 8 }
 
@@ -91,5 +91,45 @@ describe('arquivos grandes', () => {
     expect(isLight(d)).toBe(true)
     expect(canPreview(d)).toBe(false)
     expect(d.mode).toBe('edit')
+  })
+})
+
+describe('abas fixadas e documentos vindos de outra janela', () => {
+  beforeEach(() => useDocuments.setState({ documents: [], activeId: null, untitledCounter: 0 }))
+  const names = () => useDocuments.getState().documents.map((d) => `${d.name}${d.pinned ? '*' : ''}`)
+
+  it('fixar leva a aba para o fim das fixadas; desafixar a põe logo depois delas', () => {
+    const s = useDocuments.getState()
+    s.addOpenedFiles([file, { ...file, path: '/p/b.md', name: 'b.md' }, { ...file, path: '/p/c.md', name: 'c.md' }])
+    const [a, , c] = useDocuments.getState().documents
+    s.togglePinned(c!.id)
+    expect(names()).toEqual(['c.md*', 'a.md', 'b.md'])
+    s.togglePinned(a!.id)
+    expect(names()).toEqual(['c.md*', 'a.md*', 'b.md'])
+    s.togglePinned(c!.id)
+    expect(names()).toEqual(['a.md*', 'c.md', 'b.md'])
+  })
+
+  it('adota documentos com ids novos, ativa o indicado e mantém as fixadas no começo', () => {
+    const s = useDocuments.getState()
+    s.addOpenedFiles([file])
+    const base = { content: 'x', savedContent: '', language: 'plaintext', encoding: 'UTF-8' as const, eol: 'LF' as const, mode: 'edit' as const }
+    s.adoptDocuments([{ ...base, path: '/p/x.txt', name: 'x.txt' }, { ...base, path: null, name: 'y.txt', pinned: true }], 0)
+    expect(names()).toEqual(['y.txt*', 'a.md', 'x.txt'])
+    const active = useDocuments.getState().documents.find((d) => d.id === useDocuments.getState().activeId)
+    expect(active?.name).toBe('x.txt')
+    expect(isDirty(active!)).toBe(true)
+  })
+
+  it('arquivo aberto em outra janela não abre de novo aqui', () => {
+    const focusPath = vi.fn(async () => true)
+    vi.stubGlobal('window', { api: { detach: { focusPath } } })
+    setForeignPaths(['/P/A.md'])
+    useDocuments.getState().addOpenedFiles([file])
+    expect(useDocuments.getState().documents).toEqual([])
+    // A janela que tem o arquivo vem para a frente.
+    expect(focusPath).toHaveBeenCalledWith('/p/a.md')
+    setForeignPaths([])
+    vi.unstubAllGlobals()
   })
 })

@@ -131,6 +131,22 @@ export class RemoteSessions {
     })
   }
 
+  /** Passa a sessão para outra janela (aba destacada ou trazida de volta); só a dona atual pode entregar. */
+  transfer(from: SessionOwner, to: SessionOwner, sessionId: string): boolean {
+    const s = this.sessions.get(sessionId)
+    if (!s || s.owner !== from || to.isDestroyed()) return false
+    s.owner = to
+    this.watch(to)
+    // A saída pausada esperava a confirmação da janela antiga: recomeça do zero na nova.
+    s.pending = 0
+    if (s.paused) {
+      s.paused = false
+      s.link?.resume?.()
+    }
+    this.emitState(s)
+    return true
+  }
+
   private emitState(s: Session): void {
     if (!s.owner.isDestroyed()) this.deps.emit(s.owner, { type: 'state', session: { ...s.info } })
   }

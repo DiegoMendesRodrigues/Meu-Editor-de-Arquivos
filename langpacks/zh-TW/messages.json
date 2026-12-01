@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "您在專案中的角色不允許此動作（至少需要 Developer）。",
   "gitlab.err.portInUse": "回呼連接埠已被使用。請關閉使用它的程式，或選擇其他連接埠（並在 OAuth 應用程式中註冊新的位址）。",
   "gitlab.err.cancelled": "已取消。",
-  "gitlab.err.failed": "無法完成 GitLab 作業。"
+  "gitlab.err.failed": "無法完成 GitLab 作業。",
+  "tab.menu.pin": "釘選索引標籤",
+  "tab.menu.unpin": "取消釘選索引標籤",
+  "tab.menu.rename": "重新命名",
+  "tab.menu.copy": "複製到剪貼簿",
+  "tab.menu.copyContent": "檔案內容",
+  "tab.menu.copyPath": "複製完整路徑",
+  "tab.menu.copyName": "複製檔案名稱",
+  "tab.menu.copyFolder": "複製檔案所在資料夾路徑",
+  "tab.pinned": "已釘選的索引標籤",
+  "detach.toWindow": "移到新視窗",
+  "detach.bringBack": "移回",
+  "detach.err.open": "無法開啟另一個視窗（已達分離視窗上限）。",
+  "detach.err.largeDirty": "移回前請先儲存：{name}。有未儲存變更的大型檔案無法更換視窗。"
 }

@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "Vai trò của bạn trong dự án không cho phép điều này (cần ít nhất là Developer).",
   "gitlab.err.portInUse": "Cổng callback đang được sử dụng. Hãy đóng chương trình đang dùng nó hoặc chọn cổng khác (và đăng ký địa chỉ mới trong ứng dụng OAuth).",
   "gitlab.err.cancelled": "Đã hủy.",
-  "gitlab.err.failed": "Không thể hoàn tất thao tác GitLab."
+  "gitlab.err.failed": "Không thể hoàn tất thao tác GitLab.",
+  "tab.menu.pin": "Ghim thẻ",
+  "tab.menu.unpin": "Bỏ ghim thẻ",
+  "tab.menu.rename": "Đổi tên",
+  "tab.menu.copy": "Sao chép vào Bảng nhớ tạm",
+  "tab.menu.copyContent": "Nội dung tệp",
+  "tab.menu.copyPath": "Sao chép đường dẫn đầy đủ",
+  "tab.menu.copyName": "Sao chép tên tệp",
+  "tab.menu.copyFolder": "Sao chép đường dẫn thư mục của tệp",
+  "tab.pinned": "Thẻ đã ghim",
+  "detach.toWindow": "Chuyển sang cửa sổ mới",
+  "detach.bringBack": "Đưa trở lại",
+  "detach.err.open": "Không thể mở cửa sổ khác (đã đạt giới hạn cửa sổ tách rời).",
+  "detach.err.largeDirty": "Hãy lưu trước khi đưa trở lại: {name}. Tệp lớn có thay đổi chưa lưu không thể đổi cửa sổ."
 }

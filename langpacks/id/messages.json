@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "Peran Anda di proyek tidak mengizinkan hal ini (minimal Developer diperlukan).",
   "gitlab.err.portInUse": "Port callback sudah digunakan. Tutup program yang menggunakannya atau pilih port lain (dan daftarkan alamat baru di aplikasi OAuth).",
   "gitlab.err.cancelled": "Dibatalkan.",
-  "gitlab.err.failed": "Operasi GitLab tidak dapat diselesaikan."
+  "gitlab.err.failed": "Operasi GitLab tidak dapat diselesaikan.",
+  "tab.menu.pin": "Sematkan tab",
+  "tab.menu.unpin": "Lepas sematan tab",
+  "tab.menu.rename": "Ganti nama",
+  "tab.menu.copy": "Salin ke Papan Klip",
+  "tab.menu.copyContent": "Isi file",
+  "tab.menu.copyPath": "Salin jalur lengkap",
+  "tab.menu.copyName": "Salin nama file",
+  "tab.menu.copyFolder": "Salin jalur folder file",
+  "tab.pinned": "Tab disematkan",
+  "detach.toWindow": "Pindahkan ke jendela baru",
+  "detach.bringBack": "Kembalikan",
+  "detach.err.open": "Tidak dapat membuka jendela lain (batas jendela terpisah).",
+  "detach.err.largeDirty": "Simpan sebelum mengembalikan: {name}. File besar dengan perubahan yang belum disimpan tidak berpindah jendela."
 }

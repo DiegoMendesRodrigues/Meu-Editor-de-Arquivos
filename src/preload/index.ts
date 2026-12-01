@@ -16,6 +16,8 @@ import type { LanguagesApi } from '@shared/languagePack'
 import { LanguageChannels } from '@shared/languageChannels'
 import type { RemoteApi, RemoteEvent } from '@shared/remote'
 import { RemoteChannels, RemoteEventChannels } from '@shared/remoteChannels'
+import type { DetachApi, DetachPayload } from '@shared/detach'
+import { DETACH_QUERY, DetachChannels, DetachEventChannels } from '@shared/detachChannels'
 
 /**
  * Única ponte entre o Renderer e o sistema operacional.
@@ -87,7 +89,27 @@ const languages = Object.fromEntries(
   Object.entries(LanguageChannels).map(([name, channel]) => [name, (arg?: unknown) => ipcRenderer.invoke(channel, arg)])
 ) as unknown as LanguagesApi
 
+/** Janelas destacadas: abas levadas para outra janela e trazidas de volta. */
+function onEvent<T extends unknown[]>(channel: string, listener: (...args: T) => void): () => void {
+  const handler = (_e: IpcRendererEvent, ...args: unknown[]): void => listener(...(args as T))
+  ipcRenderer.on(channel, handler)
+  return () => void ipcRenderer.off(channel, handler)
+}
+const detach: DetachApi = {
+  token: () => new URLSearchParams(window.location.search).get(DETACH_QUERY),
+  open: (payload) => ipcRenderer.invoke(DetachChannels.open, payload),
+  take: (token) => ipcRenderer.invoke(DetachChannels.take, token),
+  giveBack: (payload, close) => ipcRenderer.invoke(DetachChannels.giveBack, payload, close),
+  recallAll: () => ipcRenderer.invoke(DetachChannels.recallAll),
+  reportPaths: (paths) => ipcRenderer.invoke(DetachChannels.reportPaths, paths),
+  focusPath: (path) => ipcRenderer.invoke(DetachChannels.focusPath, path),
+  onIncoming: (listener) => onEvent<[DetachPayload]>(DetachEventChannels.incoming, listener),
+  onRecall: (listener) => onEvent<[]>(DetachEventChannels.recall, listener),
+  onForeignPaths: (listener) => onEvent<[string[]]>(DetachEventChannels.foreignPaths, listener)
+}
+
 const api: EditorApi = {
+  detach,
   largeFile,
   languages,
   htmlPreview,

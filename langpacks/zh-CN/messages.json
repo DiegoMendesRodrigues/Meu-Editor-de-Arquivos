@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "您在项目中的角色不允许执行此操作（至少需要 Developer）。",
   "gitlab.err.portInUse": "回调端口已被占用。请关闭占用它的程序，或选择其他端口（并在 OAuth 应用程序中注册新地址）。",
   "gitlab.err.cancelled": "已取消。",
-  "gitlab.err.failed": "无法完成 GitLab 操作。"
+  "gitlab.err.failed": "无法完成 GitLab 操作。",
+  "tab.menu.pin": "固定标签页",
+  "tab.menu.unpin": "取消固定标签页",
+  "tab.menu.rename": "重命名",
+  "tab.menu.copy": "复制到剪贴板",
+  "tab.menu.copyContent": "文件内容",
+  "tab.menu.copyPath": "复制完整路径",
+  "tab.menu.copyName": "复制文件名",
+  "tab.menu.copyFolder": "复制文件所在文件夹路径",
+  "tab.pinned": "已固定的标签页",
+  "detach.toWindow": "移到新窗口",
+  "detach.bringBack": "移回",
+  "detach.err.open": "无法打开另一个窗口（已达到分离窗口上限）。",
+  "detach.err.largeDirty": "移回前请先保存：{name}。有未保存更改的大文件不能更换窗口。"
 }

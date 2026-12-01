@@ -44,6 +44,19 @@ export function connect(id: number, write: Writer): () => void {
   }
 }
 
+/** A aba sai desta janela (destacada em outra) sem encerrar o shell. */
+export function releaseTerminal(id: number): void {
+  writers.delete(id)
+  pending.delete(id)
+  useTerminals.getState().remove(id)
+}
+
+/** Shell que veio de outra janela: ganha uma aba aqui. */
+export function adoptTerminal(id: number): void {
+  start()
+  if (!useTerminals.getState().tabs.some((tab) => tab.id === id)) useTerminals.getState().add(id)
+}
+
 /** Fecha a aba e encerra o shell. */
 export function closeTerminal(id: number): void {
   writers.delete(id)

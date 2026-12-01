@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "پروجیکٹ میں آپ کا کردار اس کی اجازت نہیں دیتا (کم از کم Developer درکار ہے)۔",
   "gitlab.err.portInUse": "کال بیک پورٹ پہلے سے استعمال میں ہے۔ اسے استعمال کرنے والا پروگرام بند کریں یا کوئی اور پورٹ منتخب کریں (اور نیا پتہ OAuth ایپلیکیشن میں رجسٹر کریں)۔",
   "gitlab.err.cancelled": "منسوخ کر دیا گیا۔",
-  "gitlab.err.failed": "GitLab آپریشن مکمل نہیں ہو سکا۔"
+  "gitlab.err.failed": "GitLab آپریشن مکمل نہیں ہو سکا۔",
+  "tab.menu.pin": "ٹیب پن کریں",
+  "tab.menu.unpin": "ٹیب ان پن کریں",
+  "tab.menu.rename": "نام تبدیل کریں",
+  "tab.menu.copy": "کلپ بورڈ پر کاپی کریں",
+  "tab.menu.copyContent": "فائل کا مواد",
+  "tab.menu.copyPath": "مکمل راستہ کاپی کریں",
+  "tab.menu.copyName": "فائل کا نام کاپی کریں",
+  "tab.menu.copyFolder": "فائل کے فولڈر کا راستہ کاپی کریں",
+  "tab.pinned": "پن کیا ہوا ٹیب",
+  "detach.toWindow": "نئی ونڈو میں منتقل کریں",
+  "detach.bringBack": "واپس لائیں",
+  "detach.err.open": "دوسری ونڈو نہیں کھل سکی (الگ ونڈوز کی حد)۔",
+  "detach.err.largeDirty": "واپس لانے سے پہلے محفوظ کریں: {name}۔ غیر محفوظ تبدیلیوں والی بڑی فائلیں ونڈو نہیں بدلتیں۔"
 }

@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "Uw rol in het project staat dit niet toe (minimaal Developer is vereist).",
   "gitlab.err.portInUse": "De callbackpoort is al in gebruik. Sluit het programma dat deze gebruikt of kies een andere poort (en registreer het nieuwe adres in de OAuth-toepassing).",
   "gitlab.err.cancelled": "Geannuleerd.",
-  "gitlab.err.failed": "De GitLab-bewerking kon niet worden voltooid."
+  "gitlab.err.failed": "De GitLab-bewerking kon niet worden voltooid.",
+  "tab.menu.pin": "Tabblad vastmaken",
+  "tab.menu.unpin": "Tabblad losmaken",
+  "tab.menu.rename": "Naam wijzigen",
+  "tab.menu.copy": "Kopiëren naar klembord",
+  "tab.menu.copyContent": "De inhoud van het bestand",
+  "tab.menu.copyPath": "Volledig pad kopiëren",
+  "tab.menu.copyName": "Bestandsnaam kopiëren",
+  "tab.menu.copyFolder": "Pad van de map van het bestand kopiëren",
+  "tab.pinned": "Vastgemaakt tabblad",
+  "detach.toWindow": "Naar nieuw venster verplaatsen",
+  "detach.bringBack": "Terugzetten",
+  "detach.err.open": "Kan geen ander venster openen (limiet voor losgemaakte vensters bereikt).",
+  "detach.err.largeDirty": "Sla op voordat u terugzet: {name}. Grote bestanden met niet-opgeslagen wijzigingen wisselen niet van venster."
 }

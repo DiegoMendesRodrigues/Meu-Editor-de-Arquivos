@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { detachPtPT } from './detach/pt-PT'
 import { encodingPtPT } from './encoding/pt-PT'
 import { languagesPtPT } from './languages/pt-PT'
 import { toolsPtPT } from './tools/pt-PT'
@@ -1579,7 +1580,7 @@ export const ptPT: Messages = {
   "keymap.resetAll": "Repor todos os padrões",
   "keymap.empty": "Nenhum comando encontrado.",
   "keymap.changed": "alterado",
-  "git.confirm.title": "Controlo de versões",
+  "git.confirm.title": "Controlo de versões",
   "git.trust.message": "Este repositório tem programas que o Git executa sozinho",
   "git.trust.detail": "Pasta: {root}\n\n{items}\n\nConfie apenas se conhece a origem deste repositório. Sem confiar, o Git trabalha nele sem esses programas (hooks, filtros, comandos SSH e auxiliares de credenciais).",
   "git.trust.trust": "Confiar neste repositório",
@@ -2135,5 +2136,6 @@ export const ptPT: Messages = {
   ...largePtPT,
   ...htmlPreviewPtPT,
   ...remotePtPT,
+  ...detachPtPT,
   ...gitlabPtPT
 }

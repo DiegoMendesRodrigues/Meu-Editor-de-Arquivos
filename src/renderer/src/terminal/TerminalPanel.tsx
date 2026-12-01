@@ -9,6 +9,7 @@ import { useTerminals } from '@/store/terminals'
 import { useView } from '@/store/view'
 import { useTheme } from '@/theme'
 import { closeTerminal, connect } from './terminalBus'
+import { DetachTabMenu } from '@/detach/DetachTabMenu'
 
 export const THEMES: Record<'light' | 'dark', ITheme> = {
   // No fundo branco, as cores claras do padrão (o amarelo do PowerShell, por exemplo) ficam ilegíveis.
@@ -130,8 +131,8 @@ export function TerminalPanel() {
           const active = tab.id === activeId
           const title = t('terminal.title', { n: tab.number })
           return (
+            <DetachTabMenu key={tab.id} selection={{ terminals: [tab.id] }} onClose={() => closeTerminal(tab.id)}>
             <div
-              key={tab.id}
               role="tab"
               aria-selected={active}
               onClick={() => setActive(tab.id)}
@@ -154,6 +155,7 @@ export function TerminalPanel() {
                 <X size={14} className={active ? '' : 'opacity-0 group-hover:opacity-100'} />
               </button>
             </div>
+            </DetachTabMenu>
           )
         })}
       </div>

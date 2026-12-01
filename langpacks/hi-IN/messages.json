@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "प्रोजेक्ट में आपकी भूमिका इसकी अनुमति नहीं देती (कम से कम Developer आवश्यक है)।",
   "gitlab.err.portInUse": "कॉलबैक पोर्ट पहले से उपयोग में है। उसका उपयोग करने वाला प्रोग्राम बंद करें या कोई अन्य पोर्ट चुनें (और नया पता OAuth एप्लिकेशन में पंजीकृत करें)।",
   "gitlab.err.cancelled": "रद्द किया गया।",
-  "gitlab.err.failed": "GitLab ऑपरेशन पूरा नहीं किया जा सका।"
+  "gitlab.err.failed": "GitLab ऑपरेशन पूरा नहीं किया जा सका।",
+  "tab.menu.pin": "टैब पिन करें",
+  "tab.menu.unpin": "टैब अनपिन करें",
+  "tab.menu.rename": "नाम बदलें",
+  "tab.menu.copy": "क्लिपबोर्ड पर कॉपी करें",
+  "tab.menu.copyContent": "फ़ाइल की सामग्री",
+  "tab.menu.copyPath": "पूरा पथ कॉपी करें",
+  "tab.menu.copyName": "फ़ाइल का नाम कॉपी करें",
+  "tab.menu.copyFolder": "फ़ाइल के फ़ोल्डर का पथ कॉपी करें",
+  "tab.pinned": "पिन किया गया टैब",
+  "detach.toWindow": "नई विंडो में ले जाएँ",
+  "detach.bringBack": "वापस लाएँ",
+  "detach.err.open": "दूसरी विंडो नहीं खुल सकी (अलग विंडो की सीमा)।",
+  "detach.err.largeDirty": "वापस लाने से पहले सहेजें: {name}। बिना सहेजे बदलावों वाली बड़ी फ़ाइलें विंडो नहीं बदलतीं।"
 }

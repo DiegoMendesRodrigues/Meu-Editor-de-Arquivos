@@ -5,6 +5,7 @@
  * conexões salvas para conectar.
  */
 import { useEffect, useRef } from 'react'
+import { DetachTabMenu } from '@/detach/DetachTabMenu'
 import { FileText, FolderTree, Lock, LockOpen, Plug, Plus, RotateCw, Settings, X } from 'lucide-react'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
@@ -208,8 +209,8 @@ export function RemoteConsolePanel() {
             const selected = s.sessionId === activeId
             const title = `${s.name} (${s.protocol === 'ssh' ? 'SSH' : 'Telnet'})`
             return (
+              <DetachTabMenu key={s.sessionId} selection={{ remoteSessions: [s.sessionId] }} onClose={() => void closeSession(s.sessionId)}>
               <div
-                key={s.sessionId}
                 role="tab"
                 aria-selected={selected}
                 title={`${s.host}:${s.port}`}
@@ -236,6 +237,7 @@ export function RemoteConsolePanel() {
                   <X size={14} className={selected ? '' : 'opacity-0 group-hover:opacity-100'} />
                 </button>
               </div>
+              </DetachTabMenu>
             )
           })}
         </div>

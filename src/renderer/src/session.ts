@@ -39,6 +39,7 @@ export function snapshot(includeUnsaved: boolean): SessionData {
     language: d.language,
     ...(d.cloud ? { cloud: d.cloud } : {}),
     ...(d.syncId ? { syncId: d.syncId } : {}),
+    ...(d.pinned ? { pinned: true } : {}),
     // Arquivo grande: as alterações ficam no Main; a sessão guarda só o caminho.
     ...(includeUnsaved && !d.large && (isDirty(d) || d.path === null) ? { unsavedContent: d.content } : {})
   }))
@@ -116,7 +117,7 @@ export async function flushSession(includeUnsaved: boolean): Promise<boolean> {
 
 /** Reconstrói um documento da sessão; devolve null se não houver como recuperá-lo. */
 async function restoreDocument(s: SessionDocument): Promise<Omit<EditorDocument, 'id'> | null> {
-  const base = { name: s.name, mode: s.mode, encoding: s.encoding, eol: s.eol, language: s.language ?? languageFromName(s.name), ...(s.cloud ? { cloud: s.cloud } : {}), ...(s.syncId ? { syncId: s.syncId } : {}) }
+  const base = { name: s.name, mode: s.mode, encoding: s.encoding, eol: s.eol, language: s.language ?? languageFromName(s.name), ...(s.cloud ? { cloud: s.cloud } : {}), ...(s.syncId ? { syncId: s.syncId } : {}), ...(s.pinned ? { pinned: true } : {}) }
   if (s.path === null) {
     return s.unsavedContent === undefined ? null : { ...base, path: null, content: s.unsavedContent, savedContent: '' }
   }
@@ -144,7 +145,9 @@ async function restoreDocument(s: SessionDocument): Promise<Omit<EditorDocument,
 }
 
 /** Restaura a sessão anterior. Devolve quantos documentos tinham texto recuperado. */
-export async function restoreSession(): Promise<{ restored: boolean }> {
+export async function restoreSession(options: { documents?: boolean } = {}): Promise<{ restored: boolean }> {
+  // Janela destacada: só a aparência (tema, fonte, idioma, corretor); documentos e pasta ficam com a principal.
+  const withDocuments = options.documents ?? true
   let data: SessionData | null = null
   try {
     data = await window.api.loadSession()
@@ -163,7 +166,7 @@ export async function restoreSession(): Promise<{ restored: boolean }> {
     }
     if (data.folderColors) useFolderColors.getState().setAll(data.folderColors)
 
-    if (data.folder) {
+    if (withDocuments && data.folder) {
       try {
         await window.api.listFolder(data.folder) // confirma que a pasta ainda existe
         useWorkspace.getState().setFolder({ path: data.folder, name: baseName(data.folder) })
@@ -174,7 +177,7 @@ export async function restoreSession(): Promise<{ restored: boolean }> {
 
     const restored: Omit<EditorDocument, 'id'>[] = []
     let activeIndex = -1
-    for (const [i, s] of data.documents.entries()) {
+    for (const [i, s] of (withDocuments ? data.documents : []).entries()) {
       const doc = await restoreDocument(s)
       if (!doc) continue
       if (i === data.activeIndex) activeIndex = restored.length

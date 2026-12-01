@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "Il proprio ruolo nel progetto non consente questa azione (è richiesto almeno Developer).",
   "gitlab.err.portInUse": "La porta di callback è già in uso. Chiudere il programma che la usa o scegliere un'altra porta (e registrare il nuovo indirizzo nell'applicazione OAuth).",
   "gitlab.err.cancelled": "Annullato.",
-  "gitlab.err.failed": "Impossibile completare l'operazione su GitLab."
+  "gitlab.err.failed": "Impossibile completare l'operazione su GitLab.",
+  "tab.menu.pin": "Fissa scheda",
+  "tab.menu.unpin": "Sblocca scheda",
+  "tab.menu.rename": "Rinomina",
+  "tab.menu.copy": "Copia negli appunti",
+  "tab.menu.copyContent": "Il contenuto del file",
+  "tab.menu.copyPath": "Copia il percorso completo",
+  "tab.menu.copyName": "Copia il nome del file",
+  "tab.menu.copyFolder": "Copia il percorso della cartella del file",
+  "tab.pinned": "Scheda fissata",
+  "detach.toWindow": "Sposta in una nuova finestra",
+  "detach.bringBack": "Riporta indietro",
+  "detach.err.open": "Impossibile aprire un'altra finestra (limite di finestre separate).",
+  "detach.err.largeDirty": "Salva prima di riportare indietro: {name}. I file grandi con modifiche non salvate non cambiano finestra."
 }

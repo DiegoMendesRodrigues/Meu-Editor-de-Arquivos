@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { detachFr } from './detach/fr'
 import { encodingFr } from './encoding/fr'
 import { languagesFr } from './languages/fr'
 import { toolsFr } from './tools/fr'
@@ -1579,7 +1580,7 @@ export const fr: Messages = {
   "keymap.resetAll": "Tout rétablir par défaut",
   "keymap.empty": "Aucune commande trouvée.",
   "keymap.changed": "modifié",
-  "git.confirm.title": "Contrôle de version",
+  "git.confirm.title": "Contrôle de version",
   "git.trust.message": "Ce dépôt contient des programmes que Git exécute de lui-même",
   "git.trust.detail": "Dossier : {root}\n\n{items}\n\nFaites-lui confiance uniquement si vous connaissez l'origine de ce dépôt. Sinon, Git y travaille sans ces programmes (hooks, filtres, commandes SSH et assistants d'identifiants).",
   "git.trust.trust": "Faire confiance à ce dépôt",
@@ -2135,5 +2136,6 @@ export const fr: Messages = {
   ...largeFr,
   ...htmlPreviewFr,
   ...remoteFr,
+  ...detachFr,
   ...gitlabFr
 }

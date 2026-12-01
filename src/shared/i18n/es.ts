@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { detachEs } from './detach/es'
 import { encodingEs } from './encoding/es'
 import { languagesEs } from './languages/es'
 import { toolsEs } from './tools/es'
@@ -1579,7 +1580,7 @@ export const es: Messages = {
   "keymap.resetAll": "Restaurar todos los predeterminados",
   "keymap.empty": "No se encontró ningún comando.",
   "keymap.changed": "modificado",
-  "git.confirm.title": "Control de versiones",
+  "git.confirm.title": "Control de versiones",
   "git.trust.message": "Este repositorio tiene programas que Git ejecuta por su cuenta",
   "git.trust.detail": "Carpeta: {root}\n\n{items}\n\nConfíe solo si conoce el origen de este repositorio. Si no confía, Git trabaja en él sin esos programas (hooks, filtros, comandos SSH y asistentes de credenciales).",
   "git.trust.trust": "Confiar en este repositorio",
@@ -2135,5 +2136,6 @@ export const es: Messages = {
   ...largeEs,
   ...htmlPreviewEs,
   ...remoteEs,
+  ...detachEs,
   ...gitlabEs
 }

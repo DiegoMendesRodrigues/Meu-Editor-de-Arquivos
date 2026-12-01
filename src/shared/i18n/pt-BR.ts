@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { detachPtBR } from './detach/pt-BR'
 import { encodingPtBR } from './encoding/pt-BR'
 import { languagesPtBR } from './languages/pt-BR'
 import { toolsPtBR } from './tools/pt-BR'
@@ -1578,7 +1579,7 @@ export const ptBR = {
   "keymap.resetAll": "Restaurar todos os padrões",
   "keymap.empty": "Nenhum comando encontrado.",
   "keymap.changed": "alterado",
-  "git.confirm.title": "Controle de versão",
+  "git.confirm.title": "Controle de versão",
   "git.trust.message": "Este repositório tem programas que o Git executa sozinho",
   "git.trust.detail": "Pasta: {root}\n\n{items}\n\nConfie só se você conhece a origem deste repositório. Sem confiar, o Git trabalha nele sem esses programas (ganchos, filtros, comandos SSH e auxiliares de credencial).",
   "git.trust.trust": "Confiar neste repositório",
@@ -2134,6 +2135,7 @@ export const ptBR = {
   ...largePtBR,
   ...htmlPreviewPtBR,
   ...remotePtBR,
+  ...detachPtBR,
   ...gitlabPtBR
 }
 

@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+import { detachEn } from './detach/en'
 import { encodingEn } from './encoding/en'
 import { languagesEn } from './languages/en'
 import { toolsEn } from './tools/en'
@@ -1579,7 +1580,7 @@ export const en: Messages = {
   "keymap.resetAll": "Restore all defaults",
   "keymap.empty": "No command found.",
   "keymap.changed": "changed",
-  "git.confirm.title": "Version control",
+  "git.confirm.title": "Version control",
   "git.trust.message": "This repository has programs that Git runs on its own",
   "git.trust.detail": "Folder: {root}\n\n{items}\n\nTrust it only if you know where this repository came from. If you don't, Git works in it without those programs (hooks, filters, SSH commands and credential helpers).",
   "git.trust.trust": "Trust this repository",
@@ -2135,5 +2136,6 @@ export const en: Messages = {
   ...largeEn,
   ...htmlPreviewEn,
   ...remoteEn,
+  ...detachEn,
   ...gitlabEn
 }

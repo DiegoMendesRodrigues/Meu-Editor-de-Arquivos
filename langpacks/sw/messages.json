@@ -2995,5 +2995,18 @@
   "gitlab.err.noPermission": "Nafasi yako kwenye mradi hairuhusu hili (angalau Developer inahitajika).",
   "gitlab.err.portInUse": "Mlango wa callback tayari unatumika. Funga programu inayoutumia au chagua mlango mwingine (na usajili anwani mpya kwenye programu ya OAuth).",
   "gitlab.err.cancelled": "Imeghairiwa.",
-  "gitlab.err.failed": "Operesheni ya GitLab haikuweza kukamilika."
+  "gitlab.err.failed": "Operesheni ya GitLab haikuweza kukamilika.",
+  "tab.menu.pin": "Bandika kichupo",
+  "tab.menu.unpin": "Bandua kichupo",
+  "tab.menu.rename": "Badilisha jina",
+  "tab.menu.copy": "Nakili kwenye Ubao wa kunakili",
+  "tab.menu.copyContent": "Maudhui ya faili",
+  "tab.menu.copyPath": "Nakili njia kamili",
+  "tab.menu.copyName": "Nakili jina la faili",
+  "tab.menu.copyFolder": "Nakili njia ya folda ya faili",
+  "tab.pinned": "Kichupo kilichobandikwa",
+  "detach.toWindow": "Hamishia dirisha jipya",
+  "detach.bringBack": "Rudisha",
+  "detach.err.open": "Imeshindwa kufungua dirisha jingine (kikomo cha madirisha yaliyotengwa).",
+  "detach.err.largeDirty": "Hifadhi kabla ya kurudisha: {name}. Faili kubwa zenye mabadiliko yasiyohifadhiwa hazibadilishi dirisha."
 }

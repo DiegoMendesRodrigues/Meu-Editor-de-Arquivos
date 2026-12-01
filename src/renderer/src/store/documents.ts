@@ -6,6 +6,7 @@ import { isApiLanguage, languageFromName } from '@/editor/languages'
 import { t } from '@/i18n'
 import { applyEol } from '@shared/eol'
 import { LIGHT_EDIT_BYTES } from '@shared/largeFile'
+import { detachPathKey } from '@shared/detach'
 import { newApiGrpc, newApiRequest, newApiWebSocket, serializeApiRequest } from '@shared/api/schema'
 import { newCollection, newEnvironment, serializeCollection, serializeEnvironment } from '@/api/environment'
 
@@ -42,6 +43,8 @@ export interface EditorDocument {
   large?: { size: number; mtimeMs: number }
   /** Arquivo grande com alterações ainda não salvas (na janela ou no Main). */
   largeDirty?: boolean
+  /** Aba fixada: fica no começo da barra de abas e o clique do meio não a fecha. */
+  pinned?: boolean
 }
 
 export interface CloudRef {
@@ -101,6 +104,10 @@ interface DocumentsState {
    * se ainda existir; senão vai para a indicada por activeSyncId ou para a última.
    */
   replaceDocuments(documents: (EditorDocument | Omit<EditorDocument, 'id'>)[], activeSyncId: string | null): void
+  /** Fixa ou desafixa a aba (as fixadas ficam no começo, na ordem em que foram fixadas). */
+  togglePinned(id: string): void
+  /** Acrescenta documentos vindos de outra janela (aba destacada ou trazida de volta); o ativo passa a ser o indicado. */
+  adoptDocuments(documents: Omit<EditorDocument, 'id'>[], activeIndex: number): void
   /** Substitui todos os documentos pelos da sessão restaurada. */
   restore(documents: Omit<EditorDocument, 'id'>[], activeIndex: number): void
 }
@@ -110,6 +117,11 @@ let seq = 0
 const nextId = (): string => `doc-${++seq}`
 /** Identificador do documento entre computadores (área de trabalho sincronizada). */
 export const newSyncId = (): string => crypto.randomUUID()
+
+/** Caminhos abertos nas outras janelas (chaves de `detachPathKey`), avisados pelo Main. */
+let foreignPaths: ReadonlySet<string> = new Set()
+export const setForeignPaths = (keys: Iterable<string>): void => void (foreignPaths = new Set([...keys].map(detachPathKey)))
+export const isForeignPath = (path: string | null): boolean => !!path && foreignPaths.has(detachPathKey(path))
 
 export const isDirty = (d: EditorDocument): boolean =>
   !!d.largeDirty ||
@@ -208,6 +220,11 @@ export const useDocuments = create<DocumentsState>((set) => ({
       const documents = [...s.documents]
       let activeId = s.activeId
       for (const f of files) {
+        // Aberto em outra janela (aba destacada): aquela janela vem para a frente e o arquivo não abre aqui.
+        if (isForeignPath(f.path)) {
+          void window.api.detach.focusPath(f.path)
+          continue
+        }
         // Se o arquivo já está aberto, apenas ativa a aba existente.
         const existing = documents.find((d) => d.path === f.path)
         if (existing) {
@@ -259,6 +276,27 @@ export const useDocuments = create<DocumentsState>((set) => ({
     }),
 
   setCursor: (cursor) => set({ cursor }),
+
+  togglePinned: (id) =>
+    set((s) => {
+      const doc = s.documents.find((d) => d.id === id)
+      if (!doc) return s
+      const rest = s.documents.filter((d) => d.id !== id)
+      const updated = { ...doc, pinned: !doc.pinned }
+      // Fixada: logo depois das já fixadas; desafixada: logo depois delas também (primeira das soltas).
+      const at = rest.filter((d) => d.pinned).length
+      return { documents: [...rest.slice(0, at), updated, ...rest.slice(at)] }
+    }),
+
+  adoptDocuments: (incoming, activeIndex) =>
+    set((s) => {
+      if (incoming.length === 0) return s
+      const added = incoming.map((d) => ({ ...d, id: nextId() }))
+      const all = [...s.documents, ...added]
+      // As fixadas continuam no começo.
+      const documents = [...all.filter((d) => d.pinned), ...all.filter((d) => !d.pinned)]
+      return { documents, activeId: added[activeIndex]?.id ?? added[0]!.id }
+    }),
 
   setMode: (id, mode) =>
     set((s) => ({ documents: s.documents.map((d) => (d.id === id ? { ...d, mode } : d)) })),

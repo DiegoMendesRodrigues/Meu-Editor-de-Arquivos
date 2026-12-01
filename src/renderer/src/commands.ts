@@ -8,7 +8,7 @@ import { refreshAfterSave } from '@/git/actions'
 import { transferAfterSave } from '@/transfer/hooks'
 import type { MessageKey } from '@shared/i18n'
 import { t } from '@/i18n'
-import { useDocuments, isDirty, canPreview, type EditorDocument } from '@/store/documents'
+import { useDocuments, isDirty, canPreview, isForeignPath, type EditorDocument } from '@/store/documents'
 import { useWorkspace } from '@/store/workspace'
 import { useSidebarLayout } from '@/store/sidebarLayout'
 import { revealArea, selectArea } from '@/sidebarVisibility'
@@ -33,6 +33,7 @@ import { createTerminal } from '@/terminal/terminalBus'
 import { useApiStore } from '@/store/api'
 import { useAi } from '@/ai/store'
 import { isLargeActive, largeConvertEol, largeHash, largeSetEncoding, openLargeFind, openLargeGoto, saveLarge } from '@/largeFile/client'
+import { bringBack, everything, isDetachedWindow } from '@/detach/detach'
 export { autoFormat, collapseSpaces, convertCase, removeEmpty, splitLines, trimSpaces, urlEncodeDecode } from '@/textCommands'
 
 const docs = () => useDocuments.getState()
@@ -144,6 +145,8 @@ export async function openDroppedFiles(files: File[]): Promise<void> {
 export async function openPath(path: string): Promise<void> {
   const existing = docs().documents.find((d) => d.path === path)
   if (existing) return docs().setActive(existing.id)
+  // Aberto numa janela destacada (ou na principal, vindo de uma destacada): aquela janela vem para a frente.
+  if (isForeignPath(path) && (await window.api.detach.focusPath(path))) return
   try {
     docs().addOpenedFiles([await window.api.readFile(path)])
     refreshRecent()
@@ -277,6 +280,10 @@ export async function closeAll(): Promise<void> {
  * falha ao gravar) é que o app pergunta o que fazer com os não salvos.
  */
 export async function requestQuit(): Promise<void> {
+  // Janela destacada: fechar (ou Sair) devolve todas as abas à janela principal.
+  if (isDetachedWindow()) return bringBack(everything(), true)
+  // Janela principal: as destacadas devolvem as abas antes, para os documentos delas entrarem na verificação abaixo.
+  await window.api.detach.recallAll().catch(() => {})
   // Alterações de arquivos grandes não cabem na sessão: pergunta antes (salvar, descartar ou cancelar).
   if (!(await resolveUnsaved(docs().documents.filter((d) => d.large)))) return
   await flushWorkspace()
