@@ -103,3 +103,20 @@ export async function assertAuthorizedForMain(target: string): Promise<string> {
   if (!hasAlternateStream(abs) && mainOnlyFiles.has(norm(abs))) return abs
   return assertAuthorized(abs)
 }
+
+/**
+ * Destino de um Renomear: o arquivo autorizado (aberto pelo usuário, inclusive restaurado da sessão) passa a ser o
+ * mesmo arquivo com outro nome, na mesma pasta. O destino só é autorizado se ficar exatamente na pasta da origem
+ * (nome sem separadores nem "..") e a origem estiver autorizada; dentro de uma pasta aberta já vale a regra dela.
+ * Com `grant` falso só confere (antes de renomear); a autorização é gravada depois que o rename deu certo.
+ */
+export async function authorizeRenameTarget(source: string, target: string, grant = true): Promise<string> {
+  const src = await assertAuthorized(source)
+  const dst = resolve(target)
+  const name = basename(dst)
+  if (dirname(dst) !== dirname(src) || name === '' || name === '.' || name === '..' || /[\/]/.test(name) || hasAlternateStream(dst)) {
+    throw new Error(tm('err.notAuthorized'))
+  }
+  if (grant && !(await isAuthorized(dst))) authorizedFiles.add(norm(dst))
+  return dst
+}

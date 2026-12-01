@@ -6,7 +6,7 @@ import log from 'electron-log/main'
 import { z } from 'zod'
 import { checkName } from '@shared/fileName'
 import { IpcChannels, type FolderEntry, type FolderInfo } from '@shared/ipc'
-import { assertAuthorized, authorizeRoot, isAuthorizedRoot, isInside } from './access'
+import { assertAuthorized, authorizeRenameTarget, authorizeRoot, isAuthorizedRoot, isInside } from './access'
 import { renameRecent } from './recent'
 import { dialogStartDir, rememberDialogDir } from './prefs'
 import { releaseInside, watchFile } from '../watcher'
@@ -66,7 +66,8 @@ export function registerFolderHandlers(): void {
     if (isAuthorizedRoot(path)) throw new Error(tm('err.renameRoot'))
     const target = join(dirname(path), name)
     if (target === path) return path
-    await assertAuthorized(target)
+    // Arquivo aberto sozinho (fora de pasta aberta): o novo nome na mesma pasta fica autorizado.
+    await authorizeRenameTarget(path, target, false)
     // No Windows, mudar só maiúsculas/minúsculas é o mesmo arquivo: pode.
     if (!sameIgnoringCase(path, target) && (await exists(target))) throw new Error(tm('err.nameInUse', { name }))
     const released = releaseInside(path, isInside)
@@ -80,6 +81,7 @@ export function registerFolderHandlers(): void {
       const next = target + w.path.slice(path.length)
       watchFile(next, await stat(next).then((i) => i.mtimeMs, () => w.mtimeMs))
     }
+    await authorizeRenameTarget(path, target).catch(() => {})
     renameRecent(path, target)
     log.info(`Renomeado: ${path} -> ${target}`)
     return target

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { setMainLocale } from '../i18n'
-import { assertAuthorized, assertAuthorizedForMain, authorizeFile, authorizeMainOnlyFile, authorizeRoot, isInside } from './access'
+import { assertAuthorized, assertAuthorizedForMain, authorizeFile, authorizeRenameTarget, authorizeMainOnlyFile, authorizeRoot, isInside } from './access'
 
 // A mensagem de acesso negado é conferida em português do Brasil.
 setMainLocale('pt-BR')
@@ -64,5 +64,31 @@ describe('arquivos só do Main (chaves e certificados)', () => {
     authorizeMainOnlyFile(key)
     expect(await assertAuthorizedForMain(key)).toBe(resolve(key))
     await expect(assertAuthorized(key)).rejects.toThrow()
+  })
+})
+
+describe('Renomear arquivo aberto sozinho', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'acesso-renomear-'))
+  const demo = join(dir, 'Demo.txt')
+  writeFileSync(demo, 'x')
+
+  it('autoriza o novo nome na mesma pasta só para a origem autorizada', async () => {
+    const novo = join(dir, 'Demo_Renomeado.txt')
+    // Origem ainda não aberta pelo usuário: recusa.
+    await expect(authorizeRenameTarget(demo, novo)).rejects.toThrow(/Acesso negado/)
+    authorizeFile(demo) // aberto pelo diálogo ou restaurado da sessão
+    await expect(assertAuthorized(novo)).rejects.toThrow(/Acesso negado/)
+    // Só conferir não autoriza.
+    await expect(authorizeRenameTarget(demo, novo, false)).resolves.toBe(novo)
+    await expect(assertAuthorized(novo)).rejects.toThrow(/Acesso negado/)
+    await expect(authorizeRenameTarget(demo, novo)).resolves.toBe(novo)
+    await expect(assertAuthorized(novo)).resolves.toBe(novo)
+  })
+
+  it('recusa destino fora da pasta da origem', async () => {
+    authorizeFile(demo)
+    await expect(authorizeRenameTarget(demo, join(dir, '..', 'fora.txt'))).rejects.toThrow(/Acesso negado/)
+    await expect(authorizeRenameTarget(demo, join(dir, 'sub', 'x.txt'))).rejects.toThrow(/Acesso negado/)
+    await expect(assertAuthorized(join(dir, '..', 'fora.txt'))).rejects.toThrow()
   })
 })
