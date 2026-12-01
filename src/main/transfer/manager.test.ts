@@ -75,7 +75,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await manager.shutdown()
-  await rm(dir, { recursive: true, force: true })
+  await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
 })
 
 describe('TransferManager: perfis e conexão', () => {

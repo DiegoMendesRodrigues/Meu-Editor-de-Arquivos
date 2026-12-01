@@ -312,7 +312,7 @@ describe('registros locais', () => {
     await utimes(join(dir, 'outro.txt'), old, old)
     expect(await pruneLogs(dir, 30)).toBe(1)
     expect((await readdir(dir)).sort()).toEqual(['novo.log', 'outro.txt'])
-    await rm(dir, { recursive: true, force: true })
+    await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
   })
 })
 
@@ -347,7 +347,7 @@ describe('sessões SSH contra o servidor de teste', () => {
   afterAll(async () => {
     await sessions?.closeAll()
     await server.close()
-    await rm(root, { recursive: true, force: true })
+    await rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
   })
   beforeEach(() => {
     profiles = new RemoteProfiles(memory())

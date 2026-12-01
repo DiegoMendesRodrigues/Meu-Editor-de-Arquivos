@@ -89,7 +89,7 @@ describe('endereços e remotos', () => {
 
 describe('instâncias', () => {
   const dir = mkdtempSync(join(tmpdir(), 'mea-gitlab-'))
-  afterAll(() => rmSync(dir, { recursive: true, force: true }))
+  afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }))
 
   it('começa com o GitLab.com, grava sem segredos e guarda o arquivo inválido', async () => {
     const file = join(dir, 'gitlab-settings.json')

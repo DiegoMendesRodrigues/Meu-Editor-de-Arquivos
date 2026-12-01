@@ -157,7 +157,7 @@ describe('instalar e desinstalar pelo site', () => {
     expect((await loadInstalledPacks()).map((p) => p.code)).toEqual(['it-IT'])
     expect(translate('it-IT', 'menu.file')).toBe('File (IT)')
     await uninstallPack('it-IT')
-    rmSync(h.dir, { recursive: true, force: true })
+    rmSync(h.dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
   })
 
   it('SHA-256 do ZIP diferente do index.json: recusa e não grava nada', async () => {

@@ -27,7 +27,7 @@ beforeAll(async () => {
   dir = await mkdtemp(join(tmpdir(), 'mea-transfer-int-'))
 })
 afterAll(async () => {
-  await rm(dir, { recursive: true, force: true })
+  await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
 })
 
 const options = (protocol: TransferConnectOptions['protocol'], port: number, extra: Partial<TransferConnectOptions> = {}): TransferConnectOptions => ({

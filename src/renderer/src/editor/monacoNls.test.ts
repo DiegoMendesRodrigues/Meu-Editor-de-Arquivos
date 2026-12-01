@@ -38,5 +38,5 @@ describe('PT_MESSAGES', () => {
     const indices = Object.keys(PT_MESSAGES).map(Number)
     const found = originals(indices)
     for (const index of indices) expect(found.get(index), `índice ${index}`).toMatch(EXPECTED[index])
-  })
+  }, 30_000) // lê todo o monaco-editor/esm: sob carga passa do limite padrão de 5 s
 })

@@ -47,8 +47,8 @@ beforeAll(() => {
   writeFileSync(join(outside, 'segredo.xsd'), `<xs:schema xmlns:xs="${XS}"/>`)
 })
 afterAll(() => {
-  rmSync(dir, { recursive: true, force: true })
-  rmSync(outside, { recursive: true, force: true })
+  rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
+  rmSync(outside, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
 })
 
 async function importFile(name: string, text: string) {
@@ -136,7 +136,7 @@ describe('WSDL com import/include', () => {
       expect(Object.keys(o2.files)).toHaveLength(WSDL_FILE_LIMITS.files)
       expect(o2.warnings).toContain('wsdlImportLimit')
     } finally {
-      rmSync(chain, { recursive: true, force: true })
+      rmSync(chain, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
     }
   })
 

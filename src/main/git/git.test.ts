@@ -9,7 +9,15 @@ import { classify, gitEnv, scrub } from './run'
 import { withRepoLock } from './lock'
 import { installPlan } from './installer'
 
-vi.mock('electron', () => ({ app: { getPath: () => tmpdir() } }))
+// userData próprio de cada execução: o git-trusted-repos.json não é compartilhado com outra suíte rodando ao mesmo tempo.
+const userData = vi.hoisted(() => {
+  const { mkdtempSync } = require('node:fs') as typeof import('node:fs')
+  const { tmpdir } = require('node:os') as typeof import('node:os')
+  const { join } = require('node:path') as typeof import('node:path')
+  return mkdtempSync(join(tmpdir(), 'mea-git-userdata-'))
+})
+vi.mock('electron', () => ({ app: { getPath: () => userData } }))
+afterAll(() => rmSync(userData, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }))
 
 describe('validação', () => {
   it('aceita só nomes de branch/tag válidos', () => {
@@ -137,7 +145,8 @@ describe('fila por repositório', () => {
 const { detectGit } = await import('./detector')
 const hasGit = (await detectGit(true)).installed
 
-describe.runIf(hasGit)('Git do sistema', async () => {
+// Cada passo abre um processo git real: sob carga passa do limite padrão de 5 s.
+describe.runIf(hasGit)('Git do sistema', { timeout: 30_000 }, async () => {
   const git = await import('./service')
   let dir = ''
   const identity = async (repo: string) => {
@@ -151,7 +160,7 @@ describe.runIf(hasGit)('Git do sistema', async () => {
     await git.init(dir, 'main')
     await identity(dir)
   })
-  afterAll(() => rmSync(dir, { recursive: true, force: true }))
+  afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }))
 
   it('init, status, stage, commit, log e diff', async () => {
     let st = await git.status(dir)
@@ -240,7 +249,7 @@ describe.runIf(hasGit)('Git do sistema', async () => {
     try {
       await expect(git.repositoryRoot(outside)).rejects.toMatchObject({ code: 'notRepository' })
     } finally {
-      rmSync(outside, { recursive: true, force: true })
+      rmSync(outside, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
     }
   })
 
@@ -279,7 +288,7 @@ describe.runIf(hasGit)('Git do sistema', async () => {
       expect(asked).toHaveLength(2)
     } finally {
       trust.setTrustPrompt(null)
-      rmSync(repo, { recursive: true, force: true })
+      rmSync(repo, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
     }
   })
 })
