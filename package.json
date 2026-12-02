@@ -27,7 +27,7 @@
     "manual": "npm run build && npm run manual:capture && npm run manual:build",
     "dist:win": "npm run build && electron-builder --win",
     "dist:linux": "npm run build && electron-builder --linux",
-    "dist:store": "npm run build && electron-builder --win appx --x64 --arm64",
+    "dist:store": "npm run build && electron-builder --config electron-builder.store.yml --win appx --x64 --arm64",
     "store:assets": "python scripts/store-assets.py"
   },
   "dependencies": {

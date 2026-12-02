@@ -1,0 +1,30 @@
+# Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+# Pacote da Microsoft Store (npm run dist:store): o mesmo electron-builder.yml mais as associações de
+# extensões no manifesto (a janela "Associar com as seguintes extensões" não grava nada no pacote da Store:
+# o registro é virtualizado). Lista de src/shared/fileAssociations.ts (ASSOC_GROUPS), sem os tipos
+# executáveis que o Windows não deixa um pacote associar (bat, cmd, vbs, js, mjs, cjs, ps1, psm1).
+# Ficam fora do electron-builder.yml para o NSIS não registrar tudo na instalação.
+extends: ./electron-builder.yml
+fileAssociations:
+  - name: data
+    ext: [csv, tsv, sql, yaml, yml, toml, ini, conf, tf, hcl, bicep, graphql, gql, proto, plist, csproj, dproj, apireq, apienv, apiresp, apirun, apicol, apiws, apigrpc]
+  - name: markup
+    ext: [md, markdown, txt, log, tex]
+  - name: prog
+    ext: [py, c, h, cpp, cc, hpp, cs, java, php, go, rs, kt, kts, swift, rb, dart, r, pl, scala, vb, fs, m, jl, ex, clj, cljc, pas, dpr, dfm, sol, hlsl]
+  - name: scripts
+    ext: [sh, bash, lua, cypher, cql]
+  - name: web
+    ext: [html, htm, css, scss, less, jsx, ts, tsx, json, xml, xsd, xsl, xslt, svg, wsdl, handlebars, hbs, twig, pug, cshtml, liquid]
+# Idiomas do pacote e das páginas da loja (os 20 do aplicativo, com o código de mercado da Store; o primeiro é
+# o padrão). bn → bn-IN, id → id-ID, sw → sw-KE e nl → nl-NL (docs/store/README.md).
+appx:
+  applicationId: MeuEditorDeArquivos
+  identityName: DiegoMendesRodrigues.MeuEditordeArquivos
+  publisher: CN=9B7A62C5-2D2E-42C3-AEAC-C3C5FFA0E614
+  publisherDisplayName: Diego Mendes Rodrigues
+  displayName: Meu Editor de Arquivos
+  backgroundColor: transparent
+  showNameOnTiles: true
+  artifactName: ${name}-${version}-${arch}.${ext}
+  languages: [pt-BR, pt-PT, en-US, es-ES, fr-FR, de-DE, it-IT, ja-JP, zh-CN, zh-TW, hi-IN, bn-BD, bn-IN, id-ID, ur-PK, vi-VN, ru-RU, sw-KE, nl-NL]

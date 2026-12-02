@@ -6,8 +6,9 @@ Gera as imagens da Microsoft Store a partir do ícone e das telas do manual do u
 
 - build/appx/*.png: logotipos do pacote MSIX/AppX (usados pelo electron-builder no alvo "appx").
 - docs/store/images/: logotipo 300x300 para a página da loja.
-- docs/store/<idioma>/screenshots/: telas nos seis idiomas (mínimo de 1366x768 exigido pela loja).
-  Rode `npm run manual` antes, para as telas estarem atualizadas.
+- docs/store/<idioma>/screenshots/: telas nos 20 idiomas (mínimo de 1366x768 exigido pela loja).
+  Rode antes `npm run manual`, `npm run langpack -- <código>` (pacotes) e
+  `npx tsx scripts/capture-store-languages.mts`, para as telas estarem atualizadas.
 
 Requer Pillow (pip install pillow).
 """
@@ -16,15 +17,29 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 ICON = ROOT / 'icone' / 'png' / 'icone-1024.png'
-LOCALES = ['pt-BR', 'pt-PT', 'en', 'es', 'fr', 'de']
+# Idiomas embutidos (telas em docs/manual/<idioma>/img) e pacotes de idioma (langpacks/<código>/manual/img,
+# capturadas com o pacote instalado). A pasta docs/store/<código> usa o código do aplicativo; o mercado da
+# Store de cada um está no docs/store/README.md.
+BUILTIN = ['pt-BR', 'pt-PT', 'en', 'es', 'fr', 'de']
+PACKS = ['it-IT', 'ja-JP', 'zh-CN', 'zh-TW', 'hi-IN', 'bn-BD', 'bn', 'id-ID', 'id', 'ur-PK', 'vi-VN', 'ru-RU', 'sw', 'nl']
+LOCALES = BUILTIN + PACKS
 
-# Telas que já mostram a janela inteira (1383x854).
-FULL = ['s01-main', 's03-markdown-edit', 's04-json-tree', 's05-json-error', 's06-search']
+# Telas da versão 1.2.0, na ordem da página da loja (a Store aceita até 10).
+# 'src-languages' vem de scripts/capture-store-languages.mts (janela "Instalar um novo idioma").
+SHOTS = [
+    's01-main',              # tela principal
+    'src-languages',         # 20 idiomas: instalação de um pacote
+    's39-ribbon',            # faixa de opções
+    's28-git-panel',         # Git, GitHub e GitLab
+    's45-ssh-console',       # console SSH/Telnet
+    's34-transfer-manager',  # Transferências (SFTP, FTPS, FTP)
+    's37-csv-query',         # ferramentas de dados
+    's44-html-preview',      # Exibir HTML
+    's43-large-file',        # arquivos de até 4 GB
+    's04-json-tree',         # JSON em árvore
+]
 # Telas parciais: vão centralizadas sobre um fundo, no tamanho exigido pela loja.
-PARTIAL = ['s11a-spelling', 's12-snippets', 's14-shortcuts']
-# Telas do site (janela inteira, 1583x954): Assistente de IA e Cliente de API.
-# Rode `npx tsx scripts/capture-site.mts --api` antes, para estarem atualizadas.
-SITE = ['ai-01-chat', 'api-02-request']
+PARTIAL = ['s39-ribbon', 's34-transfer-manager', 's37-csv-query']
 
 STORE_SIZE = (1920, 1080)  # 16:9, acima do mínimo de 1366x768
 PURPLE_TOP = (139, 92, 246)
@@ -87,12 +102,14 @@ def framed(shot: Image.Image) -> Image.Image:
 
 def screenshots() -> None:
     for loc in LOCALES:
-        src = ROOT / 'docs' / 'manual' / loc / 'img'
+        src = ROOT / ('langpacks' if loc in PACKS else 'docs/manual') / loc / ('manual/img' if loc in PACKS else 'img')
         out = ROOT / 'docs' / 'store' / loc / 'screenshots'
         out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob('[0-9][0-9]-*.png'):
+            old.unlink()
         n = 0
-        for name in FULL + PARTIAL:
-            file = src / f'{name}.png'
+        for name in SHOTS:
+            file = out / 'src-languages.png' if name == 'src-languages' else src / f'{name}.png'
             if not file.exists():
                 print(f'  falta {file}')
                 continue
@@ -100,14 +117,6 @@ def screenshots() -> None:
             shot = Image.open(file)
             img = framed(shot) if name in PARTIAL else shot.convert('RGB')
             img.save(out / f'{n:02d}-{name}.png', optimize=True)
-        site = ROOT / 'website' / 'assets' / 'img' / 'screens' / loc
-        for name in SITE:
-            file = site / f'{name}.png'
-            if not file.exists():
-                print(f'  falta {file}')
-                continue
-            n += 1
-            Image.open(file).convert('RGB').save(out / f'{n:02d}-{name}.png', optimize=True)
         print(f'docs/store/{loc}/screenshots: {n} telas')
 
 

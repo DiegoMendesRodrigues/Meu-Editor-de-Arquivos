@@ -1,6 +1,6 @@
 # Fiche Microsoft Store — Français (France)
 
-Copiez chaque champ dans le Partner Center, sous **Fiches Store → Français (France)**.
+Copiez chaque champ dans le Partner Center, sous **Fiches Store → Français (France)** (marché `fr-FR`).
 
 ## Nom du produit
 
@@ -8,54 +8,64 @@ Meu Editor de Arquivos
 
 ## Description
 
-Meu Editor de Arquivos est un éditeur de texte et de code léger, gratuit et open source, conçu pour les développeurs, les administrateurs système, les professionnels de l’informatique et toutes les personnes qui travaillent avec des fichiers texte, des scripts, des journaux et des fichiers de configuration.
+Meu Editor de Arquivos est un éditeur de texte et de code léger, gratuit et open source, conçu pour les développeurs, les administrateurs système, les professionnels de l'informatique et toute personne qui travaille avec des fichiers texte, des scripts, des journaux et des fichiers de configuration.
 
-Les documents Markdown s’ouvrent déjà mis en forme et restent modifiables : appliquez titres, listes, gras, italique, liens et tableaux depuis la barre d’outils et, au besoin, passez au texte brut en un clic. Les fichiers JSON s’affichent sous forme d’arborescence repliable, avec l’indication précise des erreurs de syntaxe.
+Nouveau dans la version 1.2.0 : le ruban regroupe presque toutes les fonctions dans des onglets (Accueil, Insertion, Édition, Rechercher, Affichage, Données, Code et Intégrations), avec des onglets contextuels qui apparaissent selon le document : Markdown, JSON, CSV, Hexadécimal et d'autres. Pour ceux qui préfèrent moins d'icônes, la barre simple est personnalisable pour chaque type de fichier.
 
-Pour le code source, l’éditeur propose la coloration syntaxique et le repli de blocs pour plus de 30 langages, les curseurs multiples, la sélection par colonne, la recherche et le remplacement par expressions régulières dans le document ou dans des dossiers entiers, ainsi que des macros et des snippets.
+Les documents Markdown s'ouvrent déjà mis en forme et restent modifiables, et les fichiers JSON s'affichent sous forme d'arbre repliable, avec l'indication précise des erreurs de syntaxe. Pour le code source, l'éditeur propose la coloration syntaxique et le repli de blocs dans plus de 50 langages, les curseurs multiples, la sélection par colonne, la recherche et le remplacement avec expressions régulières dans le document ou dans des dossiers entiers, des macros et des snippets.
 
-Le correcteur orthographique fonctionne dans six langues, avec des dictionnaires intégrés et sans connexion Internet. L’interface est elle aussi disponible en six langues : portugais du Brésil, portugais du Portugal, anglais, espagnol, français et allemand.
+Gestion de versions sans quitter l'éditeur : Git dans la barre latérale (modifications, commits, branches, stash et historique) et intégration de GitHub et GitLab pour cloner, publier, ouvrir des pull requests et des merge requests, et suivre les issues, releases, Actions et pipelines.
 
-Avec un compte gratuit, vos fichiers sont stockés dans des dossiers dans le cloud, et vos onglets ouverts, y compris le texte non enregistré, apparaissent sur vos autres ordinateurs. Sans compte, tout fonctionne hors ligne et les fichiers restent uniquement sur votre ordinateur.
+Pour les serveurs, la console SSH/Telnet ouvre des sessions dans des onglets, avec vérification des clés de serveur, proxy et journalisation facultative, et les Transferts (SFTP, FTPS et FTP) offrent un gestionnaire local | distant avec file d'attente, modification de fichiers distants et publication avec détection des conflits.
 
-Quand vous fermez l’application, rien n’est perdu : vos documents reviennent tels que vous les aviez laissés à la prochaine ouverture.
+Outils de données : formater, valider et interroger JSON et XML ; valider un CSV et l'interroger en SQL ; analyse de code avec panneau des problèmes ; comparaison de fichiers côte à côte ; affichage hexadécimal ; et Afficher le HTML, qui montre la page à côté du code, avec actualisation automatique.
+
+Les fichiers jusqu'à 4 Go s'ouvrent sans blocage : l'éditeur ne charge que la portion utilisée et effectue la recherche, le remplacement et l'enregistrement sur le fichier entier en arrière-plan.
+
+Travaillez sur plusieurs écrans en détachant les onglets de documents, du terminal et de la console distante dans une autre fenêtre. L'interface existe en 20 langues : six intégrées (portugais du Brésil, portugais du Portugal, anglais, espagnol, français et allemand) et quatorze qui s'installent depuis l'application, dans Préférences → Langue de Meu Editor de Arquivos.
+
+Le correcteur orthographique fonctionne hors ligne, l'assistant d'IA local (Ollama) vous aide à écrire et à programmer sans envoyer vos textes sur internet, et le client d'API teste REST, GraphQL, SOAP, WebSocket et gRPC. Avec un compte gratuit, vos fichiers sont stockés dans des dossiers dans le cloud et vos onglets ouverts apparaissent sur vos autres ordinateurs ; sans compte, tout fonctionne hors ligne. À la fermeture de l'application, rien n'est perdu : vos documents reviennent tels que vous les avez laissés à la prochaine ouverture.
 
 ## Nouveautés de cette version
 
-Version 1.2.0 : impression des documents (Ctrl+P), avec le Markdown mis en forme et le code avec coloration syntaxique et numéros de ligne ; signets de ligne (Ctrl+F2, F2 et Shift+F2) pour couper, copier, coller, supprimer ou inverser les lignes marquées ; coloration syntaxique pour 26 langages de plus, comme Kotlin, Swift, Ruby, Dart, Elixir, Solidity, Terraform, GraphQL et Protocol Buffers ; menu Fichier avec les nouveaux documents regroupés par type ; changement d'onglet avec Ctrl+Tab et réouverture du dernier fichier fermé avec Ctrl+Shift+T ; nouvelles commandes pour joindre, déplacer, insérer et scinder des lignes.
+Version 1.2.0 : ruban avec onglets contextuels (ou barre simple personnalisable) ; Git, GitHub et GitLab intégrés ; console SSH/Telnet et Transferts par SFTP, FTPS et FTP ; outils de données pour JSON, XML et CSV (avec requêtes SQL), analyse de code et comparaison de fichiers ; Afficher le HTML à côté du code ; fichiers jusqu'à 4 Go ; onglets détachables dans d'autres fenêtres pour utiliser plusieurs écrans ; 20 langues, avec installation de nouvelles langues depuis l'application ; association aux extensions de fichier et options de ligne de commande.
 
 ## Fonctionnalités du produit
 
+- Ruban à onglets contextuels ou barre simple personnalisable
+- Git, GitHub et GitLab intégrés à l'éditeur
+- Console SSH/Telnet en onglets, avec proxy et clés vérifiées
+- Transferts SFTP, FTPS et FTP, avec file d'attente et édition à distance
+- JSON, XML et CSV : formater, valider et interroger en SQL
+- Analyse de code, comparaison de fichiers et affichage hexadécimal
+- Afficher le HTML à côté du code, avec actualisation automatique
+- Fichiers jusqu'à 4 Go sans blocage
+- Onglets détachables dans d'autres fenêtres et écrans
+- Interface en 20 langues, installables depuis l'application
 - Markdown mis en forme et modifiable, avec barre de mise en forme
-- Coloration syntaxique et repli de blocs pour plus de 30 langages
-- Visionneuse JSON en arborescence, avec indication des erreurs
-- Recherche et remplacement par expressions régulières, y compris dans les dossiers
-- Correcteur orthographique hors ligne dans six langues
-- Curseurs multiples et sélection par colonne
-- Macros et snippets pour les tâches répétitives
-- Fichiers et dossiers dans le cloud, synchronisés entre vos ordinateurs
-- Session restaurée à la réouverture, texte non enregistré compris
-- Conversion de l’encodage et des fins de ligne (Windows, Unix et Mac)
-- Interface en six langues et fonctionnement hors ligne
-- Assistant IA local (Ollama), sans envoyer vos textes sur internet
-- Client d'API : REST, GraphQL, SOAP, WebSocket et gRPC, avec collections et tests
+- Coloration syntaxique et repli de blocs dans plus de 50 langages
+- Recherche et remplacement avec expressions régulières, aussi dans les dossiers
+- Correcteur orthographique hors ligne, curseurs multiples et sélection par colonne
+- Assistant d'IA local (Ollama), sans envoyer vos textes sur internet
+- Client d'API : REST, GraphQL, SOAP, WebSocket et gRPC
+- Fichiers dans le cloud et session restaurée à la réouverture
 
 ## Termes de recherche
 
-éditeur de texte; éditeur de code; markdown; json; bloc-notes; éditeur de journaux; programmation
+éditeur de texte; éditeur de code; markdown; json; ssh; git; ftp
 
-## Légendes des captures d’écran
+## Légendes des captures d'écran
 
-1. Écran principal : documents en onglets, explorateur de dossiers et Markdown mis en forme.
-2. Markdown modifiable avec la barre de mise en forme.
-3. Visionneuse JSON en arborescence.
-4. Erreurs de syntaxe JSON signalées à la ligne exacte.
-5. Recherche et remplacement dans les dossiers, avec expressions régulières.
-6. Correcteur orthographique hors ligne dans six langues.
-7. Snippets pour réutiliser textes et codes.
-8. Raccourcis clavier pour travailler plus vite.
-9. Assistant IA local (Ollama) : conversation, actions rapides et insertion au curseur.
-10. Client d'API : requêtes, environnements, collections et tests.
+1. Fenêtre principale : documents en onglets, explorateur de dossiers et Markdown mis en forme.
+2. 20 langues : installez une nouvelle langue dans Préférences → Langue de Meu Editor de Arquivos.
+3. Ruban avec presque toutes les fonctions dans des onglets.
+4. Git dans la barre latérale, avec GitHub et GitLab intégrés.
+5. Console SSH/Telnet avec sessions en onglets.
+6. Transferts SFTP, FTPS et FTP : local et distant côte à côte.
+7. Données tabulaires : interrogez un CSV en SQL.
+8. Afficher le HTML : la page à côté du code.
+9. Fichiers jusqu'à 4 Go ouverts sans blocage.
+10. Visionneuse JSON en arbre.
 
 ## Informations complémentaires
 
