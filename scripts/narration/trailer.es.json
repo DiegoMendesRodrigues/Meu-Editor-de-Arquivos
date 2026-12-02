@@ -1,0 +1,17 @@
+{
+  "intro": ["Meu Editor de Arquivos. El editor ligero, gratuito y completo para quien trabaja con texto y código."],
+  "code": ["Edite código en más de sesenta lenguajes, con resaltado de sintaxis, autocompletado y plegado de bloques."],
+  "markdown": ["Los archivos Markdown se abren ya formateados, y usted escribe directamente en la página."],
+  "yourway": ["La cinta de opciones lo reúne todo en pestañas. ¿Prefiere algo más limpio? Use la barra simple, en modo claro u oscuro."],
+  "ai": ["El asistente de inteligencia artificial se ejecuta en su equipo, con Ollama: sin suscripción y sin enviar nada a internet."],
+  "api": ["Pruebe API REST, GraphQL, SOAP, WebSocket y gRPC, con entornos, colecciones y pruebas automáticas."],
+  "git": ["Git integrado: vea los cambios, prepare los archivos y haga el commit sin salir del editor."],
+  "gitlab": ["Conecte GitHub y GitLab para seguir proyectos, merge requests, issues y pipelines."],
+  "ssh": ["Abra consolas SSH en pestañas, con la identidad del servidor verificada y las contraseñas en el almacén del sistema."],
+  "transfer": ["Transfiera archivos por SFTP, FTPS o FTP, y edite los archivos del servidor como si fueran locales."],
+  "data": ["Explore JSON en forma de árbol y haga consultas SQL directamente sobre archivos CSV."],
+  "large": ["Registros enormes, de hasta cuatro gigabytes, se abren en segundos sin bloquear el equipo."],
+  "detach": ["¿Trabaja con varios monitores? Separe una pestaña en una nueva ventana y tráigala de vuelta cuando quiera."],
+  "languages": ["Habla veinte idiomas. Instale uno nuevo con un clic, y la interfaz cambia al instante."],
+  "outro": ["Meu Editor de Arquivos. Descárguelo gratis en Microsoft Store."]
+}

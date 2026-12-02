@@ -358,7 +358,7 @@ const VOICES = new Map<string, string>()
 
 /** Gera (ou reaproveita) os WAV das frases de uma cena. */
 function narrationFor(locale: Locale, scene: string): { text: string; wav: string; seconds: number }[] {
-  const source = TRAILER ? 'trailer' : locale
+  const source = TRAILER ? (locale === 'pt-BR' ? 'trailer' : `trailer.${locale}`) : locale
   const all = JSON.parse(readFileSync(join(NARRATION_DIR, `${source}.json`), 'utf8')) as Record<string, string[]>
   const lines = all[scene] ?? []
   const items = lines.map((text, i) => ({ text, wav: join(NARR_CACHE, source, `${scene}-${i}.wav`) }))
@@ -1151,7 +1151,7 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   const ctx: Ctx = {
     locale, demo: DEMO[locale], app, page, work, folder,
     t: (k, p) => translate(locale, k, p),
-    img: (n) => (TRAILER ? join(TRAILER_DIR, 'shots', `${n}.png`) : join(SHOTS, locale, `${n}.png`)),
+    img: (n) => (TRAILER ? join(TRAILER_DIR, 'shots', locale, `${n}.png`) : join(SHOTS, locale, `${n}.png`)),
     say: async () => undefined
   }
   const tmpOut = join(work, `${name}.webm`)
@@ -1184,9 +1184,9 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   langs.close()
   if (rec && ok && TRAILER) {
     // Trailer: guarda o trecho sem som e os momentos da narração; scripts/compose-trailer.py monta o vídeo final.
-    mkdirSync(join(TRAILER_DIR, 'parts'), { recursive: true })
-    copyFileSync(tmpOut, join(TRAILER_DIR, 'parts', `${name}.webm`))
-    writeFileSync(join(TRAILER_DIR, 'parts', `${name}.json`), JSON.stringify({ total, cues }, null, 2))
+    mkdirSync(join(TRAILER_DIR, 'parts', locale), { recursive: true })
+    copyFileSync(tmpOut, join(TRAILER_DIR, 'parts', locale, `${name}.webm`))
+    writeFileSync(join(TRAILER_DIR, 'parts', locale, `${name}.json`), JSON.stringify({ total, cues }, null, 2))
     console.log('   ', `trailer/${name}`, `${total.toFixed(0)} s`)
     return
   }

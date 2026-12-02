@@ -1,0 +1,17 @@
+{
+  "intro": ["Meu Editor de Arquivos. The lightweight, free and complete editor for everyone who works with text and code."],
+  "code": ["Edit code in more than sixty languages, with syntax highlighting, autocomplete and code folding."],
+  "markdown": ["Markdown files open already formatted, and you write right on the page."],
+  "yourway": ["The ribbon puts everything in tabs. Prefer something cleaner? Use the simple bar, in light or dark mode."],
+  "ai": ["The AI assistant runs on your own computer, through Ollama: no subscription, and nothing sent to the internet."],
+  "api": ["Test REST, GraphQL, SOAP, WebSocket and gRPC APIs, with environments, collections and automated tests."],
+  "git": ["Built-in Git: see your changes, stage files and commit without leaving the editor."],
+  "gitlab": ["Connect GitHub and GitLab to follow projects, merge requests, issues and pipelines."],
+  "ssh": ["Open SSH consoles in tabs, with the server identity verified and passwords kept in the system vault."],
+  "transfer": ["Transfer files over SFTP, FTPS or FTP, and edit server files as if they were local."],
+  "data": ["Browse JSON as a tree, and run SQL queries right on CSV files."],
+  "large": ["Huge logs, up to four gigabytes, open in seconds without freezing your computer."],
+  "detach": ["Working with several monitors? Detach a tab into a new window, and bring it back whenever you want."],
+  "languages": ["It speaks twenty languages. Install a new one with a single click, and the interface switches instantly."],
+  "outro": ["Meu Editor de Arquivos. Get it free from the Microsoft Store."]
+}
