@@ -200,8 +200,6 @@ See **[INSTALL.md](INSTALL.md)** for the development environment, building and d
 - License: [MIT](LICENSE) (Portuguese translation: [LICENSE.pt-BR.md](LICENSE.pt-BR.md))
 - Contact: suporte@meueditordearquivos.aplicativoia.online
 
-> Treat this project as a prototype until an experienced delivery professional reviews the architecture, tests and best practices.
-
 ## Developer
 
 Developed by **[Diego Mendes Rodrigues](https://www.linkedin.com/in/diegomendesrodrigues/)**.

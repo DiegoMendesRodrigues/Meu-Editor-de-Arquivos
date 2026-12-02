@@ -200,8 +200,6 @@ Veja **[INSTALL.pt-BR.md](INSTALL.pt-BR.md)** para o ambiente de desenvolvimento
 - Licença: [MIT](LICENSE) (tradução em português: [LICENSE.pt-BR.md](LICENSE.pt-BR.md))
 - Contato: suporte@meueditordearquivos.aplicativoia.online
 
-> Trate este projeto como um protótipo até que um profissional experiente em entregas avalie a arquitetura, os testes e as boas práticas.
-
 ## Desenvolvedor
 
 Desenvolvido por **[Diego Mendes Rodrigues](https://www.linkedin.com/in/diegomendesrodrigues/)**.
