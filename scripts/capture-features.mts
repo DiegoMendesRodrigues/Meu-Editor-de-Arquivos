@@ -30,6 +30,9 @@ const W = 1280
 const H = 800
 const SHOTS = resolve('website/assets/img/screens')
 const VIDEOS = resolve('website/assets/video')
+/** Modo trailer da Microsoft Store (--trailer): 1920x1080, narração de scripts/narration/trailer.json, saída em dist/store-trailer/. */
+const TRAILER = process.argv.includes('--trailer')
+const TRAILER_DIR = resolve('dist/store-trailer')
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
 
 /** Textos de exemplo por idioma (o que aparece digitado nas cenas). */
@@ -290,14 +293,15 @@ const FPS = 15
 async function startRecorder(page: Page, out: string): Promise<{ stop: () => Promise<void>; seconds: () => number }> {
   mkdirSync(join(out, '..'), { recursive: true })
   const ff = spawn(FFMPEG, ['-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', 'pipe:0', '-y', '-an',
-    '-c:v', 'libvpx', '-b:v', '700k', '-crf', '12', '-qmin', '4', '-qmax', '40', '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'ignore', 'inherit'] })
+    '-c:v', 'libvpx', '-b:v', TRAILER ? '8M' : '700k', '-crf', TRAILER ? '6' : '12', '-qmin', '4', '-qmax', '40', '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'ignore', 'inherit'] })
   const cdp = await page.context().newCDPSession(page)
   let last: Buffer | null = null
   cdp.on('Page.screencastFrame', (f: { data: string; sessionId: number }) => {
     last = Buffer.from(f.data, 'base64')
     void cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => undefined)
   })
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: W, maxHeight: H, everyNthFrame: 1 })
+  if (TRAILER) await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false })
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: TRAILER ? 1920 : W, maxHeight: TRAILER ? 1080 : H, everyNthFrame: 1 })
   let frames = 0
   const timer = setInterval(() => {
     if (last) {
@@ -354,13 +358,14 @@ const VOICES = new Map<string, string>()
 
 /** Gera (ou reaproveita) os WAV das frases de uma cena. */
 function narrationFor(locale: Locale, scene: string): { text: string; wav: string; seconds: number }[] {
-  const all = JSON.parse(readFileSync(join(NARRATION_DIR, `${locale}.json`), 'utf8')) as Record<string, string[]>
+  const source = TRAILER ? 'trailer' : locale
+  const all = JSON.parse(readFileSync(join(NARRATION_DIR, `${source}.json`), 'utf8')) as Record<string, string[]>
   const lines = all[scene] ?? []
-  const items = lines.map((text, i) => ({ text, wav: join(NARR_CACHE, locale, `${scene}-${i}.wav`) }))
+  const items = lines.map((text, i) => ({ text, wav: join(NARR_CACHE, source, `${scene}-${i}.wav`) }))
   const todo = items.filter((it) => !existsSync(it.wav) || !existsSync(it.wav + '.txt') || readFileSync(it.wav + '.txt', 'utf8') !== it.text)
   if (todo.length) {
     const jobs = join(NARR_CACHE, `jobs-${locale}-${scene}.json`)
-    mkdirSync(join(NARR_CACHE, locale), { recursive: true })
+    mkdirSync(join(NARR_CACHE, source), { recursive: true })
     writeFileSync(jobs, JSON.stringify(todo.map((it) => ({ text: it.text, lang: locale, out: it.wav.replace(/\\/g, '/') }))))
     const out = execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(NARRATION_DIR, 'tts.ps1'), '-Jobs', jobs], { encoding: 'utf8' })
     for (const line of out.trim().split(/\r?\n/)) {
@@ -991,6 +996,23 @@ const SCENES: Record<string, Scene> = {
     await pause(1500)
   },
 
+  async detach(ctx) {
+    const { page, t } = ctx
+    await ctx.say(0)
+    await openFolder(ctx)
+    await openFile(ctx, join(ctx.folder, 'src', 'orders.ts'))
+    await openFile(ctx, join(ctx.folder, ctx.demo.mdName))
+    await pause(1200)
+    await page.getByRole('tab', { name: /orders\.ts/ }).first().click({ button: 'right' })
+    await pause(900)
+    await page.getByRole('menuitem', { name: t('detach.toWindow'), exact: true }).hover()
+    await pause(1200)
+    await page.getByRole('menuitem', { name: t('detach.toWindow'), exact: true }).click()
+    await pause(3000)
+    await page.bringToFront()
+    await pause(2500)
+  },
+
   async yourway(ctx) {
     const { page, t } = ctx
     await ctx.say(0)
@@ -1120,15 +1142,16 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   await app.evaluate(({ BrowserWindow }, [w, h]) => {
     const win = BrowserWindow.getAllWindows()[0]
     win.unmaximize()
-    win.setSize(w, h)
+    if (w === 1280 && h === 720) win.setContentSize(w, h)
+    else win.setSize(w, h)
     win.center()
-  }, [W, H])
+  }, TRAILER ? [1280, 720] : [W, H])
   await page.waitForSelector('[role=tab]')
   await sleep(800)
   const ctx: Ctx = {
     locale, demo: DEMO[locale], app, page, work, folder,
     t: (k, p) => translate(locale, k, p),
-    img: (n) => join(SHOTS, locale, `${n}.png`),
+    img: (n) => (TRAILER ? join(TRAILER_DIR, 'shots', `${n}.png`) : join(SHOTS, locale, `${n}.png`)),
     say: async () => undefined
   }
   const tmpOut = join(work, `${name}.webm`)
@@ -1159,6 +1182,14 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   await app.close()
   ollama.close()
   langs.close()
+  if (rec && ok && TRAILER) {
+    // Trailer: guarda o trecho sem som e os momentos da narração; scripts/compose-trailer.py monta o vídeo final.
+    mkdirSync(join(TRAILER_DIR, 'parts'), { recursive: true })
+    copyFileSync(tmpOut, join(TRAILER_DIR, 'parts', `${name}.webm`))
+    writeFileSync(join(TRAILER_DIR, 'parts', `${name}.json`), JSON.stringify({ total, cues }, null, 2))
+    console.log('   ', `trailer/${name}`, `${total.toFixed(0)} s`)
+    return
+  }
   if (rec && ok) {
     if (total > MAX_SECONDS) console.error(`   !! ${locale}/${name}: ${total.toFixed(0)} s (máximo ${MAX_SECONDS})`)
     const outBase = join(VIDEOS, locale, name)

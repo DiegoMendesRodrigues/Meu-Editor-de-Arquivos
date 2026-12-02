@@ -1,0 +1,17 @@
+{
+  "intro": ["Meu Editor de Arquivos. O editor leve, gratuito e completo para quem trabalha com texto e código."],
+  "code": ["Edite código em mais de sessenta linguagens, com realce de sintaxe, autocompletar e recolhimento de blocos."],
+  "markdown": ["Arquivos Markdown abrem já formatados, e você escreve direto na página."],
+  "yourway": ["A faixa de opções reúne tudo em abas. Prefere algo mais limpo? Use a barra simples, no modo claro ou escuro."],
+  "ai": ["O assistente de inteligência artificial roda no seu computador, pelo Ollama: sem mensalidade e sem enviar nada para a internet."],
+  "api": ["Teste APIs REST, GraphQL, SOAP, WebSocket e gRPC, com ambientes, coleções e testes automáticos."],
+  "git": ["Git integrado: veja as alterações, prepare os arquivos e faça o commit sem sair do editor."],
+  "gitlab": ["Conecte o GitHub e o GitLab para acompanhar projetos, merge requests, issues e pipelines."],
+  "ssh": ["Abra consoles SSH em abas, com a identidade do servidor conferida e as senhas no cofre do sistema."],
+  "transfer": ["Transfira arquivos por SFTP, FTPS ou FTP, e edite os arquivos do servidor como se fossem locais."],
+  "data": ["Navegue em JSON numa árvore e faça consultas SQL direto em arquivos CSV."],
+  "large": ["Logs gigantes, de até quatro gigabytes, abrem em segundos, sem travar o computador."],
+  "detach": ["Trabalha com vários monitores? Destaque uma aba numa nova janela, e traga de volta quando quiser."],
+  "languages": ["São vinte idiomas. Instale um novo com um clique, e a interface muda na hora."],
+  "outro": ["Meu Editor de Arquivos. Baixe grátis na Microsoft Store."]
+}

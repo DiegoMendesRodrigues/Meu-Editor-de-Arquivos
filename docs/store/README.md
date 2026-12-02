@@ -69,6 +69,24 @@ O pacote da Store declara as extensões de `src/shared/fileAssociations.ts` (`AS
    - **Notas para a certificação:** informe que a conta da nuvem é opcional (tudo funciona sem login) e que o console SSH/Telnet, as Transferências e o Git só se conectam a servidores que o usuário configura.
 6. **Envie para certificação.** O endereço da loja (`https://apps.microsoft.com/detail/9P9LZ413B1XL`, ID da Store 9P9LZ413B1XL) já está em `website/includes/bootstrap.php` (`STORE_URL`); o botão "Microsoft Store" do site só abre a página depois que o aplicativo for publicado.
 
+## Vídeo de trailer (pt-BR)
+
+Trailer de até 180 s em 1920x1080 (H.264 + AAC, `faststart`), narrado com a voz pt-BR do Windows e com legenda WebVTT. Sem informações da classificação etária (IARC).
+
+1. Grave as cenas em 16:9 (o Electron precisa do `npm run build` atual):
+   ```
+   npx tsx scripts/capture-features.mts pt-BR --trailer --scene=code,markdown,yourway,ai,api,git,gitlab,ssh,transfer,data,large,detach,languages
+   ```
+   O texto de cada cena está em `scripts/narration/trailer.json`. Os trechos sem som e os momentos da narração ficam em `dist/store-trailer/parts/`.
+2. Monte o vídeo: `python scripts/compose-trailer.py` (Pillow e um ffmpeg completo, `MEA_FFMPEG_FULL`). Ele cria os cartões de abertura e encerramento, acelera as cenas longas, junta a narração e grava:
+   - `dist/store-trailer/trailer-pt-BR.mp4` (cerca de 14 MB; a cópia enviada fica em `docs/store/trailer/`);
+   - `docs/store/trailer/thumbnail-pt-BR.png` (1920x1080) e `docs/store/trailer/trailer-pt-BR.vtt`.
+3. No Partner Center: envio → **Listagens da Store** → Português (Brasil) → **Trailers** → **Adicionar trailer**:
+   - **Arquivo de vídeo:** `docs/store/trailer/trailer-pt-BR.mp4` (1920x1080, 164 s);
+   - **Miniatura:** `docs/store/trailer/thumbnail-pt-BR.png`, com a descrição de `docs/store/trailer/thumbnail-pt-BR.txt` (até 255 caracteres);
+   - **Legenda (closed caption):** `docs/store/trailer/trailer-pt-BR.vtt`.
+   Marque o trailer para aparecer no topo da página do produto, se quiser.
+
 ## Importar as listagens de uma vez (CSV do Partner Center)
 
 Em vez de preencher idioma por idioma, importe todas as listagens com um CSV:
