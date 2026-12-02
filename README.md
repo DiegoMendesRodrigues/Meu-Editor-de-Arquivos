@@ -150,7 +150,7 @@ Tools → API Client (Ctrl+Shift+A), or File → New. Requests are JSON document
 
 ### Interface
 
-- Six languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; Preferences → Meu Editor de Arquivos language switches it). More languages (Italian, Japanese, Simplified and Traditional Chinese, Hindi, Bengali, Indonesian, Urdu, Vietnamese, Russian, Swahili and Dutch) can be downloaded from the website with Preferences → Meu Editor de Arquivos language → Install a new language...: each pack brings the interface texts and the translated manual, is checked (SHA-256) before installing and can be uninstalled. The pack format is described in [docs/pacotes-de-idioma.md](docs/pacotes-de-idioma.md)
+- Twenty languages: German, Spanish, French, English, Brazilian Portuguese and European Portuguese (follows the system language; Preferences → Meu Editor de Arquivos language switches it). More languages (Italian, Japanese, Simplified and Traditional Chinese, Hindi, Bengali, Indonesian, Urdu, Vietnamese, Russian, Swahili and Dutch) can be downloaded from the website with Preferences → Meu Editor de Arquivos language → Install a new language...: each pack brings the interface texts and the translated manual, is checked (SHA-256) before installing and can be uninstalled. The pack format is described in [docs/language-packs.md](docs/language-packs.md)
 - Light and dark modes (follows the system until the user chooses in Preferences)
 - Resizable, hideable sidebar and bottom panel
 - Built-in user manual in each language, with screenshots of the application (Help → User manual), and Help → Technical Support

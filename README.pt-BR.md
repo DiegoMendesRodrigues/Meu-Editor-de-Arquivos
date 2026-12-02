@@ -150,7 +150,7 @@ Ferramentas → Cliente de API (Ctrl+Shift+A), ou Arquivo → Novo. As requisiç
 
 ### Interface
 
-- Seis idiomas: alemão, espanhol, francês, inglês, português do Brasil e português de Portugal (segue o idioma do sistema; Preferências → Idioma do Meu Editor de Arquivos troca o idioma). Outros idiomas (italiano, japonês, chinês simplificado e tradicional, hindi, bengali, indonésio, urdu, vietnamita, russo, suaíli e neerlandês) são baixados do site em Preferências → Idioma do Meu Editor de Arquivos → Instalar um novo idioma...: cada pacote traz os textos da interface e o manual traduzido, é conferido (SHA-256) antes de instalar e pode ser desinstalado. O formato dos pacotes está em [docs/pacotes-de-idioma.md](docs/pacotes-de-idioma.md)
+- Vinte idiomas: alemão, espanhol, francês, inglês, português do Brasil e português de Portugal (segue o idioma do sistema; Preferências → Idioma do Meu Editor de Arquivos troca o idioma). Outros idiomas (italiano, japonês, chinês simplificado e tradicional, hindi, bengali, indonésio, urdu, vietnamita, russo, suaíli e neerlandês) são baixados do site em Preferências → Idioma do Meu Editor de Arquivos → Instalar um novo idioma...: cada pacote traz os textos da interface e o manual traduzido, é conferido (SHA-256) antes de instalar e pode ser desinstalado. O formato dos pacotes está em [docs/pacotes-de-idioma.md](docs/pacotes-de-idioma.md)
 - Modos claro e escuro (segue o sistema até o usuário escolher em Preferências)
 - Barra lateral e painel inferior redimensionáveis e ocultáveis
 - Manual do usuário embutido em cada idioma, com telas do aplicativo (Ajuda → Manual do usuário), e Ajuda → Suporte Técnico
