@@ -69,6 +69,20 @@ O pacote da Store declara as extensões de `src/shared/fileAssociations.ts` (`AS
    - **Notas para a certificação:** informe que a conta da nuvem é opcional (tudo funciona sem login) e que o console SSH/Telnet, as Transferências e o Git só se conectam a servidores que o usuário configura.
 6. **Envie para certificação.** O endereço da loja (`https://apps.microsoft.com/detail/9P9LZ413B1XL`, ID da Store 9P9LZ413B1XL) já está em `website/includes/bootstrap.php` (`STORE_URL`); o botão "Microsoft Store" do site só abre a página depois que o aplicativo for publicado.
 
+## Importar as listagens de uma vez (CSV do Partner Center)
+
+Em vez de preencher idioma por idioma, importe todas as listagens com um CSV:
+
+1. Gere a pasta: `python scripts/store-import.py`. Ela lê `docs/store/<pasta>/listing.md` e `screenshots/`, confere os limites da Store (descrição 10.000, novidades 1.500, recurso 200, termo 30, legenda 200; 20 recursos, 7 termos, 10 telas com legenda) e cria:
+   - `dist/partner-center-import/listings.csv` (UTF-8 com BOM; uma cópia fica em `docs/store/partner-center-import/listings.csv`);
+   - `dist/partner-center-import/images/<mercado>/01..10.png` e `images/logo-300x300.png`;
+   - `dist/partner-center-import.zip` (a mesma pasta compactada, para guardar ou enviar a outra pessoa).
+2. Colunas: `Field`, `ID`, `Type (Type)`, `default` (o pt-BR) e uma por mercado, em minúsculas: `pt-br`, `pt-pt`, `en-us`, `es-es`, `fr-fr`, `de-de`, `it-it`, `ja-jp`, `zh-cn`, `zh-tw`, `hi-in`, `bn-bd`, `bn-in` (pasta `bn/`), `id-id`, `ur-pk`, `vi-vn`, `ru-ru`, `sw-ke` (pasta `sw/`) e `nl-nl` (pasta `nl/`). A Store não aceita `bn`, `id`, `sw` nem `nl` sozinhos e não aceita duas colunas para o mesmo mercado: o `id/` (igual ao `id-ID/`) fica de fora.
+3. Linhas: `Description`, `ReleaseNotes`, `Title`, `ShortTitle`, `SortTitle`, `VoiceTitle`, `ShortDescription` (vazias), `DevStudio`, `CopyrightTrademarkInformation`, `AdditionalLicenseTerms` (vazia), `Feature1..20`, `SearchTerm1..7`, `DesktopScreenshot1..10` com `DesktopScreenshotCaption1..10` e `StoreLogo300x300`. Os caminhos das imagens começam pelo nome da pasta importada (`partner-center-import/images/pt-br/01.png`), como pede a documentação.
+4. No Partner Center: Meu Editor de Arquivos → envio → **Listagens da Store** → **Importar/exportar listagens** → **Importar pasta** → escolha `dist/partner-center-import` (descompacte o ZIP antes, se for o caso). A pasta só pode ter um `.csv`.
+5. Se o Partner Center recusar a importação (a documentação da Microsoft não publica a lista completa de linhas, e o `ID` de cada linha vem do próprio Partner Center): clique em **Exportar listagens**, abra o CSV exportado e copie para ele, linha a linha pelo `Field`, as colunas de idioma do nosso `listings.csv` (mantendo o `ID` e o `Type` do exportado); salve como "CSV UTF-8" na pasta `partner-center-import` no lugar do nosso e importe de novo. Os erros aparecem na tela e nada é salvo até o arquivo estar sem erros.
+6. Confira cada idioma na tela das listagens antes de enviar para certificação.
+
 ## Antes de enviar
 
 - A política de privacidade precisa estar no ar: `https://meueditordearquivos.aplicativoia.online/privacidade.php` (já existe no site, nos seis idiomas). Revise o texto com quem cuida da LGPD.
