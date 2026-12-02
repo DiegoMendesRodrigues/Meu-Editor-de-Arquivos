@@ -95,5 +95,11 @@
     "Modo oscuro o claro, con un clic.",
     "Cinta de opciones o barra simple.",
     "Seis idiomas, y atajos que puedes cambiar como quieras."
+  ],
+  "languages": [
+    "Meu Editor de Arquivos habla veinte idiomas. Seis vienen incluidos: español, inglés, francés, alemán y portugués de Brasil y de Portugal.",
+    "Otros catorce se instalan dentro de la propia aplicación, sin visitar ningún sitio web.",
+    "Elija el idioma y haga clic en Instalar: la interfaz cambia al instante, sin reiniciar.",
+    "Ruso, hindi, chino, japonés, urdu y muchos más, cada uno con su propio manual del usuario."
   ]
 }

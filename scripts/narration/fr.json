@@ -95,5 +95,11 @@
     "Mode sombre ou clair, d'un clic.",
     "Ruban ou barre simple.",
     "Six langues, et des raccourcis modifiables comme vous voulez."
+  ],
+  "languages": [
+    "Meu Editor de Arquivos parle vingt langues. Six sont intégrées : français, anglais, espagnol, allemand, et portugais du Brésil et du Portugal.",
+    "Quatorze autres s'installent directement dans l'application, sans passer par un site web.",
+    "Choisissez la langue et cliquez sur Installer : l'interface change aussitôt, sans redémarrage.",
+    "Russe, hindi, chinois, japonais, ourdou et bien d'autres, chacune avec son manuel de l'utilisateur."
   ]
 }

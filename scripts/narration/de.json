@@ -95,5 +95,11 @@
     "Dunkel oder hell, mit einem Klick.",
     "Menüband oder einfache Leiste.",
     "Sechs Sprachen und Tastenkürzel, die Sie frei ändern können."
+  ],
+  "languages": [
+    "Meu Editor de Arquivos spricht zwanzig Sprachen. Sechs sind bereits eingebaut: Deutsch, Englisch, Spanisch, Französisch sowie brasilianisches und europäisches Portugiesisch.",
+    "Vierzehn weitere werden direkt in der Anwendung installiert, ganz ohne Website.",
+    "Sprache wählen, auf Installieren klicken: Die Oberfläche wechselt sofort, ohne Neustart.",
+    "Russisch, Hindi, Chinesisch, Japanisch, Urdu und viele mehr, jeweils mit eigenem Benutzerhandbuch."
   ]
 }

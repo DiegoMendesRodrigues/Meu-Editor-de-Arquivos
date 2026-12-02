@@ -227,6 +227,21 @@ async function menuPath(ctx: Ctx, index: number, path: string[]): Promise<void> 
   }
 }
 
+/** Serve os pacotes de idioma gerados (dist-langpacks/) como o site: /languages/index.json e os ZIP. */
+function startLangServer(): Promise<{ port: number; close(): void }> {
+  const dir = resolve('dist-langpacks')
+  const server = createHttpServer((req, res) => {
+    const name = (req.url ?? '').replace(/^\/languages\//, '')
+    if (!/^[A-Za-z0-9._-]+$/.test(name) || !existsSync(join(dir, name))) {
+      res.statusCode = 404
+      return void res.end()
+    }
+    res.setHeader('Content-Type', name.endsWith('.json') ? 'application/json' : 'application/zip')
+    res.end(readFileSync(join(dir, name)))
+  })
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok({ port: (server.address() as AddressInfo).port, close: () => server.close() })))
+}
+
 function startFakeOllama(answer: string): Promise<{ port: number; close(): void }> {
   const server = createHttpServer((req, res) => {
     res.setHeader('Content-Type', 'application/json')
@@ -936,6 +951,46 @@ const SCENES: Record<string, Scene> = {
     await pause(3500)
   },
 
+  async languages(ctx) {
+    const { page, t } = ctx
+    await ctx.say(0)
+    await openFolder(ctx)
+    await openFile(ctx, join(ctx.folder, 'src', 'orders.ts'))
+    await pause(800)
+    await page.locator('nav button').nth(MENU.preferences).click()
+    await pause(400)
+    await page.getByRole('menuitem', { name: t('menu.prefs.language'), exact: true }).hover()
+    await pause(2500)
+    await page.screenshot({ path: ctx.img('feat-lang-01') })
+    await ctx.say(1)
+    await page.getByRole('menu').nth(1).getByRole('menuitem', { name: t('menu.prefs.installLanguage'), exact: true }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByTestId('language-available').first().waitFor()
+    await pause(1500)
+    await page.screenshot({ path: ctx.img('feat-lang-02') })
+    await dialog.getByTestId('language-available').last().scrollIntoViewIfNeeded()
+    await pause(1500)
+    await ctx.say(2)
+    const install = async (code: string): Promise<void> => {
+      const row = dialog.getByTestId('language-available').filter({ hasText: `(${code})` })
+      await row.scrollIntoViewIfNeeded()
+      await row.getByRole('button').click()
+      await dialog.getByTestId('language-installed').filter({ hasText: `(${code})` }).waitFor({ timeout: 60_000 })
+      await pause(800)
+      await page.keyboard.press('Escape')
+      await pause(2200)
+    }
+    await install('ja-JP')
+    await page.screenshot({ path: ctx.img('feat-lang-03') })
+    await ctx.say(3)
+    for (const code of ['ru-RU', 'hi-IN']) {
+      await reopenLanguages(page)
+      await install(code)
+    }
+    await page.screenshot({ path: ctx.img('feat-lang-04') })
+    await pause(1500)
+  },
+
   async yourway(ctx) {
     const { page, t } = ctx
     await ctx.say(0)
@@ -964,6 +1019,30 @@ const SCENES: Record<string, Scene> = {
     await page.keyboard.press('Escape')
     await pause(800)
   }
+}
+
+/** Reabre a janela de idiomas pelo menu, já num idioma de pacote (sem depender do texto do menu). */
+async function reopenLanguages(page: Page): Promise<void> {
+  await page.locator('nav button').nth(MENU.preferences).click()
+  await pause(400)
+  const items = page.getByRole('menu').first().getByRole('menuitem')
+  // "Idioma do Meu Editor de Arquivos" é o submenu com os idiomas; o último item dele é "Instalar um novo idioma...".
+  const n = await items.count()
+  for (let i = 0; i < n; i++) {
+    const item = items.nth(i)
+    if ((await item.getAttribute('aria-haspopup')) !== 'menu') continue
+    await item.hover()
+    await pause(400)
+    const sub = page.getByRole('menu').nth(1).getByRole('menuitem')
+    const last = sub.last()
+    if ((await sub.count()) > 5 && ((await last.textContent()) ?? '').includes('...')) {
+      await last.click()
+      await page.getByRole('dialog').getByTestId('language-available').first().waitFor()
+      await pause(1200)
+      return
+    }
+  }
+  throw new Error('submenu de idiomas não encontrado')
 }
 
 // ---------------- preparação ----------------
@@ -1029,11 +1108,13 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   const { work, folder } = prepareWork(locale, sampleBase)
   const userData = join(work, 'dados')
   const ollama = await startFakeOllama(DEMO[locale].answer)
+  const langs = await startLangServer()
   mkdirSync(userData, { recursive: true })
   writeFileSync(join(userData, 'ai-settings.json'), JSON.stringify({ host: `http://127.0.0.1:${ollama.port}`, model: 'llama3.2:3b', temperature: 0.7, allowRemote: false }))
   const app = await electron.launch({
     args: [resolve('out/main/index.js'), `--user-data-dir=${userData}`, `--lang=${SYSTEM[locale]}`],
-    colorScheme: 'light'
+    colorScheme: 'light',
+    env: { ...process.env, MEA_TEST_LANGUAGES_URL: `http://127.0.0.1:${langs.port}` }
   })
   const page = await app.firstWindow()
   await app.evaluate(({ BrowserWindow }, [w, h]) => {
@@ -1077,6 +1158,7 @@ async function runScene(locale: Locale, name: string, video: boolean, sampleBase
   if (rec) await rec.stop()
   await app.close()
   ollama.close()
+  langs.close()
   if (rec && ok) {
     if (total > MAX_SECONDS) console.error(`   !! ${locale}/${name}: ${total.toFixed(0)} s (máximo ${MAX_SECONDS})`)
     const outBase = join(VIDEOS, locale, name)
