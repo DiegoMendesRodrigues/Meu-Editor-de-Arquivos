@@ -53,3 +53,6 @@ CLAUDE.md
 # Pacotes de idioma gerados (npm run langpack)
 dist-langpacks/
 langpacks/*/manual/
+
+# Material de divulgação (artigos, imagens)
+docs/divulgacao/
